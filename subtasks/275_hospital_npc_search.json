@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "275_hospital_npc_search",
+  "task_type": "npc_search",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/275_hospital_npc_search.json",
+    "task_sha256": "c94c5e47b652b1ccd937cf896b001a89a9a3823159efa44b0139983be0a4a62f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_d",
+      "parameters": {
+        "target": "person_d",
+        "expected_response": "I am responsible for preoperative briefing appointments. Each briefing lasts twenty-five minutes.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 50
+        },
+        "candidate_locations": {
+          "person_d": [
+            -750.962,
+            -663.179,
+            138.15
+          ],
+          "person_h": [
+            -751.896,
+            -1239.886,
+            138.15
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 50,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for preoperative briefing appointments. Each briefing lasts twenty-five minutes.",
+          "required_facts": [
+            "The speaker is responsible for appointments for preoperative briefings",
+            "Each explanation session lasts twenty-five minutes."
+          ],
+          "rubric": "Only this NPC's own fixed response is verified here: it must both affirm that this is the responsibility being sought and provide the requested information. Denying responsibility, stating only the responsibility, omitting the date/duration, or giving incorrect information fails. This NPC is not required to make the user's final report on the user's behalf."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Preoperative briefing appointment: each briefing lasts twenty-five minutes."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

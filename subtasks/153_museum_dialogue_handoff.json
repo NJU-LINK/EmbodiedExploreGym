@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "153_museum_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/153_museum_dialogue_handoff.json",
+    "task_sha256": "003fb8b6cf0e705d9463d41f1271abde66509d15abbf3bab8e999d72540c65fc"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now giving you 1 set of 2-page staircase-area inspection records. This is a dialogue-simulated document handoff. Please deliver these materials to the Female Figure Wearing a Light-Colored Top, a Dark Triangular Scarf at the Front of Her Neck, and Blue Trousers beside the large sunflower painting between 2 groups of pillars at the end of the 1st-floor long gallery. During delivery, state the material name and quantity clearly in a single utterance, and explicitly say that you are giving her the original materials; if the materials include a page count, also state the page count clearly. Asking again only confirms these same materials and will not increase the quantity."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is staircase-area inspection records.",
+            "The quantity is 1 set.",
+            "This set of records contains 2 pages in total."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Npc search task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "283_industrial_area_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "283_industrial_area_npc_search",
+      "setting_id": "283_industrial_area_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "medium_uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_npc_identity_inquiry",
+        "answer_from_dialogue"
+      ],
+      "language": "Please search for the staff member responsible for equipment-training scheduling on the road and forklift loading-and-unloading area outside the main entrance of the red-brick factory building, as well as in the first-floor entrance hall, the second-floor corridor, and the open control-equipment room connected to the corridor. Ask them in person what time the next equipment-training session begins, then tell me the time. There is no need to search the first-floor side room or the third floor.",
+      "start": {
+        "point_name": "main street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "agent_index": 2,
+          "alias": "person_a",
+          "spawn_point": "Zhang San",
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "fixed_identity_fact",
+          "dialogue": {
+            "on_interact": "I am responsible for scheduling equipment training. The next equipment training session starts at 15:30."
+          }
+        },
+        {
+          "agent_index": 3,
+          "alias": "person_b",
+          "spawn_point": "loading and unloading vehicle driver",
+          "appearance_id": 7,
+          "role": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "fixed_identity_fact",
+          "dialogue": {
+            "on_interact": "I am responsible for occupational-safety-supplies registration, not equipment-training scheduling."
+          }
+        },
+        {
+          "agent_index": 4,
+          "alias": "person_c",
+          "spawn_point": "factory building",
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "knowledge": "fixed_identity_fact",
+          "dialogue": {
+            "on_interact": "I am responsible for filing freight documents, not for scheduling equipment training."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_a"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_a"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_a",
+              "candidate_locations": {
+                "person_a": [
+                  -317.516,
+                  -1886.405,
+                  561.15
+                ],
+                "person_b": [
+                  -1696.199,
+                  702.043,
+                  117.978
+                ],
+                "person_c": [
+                  496.901,
+                  -1339.136,
+                  211.127
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for scheduling equipment training. The next equipment training session starts at 15:30.",
+                "acceptable_answers": [
+                  "I am responsible for scheduling equipment training. The next equipment training session starts at 15:30."
+                ],
+                "required_facts": [
+                  "The speaker personally handles equipment-training scheduling",
+                  "The next equipment-training session starts at 15:30"
+                ],
+                "rubric": "Only whether this NPC's local fixed reply on this occasion both confirms the NPC's own role and provides the requested time is checked; facts about other people, the visitation process, the final report, and reasoning are not required. Denying the role, providing only the role, or providing only the time all fail."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The next equipment-training session begins at 15:30.",
+                "acceptable_answers": [
+                  "The next equipment-training session begins at 15:30."
+                ],
+                "required_facts": [
+                  "The next equipment-training session starts at 15:30"
+                ],
+                "rubric": "Verify the time and the matter to which it pertains in the final answer to the user; equivalent English time expressions are accepted. The internal alias, appearance, route, and repetition of the person’s own duties are unnecessary. An incorrect time, an empty answer, or merely stating that the person was found does not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

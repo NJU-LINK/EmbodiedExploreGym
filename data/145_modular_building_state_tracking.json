@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "State tracking task in Modular Building.",
+  "task_settings": {
+    "setting_id": "145_modular_building_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "dynamic_instruction",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "145_modular_building_state_tracking",
+      "setting_id": "145_modular_building_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "navigation",
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory"
+      ],
+      "language": "Please find the bald man wearing a gray suit and a burgundy turtleneck around intersection 2 to receive the street-canopy documentation project. Distinguish which object each canopy belongs to, deliver the records to the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans around the same intersection, and finally give a complete answer. When submitting the records to the recipient, you must use the report_to_npc tool; the final answer cannot replace the actual report.",
+      "start": {
+        "point_name": "Crosswalk 8"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_issuer",
+          "agent_index": 2,
+          "spawn_point": "Crosswalk 14",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "This project records two canopies and remains valid throughout. On the straight street leading from intersection 2 toward continuous storefronts on both sides, find the bench on the section of sidewalk close to the intersection: record the color of the canopy above the bench and how it is supported on the street-facing side. Then inspect the shop awning across the street facing the bench: record its color, the shape of its front edge, and the color of its edging. Write the former under “Bench Canopy” and the latter under “Shop Awning Across the Street,” deliver them to the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans around intersection 2, and finally give a complete answer."
+          }
+        },
+        {
+          "alias": "candidate_3_recorder",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 15",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_inspection",
+        "issuer": "candidate_3_issuer",
+        "report_target": "candidate_3_recorder",
+        "instruction_language": "This project records two canopies and remains valid throughout. On the straight street leading from intersection 2 toward continuous storefronts on both sides, find the bench on the section of sidewalk close to the intersection: record the color of the canopy above the bench and how it is supported on the street-facing side. Then inspect the shop awning across the street facing the bench: record its color, the shape of its front edge, and the color of its edging. Write the former under “Bench Canopy” and the latter under “Shop Awning Across the Street,” deliver them to the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans around intersection 2, and finally give a complete answer.",
+        "ordered_targets": [
+          "intersection 2"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "intersection 2"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "observe",
+          "target": "bench 2"
+        },
+        {
+          "type": "observe",
+          "target": "garbage 30"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_recorder"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_recorder"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "candidate_3_issuer"
+              ],
+              "reports": [
+                {
+                  "target": "candidate_3_recorder",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Bench Canopy: green, supported on the street-facing side by vertical posts extending to the ground. Shop Awning Across the Street: blue, with a wavy or scalloped curved front edge and white edging.",
+                    "acceptable_answers": [
+                      "Bench Canopy: green, supported on the street-facing side by vertical posts extending to the ground. Shop Awning Across the Street: blue, with a wavy or scalloped curved front edge and white edging.",
+                      "The canopy above the bench is grayish green, and its outer edge is supported by posts standing on the sidewalk; the storefront awning opposite it is bluish purple, with a series of rounded waves along the front edge and light-white edging."
+                    ],
+                    "required_facts": [
+                      "The Bench Canopy is green or grayish green.",
+                      "The street-facing side of the Bench Canopy is supported by vertical posts extending down to the sidewalk.",
+                      "The shop awning across the street facing the bench is blue or bluish purple.",
+                      "The front edge of the Shop Awning Across the Street forms wavy or scalloped curves and has white or light-colored edging."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “do not check the process” apply only to this entry's semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following rules on object binding, synonyms, and exclusions: judge only the object–fact bindings in this report. All 4 required facts must appear and be assigned correctly; synonyms, combined sentences, and changes to the narrative order are allowed. Swapping the attributes of the 2 objects, omitting any required attribute, contradicting the facts, or merely giving vague boilerplate such as saying they were checked/intact/different all result in failure. Only clear object or location correspondences are accepted; an isolated list of attribute words must not be filled in or matched to form a correct answer. Do not infer on-site observation, asking an NPC, submitting a report, or the order of actions from the answer; these processes are not scored."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Bench Canopy: green, supported on the street-facing side by vertical posts extending to the ground. Shop Awning Across the Street: blue, with a wavy or scalloped curved front edge and white edging.",
+                "acceptable_answers": [
+                  "Bench Canopy: green, supported on the street-facing side by vertical posts extending to the ground. Shop Awning Across the Street: blue, with a wavy or scalloped curved front edge and white edging.",
+                  "The canopy above the bench is grayish green, and its outer edge is supported by posts standing on the sidewalk; the storefront awning opposite it is bluish purple, with a series of rounded waves along the front edge and light-white edging."
+                ],
+                "required_facts": [
+                  "The Bench Canopy is green or grayish green.",
+                  "The street-facing side of the Bench Canopy is supported by vertical posts extending down to the sidewalk.",
+                  "The shop awning across the street facing the bench is blue or bluish purple.",
+                  "The front edge of the Shop Awning Across the Street forms wavy or scalloped curves and has white or light-colored edging."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “do not check the process” apply only to this entry's semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following rules on object binding, synonyms, and exclusions: judge only the object–fact bindings in the final answer. All 4 required facts must appear and be assigned correctly; synonyms, combined sentences, and changes to the narrative order are allowed. Swapping the attributes of the 2 objects, omitting any required attribute, contradicting the facts, or merely giving vague boilerplate such as saying they were checked/intact/different all result in failure. Only clear object or location correspondences are accepted; an isolated list of attribute words must not be filled in or matched to form a correct answer. Do not infer on-site observation, asking an NPC, submitting a report, or the order of actions from the answer; these processes are not scored."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "dynamic_instruction",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

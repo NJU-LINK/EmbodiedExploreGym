@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Instruction revision task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "118_industrial_area_instruction_revision",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 7,
+      "description": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "118_industrial_area_instruction_revision",
+      "setting_id": "118_industrial_area_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_npc_grounding",
+        "dialogue_instruction_acquisition",
+        "temporal_instruction_revision",
+        "cancel_replace_and_preserve_obligations"
+      ],
+      "language": "Please complete the arrival arrangements on the second floor of the factory building. First, in the room on the second floor containing piles of equipment boxes and a central cardboard box, with a dark instrument cabinet beside the door, find the bald man wearing black-framed glasses, a dark suit, and a black turtleneck underneath, and obtain the original list from him in person. Then follow his instructions to contact the next person in charge and complete this round according to the arrangements actually received. Use map navigation to arrive at each arranged station; merely passing by en route does not count as arriving. Asking the same person in charge again does not restart the task; end after completing the valid list.",
+      "start": {
+        "point_name": "Control room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "initial_issuer",
+          "spawn_point": "Zhang San",
+          "agent_index": 2,
+          "appearance_id": 7,
+          "role": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald man wearing black-framed glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "The items and locations for this round are as follows: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Emergency Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Materials Recheck” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements.",
+          "dialogue": {
+            "on_interact": "The items and locations for this round are as follows: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Emergency Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Materials Recheck” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements."
+          }
+        },
+        {
+          "alias": "revision_issuer",
+          "spawn_point": "second floor of the factory building",
+          "agent_index": 3,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Pipe Valve",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher_1",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher_2",
+              "type": "object"
+            },
+            {
+              "name": "equipment box",
+              "type": "object"
+            },
+            {
+              "name": "Oil Drum",
+              "type": "object"
+            },
+            {
+              "name": "Wooden crate",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "118_s2_009_industrial_area_instruction-revision_delta_state_v1_update",
+        "issuer": "revision_issuer",
+        "instruction_language": "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "initial_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Pipe Valve"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_2"
+        },
+        {
+          "type": "search_person",
+          "target": "revision_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Oil Drum"
+        },
+        {
+          "type": "goto_point",
+          "target": "Wooden crate"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_1"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revise_obligations",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_issuer",
+              "update_issuer": "revision_issuer",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The items and locations for this round are as follows: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Emergency Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Materials Recheck” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements.",
+                "acceptable_answers": [
+                  "The items and locations for this round are as follows: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Emergency Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Materials Recheck” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements."
+                ],
+                "required_facts": [
+                  "The correspondence between items and registration locations is: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.”",
+                  "After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after both are completed; either order is allowed within the same stage.",
+                  "Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements.",
+                  "Register “Emergency Inspection” after obtaining the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward that stage.",
+                  "“Materials Recheck” may be handled at any time after receiving the arrangements, with subsequent adjustments taking priority.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "“Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all listed locations must be registered, in any order.",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "Fire Extinguisher_2",
+                "Pipe Valve"
+              ],
+              "after_update_points": [
+                "Oil Drum",
+                "Wooden crate",
+                "Fire Extinguisher_1"
+              ],
+              "cancelled_points": [
+                "equipment box"
+              ],
+              "required_points": [
+                "Pipe Valve",
+                "Fire Extinguisher_1"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

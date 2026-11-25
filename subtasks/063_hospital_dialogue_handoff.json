@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "063_hospital_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/063_hospital_dialogue_handoff.json",
+    "task_sha256": "b0e075671fac580d1da8f88f7e4bf10d825a515ddc146a0c6e9b3f9a35903e6a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I have given you one instrument handover checklist with a blue cover. This is the same document for this handover; repeated confirmation does not increase the quantity. Please deliver it to the bald male figure wearing glasses, a dark suit, and a dark turtleneck underneath, at the end of the corridor near the open double doors. When delivering it, clearly state that it is one instrument handover checklist with a blue cover, and explicitly state that you are giving it to him."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is the equipment handover checklist.",
+            "The cover is blue.",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

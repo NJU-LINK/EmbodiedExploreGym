@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Spatial memory return task in Modular Building.",
+  "task_settings": {
+    "setting_id": "140_modular_building_spatial_memory_return",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "140_modular_building_spatial_memory_return",
+      "setting_id": "140_modular_building_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "guided_walking",
+        "egocentric_direction_grounding",
+        "route_memory",
+        "npc_interaction",
+        "reverse_route_execution"
+      ],
+      "language": "First stop at the spawn point, observe, and remember what the surroundings look like. Turn around to face the nearby wide intersection behind you that has a crosswalk and buildings on both sides, and follow the current main street to it. Stop in the center of the intersection and observe, then turn left onto the transverse main street. Continue near the middle of the main street without turning into the narrow alleys between buildings. At the next wide street intersection with a crosswalk, stop, observe, approach the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants, and ask him for the next arrangements.",
+      "start": {
+        "point_name": "Street C_1"
+      },
+      "environment_setup": {
+        "num_agents": 3,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_staff",
+          "agent_index": 2,
+          "spawn_point": "intersection 8",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": {
+            "instruction": "Next, please follow the same route you just took back to the location where you initially started this time, and stop there."
+          },
+          "dialogue": {
+            "on_interact": "Next, please follow the same route you just took back to the location where you initially started this time, and stop there."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Street C_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "intersection 7"
+        },
+        {
+          "type": "observe",
+          "target": "intersection 7"
+        },
+        {
+          "type": "goto_point",
+          "target": "intersection 8"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_staff"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street C_1"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "Street C_1",
+                  "location": [
+                    -5249.901,
+                    4730.701,
+                    68.15
+                  ]
+                },
+                {
+                  "point_name": "intersection 7",
+                  "location": [
+                    -5224.271,
+                    7236.464,
+                    68.152
+                  ]
+                },
+                {
+                  "point_name": "intersection 8",
+                  "location": [
+                    73.111,
+                    7759.664,
+                    68.15
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 60,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_staff",
+              "npc_location": [
+                73.111,
+                7759.664,
+                68.15
+              ],
+              "interaction_radius_cm": 300
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

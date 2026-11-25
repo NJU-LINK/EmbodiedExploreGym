@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "task_id": "264_supermarket_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/264_supermarket_comparative_selection.json",
+    "task_sha256": "22baa7c07fa75d748aa3b7d4fb1f41cb1f2be1a3025ca1834480a04fcd283295"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Final object facts: The Wooden crate platform specified in the Fruit Area holds loose fruit and vegetables and has neither packaging type, for a score of 0.",
+      "parameters": {
+        "required_facts": [
+          "The Wooden crate platform specified in the Fruit Area holds loose fruit and vegetables and has neither packaging type, for a score of 0."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The specified long shelf in the Potato Chip Area has both flexible bags and rigid cans, for 2 points",
+      "parameters": {
+        "required_facts": [
+          "The specified long shelf in the Potato Chip Area has both flexible bags and rigid cans, for 2 points"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The specified long shelf in the Laundry Supplies Area has rigid bottles but no flexible pouches, for a score of 1.",
+      "parameters": {
+        "required_facts": [
+          "The specified long shelf in the Laundry Supplies Area has rigid bottles but no flexible pouches, for a score of 1."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "D",
+      "title": "Choose the candidate(s) and explain the comparison",
+      "parameters": {
+        "required_facts": [
+          "Choose the Potato Chip Area, with no tie.",
+          "Compare using a maximum of 1 point per category, 2>1>0"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "selection and decisive comparison only; other candidate attributes are independent B facts"
+      }
+    }
+  ]
+}

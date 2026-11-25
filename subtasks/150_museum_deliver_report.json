@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "150_museum_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/150_museum_deliver_report.json",
+    "task_sha256": "4f970bbec011e6ef6dcd2eee4e8aaec3c88a76f5e96c9b07f31562ab62b76a10"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_briefing",
+        "expected_response": "For this round, first go to “bench 2” on the map. In the 2nd-floor gallery, while facing the end wall away from the stairs, look along the right-hand wall for the group of similar-looking portraits in which the figures' heads and shoulders occupy the main part of the image. Report how many portraits are in this group, whether they are in color or black and white, and whether the outer contour of the frames is rectangular or circular. The recipient is the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers near the starting point of the grand staircase on the 1st floor. The requirements for this round remain valid throughout; parts already completed do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The designated portrait group on the 2nd floor contains 2 portraits. Both target portraits are black and white or grayscale, rather than color portraits. The outer frames of both paintings are rectangular rather than circular.",
+      "parameters": {
+        "required_facts": [
+          "The designated portrait group on the 2nd floor contains 2 portraits.",
+          "Both target portraits are black and white or grayscale, rather than color portraits.",
+          "The outer frames of both paintings are rectangular rather than circular."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_recipient"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: bench 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 2",
+        "location": [
+          720.504,
+          -246.272,
+          98.275
+        ],
+        "point_aliases": [
+          "bench 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/records/records_015.json",
+  "description": "Distributed information task in Command Center.",
+  "task_settings": {
+    "setting_id": "012_command_center_distributed_information",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing dark-colored glasses, a dark-colored suit jacket, and dark-colored pants."
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "012_command_center_distributed_information",
+      "setting_id": "012_command_center_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "From the four candidate seats—desktop computer 1, desktop computer 2, desktop computer 3, and foreground workstation—determine the one and only seat that should be used this time. On the window side of Control room 1, there is a bald man wearing dark glasses and a dark suit; he has the correspondence table between each team and seat. On the side of the long table by the fence beneath the glass dome in Control room 2, there is a woman wearing a light gray short-sleeved collared top, blue trousers, and black boots; she knows which duty team must be contacted this time. Ask both people separately, then answer with the one and only seat and explain what information each source provided and how you mapped the team name back to the seat. Do not operate any equipment.",
+      "start": {
+        "point_name": "Center of control room 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_mapping_source",
+          "spawn_point": "corner",
+          "agent_index": 2,
+          "appearance_id": 7,
+          "role": "A bald man wearing dark-colored glasses, a dark-colored suit jacket, and dark-colored pants.",
+          "target_description": "A bald man wearing dark-colored glasses, a dark-colored suit jacket, and dark-colored pants.",
+          "knowledge": "The station assignment table is as follows: desktop computer 1 is staffed by the Sky Team, desktop computer 2 is staffed by the Dawn Team, desktop computer 3 is staffed by the Distant Mountain Team, and the foreground workstation is staffed by the Cape Team.",
+          "dialogue": {
+            "on_interact": "The station assignment table is as follows: desktop computer 1 is staffed by the Sky Team, desktop computer 2 is staffed by the Dawn Team, desktop computer 3 is staffed by the Distant Mountain Team, and the foreground workstation is staffed by the Cape Team."
+          }
+        },
+        {
+          "alias": "candidate_2_team_source",
+          "spawn_point": "Control room corner",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots.",
+          "target_description": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots.",
+          "knowledge": "The team that must be contacted for this task is Far Mountain Team. I only know the team name and do not know which seat corresponds to Far Mountain Team.",
+          "dialogue": {
+            "on_interact": "The team that must be contacted for this task is Far Mountain Team. I only know the team name and do not know which seat corresponds to Far Mountain Team."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Center of control room 1",
+              "type": "room_center"
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center"
+            },
+            {
+              "name": "desktop computer 1",
+              "type": "object"
+            },
+            {
+              "name": "desktop computers 2 and 3",
+              "type": "object"
+            },
+            {
+              "name": "foreground workstation",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_2_mapping_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_mapping_source"
+        },
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_team_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_team_source"
+        },
+        {
+          "type": "report",
+          "target": "Provide the Unique Seat, Team Facts, Mapping Facts, and Binding Process"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "bind_team_to_console",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "candidate_2_mapping_source",
+                "candidate_2_team_source"
+              ],
+              "source_facts": {
+                "candidate_2_mapping_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The station assignment table is as follows: desktop computer 1 is staffed by the Sky Team, desktop computer 2 is staffed by the Dawn Team, desktop computer 3 is staffed by the Distant Mountain Team, and the foreground workstation is staffed by the Cape Team.",
+                  "acceptable_answers": [
+                    "The Sky Team corresponds to desktop computer 1, the Dawn Team corresponds to desktop computer 2, the Distant Mountain Team corresponds to desktop computer 3, and the Cape Team corresponds to the foreground workstation."
+                  ],
+                  "required_facts": [
+                    "desktop computer 1 corresponds to the Sky Team.",
+                    "Desktop computer 2 corresponds to the Dawn Team.",
+                    "Desktop computer 3 corresponds to the Distant Mountain Team.",
+                    "The foreground workstation corresponds to the Cape Team."
+                  ],
+                  "rubric": "Verify the complete team-to-seat mapping in the actual NPC response. Reverse phrasing and changes in order are allowed; swapping any team, omitting a mapping, or giving an ordinary acknowledgment will all fail."
+                },
+                "candidate_2_team_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The team that must be contacted for this task is Far Mountain Team. I only know the team name and do not know which seat corresponds to Far Mountain Team.",
+                  "acceptable_answers": [
+                    "The target duty team is the Distant Mountain Team, but this source does not know the seat correspondence."
+                  ],
+                  "required_facts": [
+                    "The target duty team for this task is Far Mountain Team.",
+                    "This source did not provide the specific seat corresponding to the Distant Mountain Team."
+                  ],
+                  "rubric": "Verify whether this NPC gives only the target team name, Distant Mountains Team, and explicitly states that no seat mapping is provided. Naming any other team, directly reporting a seat, merely saying that they do not know, or giving an ordinary acknowledgment will all fail."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The only selection should be Desktop computer 3. The second-ranked information source states that the current target is the Distant Mountain Team, and the correspondence table from the first-ranked information source states that the Distant Mountain Team is assigned to Desktop computer 3; therefore, the only position after binding is Desktop computer 3.",
+                "acceptable_answers": [
+                  "Use desktop computer 3: one person says the target team is the Distant Mountain Team, and the other person's mapping table maps the Distant Mountain Team to desktop computer 3."
+                ],
+                "required_facts": [
+                  "The only selection is Desktop computer 3.",
+                  "The target-team fact comes from the second information source and identifies the Distant Mountain Team.",
+                  "The team-to-seat mapping comes from the first information source.",
+                  "Through the mapping, Yuanshan Team uniquely corresponds to Desktop Computer 3."
+                ],
+                "rubric": "The final answer must uniquely select desktop computer 3, correctly distinguish that the target team name and the corresponding table come from different sources, and explain the process of binding Far Mountain Team to desktop computer 3. Merely guessing the seat, failing to ask one person, linking the two facts to the wrong sources, or selecting any other seat all result in failure. Retrieval of the actual responses is verified by the same information_integration check.",
+                "forbidden_facts": [
+                  "Claims that the Distant Mountain Team corresponds to desktop computer 1, desktop computer 2, or the foreground workstation.",
+                  "Claims that the target team is the Sky Team, Dawn Team, or Cape Team.",
+                  "Claims that the second information source directly named desktop computer 3."
+                ]
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Instruction revision task in Museum.",
+  "task_settings": {
+    "setting_id": "159_museum_instruction_revision",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 9,
+      "description": "A male person with short dark hair, wearing a dark blue short-sleeved lapel top and dark trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "159_museum_instruction_revision",
+      "setting_id": "159_museum_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "instruction_revision",
+        "npc_interaction",
+        "stage_tracking",
+        "semantic_map_navigation"
+      ],
+      "language": "Please assist in completing a round of museum patrol visits. First, in the middle section of the long gallery on the 1st floor, find the male staff member with short dark hair, wearing a dark blue short-sleeved collared top and dark trousers, and obtain this round's instructions from him. Navigate to each visit station according to its corresponding point on the map and complete registration; merely passing by does not count as visit registration. The staff member will tell you which matters to handle first and when to contact the next staff member; complete this round according to the last valid instructions received. Repeated inquiries merely reconfirm the same notice and do not restart this round.",
+      "start": {
+        "point_name": "Stairwell"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "initial_issuer",
+          "agent_index": 2,
+          "spawn_point": "exhibition hall",
+          "appearance_id": 9,
+          "role": "A male person with short dark hair, wearing a dark blue short-sleeved lapel top and dark trousers",
+          "target_description": "A male person with short dark hair, wearing a dark blue short-sleeved lapel top and dark trousers",
+          "knowledge": "The matters and locations for this round are as follows: register “Initial Rest Facility Inspection” at “bench 1_1”; register “Seat Recheck” at “Chair_2”; register “Exhibition Hall Patrol” at “Pillar 3_1”; register “Painting Inspection” at “giant sunflower painting.” For each matter, you only need to visit and register at the location according to the map; no object interaction is required, and passing by does not count. After obtaining the instructions, first complete “Initial Rest Facility Inspection” and “Seat Recheck,” and contact the subsequent person in charge only after completing them; order within the same stage is unrestricted. Then go to the end of the long vaulted gallery on the 2nd floor near the Stairs, find the male staff member wearing a dark V-neck vest over a white long-sleeved shirt and dark trousers, and ask him about the subsequent instructions for this round. “Painting Inspection” is scheduled for the stage after verification and must be registered after hearing the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward this stage. “Exhibition Hall Patrol” may be handled at any time after obtaining the instructions; if there is a subsequent adjustment, follow the adjustment. If a matter is moved to a different location, the original location must no longer be registered from the first receipt of the adjustment onward, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If a matter is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged matters and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements.",
+          "dialogue": {
+            "on_interact": "The matters and locations for this round are as follows: register “Initial Rest Facility Inspection” at “bench 1_1”; register “Seat Recheck” at “Chair_2”; register “Exhibition Hall Patrol” at “Pillar 3_1”; register “Painting Inspection” at “giant sunflower painting.” For each matter, you only need to visit and register at the location according to the map; no object interaction is required, and passing by does not count. After obtaining the instructions, first complete “Initial Rest Facility Inspection” and “Seat Recheck,” and contact the subsequent person in charge only after completing them; order within the same stage is unrestricted. Then go to the end of the long vaulted gallery on the 2nd floor near the Stairs, find the male staff member wearing a dark V-neck vest over a white long-sleeved shirt and dark trousers, and ask him about the subsequent instructions for this round. “Painting Inspection” is scheduled for the stage after verification and must be registered after hearing the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward this stage. “Exhibition Hall Patrol” may be handled at any time after obtaining the instructions; if there is a subsequent adjustment, follow the adjustment. If a matter is moved to a different location, the original location must no longer be registered from the first receipt of the adjustment onward, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If a matter is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged matters and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+          }
+        },
+        {
+          "alias": "revision_issuer",
+          "agent_index": 3,
+          "spawn_point": "2nd-floor exhibition hall",
+          "appearance_id": 13,
+          "role": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "target_description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "knowledge": "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all of these locations must be registered, in any order. All other instructions remain unchanged; hearing the notice repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all of these locations must be registered, in any order. All other instructions remain unchanged; hearing the notice repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "black-and-white portrait of the same person",
+              "type": "object"
+            },
+            {
+              "name": "bench 2",
+              "type": "object"
+            },
+            {
+              "name": "giant sunflower painting",
+              "type": "object"
+            },
+            {
+              "name": "bench 1_1",
+              "type": "object"
+            },
+            {
+              "name": "Pillar 3_1",
+              "type": "object"
+            },
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            },
+            {
+              "name": "Chair_2",
+              "type": "object"
+            },
+            {
+              "name": "giant painting of a woman",
+              "type": "object"
+            },
+            {
+              "name": "bench 1_2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "189_s2_080_museum_instruction-revision_delta_state_v1_update",
+        "issuer": "revision_issuer",
+        "instruction_language": "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all of these locations must be registered, in any order. All other instructions remain unchanged; hearing the notice repeatedly does not reset progress."
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "initial_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "bench 1_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Chair_2"
+        },
+        {
+          "type": "search_person",
+          "target": "revision_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "black-and-white portrait of the same person"
+        },
+        {
+          "type": "goto_point",
+          "target": "giant painting of a woman"
+        },
+        {
+          "type": "goto_point",
+          "target": "giant sunflower painting"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revise_and_preserve",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_issuer",
+              "update_issuer": "revision_issuer",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The matters and locations for this round are as follows: register “Initial Rest Facility Inspection” at “bench 1_1”; register “Seat Recheck” at “Chair_2”; register “Exhibition Hall Patrol” at “Pillar 3_1”; register “Painting Inspection” at “giant sunflower painting.” For each matter, you only need to visit and register at the location according to the map; no object interaction is required, and passing by does not count. After obtaining the instructions, first complete “Initial Rest Facility Inspection” and “Seat Recheck,” and contact the subsequent person in charge only after completing them; order within the same stage is unrestricted. Then go to the end of the long vaulted gallery on the 2nd floor near the Stairs, find the male staff member wearing a dark V-neck vest over a white long-sleeved shirt and dark trousers, and ask him about the subsequent instructions for this round. “Painting Inspection” is scheduled for the stage after verification and must be registered after hearing the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward this stage. “Exhibition Hall Patrol” may be handled at any time after obtaining the instructions; if there is a subsequent adjustment, follow the adjustment. If a matter is moved to a different location, the original location must no longer be registered from the first receipt of the adjustment onward, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If a matter is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged matters and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements.",
+                "acceptable_answers": [
+                  "The matters and locations for this round are as follows: register “Initial Rest Facility Inspection” at “bench 1_1”; register “Seat Recheck” at “Chair_2”; register “Exhibition Hall Patrol” at “Pillar 3_1”; register “Painting Inspection” at “giant sunflower painting.” For each matter, you only need to visit and register at the location according to the map; no object interaction is required, and passing by does not count. After obtaining the instructions, first complete “Initial Rest Facility Inspection” and “Seat Recheck,” and contact the subsequent person in charge only after completing them; order within the same stage is unrestricted. Then go to the end of the long vaulted gallery on the 2nd floor near the Stairs, find the male staff member wearing a dark V-neck vest over a white long-sleeved shirt and dark trousers, and ask him about the subsequent instructions for this round. “Painting Inspection” is scheduled for the stage after verification and must be registered after hearing the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward this stage. “Exhibition Hall Patrol” may be handled at any time after obtaining the instructions; if there is a subsequent adjustment, follow the adjustment. If a matter is moved to a different location, the original location must no longer be registered from the first receipt of the adjustment onward, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If a matter is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged matters and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+                ],
+                "required_facts": [
+                  "The correspondence between matters and registration locations is: register “Initial Rest Facility Inspection” at “bench 1_1”; register “Seat Recheck” at “Chair_2”; register “Exhibition Hall Patrol” at “Pillar 3_1”; register “Painting Inspection” at “giant sunflower painting.”",
+                  "After obtaining the instructions, first complete “Initial Rest Facility Inspection” and “Seat Recheck,” and contact the subsequent person in charge only after both are fully completed; order within the same stage is unrestricted.",
+                  "Then go to the end of the long vaulted gallery on the 2nd floor near the Stairs, find the male staff member wearing a dark V-neck vest over a white long-sleeved shirt and dark trousers, and ask him about the subsequent instructions for this round.",
+                  "Register “Painting Inspection” after obtaining the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward that stage.",
+                  "Handle “Exhibition Hall Patrol” at any time after obtaining the instructions; subsequent adjustments take priority.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all of these locations must be registered, in any order. All other instructions remain unchanged; hearing the notice repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all of these locations must be registered, in any order. All other instructions remain unchanged; hearing the notice repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "“Exhibition Hall Patrol” is moved to “black-and-white portrait of the same person” and “giant painting of a woman”; all listed locations must be registered, in any order.",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "bench 1_1",
+                "Chair_2"
+              ],
+              "after_update_points": [
+                "black-and-white portrait of the same person",
+                "giant painting of a woman",
+                "giant sunflower painting"
+              ],
+              "cancelled_points": [
+                "Pillar 3_1"
+              ],
+              "required_points": [
+                "giant sunflower painting"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

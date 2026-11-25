@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "050_forest_gas_station_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/050_forest_gas_station_dialogue_handoff.json",
+    "task_sha256": "f76ab659c6b39b39ca8986de698010a796d545ddf05daef6b57b8298b6dd52f4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you one station-operations handover package containing one maintenance appointment form and one vehicle registration form. Please deliver it to the male figure on the outdoor paving beside the cyan-blue vertical CAFE window sign, who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. During delivery, state in one go the package name, one maintenance appointment form, and one vehicle registration form, and explicitly say that you are giving it to him. Repeated questions only confirm this same handover package and do not increase the quantity. You may finish after complete delivery; you do not need to return or wait for an additional acknowledgment response."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item being handed over is the same station operations handover package.",
+            "The package contains one maintenance appointment form.",
+            "The package contains one vehicle registration form."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

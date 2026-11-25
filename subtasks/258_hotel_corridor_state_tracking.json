@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "task_id": "258_hotel_corridor_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/258_hotel_corridor_state_tracking.json",
+    "task_sha256": "b7cd1ca11dbef69cdbdac1f40b67572271d041a67fc801b0e3eb81bc93a5bc10"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from furniture_scope",
+      "parameters": {
+        "target": "furniture_scope",
+        "expected_response": "This furniture checklist has two groups. Central rest area: verify the main type and total number of seating items beside the double doors on both sides of the red carpet; do not count seat cushions or back cushions. Inside room 302: record what type of seating is paired with the dining Table beside the curtains and how many pieces there are; how many pillows are on the bed; how the table lamps are distributed across the bedside cabinets and how many there are in total; and whether the doors of the tall wooden wardrobe by the entrance are open or closed. The observation order is unrestricted. Clearly record every item by location, use report_to_npc to submit one complete record to the bald man in room 302 who is wearing glasses and a dark red turtleneck, and preserve the complete record in the final response."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas.",
+      "parameters": {
+        "required_facts": [
+          "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: rest area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area",
+        "location": [
+          30.329,
+          1375.266,
+          99.838
+        ],
+        "point_aliases": [
+          "rest area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: There is one wooden chair at the dining table beside the curtains in Room 302.",
+      "parameters": {
+        "required_facts": [
+          "There is one wooden chair at the dining table beside the curtains in Room 302."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Room 302",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Room 302",
+        "location": [
+          -713.155,
+          -542.11,
+          100.275
+        ],
+        "point_aliases": [
+          "Room 302"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Final object facts: There are two pillows on the bed in Room 302.",
+      "parameters": {
+        "required_facts": [
+          "There are two pillows on the bed in Room 302."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: bed",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bed",
+        "location": [
+          -620.491,
+          -517.812,
+          100.275
+        ],
+        "point_aliases": [
+          "bed"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "B",
+      "title": "Final object facts: The bedside cabinet on each side of the head of the bed in Room 302 has one table lamp, for a total of two table lamps.",
+      "parameters": {
+        "required_facts": [
+          "The bedside cabinet on each side of the head of the bed in Room 302 has one table lamp, for a total of two table lamps."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u09",
+      "unit_type": "B",
+      "title": "Final object facts: The doors of the tall wooden wardrobe at the entrance to Room 302 are closed.",
+      "parameters": {
+        "required_facts": [
+          "The doors of the tall wooden wardrobe at the entrance to Room 302 are closed."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u10",
+      "unit_type": "C",
+      "title": "Visit inspection reference: wardrobe",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "wardrobe",
+        "location": [
+          -321.782,
+          -534.444,
+          100.275
+        ],
+        "point_aliases": [
+          "wardrobe"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

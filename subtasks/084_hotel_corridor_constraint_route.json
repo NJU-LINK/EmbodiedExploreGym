@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "task_id": "084_hotel_corridor_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/084_hotel_corridor_constraint_route.json",
+    "task_sha256": "c0a7cb2c72ae04975c5dc92ffeec22a10479bb0e439c1cccbe0b95d39b904730"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: cityscape painting sofa station",
+      "parameters": {
+        "target": "cityscape painting sofa station",
+        "action": "confirm_station",
+        "claimed_station": "cityscape painting sofa station",
+        "geometry": {
+          "location": [
+            -296.896,
+            -1865.349,
+            101.819
+          ],
+          "point_name": "Sofa 1"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Open-door inspection station",
+      "parameters": {
+        "target": "Open-door inspection station",
+        "action": "confirm_station",
+        "claimed_station": "Open-door inspection station",
+        "geometry": {
+          "location": [
+            23.871,
+            -393.98,
+            100.228
+          ],
+          "point_name": "Tea Tray"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: cargo-cart inspection station",
+      "parameters": {
+        "target": "cargo-cart inspection station",
+        "action": "confirm_station",
+        "claimed_station": "cargo-cart inspection station",
+        "geometry": {
+          "location": [
+            -106.676,
+            517.76,
+            99.838
+          ],
+          "point_name": "luggage cart",
+          "additional_positions": [
+            {
+              "point_name": "recovery_hotel_corridor_cargo_cart_inspection_station_1",
+              "location": [
+                69.193,
+                71.26,
+                99.838
+              ]
+            },
+            {
+              "point_name": "recovery_hotel_corridor_cargo_cart_inspection_station_2",
+              "location": [
+                0.0,
+                300.0,
+                99.838
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: food-cart inspection station",
+      "parameters": {
+        "target": "food-cart inspection station",
+        "action": "confirm_station",
+        "claimed_station": "food-cart inspection station",
+        "geometry": {
+          "location": [
+            -79.224,
+            2043.358,
+            99.908
+          ],
+          "point_name": "food cart 2"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: hall-entrance inspection station",
+      "parameters": {
+        "target": "hall-entrance inspection station",
+        "action": "confirm_station",
+        "claimed_station": "hall-entrance inspection station",
+        "geometry": {
+          "location": [
+            31.994,
+            -1445.396,
+            100.166
+          ],
+          "point_name": "garbage enclosure"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

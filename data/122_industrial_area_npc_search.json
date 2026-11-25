@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Npc search task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "122_industrial_area_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing black-framed glasses, a burgundy short-sleeved Polo shirt, and beige trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "122_industrial_area_npc_search",
+      "setting_id": "122_industrial_area_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "basic_uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_npc_identity_inquiry",
+        "answer_from_dialogue"
+      ],
+      "language": "Please search in the room where you are and the connected corridor outside the door on this floor for the staff member responsible for training sign-in. Ask them in person for the registration passphrase used for this sign-in, then tell me the passphrase.",
+      "start": {
+        "point_name": "Zhang San"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "agent_index": 2,
+          "alias": "person_a",
+          "spawn_point": "second floor of the factory building",
+          "appearance_id": 10,
+          "role": "man wearing black-framed glasses, a burgundy short-sleeved Polo shirt, and beige trousers",
+          "target_description": "man wearing black-framed glasses, a burgundy short-sleeved Polo shirt, and beige trousers",
+          "knowledge": "fixed_identity_fact",
+          "dialogue": {
+            "on_interact": "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7."
+          }
+        },
+        {
+          "agent_index": 3,
+          "alias": "person_b",
+          "spawn_point": "Control room",
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "fixed_identity_fact",
+          "dialogue": {
+            "on_interact": "I am responsible for cleaning public areas, not training sign-in."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_a"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_a"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b"
+              ],
+              "target": "person_a",
+              "candidate_locations": {
+                "person_a": [
+                  665.73,
+                  -1678.295,
+                  561.15
+                ],
+                "person_b": [
+                  -370.332,
+                  -2108.545,
+                  561.15
+                ]
+              },
+              "interaction_radius_cm": 100,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7.",
+                "acceptable_answers": [
+                  "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7.",
+                  "I am responsible for training sign-in, and the passphrase is Green Pine No. 7."
+                ],
+                "required_facts": [
+                  "The speaker themself is responsible for training sign-in",
+                  "The registration passphrase is Green Pine No. 7"
+                ],
+                "rubric": "The response must confirm the speaker's own responsibility and provide the complete passphrase; giving only the responsibility or denying the responsibility does not pass."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The training sign-in staff member said that the registration passphrase this time is Green Pine No. 7.",
+                "acceptable_answers": [
+                  "The training sign-in staff member said that the registration passphrase this time is Green Pine No. 7.",
+                  "The sign-in passphrase this time is Green Pine No. 7."
+                ],
+                "required_facts": [
+                  "The training sign-in registration passphrase is Green Pine No. 7"
+                ],
+                "rubric": "Green Pine No. 7 is allowed; no alias, appearance, or return to the original room is required. An incorrect passphrase or merely claiming to have found the person does not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

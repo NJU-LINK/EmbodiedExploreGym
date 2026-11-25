@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "071_hospital_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/071_hospital_multi_stage_route.json",
+    "task_sha256": "78fed1f835548855fc9e3f0ba22ecd06d6c229a490c5ff683c239cad4030e4e3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "ROUTE_ISSUER",
+        "expected_response": "The middle stop of the three stops on this route is the wheelchair with a blue seat and large rear wheels; before reaching the wheelchair, first go to the office doorway where partitioned workstations can be seen through the open door. After the wheelchair stop, go to the long-handled Mop beside the yellow wringer bucket near the corridor corner; that is the final stop. After visiting them in this order, go to the area near the entrance inside the Operating room and report to the person wearing a dark brimmed cap and a black long-sleeved turtleneck top. This is the same route; repeated inquiries do not add stops, and completed stops do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: office",
+      "parameters": {
+        "target": "office"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: wheelchair",
+      "parameters": {
+        "target": "wheelchair"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Mop",
+      "parameters": {
+        "target": "Mop"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

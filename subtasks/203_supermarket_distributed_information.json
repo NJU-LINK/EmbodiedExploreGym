@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "203_supermarket_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/203_supermarket_distributed_information.json",
+    "task_sha256": "dcc12e59bea914b045c80c3be78a74b7072a8e73127d3d5425beab04295d9782"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "The complete applicable scope of the reporting requirements is as follows: the main report is for back-of-house / external communication / morning shift; the verification report is for back-of-house / internal review / evening shift; the handover report is for sales floor / internal review / morning shift. Each report must match all three dimensions simultaneously."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "Candidate record registration form: the Morning Dew Record belongs to the Special Spot-Check category, has the morning shift as its recorded shift, and comes from Collection Group 1; the Mountain Mist Record belongs to the Stationed Inspection category, has the evening shift as its recorded shift, and comes from Collection Group 1; the Stream Stone Record belongs to the Stationed Inspection category, has the evening shift as its recorded shift, and comes from Collection Group 2; the Spruce Record belongs to the Joint Review category, has the morning shift as its recorded shift, and comes from Collection Group 4; the Sea Breeze Record belongs to the Joint Review category, has the evening shift as its recorded shift, and comes from Collection Group 4; the Autumn Leaves Record belongs to the Joint Review category, has the evening shift as its recorded shift, and comes from Collection Group 4. Each record has only the one category, one shift, and one collection group registered here, with no other candidates."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The complete category authorizations are as follows: the Stationed Inspection category permits internal inspection in the back-of-house; the Joint Review category permits external briefings on the sales floor and internal inspection in the back-of-house; the Special Spot-Check category permits external briefings in the back-of-house and internal inspection on the sales floor. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but a selected record must still match the reporting shift. The complete set of individual exceptions is: the Spruce Record is additionally authorized for reference only within the back-of-house/external briefing/morning shift scope; permission to reference the Autumn Leaves Record is revoked only within the back-of-house/internal inspection/evening shift scope. Within their specified scopes, the exceptions override the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Assignment: The main report corresponds to the Spruce Record",
+      "parameters": {
+        "required_facts": [
+          "The main report corresponds to the Spruce Record"
+        ]
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "D",
+      "title": "Assignment: The review report corresponds to the Stream Stone Record.",
+      "parameters": {
+        "required_facts": [
+          "The review report corresponds to the Stream Stone Record."
+        ]
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "D",
+      "title": "Assignment: The handover report corresponds to the Morning Dew Record",
+      "parameters": {
+        "required_facts": [
+          "The handover report corresponds to the Morning Dew Record"
+        ]
+      }
+    }
+  ]
+}

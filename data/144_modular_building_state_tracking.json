@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "State tracking task in Modular Building.",
+  "task_settings": {
+    "setting_id": "144_modular_building_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "dynamic_instruction",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "144_modular_building_state_tracking",
+      "setting_id": "144_modular_building_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "navigation",
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory"
+      ],
+      "language": "Around Street B_1, find the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans to receive an exterior-building recording project, and preserve the correspondence between the 2 locations and their respective details. Give the record to the bald man wearing a gray suit and a burgundy turtleneck around intersection 4, and finally answer in full. When submitting the record to the recipient, you must use the report_to_npc tool; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "Crosswalk 3"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_issuer",
+          "agent_index": 2,
+          "spawn_point": "NPC4",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "This inspection covers two building components along the street, and the project remains valid throughout. The first is the shop corner at the entrance to the alley between buildings near me: record the outline of the exterior corner close to the display window, as well as the surface finish on the corner and beneath the window. Walk along the sidewalk on this side of the street toward intersection 4. The second is the roofed entrance porch projecting toward the street from the base of the adjacent tall building before the intersection: record the material of the low wall at the bottom of the porch, as well as how the porch floor connects to the sidewalk. Categorize the four items separately under “Alley-Entrance Shop Corner” and “Intersection Porch,” deliver them to the bald man wearing a gray suit and a burgundy turtleneck around intersection 4, and finally give a complete answer. You only need to observe the two locations outdoors."
+          }
+        },
+        {
+          "alias": "candidate_2_recorder",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 5",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Street B_1",
+              "type": "place"
+            },
+            {
+              "name": "intersection 4",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_inspection",
+        "issuer": "candidate_2_issuer",
+        "report_target": "candidate_2_recorder",
+        "instruction_language": "This inspection covers two building components along the street, and the project remains valid throughout. The first is the shop corner at the entrance to the alley between buildings near me: record the outline of the exterior corner close to the display window, as well as the surface finish on the corner and beneath the window. Walk along the sidewalk on this side of the street toward intersection 4. The second is the roofed entrance porch projecting toward the street from the base of the adjacent tall building before the intersection: record the material of the low wall at the bottom of the porch, as well as how the porch floor connects to the sidewalk. Categorize the four items separately under “Alley-Entrance Shop Corner” and “Intersection Porch,” deliver them to the bald man wearing a gray suit and a burgundy turtleneck around intersection 4, and finally give a complete answer. You only need to observe the two locations outdoors.",
+        "ordered_targets": [
+          "Street B_1",
+          "intersection 4"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "Street B_1"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_issuer"
+        },
+        {
+          "type": "observe",
+          "target": "House F corner point 2"
+        },
+        {
+          "type": "observe",
+          "target": "House G corner point 2"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_recorder"
+        },
+        {
+          "type": "report",
+          "target": "candidate_2_recorder"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "candidate_2_issuer"
+              ],
+              "reports": [
+                {
+                  "target": "candidate_2_recorder",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Alley-Entrance Shop Corner: the exterior corner has a rounded wrapped-corner profile, and the corner and the area beneath the window are faced with small light-colored square tiles. Intersection Porch: the lower low wall is red brick; the porch floor is higher than the sidewalk, and the entrance is connected by steps.",
+                    "acceptable_answers": [
+                      "Alley-Entrance Shop Corner: the exterior corner has a rounded wrapped-corner profile, and the corner and the area beneath the window are faced with small light-colored square tiles. Intersection Porch: the lower low wall is red brick; the porch floor is higher than the sidewalk, and the entrance is connected by steps.",
+                      "The shop corner at the alley entrance is rounded and wrapped in white square ceramic tiles; the projecting porch near the intersection has a red-brick low wall, with steps in front leading to the sidewalk."
+                    ],
+                    "required_facts": [
+                      "The exterior corner of the Alley-Entrance Shop Corner has a rounded or cylindrical wrapped-corner profile.",
+                      "The wrapped corner of the Alley-Entrance Shop Corner and the area beneath its window are faced with small white or light-colored square tiles.",
+                      "The lower low wall of the Intersection Porch is built of red brick.",
+                      "The Intersection Porch is higher than the sidewalk, and its entrance is connected by steps."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “do not check the process” apply only to this entry's semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following rules on object binding, synonyms, and exclusions: judge only the object–fact bindings in this report. All 4 required facts must appear and be assigned correctly; synonyms, combined sentences, and changes to the narrative order are allowed. Swapping the attributes of the 2 objects, omitting any required attribute, contradicting the facts, or merely giving vague boilerplate such as saying they were checked/intact/different all result in failure. Only clear object or location correspondences are accepted; an isolated list of attribute words must not be filled in or matched to form a correct answer. Do not infer on-site observation, asking an NPC, submitting a report, or the order of actions from the answer; these processes are not scored."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Alley-Entrance Shop Corner: the exterior corner has a rounded wrapped-corner profile, and the corner and the area beneath the window are faced with small light-colored square tiles. Intersection Porch: the lower low wall is red brick; the porch floor is higher than the sidewalk, and the entrance is connected by steps.",
+                "acceptable_answers": [
+                  "Alley-Entrance Shop Corner: the exterior corner has a rounded wrapped-corner profile, and the corner and the area beneath the window are faced with small light-colored square tiles. Intersection Porch: the lower low wall is red brick; the porch floor is higher than the sidewalk, and the entrance is connected by steps.",
+                  "The shop corner at the alley entrance is rounded and wrapped in white square ceramic tiles; the projecting porch near the intersection has a red-brick low wall, with steps in front leading to the sidewalk."
+                ],
+                "required_facts": [
+                  "The exterior corner of the Alley-Entrance Shop Corner has a rounded or cylindrical wrapped-corner profile.",
+                  "The wrapped corner of the Alley-Entrance Shop Corner and the area beneath its window are faced with small white or light-colored square tiles.",
+                  "The lower low wall of the Intersection Porch is built of red brick.",
+                  "The Intersection Porch is higher than the sidewalk, and its entrance is connected by steps."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “do not check the process” apply only to this entry's semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following rules on object binding, synonyms, and exclusions: judge only the object–fact bindings in the final answer. All 4 required facts must appear and be assigned correctly; synonyms, combined sentences, and changes to the narrative order are allowed. Swapping the attributes of the 2 objects, omitting any required attribute, contradicting the facts, or merely giving vague boilerplate such as saying they were checked/intact/different all result in failure. Only clear object or location correspondences are accepted; an isolated list of attribute words must not be filled in or matched to form a correct answer. Do not infer on-site observation, asking an NPC, submitting a report, or the order of actions from the answer; these processes are not scored."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "dynamic_instruction",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

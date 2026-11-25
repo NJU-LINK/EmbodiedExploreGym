@@ -1,0 +1,1194 @@
+{
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "Stairs 1",
+      "type": "entrance",
+      "note": "2F, 2nd-floor exhibition hall, the Stairs on the left when facing the window",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2337.823,
+        -492.869,
+        99.862,
+        0.0,
+        0.693,
+        -0.0
+      ],
+      "location": [
+        2337.823,
+        -492.869,
+        99.862
+      ],
+      "rotation": [
+        0.0,
+        0.693,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "giant painting of two people side by side against a yellow background",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, near the mini Louvre decoration",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1359.037,
+        -9.259,
+        98.275,
+        0.0,
+        -64.668,
+        0.0
+      ],
+      "location": [
+        -1359.037,
+        -9.259,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -64.668,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "mini Louvre decoration",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1359.037,
+        -9.259,
+        98.275,
+        0.0,
+        -11.456,
+        0.0
+      ],
+      "location": [
+        -1359.037,
+        -9.259,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -11.456,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "two chairs",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, beside pillar 4",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -611.76,
+        -23.516,
+        98.275,
+        0.0,
+        -28.656,
+        0.0
+      ],
+      "location": [
+        -611.76,
+        -23.516,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -28.656,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "black-and-white portrait of the same person",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, near bench 1",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        42.755,
+        -236.815,
+        98.275,
+        0.0,
+        -81.424,
+        0.0
+      ],
+      "location": [
+        42.755,
+        -236.815,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -81.424,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "bench 2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        720.504,
+        -246.272,
+        98.275,
+        0.0,
+        9.202,
+        -0.0
+      ],
+      "location": [
+        720.504,
+        -246.272,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        9.202,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "emergency exit 2",
+      "type": "place",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2253.02,
+        -453.274,
+        -610.611,
+        0.0,
+        -101.136,
+        0.0
+      ],
+      "location": [
+        2253.02,
+        -453.274,
+        -610.611
+      ],
+      "rotation": [
+        0.0,
+        -101.136,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "emergency exit 1",
+      "type": "place",
+      "note": "1F, 1st-floor exhibition hall, near pillar 1",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -760.699,
+        -534.467,
+        -611.725,
+        0.0,
+        -82.416,
+        0.0
+      ],
+      "location": [
+        -760.699,
+        -534.467,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -82.416,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "Pillar 1_1",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -841.279,
+        -187.097,
+        -611.725,
+        0.0,
+        -135.885,
+        0.0
+      ],
+      "location": [
+        -841.279,
+        -187.097,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -135.885,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "giant sunflower painting",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall, between pillar 1 and pillar 2",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -780.542,
+        -204.962,
+        -611.725,
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "location": [
+        -780.542,
+        -204.962,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "three chairs",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall, below the giant sunflower painting",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -777.932,
+        -204.291,
+        -611.725,
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "location": [
+        -777.932,
+        -204.291,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "Pillar 2_1",
+      "type": "object",
+      "note": "1F",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -800.853,
+        -138.193,
+        -611.725,
+        0.0,
+        107.609,
+        -0.0
+      ],
+      "location": [
+        -800.853,
+        -138.193,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        107.609,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "1st-floor exhibition hall_1",
+      "type": "room_center",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -919.151,
+        2.746,
+        -611.725,
+        0.0,
+        130.009,
+        -0.0
+      ],
+      "location": [
+        -919.151,
+        2.746,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        130.009,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "1st-floor exhibition hall_2",
+      "type": "room_corner",
+      "note": "1F",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -961.255,
+        -272.018,
+        -611.725,
+        0.0,
+        -114.779,
+        0.0
+      ],
+      "location": [
+        -961.255,
+        -272.018,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -114.779,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "bench 1_1",
+      "type": "object",
+      "note": "1F",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -474.346,
+        -173.518,
+        -611.725,
+        0.0,
+        6.384,
+        -0.0
+      ],
+      "location": [
+        -474.346,
+        -173.518,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        6.384,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "exhibition hall",
+      "type": "room_center",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        138.652,
+        -54.54,
+        -611.725,
+        0.0,
+        -4.816,
+        0.0
+      ],
+      "location": [
+        138.652,
+        -54.54,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -4.816,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "Pillar 3_1",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        937.528,
+        78.016,
+        -611.725,
+        0.0,
+        14.796,
+        -0.0
+      ],
+      "location": [
+        937.528,
+        78.016,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        14.796,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "Pillar 4_1",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1089.971,
+        -172.446,
+        -611.725,
+        0.0,
+        -54.123,
+        0.0
+      ],
+      "location": [
+        1089.971,
+        -172.446,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -54.123,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "Chair_1",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall, beside pillar 4",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1104.169,
+        -203.347,
+        -611.725,
+        0.0,
+        -65.323,
+        0.0
+      ],
+      "location": [
+        1104.169,
+        -203.347,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -65.323,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "Stairs",
+      "type": "entrance",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2298.829,
+        -256.522,
+        -610.79,
+        0.0,
+        11.266,
+        -0.0
+      ],
+      "location": [
+        2298.829,
+        -256.522,
+        -610.79
+      ],
+      "rotation": [
+        0.0,
+        11.266,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "Stairwell",
+      "type": "room_center",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3087.092,
+        -336.054,
+        -611.725,
+        0.0,
+        35.159,
+        -0.0
+      ],
+      "location": [
+        3087.092,
+        -336.054,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        35.159,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "emergency exit 3",
+      "type": "place",
+      "note": "1F, Stairwell",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3563.63,
+        -150.472,
+        -611.725,
+        0.0,
+        -2.347,
+        0.0
+      ],
+      "location": [
+        3563.63,
+        -150.472,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -2.347,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "Chair_2",
+      "type": "object",
+      "note": "1F, Stairwell, beside emergency exit 3",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3377.402,
+        -142.84,
+        -611.725,
+        0.0,
+        20.053,
+        -0.0
+      ],
+      "location": [
+        3377.402,
+        -142.84,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        20.053,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "Stairwell Entrance 2",
+      "type": "entrance",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2333.415,
+        165.817,
+        -610.611,
+        0.0,
+        -24.67,
+        0.0
+      ],
+      "location": [
+        2333.415,
+        165.817,
+        -610.611
+      ],
+      "rotation": [
+        0.0,
+        -24.67,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "Pillar 1_2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1688.362,
+        -410.691,
+        98.275,
+        0.0,
+        -155.44,
+        0.0
+      ],
+      "location": [
+        -1688.362,
+        -410.691,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -155.44,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "Pillar 2_2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1786.62,
+        -75.687,
+        98.275,
+        0.0,
+        118.816,
+        -0.0
+      ],
+      "location": [
+        -1786.62,
+        -75.687,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        118.816,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "giant painting of a woman",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, between pillar 1 and pillar 2",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1656.675,
+        -75.337,
+        98.275,
+        0.0,
+        -172.192,
+        0.0
+      ],
+      "location": [
+        -1656.675,
+        -75.337,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -172.192,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "Pillar 3_2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -576.885,
+        141.333,
+        98.275,
+        0.0,
+        14.335,
+        -0.0
+      ],
+      "location": [
+        -576.885,
+        141.333,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        14.335,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "Pillar 4_2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -412.811,
+        -138.074,
+        98.275,
+        0.0,
+        -66.899,
+        0.0
+      ],
+      "location": [
+        -412.811,
+        -138.074,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -66.899,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "bench 1_2",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        122.439,
+        -102.049,
+        98.275,
+        0.0,
+        -20.904,
+        0.0
+      ],
+      "location": [
+        122.439,
+        -102.049,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -20.904,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 35,
+      "name": "black garbage bag",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, near bench 2",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        867.493,
+        -26.086,
+        98.275,
+        0.0,
+        22.289,
+        -0.0
+      ],
+      "location": [
+        867.493,
+        -26.086,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        22.289,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 36,
+      "name": "Pillar 5",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1046.595,
+        -28.302,
+        98.275,
+        0.0,
+        18.904,
+        -0.0
+      ],
+      "location": [
+        1046.595,
+        -28.302,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        18.904,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 37,
+      "name": "Pillar 6",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1217.89,
+        -187.643,
+        98.275,
+        0.0,
+        -55.637,
+        0.0
+      ],
+      "location": [
+        1217.89,
+        -187.643,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -55.637,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 38,
+      "name": "Stairway Corner",
+      "type": "place",
+      "note": "Between 1F and 2F",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3256.145,
+        100.758,
+        -236.959,
+        0.0,
+        -51.127,
+        0.0
+      ],
+      "location": [
+        3256.145,
+        100.758,
+        -236.959
+      ],
+      "rotation": [
+        0.0,
+        -51.127,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 39,
+      "name": "sculpture",
+      "type": "object",
+      "note": "Between 1F and 2F, Stairway Corner",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3337.737,
+        -0.457,
+        -240.512,
+        0.0,
+        -51.127,
+        0.0
+      ],
+      "location": [
+        3337.737,
+        -0.457,
+        -240.512
+      ],
+      "rotation": [
+        0.0,
+        -51.127,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 40,
+      "name": "2nd-floor exhibition hall",
+      "type": "room_center",
+      "note": "2F",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1984.143,
+        -56.139,
+        101.365,
+        0.0,
+        -151.456,
+        0.0
+      ],
+      "location": [
+        1984.143,
+        -56.139,
+        101.365
+      ],
+      "rotation": [
+        0.0,
+        -151.456,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 41,
+      "name": "9 Paintings Between Pillar 1 and Pillar 4",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, between pillar 1 and pillar 4",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -412.811,
+        -138.074,
+        98.275,
+        0.0,
+        -120.709,
+        0.0
+      ],
+      "location": [
+        -412.811,
+        -138.074,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -120.709,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 42,
+      "name": "10 Paintings Between Pillar 5 and Pillar 3",
+      "type": "object",
+      "note": "2F, 2nd-floor exhibition hall, between Pillar 5 and pillar 3",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1184.31,
+        -123.485,
+        98.275,
+        0.0,
+        126.903,
+        -0.0
+      ],
+      "location": [
+        1184.31,
+        -123.485,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        126.903,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 43,
+      "name": "14 Paintings Between Pillar 3 and Pillar 2",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1133.197,
+        -319.561,
+        -611.725,
+        0.0,
+        127.52,
+        -0.0
+      ],
+      "location": [
+        1133.197,
+        -319.561,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        127.52,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 44,
+      "name": "Pillar 2_3",
+      "type": "object",
+      "note": "1F, 1st-floor exhibition hall",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -860.179,
+        -102.844,
+        -611.725,
+        0.0,
+        102.643,
+        -0.0
+      ],
+      "location": [
+        -860.179,
+        -102.844,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        102.643,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 45,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "location": [
+        -4786.62,
+        -3534.467,
+        -425.5615
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -4786.62,
+        -3534.467,
+        -425.5615,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

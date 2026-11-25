@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Comparative selection task in Supermarket.",
+  "task_settings": {
+    "setting_id": "264_supermarket_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "264_supermarket_comparative_selection",
+      "setting_id": "264_supermarket_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "navigation",
+        "cross_location_comparison",
+        "object_fact_binding",
+        "rule_application",
+        "tie_handling"
+      ],
+      "language": "Please compare the specified displays in three areas on the map: the two rows of low Wooden crate platforms in the Fruit Area; the long green-shelved racks immediately adjacent to both sides of the aisle containing the Potato Chip Area; and the long green-shelved racks immediately adjacent to both sides of the aisle containing the Laundry Supplies Area. Treat each area as one candidate, and count only the products on the long faces of these displays; do not include endcaps, distant shelves, or refrigerated cases along the wall. We need to select the location with the most complete coverage of packaging forms: award 1 point if it has products in soft bags with crimped seals; award another 1 point if it has individual bottled or canned products that retain a fixed shape, with bottles and cans counted together as one category. No matter how many items of the same category appear, count that category only once. Loose products, baskets or crates holding bulk goods, and paper labels on products do not count as either of these two packaging categories. Compare the total scores of the three locations and select every candidate tied for the highest score; if there is a tie, retain all tied candidates without applying any additional preference. You may decide the observation order. In the final response, directly state the selected area or areas, which scoring packaging forms are present at each of the three locations, and each location's score, and explain the comparison result. There is no need to read brands, prices, or inventory levels.",
+      "start": {
+        "point_name": "npc5"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fruit Area",
+              "type": "place"
+            },
+            {
+              "name": "Potato Chip Area",
+              "type": "place"
+            },
+            {
+              "name": "Laundry Supplies Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Prompt-Defined Candidate in the Fruit Area"
+        },
+        {
+          "type": "observe",
+          "target": "Prompt-Defined Candidate in the Potato Chip Area"
+        },
+        {
+          "type": "observe",
+          "target": "Prompt-Defined Candidate in the Laundry Supplies Area"
+        },
+        {
+          "type": "report",
+          "target": "Comparison result and all candidate facts in the final answer"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Choose the Potato Chip Area. The Wooden crate platforms in the Fruit Area contain loose fruits and vegetables and have no qualifying individual soft bags or bottles/cans, for 0 points; the long racks in the Potato Chip Area have soft bags and rigid cans, covering both categories, for 2 points; the long racks in the Laundry Supplies Area have rigid bottles but no soft bags, so they have only the bottle/can category, for 1 point. Since 2 is greater than 1, which is greater than 0, the Potato Chip Area is the unique highest-scoring candidate, with no tie.",
+          "acceptable_answers": [
+            "The Potato Chip Area wins: bags plus cans score 2 points in total. The cleaning supplies are in rigid molded bottles, with no bagged products, for 1 point; the fruit stand has loose fruits and vegetables, with neither type of packaging, for 0 points. Only the Potato Chip Area has the highest score.",
+            "Count the three locations in the two categories of soft bags and separate rigid bottles/cans: fruit 0, snack aisle 2, cleaning-supplies aisle 1; the fruit is loose goods, the snacks include both bags and cans, and the cleaning supplies are rigid bottles with no bags. The snack aisle should be selected, with no tie."
+          ],
+          "required_facts": [
+            "Choose the Potato Chip Area, with no tie.",
+            "The Wooden crate platform specified in the Fruit Area holds loose fruit and vegetables and has neither packaging type, for a score of 0.",
+            "The specified long shelf in the Potato Chip Area has both flexible bags and rigid cans, for 2 points",
+            "The specified long shelf in the Laundry Supplies Area has rigid bottles but no flexible pouches, for a score of 1.",
+            "Compare using a maximum of 1 point per category, 2>1>0"
+          ],
+          "forbidden_facts": [
+            "Swap the packaging forms or scores of the Laundry Supplies Area and the Potato Chip Area",
+            "Count the refrigerated-case products around the fruit as part of the fruit display tables",
+            "Awarding an area more than 2 points because the number of merchandise items or bottles/cans is accumulated separately.",
+            "List the Laundry Supplies Area or Fruit Area as tied for the highest score"
+          ],
+          "rubric": "Evaluate only the final comparison answer: it must correctly bind the packaging facts and scores of 0/2/1 to the three candidates and select the uniquely highest-scoring Potato Chip Area. Synonymous expressions and any reporting order are allowed; no fixed reasoning wording is required. Merely guessing the winner, omitting any candidate, swapping object attributes, splitting bottles and cans into two points, omitting the comparison, or handling a tie incorrectly all result in failure. Providing only the three attributes without making a selection also fails. Do not infer actual visits, observation counts, or walking order from the answer."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

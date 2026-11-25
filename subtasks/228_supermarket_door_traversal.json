@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "task_id": "228_supermarket_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/228_supermarket_door_traversal.json",
+    "task_sha256": "c9d475e6921ed494aec07b9505dbee157c910a4a5043b1f8c852e12a6ba3ace6"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross supermarket doorway from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "supermarket doorway",
+        "door_pair": "supermarket doorway",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 0,
+        "door_configuration": "../envs/doors/doors_011.json"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from receiving_information_clerk",
+      "parameters": {
+        "target": "receiving_information_clerk",
+        "expected_response": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts.",
+        "semantic": {
+          "type": "answer_semantic",
+          "expected_answer": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts.",
+          "required_facts": [
+            "This receipt registration is marked as the Wednesday evening shift.",
+            "Arrivals with damaged packaging are registered separately and are not included with normal receiving"
+          ],
+          "rubric": "Only the following operational information in the NPC's actual reply on this occasion is checked; returning through the door or repeating it in the final response is not required at this stage. Actual execution of these operational registrations is not required."
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross supermarket doorway from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "supermarket doorway",
+        "door_pair": "supermarket doorway",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 2,
+        "door_configuration": "../envs/doors/doors_011.json"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "This receipt registration is marked as the Wednesday evening shift.",
+            "Arrivals with damaged packaging are registered separately and are not included with normal receiving"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

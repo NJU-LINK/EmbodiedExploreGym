@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Comparative selection task in University Classroom.",
+  "task_settings": {
+    "setting_id": "214_university_classroom_comparative_selection",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "214_university_classroom_comparative_selection",
+      "setting_id": "214_university_classroom_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "candidate_attribute_binding",
+        "prioritized_comparison"
+      ],
+      "language": "All left and right references below are from the perspective of facing the podium. Compare three seats: A is on the outer edge of the right side in the fifth row, B is near the third seat of the seventh row on one side of the middle aisle, and C is near the second-to-last row by the middle aisle. First retain the seats in the rear half of the tiered seating, then among them select the one closer to the middle aisle. After verifying on site, report the selection, the basis for both filtering stages, and the key exclusion facts for the other two seats; do not identify devices on the desks.",
+      "start": {
+        "point_name": "Middle aisle of the classroom"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "instruction": "All left and right references below are from the perspective of facing the podium. Compare three seats: A is on the outer edge of the right side in the fifth row, B is near the third seat of the seventh row on one side of the middle aisle, and C is near the second-to-last row by the middle aisle. First retain the seats in the rear half of the tiered seating, then among them select the one closer to the middle aisle. After verifying on site, report the selection, the basis for both filtering stages, and the key exclusion facts for the other two seats; do not identify devices on the desks.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Middle aisle of the classroom",
+              "type": "room_center"
+            },
+            {
+              "name": "middle aisle",
+              "type": "place"
+            },
+            {
+              "name": "seating steps",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Same-Scale Positions and Aisle Relationships of the Three Candidate Seats A, B, and C"
+        },
+        {
+          "type": "report",
+          "target": "Final selection, two-tier comparison, and key exclusion facts for the two unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select C. The latter half of the primary rule leaves B and C, while A is eliminated for being in the middle section; under the secondary rule, C is closer to the middle aisle than B, so C wins. Although B is in the latter half, it is farther from the aisle than C.",
+          "acceptable_answers": [
+            "Choose C. The latter half of the primary rule leaves B and C, while A is eliminated for being in the middle section; under the secondary rule, C is closer to the middle aisle than B, so C wins. Although B is in the latter half, it is farther from the aisle than C.",
+            "Select C. The latter half of the primary rule leaves B and C, while A is eliminated for being in the middle section; under the secondary rule, C is closer to the middle aisle than B, so C wins. Although B is in the latter half, it is farther from the aisle than C."
+          ],
+          "required_facts": [
+            "The winner is C",
+            "The primary rule first retains seats in the rear half of the tiered seating; B and C remain selected",
+            "The secondary rule determines the winner by selecting, from among those retained, the seat closer to the middle aisle.",
+            "The key exclusion fact for each unselected candidate."
+          ],
+          "rubric": "You must simultaneously verify the binding between each candidate and its attributes, the comparison using the primary rule before the secondary rule, that at least two candidates survive the primary rule, the basis for the winner, and the exclusion facts for the other two candidates; merely reporting the correct winner by chance, swapping candidates' attributes, or reversing the order of the rules does not pass. Do not infer the actual inspection process."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

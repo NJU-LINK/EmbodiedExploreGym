@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "016_command_center_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/016_command_center_multi_stage_route.json",
+    "task_sha256": "958a0e5c897be5a49af29cfbfd81df6962b34bd22f3df7fa6e290febcb988e71"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "route_issuer",
+        "expected_response": "This inspection tour includes only three locations: Monitor 1, Filing cabinet_1, and office area 2. Filing cabinet_1 comes after office area 2, and Monitor 1 comes before office area 2. Visit these three registration points in that order, then go to the Control room containing the brown curved console and report the completion of the inspection tour to the man with short hair who is wearing a green short-sleeved top and dark loose trousers. This is the same continuously valid arrangement; asking again only repeats it, and completed stops do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Monitor 1",
+      "parameters": {
+        "target": "Monitor 1"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: office area 2",
+      "parameters": {
+        "target": "office area 2"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Filing cabinet_1",
+      "parameters": {
+        "target": "Filing cabinet_1"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "route_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

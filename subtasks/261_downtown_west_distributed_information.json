@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "261_downtown_west_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/261_downtown_west_distributed_information.json",
+    "task_sha256": "28f9cd6ae463e2970b872f869304a01b4aa66b7daf1dbe6d731eb3bdccaef682"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from service_source",
+      "parameters": {
+        "target": "service_source",
+        "expected_response": "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from binding_source",
+      "parameters": {
+        "target": "binding_source",
+        "expected_response": "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from availability_source",
+      "parameters": {
+        "target": "availability_source",
+        "expected_response": "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Submit the complete jointly feasible plan with its required justification",
+      "parameters": {
+        "required_facts": [
+          "The 09:00 clothing repair is handled by the Reed Team",
+          "The 10:00 lost-and-found registration is handled by the Banyan Team",
+          "The 11:00 volunteer registration is handled by the Pine-Cypress Team",
+          "The 12:00 multilingual consultation is handled by the Laurel Team",
+          "Briefly explain that the service-order/immediate-adjacency and non-final-session conditions, the service-to-team assignments and Banyan being earlier than Pine-Cypress, and the available time slots for all four teams are all satisfied; each of the four services and each of the four teams is used exactly once"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "one coupled schedule/assignment/packing plan, including its costs and justification; no extra point per rule or row"
+      }
+    }
+  ]
+}

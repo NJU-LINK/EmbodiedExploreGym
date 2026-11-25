@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Spatial memory return task in Modular Building.",
+  "task_settings": {
+    "setting_id": "141_modular_building_spatial_memory_return",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "141_modular_building_spatial_memory_return",
+      "setting_id": "141_modular_building_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "guided_walking",
+        "egocentric_direction_grounding",
+        "route_memory",
+        "npc_interaction",
+        "reverse_route_execution"
+      ],
+      "language": "First stop at the spawn point, observe, and remember what the surroundings look like. Head toward the light-brown building directly ahead in the initial direction, whose entrance has a colonnade, and follow the current main street to the wide intersection ahead. Stop in the center of the intersection and observe, then turn right onto the main street with buildings on both sides, moving away from the open paved area without buildings. Continue near the middle of the main street without turning into the gaps between buildings. At the next intersection where a transverse wide street meets it and a crosswalk is laid out, stop, observe, approach the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans, and ask her for the next arrangements.",
+      "start": {
+        "point_name": "Street D_2"
+      },
+      "environment_setup": {
+        "num_agents": 3,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_staff",
+          "agent_index": 2,
+          "spawn_point": "intersection 4",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": {
+            "instruction": "Next, please follow the same route you just took back to the location where you initially started this time, and stop there."
+          },
+          "dialogue": {
+            "on_interact": "Next, please follow the same route you just took back to the location where you initially started this time, and stop there."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Street D_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "intersection 3"
+        },
+        {
+          "type": "observe",
+          "target": "intersection 3"
+        },
+        {
+          "type": "goto_point",
+          "target": "intersection 4"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_staff"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street D_2"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "Street D_2",
+                  "location": [
+                    2772.458,
+                    -7577.816,
+                    68.152
+                  ]
+                },
+                {
+                  "point_name": "intersection 3",
+                  "location": [
+                    5469.255,
+                    -7986.329,
+                    68.152
+                  ]
+                },
+                {
+                  "point_name": "intersection 4",
+                  "location": [
+                    5994.498,
+                    -720.407,
+                    68.152
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 60,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_staff",
+              "npc_location": [
+                5994.498,
+                -720.407,
+                68.152
+              ],
+              "interaction_radius_cm": 300
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

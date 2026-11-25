@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "130_modular_building_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/130_modular_building_dialogue_handoff.json",
+    "task_sha256": "61ef6990d15f53d10eb0fad454fa39209a21ccca2b871c003291310ea5ee33e0"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "candidate_2_source",
+        "expected_response": "I am now giving you 1 white document bag containing 2 copies of the store fire-safety inspection form. This is the 1 piece of virtual material to be transferred in this task; repeated confirmation still refers to this handoff and does not mean collecting another one. The recipient is the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans. She is standing on the road in the middle section of the double-yellow-line road leading from Crosswalk 8 into the block. When delivering it, clearly tell her that you are giving the document bag to her, and clearly state that it is 1 white document bag containing 2 copies of the store fire-safety inspection form."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "candidate_2_recipient",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The handoff item is a white document bag",
+            "The quantity of document bags is 1",
+            "The bag contains 2 copies of the store fire-safety inspection form"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

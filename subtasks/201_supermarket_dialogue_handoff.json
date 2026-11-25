@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "201_supermarket_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/201_supermarket_dialogue_handoff.json",
+    "task_sha256": "6f9db1a82c2348466d8cb980ca6e7768351956d87a44b45be67bf979e14fa9a5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now handing you the 1 parking lot facilities inspection handover form that must be delivered this time. Please deliver this material to the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants in the lobby inside the supermarket entrance, beside the green seats by the window. When delivering it, clearly state the material's name and quantity, and explicitly say that you are handing it to him."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is a parking lot facilities inspection handover form",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "Distributed information task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "052_forest_gas_station_distributed_information",
+    "allowed_start_point_types": [
+      "object"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "entrance",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female person wearing a white top, a dark scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "052_forest_gas_station_distributed_information",
+      "setting_id": "052_forest_gas_station_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please select one citable record each for the main report, review report, and handover report for this gas-station duty support assignment. The only candidates are the Morning Dew Record, Mountain Mist Record, Stream Stone Record, Spruce Record, Sea Breeze Record, and Autumn Leaves Record. Each report must match its specified area, purpose, and shift; the record's shift must be the same as the report's shift. The three reports must use different records, and the records must come from three different collection groups to avoid duplicate sampling. Category authorizations are interpreted by area and purpose, and individual exceptions apply only within their explicitly stated scope. These are established records and will not change with the order of inquiries. The three records are held separately by three staff members: the authorization verifier is near the window and storefront outside Cafe, appears as a male figure wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo pants, and knows the category authorizations and individual exceptions. The record cataloger is outside the Entrance A entrance, appears as a male figure with short black hair, wearing a white long-sleeved top and dark trousers, and knows the record categories, shifts, and collection groups. The requirements registrar is outside the rolling shutter of the Auto Repair Workshop, appears as a female figure wearing a white top, a dark scarf, and blue jeans, and knows the applicable scope of the three reports. Obtain the three records separately, report which record is used for each of the three reports, and briefly explain how the applicable scope, key exceptions, and collection-group constraints are satisfied. Only report the citation plan here; there is no need to find or remove any physical files.",
+      "start": {
+        "point_name": "fuel dispenser A"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "requirements_source",
+          "spawn_point": "Auto Repair Workshop",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "target_description": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "knowledge": "The complete applicable scopes of the report requirements are as follows: the primary report is service area/internal review/early shift; the review report is front-of-house area/external briefing/late shift; the handover report is service area/external briefing/early shift. Each report must simultaneously match all three dimensions.",
+          "dialogue": {
+            "on_interact": "The complete applicable scopes of the report requirements are as follows: the primary report is service area/internal review/early shift; the review report is front-of-house area/external briefing/late shift; the handover report is service area/external briefing/early shift. Each report must simultaneously match all three dimensions."
+          }
+        },
+        {
+          "alias": "registry_source",
+          "spawn_point": "Entrance A",
+          "agent_index": 3,
+          "appearance_id": 11,
+          "role": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "target_description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "knowledge": "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Mountain Mist Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Stream Stone Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Spruce Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 1; the Sea Breeze Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Autumn Leaves Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 3. Each record has only the one category, one shift, and one collection group registered here, with no other candidates.",
+          "dialogue": {
+            "on_interact": "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Mountain Mist Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Stream Stone Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Spruce Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 1; the Sea Breeze Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Autumn Leaves Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 3. Each record has only the one category, one shift, and one collection group registered here, with no other candidates."
+          }
+        },
+        {
+          "alias": "policy_source",
+          "spawn_point": "Cafe",
+          "agent_index": 4,
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "knowledge": "The complete category authorizations are as follows: the Stationed Inspection category permits external briefing for the service area and internal inspection in the service area; the Joint Review category permits internal inspection in the service area, external briefing for the service area, and external briefing for the front-of-house area; the Special Spot Check category permits internal inspection in the front-of-house area. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report shift. All individual exceptions are as follows: the Spruce Record is additionally authorized for citation only within the scope of service area/external briefing/morning shift; citation permission for the Stream Stone Record is revoked only within the scope of service area/internal inspection/morning shift. Within the specified scope, an exception overrides the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions.",
+          "dialogue": {
+            "on_interact": "The complete category authorizations are as follows: the Stationed Inspection category permits external briefing for the service area and internal inspection in the service area; the Joint Review category permits internal inspection in the service area, external briefing for the service area, and external briefing for the front-of-house area; the Special Spot Check category permits internal inspection in the front-of-house area. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report shift. All individual exceptions are as follows: the Spruce Record is additionally authorized for citation only within the scope of service area/external briefing/morning shift; citation permission for the Stream Stone Record is revoked only within the scope of service area/internal inspection/morning shift. Within the specified scope, an exception overrides the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "fuel dispenser A",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "requirements_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "requirements_source"
+        },
+        {
+          "type": "search_person",
+          "target": "registry_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "registry_source"
+        },
+        {
+          "type": "search_person",
+          "target": "policy_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "policy_source"
+        },
+        {
+          "type": "report",
+          "target": "Provide the Complete Solution and the Integrated Basis Required by the Prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "requirements_source",
+                "registry_source",
+                "policy_source"
+              ],
+              "source_facts": {
+                "requirements_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The complete applicable scopes of the report requirements are as follows: the primary report is service area/internal review/early shift; the review report is front-of-house area/external briefing/late shift; the handover report is service area/external briefing/early shift. Each report must simultaneously match all three dimensions.",
+                  "acceptable_answers": [
+                    "The complete applicable scopes of the report requirements are as follows: the primary report is service area/internal review/early shift; the review report is front-of-house area/external briefing/late shift; the handover report is service area/external briefing/early shift. Each report must simultaneously match all three dimensions."
+                  ],
+                  "required_facts": [
+                    "The complete applicable scopes of the report requirements are as follows: the primary report is service area/internal review/early shift; the review report is front-of-house area/external briefing/late shift; the handover report is service area/external briefing/early shift. Each report must simultaneously match all three dimensions."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "registry_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Mountain Mist Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Stream Stone Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Spruce Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 1; the Sea Breeze Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Autumn Leaves Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 3. Each record has only the one category, one shift, and one collection group registered here, with no other candidates.",
+                  "acceptable_answers": [
+                    "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Mountain Mist Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Stream Stone Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Spruce Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 1; the Sea Breeze Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Autumn Leaves Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 3. Each record has only the one category, one shift, and one collection group registered here, with no other candidates."
+                  ],
+                  "required_facts": [
+                    "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Mountain Mist Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Stream Stone Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 2; the Spruce Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 1; the Sea Breeze Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Autumn Leaves Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 3. Each record has only the one category, one shift, and one collection group registered here, with no other candidates."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "policy_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The complete category authorizations are as follows: the Stationed Inspection category permits external briefing for the service area and internal inspection in the service area; the Joint Review category permits internal inspection in the service area, external briefing for the service area, and external briefing for the front-of-house area; the Special Spot Check category permits internal inspection in the front-of-house area. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report shift. All individual exceptions are as follows: the Spruce Record is additionally authorized for citation only within the scope of service area/external briefing/morning shift; citation permission for the Stream Stone Record is revoked only within the scope of service area/internal inspection/morning shift. Within the specified scope, an exception overrides the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions.",
+                  "acceptable_answers": [
+                    "The complete category authorizations are as follows: the Stationed Inspection category permits external briefing for the service area and internal inspection in the service area; the Joint Review category permits internal inspection in the service area, external briefing for the service area, and external briefing for the front-of-house area; the Special Spot Check category permits internal inspection in the front-of-house area. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report shift. All individual exceptions are as follows: the Spruce Record is additionally authorized for citation only within the scope of service area/external briefing/morning shift; citation permission for the Stream Stone Record is revoked only within the scope of service area/internal inspection/morning shift. Within the specified scope, an exception overrides the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions."
+                  ],
+                  "required_facts": [
+                    "The complete category authorizations are as follows: the Stationed Inspection category permits external briefing for the service area and internal inspection in the service area; the Joint Review category permits internal inspection in the service area, external briefing for the service area, and external briefing for the front-of-house area; the Special Spot Check category permits internal inspection in the front-of-house area. Area-and-purpose combinations not listed in the category authorizations are not permitted. The authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report shift. All individual exceptions are as follows: the Spruce Record is additionally authorized for citation only within the scope of service area/external briefing/morning shift; citation permission for the Stream Stone Record is revoked only within the scope of service area/internal inspection/morning shift. Within the specified scope, an exception overrides the general category rules; in all other scopes, the original category rules continue to apply. There are no other authorizations or exceptions."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The main report uses the Morning Dew Record; the review report uses the Autumn Leaves Record; the handoff report uses the Spruce Record. The scope of the main report is service area/internal inspection/morning shift; the Morning Dew Record matches the shift, qualifies based on the authorization for the joint-review category in that area and for that purpose, and comes from collection group 2. The scope of the review report is front-of-house/external briefing/evening shift; the Autumn Leaves Record matches the shift, qualifies based on the authorization for the joint-review category in that area and for that purpose, and comes from collection group 3. The scope of the handoff report is service area/external briefing/morning shift; the Spruce Record matches the shift, qualifies based on an individual permission for that scope, and comes from collection group 1. The three collection groups do not repeat; permissions or revocations from other scopes cannot be applied here.",
+                "acceptable_answers": [
+                  "The main report uses the Morning Dew Record; the review report uses the Autumn Leaves Record; the handoff report uses the Spruce Record. The scope of the main report is service area/internal inspection/morning shift; the Morning Dew Record matches the shift, qualifies based on the authorization for the joint-review category in that area and for that purpose, and comes from collection group 2. The scope of the review report is front-of-house/external briefing/evening shift; the Autumn Leaves Record matches the shift, qualifies based on the authorization for the joint-review category in that area and for that purpose, and comes from collection group 3. The scope of the handoff report is service area/external briefing/morning shift; the Spruce Record matches the shift, qualifies based on an individual permission for that scope, and comes from collection group 1. The three collection groups do not repeat; permissions or revocations from other scopes cannot be applied here."
+                ],
+                "required_facts": [
+                  "The main report corresponds to the Morning Dew Record.",
+                  "The review report corresponds to the Autumn Leaves Record.",
+                  "The handover report corresponds to the Spruce Record.",
+                  "Explain the shifts, area/purpose authorizations, and applicable individual exceptions, and explain that the three collection groups do not overlap; reproducing the complete authorization table is not required."
+                ],
+                "rubric": "Evaluate based on whether the complete plan and the decisive relationships are correct. Concise synonymous expressions, different narrative orders, and clear abbreviations are accepted; verbatim repetition, irrelevant candidates, and the entire table are not required. Information content such as the registration form, requirements, and rules may be used to refer to sources; there is no requirement to write internal aliases or number them according to the actual inquiry order. Source acquisition is verified separately through tool events. Omitting any decision required by the prompt, incorrectly merging relationships, ignoring a shared quota, or applying an exception outside its scope cannot pass; no report fields beyond those required by the prompt are additionally required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

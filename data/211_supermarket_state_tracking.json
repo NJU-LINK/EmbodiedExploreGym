@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "State tracking task in Supermarket.",
+  "task_settings": {
+    "setting_id": "211_supermarket_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female person wearing a dark cropped V-neck top and olive-green trousers"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "211_supermarket_state_tracking",
+      "setting_id": "211_supermarket_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue",
+        "semantic_navigation"
+      ],
+      "language": "Please complete a display record for the supermarket’s bakery and beverage area. The female staff member wearing a dark V-neck cropped top and olive-green trousers near the entrance lobby and the bald male staff member wearing a gray suit jacket and a burgundy turtleneck underneath in front of the bakery counter each know one portion of the inspection items. After learning both portions, use one final record to describe, item by item, the features of the corresponding displays and facilities.",
+      "start": {
+        "point_name": "rest area 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "inspection_issuer_a",
+          "agent_index": 2,
+          "spawn_point": "supermarket hall",
+          "appearance_id": 3,
+          "role": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "target_description": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "knowledge": "fixed_inspection_checklist_1",
+          "dialogue": {
+            "on_interact": "I am responsible for the bottled-beverage portion: find the open bottled-beverage rack by the window near the bakery counter. A group of dark plastic beverage bottles is placed alongside the orange plastic beverage bottles; record the cap color and label background color of this group of dark bottles. The bald colleague wearing a gray suit over a burgundy turtleneck in front of the bakery counter will provide the additional inspection items for the counter and seating."
+          }
+        },
+        {
+          "alias": "inspection_issuer_b",
+          "agent_index": 3,
+          "spawn_point": "npc7",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "fixed_inspection_checklist_2",
+          "dialogue": {
+            "on_interact": "I am responsible for this part of the bread area: record the color of the casing on the lower half of the handheld card reader on the counter, the color of the outer edges of the two wall-side bread racks behind it, and the number of seats and seat-surface color of the row of connected chairs by the window beside the counter. Combine these with the record for the open beverage rack into one final record."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "turnstile area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_inspection_checklists",
+        "issuer": "inspection_issuer_a",
+        "issuers": [
+          "inspection_issuer_a",
+          "inspection_issuer_b"
+        ],
+        "instruction_language": "I am responsible for the bottled-beverage portion: find the open bottled-beverage rack by the window near the bakery counter. A group of dark plastic beverage bottles is placed alongside the orange plastic beverage bottles; record the cap color and label background color of this group of dark bottles. The bald colleague wearing a gray suit over a burgundy turtleneck in front of the bakery counter will provide the additional inspection items for the counter and seating.\nI am responsible for the bakery-area portion: record the color of the lower half of the housing of the handheld card reader on the counter, the color of the outer edges of the two wall-side bakery racks behind it, and the number of seats and seat-surface color of the row of connected seats by the window beside the counter. Combine these with the records for the open beverage rack into one final record.",
+        "ordered_targets": [
+          "turnstile area"
+        ]
+      },
+      "subtasks": [
+        {
+          "id": "checklist_a",
+          "type": "ask_npc",
+          "target": "inspection_issuer_a"
+        },
+        {
+          "id": "observe_a",
+          "type": "observe",
+          "target": "beer and beverage area"
+        },
+        {
+          "id": "checklist_b",
+          "type": "ask_npc",
+          "target": "inspection_issuer_b"
+        },
+        {
+          "id": "observe_b",
+          "type": "observe",
+          "target": "bakery"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "inspection_issuer_a",
+                "inspection_issuer_b"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "On the open drink rack near the bakery counter, the group of dark plastic bottles beside the orange plastic bottle has red bottle caps and white label backgrounds; the lower housing of the handheld card reader on the bakery counter is yellow-green, and the outer edges of the two bread racks behind it are green; the connected chairs by the window beside the counter have four seats, with green seat surfaces.",
+                "acceptable_answers": [
+                  "On the open drink rack near the bakery counter, the group of dark plastic bottles beside the orange plastic bottle has red bottle caps and white label backgrounds; the lower housing of the handheld card reader on the bakery counter is yellow-green, and the outer edges of the two bread racks behind it are green; the connected chairs by the window beside the counter have four seats, with green seat surfaces.",
+                  "The dark plastic bottles on the drink rack have red caps and white-background labels; the lower part of the card reader on the bakery counter is yellow, and the bread racks by the wall have green edges; the row beneath the nearby window consists of four green seats."
+                ],
+                "required_facts": [
+                  "On the open drink rack by the window near the bakery counter, the dark plastic beverage bottle placed alongside the orange plastic bottle has a red or dark red cap.",
+                  "The background color of the labels on the same group of dark plastic beverage bottles is white.",
+                  "The lower housing of the handheld card reader on the bakery checkout counter is yellow or yellow-green.",
+                  "The outer-edge trim of the two wall-side bread racks behind the bakery counter is green.",
+                  "The row of connected chairs by the window beside the bakery counter has four seats in total.",
+                  "The seat surface of the connected chair beside the bread counter described above is green."
+                ],
+                "rubric": "The following rules apply only to semantic verification of this text; statements such as “do not check the process” restrict only the semantic check for this text, while the actual inquiry and the report required by the task are verified independently by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge only the object–fact bindings in the final answer. All required_facts must be explicit and attributed correctly; synonymous expressions for retained facts and the specified near-synonyms for colors are accepted. Omission of any item, assigning an attribute to another object/another location/another level, conflicting with the reference, or merely saying that something was checked or is normal all result in failure. Left/right, level positions, and quantities are judged only according to this task’s required_facts. Extra but noncontradictory information is not penalized. Do not infer actual inquiries, observations, visits, or action order from the answer, and do not score these processes."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

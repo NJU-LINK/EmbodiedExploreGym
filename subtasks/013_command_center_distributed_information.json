@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "task_id": "013_command_center_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/013_command_center_distributed_information.json",
+    "task_sha256": "02d48b323da3dc1880002831dd60283cb7dceb71097a7f8334156e8a98f05728"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from candidate_3_interface_source",
+      "parameters": {
+        "target": "candidate_3_interface_source",
+        "expected_response": "In the interface registry, Monitor 1 and one row of large display screens, five in total belong to the blue-group interfaces; large red LED digital tube display and one large row of display screens, four in total belong to the white-group interfaces."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from candidate_3_review_source",
+      "parameters": {
+        "target": "candidate_3_review_source",
+        "expected_response": "The joint review checklist contains only one row of large display screens, five in total and one large row of display screens, four in total; Monitor 1 and the large red LED digital tube display are not on the checklist."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "The only selection is one large row of display screens, four in total.",
+            "The white-group candidates given by the first source are the large red LED digital tube display and the four-screen row.",
+            "The joint-review candidates given by the second source are the five-screen row and the four-screen row.",
+            "The unique intersection of the two pieces of information is the four-screen row."
+          ],
+          "forbidden_facts": [
+            "Claims that the five-screen row belongs to the white-group interface.",
+            "Claims that the large red LED digital tube display is on the joint review checklist.",
+            "Select Monitor 1, the red LED screen, or the five-screen row as a display station that satisfies all conditions."
+          ],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

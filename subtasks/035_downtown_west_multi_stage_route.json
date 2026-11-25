@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "035_downtown_west_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/035_downtown_west_multi_stage_route.json",
+    "task_sha256": "da1f6b215df68e2bcfe1f46f75671cd5e5a3c05b8d9256bd522a8188d95bb021"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "This inspection visits only three stops: the food cart beneath the red-and-yellow umbrella in the plaza comes first; the station at the square advertising column with a poster bearing a large “40” comes last; the street-corner café with the CORNER CAFE standing sign in front of its arched doorway comes between those two stops. Visit the corresponding locations on the map in this order. After visiting all three stops, go near the open-air coffee shop with the large blue-purple parasol and blue-and-white striped storefront awning, and report completion of the visits to the male figure who is bald, wears glasses, and is dressed in a dark suit with a black turtleneck underneath. This is the same continuously valid route; repeated inquiries merely restate it, and completed stops do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: mobile food cart",
+      "parameters": {
+        "target": "mobile food cart"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: streetside café",
+      "parameters": {
+        "target": "streetside café"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: 40th-anniversary performance poster",
+      "parameters": {
+        "target": "40th-anniversary performance poster"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_2_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

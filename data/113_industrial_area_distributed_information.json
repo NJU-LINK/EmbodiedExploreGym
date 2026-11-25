@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Distributed information task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "113_industrial_area_distributed_information",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "113_industrial_area_distributed_information",
+      "setting_id": "113_industrial_area_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please determine the unique materials-processing plan that can be used for this industrial park support operation. The only candidates are the Coordination Plan, Linkage Plan, Balance Plan, Joint Assurance Plan, Consolidation Plan, and Continuation Plan. Each plan must simultaneously satisfy its 2 approvals; prerequisites for an approval may include other approvals and must be expanded layer by layer. Directly registered materials are governed by the current valid list, and missing materials may be supplied only according to explicitly stated substitution rules; they cannot be processed on short notice. If the same registered material is referenced in multiple places, it is checked only once, and its substitution quota is also counted only once; quotas for different missing materials must be accumulated. The 3 records are held separately by 3 staff members: the process verifier is near the opening of the green shipping container in the outdoor freight yard and is a man wearing dark sunglasses, a dark crew-neck top, and beige work trousers; he knows the complete prerequisite relationships among approvals. The plan registry clerk is in the passage inside the ground-floor entrance of the factory building and is the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers; he knows the objectives of each plan. The materials and quota administrator is near the forklift in the outdoor freight yard and is the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans; she knows the current valid registrations, substitution rules, and quota. Please ask for all 3 records and report the unique plan, the base registrations required after recursive expansion, the substitutions that must be used, and the total number of slots. Duplicate dependencies may be merged; there is no need to list every duplicate expansion path. Only determine the recorded plan here; there is no need to operate any on-site facilities.",
+      "start": {
+        "point_name": "main street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "requirements_source",
+          "spawn_point": "factory building",
+          "agent_index": 2,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives.",
+          "dialogue": {
+            "on_interact": "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives."
+          }
+        },
+        {
+          "alias": "registry_source",
+          "spawn_point": "warehouse manager",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "knowledge": "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites.",
+          "dialogue": {
+            "on_interact": "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites."
+          }
+        },
+        {
+          "alias": "policy_source",
+          "spawn_point": "loading and unloading vehicle driver",
+          "agent_index": 4,
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota.",
+          "dialogue": {
+            "on_interact": "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "main street",
+              "type": "place"
+            },
+            {
+              "name": "steps at the factory building entrance",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "requirements_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "requirements_source"
+        },
+        {
+          "type": "search_person",
+          "target": "registry_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "registry_source"
+        },
+        {
+          "type": "search_person",
+          "target": "policy_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "policy_source"
+        },
+        {
+          "type": "report",
+          "target": "Provide the Complete Solution and the Integrated Basis Required by the Prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "requirements_source",
+                "registry_source",
+                "policy_source"
+              ],
+              "source_facts": {
+                "requirements_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives.",
+                  "acceptable_answers": [
+                    "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives."
+                  ],
+                  "required_facts": [
+                    "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "registry_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites.",
+                  "acceptable_answers": [
+                    "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites."
+                  ],
+                  "required_facts": [
+                    "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "policy_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota.",
+                  "acceptable_answers": [
+                    "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota."
+                  ],
+                  "required_facts": [
+                    "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The only usable plan is the Consolidation Plan. Its 2 objectives are Liaison Approval and Collaboration Approval; after layer-by-layer expansion, the registrations actually required are Site Registration, Materials Registration, Time-Slot Registration, and Liaison Registration. Of the required registrations, Site Registration, Time-Slot Registration, and Liaison Registration are valid, while Materials Registration is missing. Liaison Registration is used as a substitute for Materials Registration, counting as 1 slot; a total of 1 substitution slot is used, satisfying the limit of 1. The recursive conditions or quota constraints of the other plans cannot be simultaneously satisfied.",
+                "acceptable_answers": [
+                  "The only usable plan is the Consolidation Plan. Its 2 objectives are Liaison Approval and Collaboration Approval; after layer-by-layer expansion, the registrations actually required are Site Registration, Materials Registration, Time-Slot Registration, and Liaison Registration. Of the required registrations, Site Registration, Time-Slot Registration, and Liaison Registration are valid, while Materials Registration is missing. Liaison Registration is used as a substitute for Materials Registration, counting as 1 slot; a total of 1 substitution slot is used, satisfying the limit of 1. The recursive conditions or quota constraints of the other plans cannot be simultaneously satisfied."
+                ],
+                "required_facts": [
+                  "Select the Consolidation Plan",
+                  "The correct expansion is the required basic registrations: Site Registration, Materials Registration, Time-Slot Registration, and Liaison Registration.",
+                  "Missing registration and corresponding substitution: substitute Liaison Registration for Materials Registration",
+                  "Total substitution slots: 1; limit: 1"
+                ],
+                "rubric": "Evaluate based on whether the complete plan and the decisive relationships are correct. Concise synonymous expressions, different narrative orders, and clear abbreviations are accepted; verbatim repetition, irrelevant candidates, and the entire table are not required. Information content such as the registration form, requirements, and rules may be used to refer to sources; there is no requirement to write internal aliases or number them according to the actual inquiry order. Source acquisition is verified separately through tool events. Omitting any decision required by the prompt, incorrectly merging relationships, ignoring a shared quota, or applying an exception outside its scope cannot pass; no report fields beyond those required by the prompt are additionally required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "State tracking task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "053_forest_gas_station_state_tracking",
+    "allowed_start_point_types": [
+      "entrance",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "entrance",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female person wearing a white top, a dark scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "053_forest_gas_station_state_tracking",
+      "setting_id": "053_forest_gas_station_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory"
+      ],
+      "language": "Create a record of the gas station forecourt facilities. Separately ask about the inspection items from the woman near the area outside the auto-repair bay door who is wearing a white top, a dark scarf, and blue jeans, and from the man near the forecourt entrance who is wearing glasses, a burgundy short-sleeved collared top, and light beige trousers. Observe the outdoors facilities they specify, then write the observation results itemized by facility and end the task.",
+      "start": {
+        "point_name": "Cafe"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "FACILITY_CLERK",
+          "agent_index": 2,
+          "spawn_point": "Auto Repair Workshop",
+          "appearance_id": 4,
+          "role": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "target_description": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "knowledge": "Provide an independent portion of the current fixed checklist; do not provide the answers to the pending observations; do not validate the results.",
+          "dialogue": {
+            "on_interact": "For this canopy section, separately record the emitted-light color of the thin light strip along the top edge facing the forecourt, as well as the emitted-light color and shape of the fixtures on the underside. Attribute the lights to the two locations separately; do not mix them together. The checklist remains valid throughout, so it only needs to be recorded once and can then be combined with the other person's equipment item for submission."
+          }
+        },
+        {
+          "alias": "FORECOURT_CLERK",
+          "agent_index": 3,
+          "spawn_point": "Entrance A",
+          "appearance_id": 10,
+          "role": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers",
+          "knowledge": "Provide an independent portion of the current fixed checklist; do not provide the answers to the pending observations; do not validate the results.",
+          "dialogue": {
+            "on_interact": "For this fuel-island section, record the total number of fuel dispensers on the island and the main color of their bodies. The scope is the fuel island beneath the canopy; there is no need to read small text or numbers. After recording this, submit the final record together with the canopy-lighting item; no repeated check is needed."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Cafe",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_fixed_checklist",
+        "issuers": [
+          "FACILITY_CLERK",
+          "FORECOURT_CLERK"
+        ],
+        "instruction_language": "For this canopy section, separately record the emitted-light color of the thin light strip along the top edge facing the forecourt, as well as the emitted-light color and shape of the fixtures on the underside. Attribute the lights to the two locations separately; do not mix them together. The checklist remains valid throughout, so it only needs to be recorded once and can then be combined with the other person's equipment item for submission.\nFor this fuel-island section, record the total number of fuel pumps on the island and the main color of their bodies. The scope is exactly the fuel island under the canopy; there is no need to read small text or numbers. After recording this, submit the final record together with the canopy-lighting item; no repeated inspection is needed.",
+        "ordered_targets": [
+          "Cafe"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "FACILITY_CLERK"
+        },
+        {
+          "type": "ask_npc",
+          "target": "FORECOURT_CLERK"
+        },
+        {
+          "type": "observe",
+          "target": "fuel dispenser A"
+        },
+        {
+          "type": "observe",
+          "target": "fuel dispenser B"
+        },
+        {
+          "type": "observe",
+          "target": "Entrance A"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "FACILITY_CLERK",
+                "FORECOURT_CLERK"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "There are two orange-brown fuel dispensers on the fuel island; the thin light strip along the edge of the canopy roof is blue-cyan, and the fixtures on its underside are long strip lights emitting yellow light.",
+                "acceptable_answers": [
+                  "There are two orange-brown fuel dispensers on the fuel island; the thin light strip along the edge of the canopy roof is blue-cyan, and the fixtures on its underside are long strip lights emitting yellow light.",
+                  "Both fuel pumps under the canopy have rusty-orange bodies. The thin light strip along the canopy's outer edge emits cyan-blue light, while the fixtures underneath are warm-yellow, elongated tube lights."
+                ],
+                "required_facts": [
+                  "There are two fuel pumps in total on the fuel island under the canopy.",
+                  "The bodies of both fuel dispensers are primarily orange-brown/rust orange/orange-brown.",
+                  "The thin light strip along the canopy's top edge facing the forecourt emits blue-cyan light.",
+                  "The fixtures on the underside of the canopy emit yellow/warm-yellow light.",
+                  "The fixtures on the underside of the canopy are elongated strip-shaped/tubular lights."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the complete object-position-fact bindings in the final response. All required_facts must be explicitly stated; synonyms, changes in word order, and abbreviations that do not change attribution are allowed. Omission of any necessary fact, swapping object or position attributes, conflict with the reference, or merely saying the check is complete, everything is normal, or everything is about the same results in failure. For blue-cyan, cyan, cyan-blue, or cyan light tending toward blue is accepted; for orange-brown, rust orange or orange-brown is accepted. Irrelevant but nonconflicting descriptions do not affect the result. Inquiries, visits, observation actions, order, returning, and any environmental changes over time are not verified."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

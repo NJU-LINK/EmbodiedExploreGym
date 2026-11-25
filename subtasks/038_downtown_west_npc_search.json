@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "038_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/038_downtown_west_npc_search.json",
+    "task_sha256": "c4b2a15f8c48f3bdd16b53dc99747e3d4178452566264be0874ecfaa9e98c345"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for weekend event registration, and the registration deadline this weekend is 4:00 p.m. on Friday.",
+        "candidate_locations": {
+          "person_a": [
+            -4265.985,
+            -417.47,
+            116.001
+          ],
+          "person_b": [
+            -674.241,
+            -1319.103,
+            100.798
+          ],
+          "person_c": [
+            -137.602,
+            1199.975,
+            101.635
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for weekend event registration, and the registration deadline this weekend is 4:00 p.m. on Friday.",
+          "required_facts": [
+            "The speaker is responsible for weekend event registration.",
+            "The registration deadline this weekend is 4:00 p.m. on Friday."
+          ],
+          "rubric": "Both the person's own responsibility and the requested information must be affirmed. Denying the responsibility or including only one of the two does not pass."
+        },
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The registration deadline this weekend is 4:00 p.m. on Friday."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "256_modular_building_npc_search",
+  "task_type": "npc_search",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/256_modular_building_npc_search.json",
+    "task_sha256": "b76bf0cf041d1f7e855b9ad441d988fd4a231cd4d91f26a294fb75e598937f55"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_a",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for community-equipment loan registration. Loan inquiries are handled every Wednesday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            7544.004,
+            6467.436,
+            108.115
+          ],
+          "person_b": [
+            4472.52,
+            8102.528,
+            68.15
+          ],
+          "person_c": [
+            6195.405,
+            6366.439,
+            68.15
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for community-equipment loan registration. Loan inquiries are handled every Wednesday.",
+          "required_facts": [
+            "The speaker is responsible for registering community equipment loans.",
+            "Borrowing inquiries are accepted every Wednesday"
+          ],
+          "rubric": "Only this NPC's fixed reply on this occasion is checked: it must both affirm that the NPC personally performs the sought role and provide the requested information. Denying the role, giving only the identity without the information, or giving only the information without the identity does not satisfy the requirement; the NPC is not required to provide other people's identities or the final report. Equivalent wording is allowed."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Borrowing inquiries are accepted every Wednesday"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

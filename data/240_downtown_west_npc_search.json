@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Npc search task in Downtown West.",
+  "task_settings": {
+    "setting_id": "240_downtown_west_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 9,
+      "description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "240_downtown_west_npc_search",
+      "setting_id": "240_downtown_west_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for the Early-Morning Broadcast Sound-Check Schedule along the outdoor pedestrian street extending away from the small Bridge from the striped-awning café beside the Bridge, as well as the connected next section of pedestrian street after crossing the transverse roadway. The area includes the outdoor walkways in front of the storefronts on both sides and extends to the outer intersection at the other end of this pedestrian-street section. Ask them in person how many minutes tomorrow morning’s broadcast sound check will last, then tell me the answer. Search outdoors only.",
+      "start": {
+        "point_name": "a coffee shop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "npc3",
+          "appearance_id": 9,
+          "role": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "target_description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for sweeping the pedestrian street, not the Early-Morning Broadcast Sound-Check Schedule."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "npc4",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for the Early-Morning Broadcast Sound-Check Schedule. Tomorrow morning's broadcast sound check lasts twelve minutes."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Early-Morning Broadcast Sound-Check Schedule"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_b"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b"
+              ],
+              "target": "person_b",
+              "candidate_locations": {
+                "person_a": [
+                  -17807.215,
+                  -585.381,
+                  102.71
+                ],
+                "person_b": [
+                  -13260.613,
+                  146.976,
+                  100.798
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 60,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for the Early-Morning Broadcast Sound-Check Schedule. Tomorrow morning's broadcast sound check lasts twelve minutes.",
+                "acceptable_answers": [
+                  "I am responsible for the Early-Morning Broadcast Sound-Check Schedule. Tomorrow morning's broadcast sound check lasts twelve minutes."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for the Early-Morning Broadcast Sound-Check Schedule.",
+                  "Tomorrow morning's broadcast sound check will last twelve minutes."
+                ],
+                "rubric": "This stage verifies only the fixed reply from the NPC who was successfully questioned: the NPC personally affirms being responsible for the sought duty and provides the requested fact. A denial of responsibility cannot be treated as affirmation; facts from other NPCs, the search order, and a final report are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Tomorrow morning's broadcast sound check will last twelve minutes.",
+                "acceptable_answers": [
+                  "Tomorrow morning's broadcast sound check will last twelve minutes."
+                ],
+                "required_facts": [
+                  "Tomorrow morning's broadcast sound check will last twelve minutes."
+                ],
+                "rubric": "Verify the requested fact reported to the user; natural synonymous wording and equivalent numerical time expressions are allowed. Appearance, internal alias, location, number of people, and repetition of all questions are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

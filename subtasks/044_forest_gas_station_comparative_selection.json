@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "044_forest_gas_station_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/044_forest_gas_station_comparative_selection.json",
+    "task_sha256": "81ecc4b4eec667e704b49e4de6ee25d4e2ac075312db0a96f85bf850f9058d4c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Auto Repair Workshop: blocked by solid door panels; wide enough for a vehicle.",
+      "parameters": {
+        "criterion": "Auto Repair Workshop: blocked by solid door panels; wide enough for a vehicle.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Cafe: blocked by solid door panels; not wide enough for a vehicle.",
+      "parameters": {
+        "criterion": "Cafe: blocked by solid door panels; not wide enough for a vehicle.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Entrance A: not blocked by solid door panels.",
+      "parameters": {
+        "criterion": "Entrance A: not blocked by solid door panels.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the Auto Repair Workshop storefront.",
+          "The primary rule is to first compare whether there is an obvious physical door panel or roller shutter blocking the way.",
+          "The Auto Repair Workshop storefront and the Cafe storefront pass the primary rule; Entrance A does not pass.",
+          "The secondary rule is to compare whether the opening or access passage is clearly wide enough for vehicles to pass.",
+          "The Auto Repair Workshop storefront satisfies the secondary rule, while the Cafe storefront does not.",
+          "Clearly provide the respective key exclusion reasons for the Cafe frontage and Entrance A"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

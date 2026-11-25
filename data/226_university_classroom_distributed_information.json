@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Distributed information task in University Classroom.",
+  "task_settings": {
+    "setting_id": "226_university_classroom_distributed_information",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Candidate appearance A: person wearing a dark top and light-colored long pants"
+    },
+    {
+      "appearance_id": 2,
+      "description": "Candidate appearance B: person wearing a light-colored top and dark long pants"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "226_university_classroom_distributed_information",
+      "setting_id": "226_university_classroom_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue",
+        "multi_source_information_integration",
+        "cross_source_binding",
+        "final_reasoning_report"
+      ],
+      "language": "There are four possible information desks in the Classroom: A, B, C, and D. Find the two staff members responsible for the group roster and the information-desk rules, respectively, and combine their information to determine which information desk the Fir Group should use. The Final answer must state the name of the information desk, the fact provided by the roster staff member, the fact provided by the rules staff member, and how you combined the two pieces of information.",
+      "start": {
+        "point_name": "seating steps"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "agent_index": 2,
+          "spawn_point": "podium_1",
+          "appearance_id": 1,
+          "alias": "roster_coordinator",
+          "role": "Candidate appearance A: person wearing a dark top and light-colored long pants",
+          "target_description": "Candidate appearance A: person wearing a dark top and light-colored long pants",
+          "knowledge": "The Maple Group and the Fir Group belong to the demonstration category, while the Pine Group and the Bamboo Group belong to the record-keeping category.",
+          "dialogue": {
+            "on_interact": "I am responsible only for the group roster: the Maple Group and Fir Group are demonstration groups, while the Pine Group and Bamboo Group are recording groups."
+          }
+        },
+        {
+          "agent_index": 3,
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 2,
+          "alias": "station_coordinator",
+          "role": "Candidate appearance B: person wearing a light-colored top and dark long pants",
+          "target_description": "Candidate appearance B: person wearing a light-colored top and dark long pants",
+          "knowledge": "The demonstration groups use Information Desks A and B respectively in the order of that category’s roster; the recording groups use Information Desks C and D respectively in the order of that category’s roster.",
+          "dialogue": {
+            "on_interact": "I am responsible only for the station rules: demonstration groups use Information Desks A and B respectively, in the order in which they appear on that category's roster; recording groups use Information Desks C and D respectively, in the order in which they appear on that category's roster."
+          }
+        }
+      ],
+      "agent_input": {
+        "task": "Ask the two staff members and integrate the information to determine which information desk corresponds to the Fir Group, and fully explain the basis.",
+        "candidate_set": [
+          "Information Desk A",
+          "Information Desk B",
+          "Information Desk C",
+          "Information Desk D"
+        ],
+        "semantic_map": {
+          "points": [
+            {
+              "name": "podium_2",
+              "type": "place",
+              "description": "the public search area near the podium"
+            },
+            {
+              "name": "middle aisle",
+              "type": "place",
+              "description": "The public search area in the aisle of the seating area."
+            },
+            {
+              "name": "Middle aisle of the classroom",
+              "type": "room_center",
+              "description": "The public navigation point in the middle of the Classroom"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "staff member responsible for the group roster"
+        },
+        {
+          "type": "ask_npc",
+          "target": "roster_coordinator"
+        },
+        {
+          "type": "search_person",
+          "target": "staff member responsible for the information-desk rules"
+        },
+        {
+          "type": "ask_npc",
+          "target": "station_coordinator"
+        },
+        {
+          "type": "report",
+          "target": "Final integrated answer"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_roster_and_station_rule",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "roster_coordinator",
+                "station_coordinator"
+              ],
+              "source_facts": {
+                "roster_coordinator": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I am responsible only for the group roster: the Maple Group and Fir Group are demonstration groups, while the Pine Group and Bamboo Group are recording groups.",
+                  "acceptable_answers": [
+                    "The Maple Group and the Fir Group are in the demonstration category; the Pine Group and the Bamboo Group are in the record-keeping category."
+                  ],
+                  "required_facts": [
+                    "The Fir Group belongs to the demonstration category.",
+                    "The Maple Group precedes the Fir Group on the demonstration-category roster."
+                  ],
+                  "rubric": "The actual reply must give the group affiliations for the demonstration category and the record category, and preserve the roster order in which the Maple Group comes before the Fir Group."
+                },
+                "station_coordinator": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I am responsible only for the station rules: demonstration groups use Information Desks A and B respectively, in the order in which they appear on that category's roster; recording groups use Information Desks C and D respectively, in the order in which they appear on that category's roster.",
+                  "acceptable_answers": [
+                    "The first and second demonstration groups correspond to A and B respectively, and the first and second recording groups correspond to C and D respectively."
+                  ],
+                  "required_facts": [
+                    "The first demonstration group uses Information Desk A.",
+                    "The second demonstration group uses Information Desk B.",
+                    "Recording groups use information desks C and D in sequence"
+                  ],
+                  "rubric": "The actual reply must provide the category–information-desk pairs and the rule that assignments within each category follow roster order."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The Fir Group should use Information Desk B. The roster staff member states that the Maple Group and the Fir Group belong to the demonstration category and that the Maple Group precedes the Fir Group; the rules staff member states that demonstration-category groups use information desks A and B in roster order. Therefore, the Fir Group is the second group in the demonstration category and corresponds to Information Desk B.",
+                "acceptable_answers": [
+                  "The Fir Group goes to Information Desk B because it is the second group in the demonstration category, and demonstration-category groups use A and B in order."
+                ],
+                "required_facts": [
+                  "The final target is Information Desk B.",
+                  "The roster source states that the Fir Group belongs to the demonstration category and gives its order.",
+                  "The rule source states that demonstration-type items correspond in order to A and B",
+                  "Clearly explain how the two sources are cross-referenced to reach the conclusion."
+                ],
+                "rubric": "You must report Information Desk B, the facts from each of the two sources, and the complete cross-reasoning; merely guessing the correct station, omitting either source, or mixing up the sources all result in failure."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

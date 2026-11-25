@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "070_hospital_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/070_hospital_multi_stage_route.json",
+    "task_sha256": "40c2891c2c7f5ee87793d1851b9a89603f9c4f6e1471856064f4dd4c156963d2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "ROUTE_ISSUER",
+        "expected_response": "This three-stop route begins at the wall-mounted Fire Extinguisher at this end by the corner, then proceeds to the doorway of the office where partitioned workstations can be seen through the open door, and ends at the other wall-mounted Fire Extinguisher beside the sliding door of the Operating room. The stop at the office doorway must be completed between the two Fire Extinguisher stops. After visiting them in this order, go near the Operating room, to the end of the corridor by the gray double doors, and report to the person wearing a dark brimmed hat and a black long-sleeved turtleneck top. This is the same route; repeated inquiries do not add stops, and completed stops do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher",
+      "parameters": {
+        "target": "Fire Extinguisher"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: office",
+      "parameters": {
+        "target": "office"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher-2",
+      "parameters": {
+        "target": "Fire Extinguisher-2"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

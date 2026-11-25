@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "task_id": "053_forest_gas_station_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/053_forest_gas_station_state_tracking.json",
+    "task_sha256": "a73d7664502b46e1aceeaa90941d4c5ba04438e12ed810ddefacc6a8bc426253"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from FACILITY_CLERK",
+      "parameters": {
+        "target": "FACILITY_CLERK",
+        "expected_response": "For this canopy section, separately record the emitted-light color of the thin light strip along the top edge facing the forecourt, as well as the emitted-light color and shape of the fixtures on the underside. Attribute the lights to the two locations separately; do not mix them together. The checklist remains valid throughout, so it only needs to be recorded once and can then be combined with the other person's equipment item for submission."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from FORECOURT_CLERK",
+      "parameters": {
+        "target": "FORECOURT_CLERK",
+        "expected_response": "For this fuel-island section, record the total number of fuel dispensers on the island and the main color of their bodies. The scope is the fuel island beneath the canopy; there is no need to read small text or numbers. After recording this, submit the final record together with the canopy-lighting item; no repeated check is needed."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: There are two fuel pumps in total on the fuel island under the canopy. The bodies of both fuel dispensers are primarily orange-brown/rust orange/orange-brown.",
+      "parameters": {
+        "required_facts": [
+          "There are two fuel pumps in total on the fuel island under the canopy.",
+          "The bodies of both fuel dispensers are primarily orange-brown/rust orange/orange-brown."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The thin light strip along the canopy's top edge facing the forecourt emits blue-cyan light.",
+      "parameters": {
+        "required_facts": [
+          "The thin light strip along the canopy's top edge facing the forecourt emits blue-cyan light."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The fixtures on the underside of the canopy emit yellow/warm-yellow light. The fixtures on the underside of the canopy are elongated strip-shaped/tubular lights.",
+      "parameters": {
+        "required_facts": [
+          "The fixtures on the underside of the canopy emit yellow/warm-yellow light.",
+          "The fixtures on the underside of the canopy are elongated strip-shaped/tubular lights."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: fuel dispenser A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "fuel dispenser A",
+        "location": [
+          -29265.763,
+          -47186.233,
+          3686.493
+        ],
+        "point_aliases": [
+          "fuel dispenser A",
+          "fuel dispenser A",
+          "fuel dispenser A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

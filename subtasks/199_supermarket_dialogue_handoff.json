@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "199_supermarket_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/199_supermarket_dialogue_handoff.json",
+    "task_sha256": "7d05f28262eb5887107d96552c184231752066df99795ec66c069bb224588544"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now handing you the 1 fruit and vegetable replenishment handover form that must be delivered this time. Please deliver this material to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans beside the fruit display stand, at the end near the refrigerated beverage case. When delivering it, clearly state the material's name and quantity, and explicitly say that you are handing it to her."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is a fruit and vegetable replenishment handover form",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

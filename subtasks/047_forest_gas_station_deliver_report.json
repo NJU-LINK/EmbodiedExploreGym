@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "047_forest_gas_station_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/047_forest_gas_station_deliver_report.json",
+    "task_sha256": "e33d4d7e3c5bc70242f7f1e5f109144ae33e6d86e2c44fd6a79a6ed81915455a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_source",
+        "expected_response": "The registration point for this task is fuel dispenser A on the map; use the map to go to that point before reporting. Inspect the entire group of fuel dispensers beneath the canopy: record how many there are and the main color of their bodies; also record the shape of the light fixtures on the underside of the canopy. Report these three facts together to the person beside the paved road at the gas station entrance who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. These are the fixed requirements for this task, and completed portions do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route checkpoint: fuel dispenser A",
+      "parameters": {
+        "target": "fuel dispenser A",
+        "task_landmark": "fuel dispenser A"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The complete set of fuel pumps under the canopy consists of two pumps. The main body color of the fuel dispensers is in the orange/orange-brown/rusty orange-brown color range.",
+      "parameters": {
+        "required_facts": [
+          "The complete set of fuel pumps under the canopy consists of two pumps.",
+          "The main body color of the fuel dispensers is in the orange/orange-brown/rusty orange-brown color range."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The fixtures on the underside of the canopy are long and narrow.",
+      "parameters": {
+        "required_facts": [
+          "The fixtures on the underside of the canopy are long and narrow."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 7,
+      "location": [
+        282.271,
+        1754.668,
+        98.866
+      ],
+      "name": "supermarket entrance hall",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        282.271,
+        1754.668,
+        98.866,
+        0.0,
+        -88.814,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -88.814,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 9,
+      "location": [
+        1467.863,
+        511.247,
+        98.866
+      ],
+      "name": "Fruit Area",
+      "pose": [
+        1467.863,
+        511.247,
+        98.866,
+        0.0,
+        93.623,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        93.623,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 13,
+      "location": [
+        1610.564,
+        20.393,
+        98.866
+      ],
+      "name": "beverage area",
+      "pose": [
+        1610.564,
+        20.393,
+        98.866,
+        0.0,
+        1.396,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        1.396,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 17,
+      "location": [
+        -1762.914,
+        -586.609,
+        98.866
+      ],
+      "name": "beer and beverage area",
+      "pose": [
+        -1762.914,
+        -586.609,
+        98.866,
+        0.0,
+        -179.03,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -179.03,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 18,
+      "location": [
+        -1500.556,
+        -1082.742,
+        98.866
+      ],
+      "name": "bakery",
+      "pose": [
+        -1500.556,
+        -1082.742,
+        98.866,
+        0.0,
+        -87.388,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -87.388,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 23,
+      "location": [
+        708.813,
+        -472.729,
+        98.866
+      ],
+      "name": "Potato Chip Area",
+      "pose": [
+        708.813,
+        -472.729,
+        98.866,
+        0.0,
+        -104.561,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -104.561,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 24,
+      "location": [
+        -363.558,
+        411.187,
+        98.866
+      ],
+      "name": "Laundry Supplies Area",
+      "pose": [
+        -363.558,
+        411.187,
+        98.866,
+        0.0,
+        -92.728,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -92.728,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 31,
+      "location": [
+        407.249,
+        -126.822,
+        98.866
+      ],
+      "name": "central aisle of the sales floor",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        407.249,
+        -126.822,
+        98.866,
+        0.0,
+        -135.154,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -135.154,
+        0.0
+      ],
+      "type": "npc_spawn"
+    },
+    {
+      "id": 34,
+      "location": [
+        -4762.914,
+        -5221.378000000001,
+        98.866
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -4762.914,
+        -5221.378000000001,
+        98.866,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    }
+  ]
+}

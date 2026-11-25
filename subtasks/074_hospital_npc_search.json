@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "074_hospital_npc_search",
+  "task_type": "npc_search",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/074_hospital_npc_search.json",
+    "task_sha256": "537476b0a876d19ed5005fb47154d9b88682dd51aea9208d5ec95aefc240c8e9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_l",
+        "expected_response": "I am responsible for weekend volunteer scheduling, and the gathering time this weekend is 14:20.",
+        "candidate_locations": {
+          "person_v": [
+            150.863,
+            -448.621,
+            138.15
+          ],
+          "person_l": [
+            -330.353,
+            -928.622,
+            139.387
+          ]
+        },
+        "interaction_radius_cm": 100,
+        "height_tolerance_cm": 50,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for weekend volunteer scheduling, and the gathering time this weekend is 14:20.",
+          "required_facts": [
+            "The speaker is responsible for scheduling weekend volunteers.",
+            "The assembly time this weekend is 14:20."
+          ],
+          "rubric": "You must confirm both that the speaker bears the sought responsibility and the exact time. Denying the responsibility, providing only the responsibility without a time, or giving an incorrect time is unacceptable."
+        },
+        "interaction_policy": {
+          "radius_cm": 100,
+          "height_tolerance_cm": 50
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Weekend volunteer schedule: the gathering time this weekend is 14:20."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

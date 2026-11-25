@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "003_command_center_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/003_command_center_deliver_report.json",
+    "task_sha256": "025a8d7ad093d8f214fb0697b74d246228b5206b28fe76e43072c0b6cbd05b0d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "NPC_INSPECTION_BRIEFER",
+        "expected_response": "For this task, check the large-screen display in the room with the gray-green console: stand on the side with the angled window, face the entire suspended row of large screens, locate the line chart on a blue background, and separately record the main visual content of the screen immediately to its left and the screen immediately to its right, preserving the left-right correspondence in the report. Before reporting, use the map to navigate to Building center 2 in the room with the wood-colored curved console, then go to the ground-level area of that room near the long row of drawer cabinets and report these two facts to the bald man wearing dark glasses, a gray suit jacket, a red inner top, and gray trousers. These requirements remain continuously valid; asking again only confirms the same inspection. The task ends once the complete report has been made."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: In the room with the gray-green console, when facing the suspended large screen, the screen immediately to the left of the blue-background line graph displays a rocket/launch site or launch tower beneath an orange sky.",
+      "parameters": {
+        "required_facts": [
+          "In the room with the gray-green console, when facing the suspended large screen, the screen immediately to the left of the blue-background line graph displays a rocket/launch site or launch tower beneath an orange sky."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Immediately beside the same blue-background line graph, the screen on the right displays a celestial body/planet and a diagram of its surrounding orbit against a black background.",
+      "parameters": {
+        "required_facts": [
+          "Immediately beside the same blue-background line graph, the screen on the right displays a celestial body/planet and a diagram of its surrounding orbit against a black background."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: one large row of display screens, four in total",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "one large row of display screens, four in total",
+        "location": [
+          -323.636,
+          935.662,
+          98.15
+        ],
+        "point_aliases": [
+          "one large row of display screens, four in total",
+          "one large row of display screens, four in total"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

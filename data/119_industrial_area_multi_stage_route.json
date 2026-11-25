@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Multi stage route task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "119_industrial_area_multi_stage_route",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "119_industrial_area_multi_stage_route",
+      "setting_id": "119_industrial_area_multi_stage_route",
+      "task_family": "multi_stage_route",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_identification",
+        "dialogue_instruction_grounding",
+        "ordered_multi_point_navigation"
+      ],
+      "language": "Please complete this round's visit task on the second floor. First, in the room with a long row of instrument cabinets and piles of boxes, find the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans and ask her for the route. After receiving the arrangements, visit each station in the order she gives, and finally report the completion of this round's visits to the person she designates.",
+      "start": {
+        "point_name": "Control room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_dispatcher",
+          "agent_index": 2,
+          "spawn_point": "Zhang San",
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "route_dispatch",
+          "dialogue": {
+            "on_interact": "For this round, select 3 stations from the publicly available candidates. The station with a narrow, elongated Wooden crate standing upright in front of the window must come immediately before the handwheel station on the blue vertical pipe in the corridor; in the instrument-cabinet room with boxes stored high up, place the Fire Extinguisher station beneath the wall vent by the window last, and do not select the Fire Extinguisher on the door panel. After visiting all 3 stations, go to the window-side corridor on the second floor and report the completion of this round's visits to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers. This is a continuously valid arrangement for the same round; asking again only repeats it, and stations already visited in order do not need to be revisited."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver",
+          "agent_index": 3,
+          "spawn_point": "second floor of the factory building",
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "neutral_acknowledgement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fire Extinguisher_2",
+              "type": "object"
+            },
+            {
+              "name": "Oil Drum",
+              "type": "object"
+            },
+            {
+              "name": "Pipe Valve",
+              "type": "object"
+            },
+            {
+              "name": "Wooden crate",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher_1",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_route",
+        "issuer": "candidate_1_dispatcher",
+        "report_target": "candidate_1_receiver",
+        "instruction_language": "For this round, select 3 stations from the publicly available candidates. The station with a narrow, elongated Wooden crate standing upright in front of the window must come immediately before the handwheel station on the blue vertical pipe in the corridor; in the instrument-cabinet room with boxes stored high up, place the Fire Extinguisher station beneath the wall vent by the window last, and do not select the Fire Extinguisher on the door panel. After visiting all 3 stations, go to the window-side corridor on the second floor and report the completion of this round's visits to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers. This is a continuously valid arrangement for the same round; asking again only repeats it, and stations already visited in order do not need to be revisited.",
+        "ordered_targets": [
+          "Wooden crate",
+          "Pipe Valve",
+          "Fire Extinguisher_2"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Wooden crate"
+        },
+        {
+          "type": "goto_point",
+          "target": "Pipe Valve"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_2"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "route_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "candidate_1_dispatcher"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Wooden crate"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Pipe Valve"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Fire Extinguisher_2"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "task_id": "292_forest_gas_station_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/292_forest_gas_station_state_tracking.json",
+    "task_sha256": "52a5272586a9e09be8be4c092e5b966feb731527adc86267df40e2f081c0b908"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from FACADE_ISSUER",
+      "parameters": {
+        "target": "FACADE_ISSUER",
+        "expected_response": "There are two locations on the checklist, and they may be observed in either order. The first is the window surface beside the Cafe entrance with the illuminated CAFE sign: record the overall direction in which the letters are arranged, the shape of the outline surrounding each letter, and the direction in which the window blinds are arranged. The second is the auto repair storefront: record the direction of the corrugations on the large metal door panel; the adjacent narrower panel has graffiti, so record whether the graffiti is on the upper or lower half of that panel, as well as the direction of the corrugations on the other half. Bind the details from the two locations separately to their corresponding objects; there is no need to read the graffiti or small text, and everything is to be observed outdoors. This checklist remains fixed and valid; after completing it, combine everything into one complete record and deliver it to the woman in white with a scarf outside the Cafe."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The Cafe's illuminated CAFE letters are arranged vertically as a whole. / Each letter of the Cafe's illuminated CAFE sign has a circle around it.",
+      "parameters": {
+        "required_facts": [
+          "The Cafe's illuminated CAFE letters are arranged vertically as a whole.",
+          "Each letter of the Cafe's illuminated CAFE sign has a circle around it."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Cafe",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Cafe",
+        "location": [
+          -28778.887,
+          -47633.178,
+          3691.475
+        ],
+        "point_aliases": [
+          "Cafe"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The blinds on the Cafe window are arranged horizontally.",
+      "parameters": {
+        "required_facts": [
+          "The blinds on the Cafe window are arranged horizontally."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The corrugations of the large metal door panel on the auto repair storefront are vertical.",
+      "parameters": {
+        "required_facts": [
+          "The corrugations of the large metal door panel on the auto repair storefront are vertical."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Auto Repair Workshop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Auto Repair Workshop",
+        "location": [
+          -29690.641,
+          -47573.463,
+          3709.203
+        ],
+        "point_aliases": [
+          "Auto Repair Workshop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "B",
+      "title": "Final object facts: The graffiti on the adjacent narrower panel of the auto repair storefront is in the upper half. / The lower half of that narrower panel on the auto repair storefront has horizontal corrugations.",
+      "parameters": {
+        "required_facts": [
+          "The graffiti on the adjacent narrower panel of the auto repair storefront is in the upper half.",
+          "The lower half of that narrower panel on the auto repair storefront has horizontal corrugations."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    }
+  ]
+}

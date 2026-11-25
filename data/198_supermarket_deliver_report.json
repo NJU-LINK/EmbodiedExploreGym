@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Deliver report task in Supermarket.",
+  "task_settings": {
+    "setting_id": "198_supermarket_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "198_supermarket_deliver_report",
+      "setting_id": "198_supermarket_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_interaction",
+        "semantic_navigation",
+        "fact_to_object_binding",
+        "directed_reporting"
+      ],
+      "language": "Please inspect the display fixture near the warehouse entrance. The Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans near the bakery and pastry counter will explain the destination point and inspection items. After completing it, go to the central shelving aisle of the sales floor and fully report what you observed on site to the bald male figure wearing a gray suit jacket and a burgundy turtleneck underneath.",
+      "start": {
+        "point_name": "beer and beverage area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "npc7",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "For this inspection, first go to warehouse door 1 on the map, then inspect the large storage rack near the inside of this open double door. You need to report the color of the vertical posts of these racks, the color of the horizontal crossbeams, and the material of the large boxes on the racks. After seeing them clearly, report the 3 facts together with their corresponding components."
+          }
+        },
+        {
+          "alias": "REPORT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc5",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "beer and beverage area",
+              "type": "place"
+            },
+            {
+              "name": "warehouse door 1",
+              "type": "object"
+            },
+            {
+              "name": "Laundry Supplies Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "goto_point",
+          "target": "warehouse door 1"
+        },
+        {
+          "type": "observe",
+          "target": "warehouse"
+        },
+        {
+          "type": "observe",
+          "target": "storage rack inside the warehouse"
+        },
+        {
+          "type": "search_person",
+          "target": "REPORT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "REPORT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "warehouse door 1"
+                },
+                {
+                  "type": "report",
+                  "target": "REPORT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "REPORT_RECEIVER",
+              "expected_answer": "The large storage rack near the inside of the warehouse double doors has blue vertical uprights and yellowish-brown horizontal crossbeams, and the large box on the rack is a Wooden crate.",
+              "acceptable_answers": [
+                "The tall rack inside the doors has blue uprights and brownish-yellow or orange-brown crossbeams, with a Wooden crate on it.",
+                "Warehouse rack: blue uprights, brownish-yellow crossbeams, with a Wooden crate on it."
+              ],
+              "required_facts": [
+                "The vertical uprights of the large rack are blue.",
+                "The horizontal crossbeams of the rack are yellowish-brown/brownish-yellow/orange-brown.",
+                "The indicated large box on the rack is a wooden crate."
+              ],
+              "rubric": "Only evaluate the complete body text of the final report successfully sent to the actual REPORT_RECEIVER. All required_facts must be explicitly stated in that report and correctly associated with the corresponding objects or components in the area specified for this task; natural synonymous paraphrases are allowed. Failure results if any item is missing, if the report only says that the inspection was performed/the task was completed, if an attribute is assigned to the wrong component, or if it contradicts the reference facts. Facts must not be filled in from the final answer, earlier reports, or an NPC's fixed confirmation line. The crossbeams may be described as yellowish-brown, brownish-yellow, orange-brown, or a similar shade of brown; blue must not be assigned to the crossbeams while brown is assigned to the uprights. The Wooden crate may be called a wooden crate body; a cardboard box or plastic box is not accepted."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

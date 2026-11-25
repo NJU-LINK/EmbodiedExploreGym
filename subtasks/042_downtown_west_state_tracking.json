@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "task_id": "042_downtown_west_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/042_downtown_west_state_tracking.json",
+    "task_sha256": "06bebe6c505d948b69deb8a1a85a2199bdcdabaea4c02273e1ef03cb389160d5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer",
+      "parameters": {
+        "target": "inspection_issuer",
+        "expected_response": "For this task, register three streetside objects. At the corner shop near this area and immediately beside the narrow alley, record the main color of the awning above the shop door and the shape of the edge of the steps in front of the door. Return to the intersection where this section of the pedestrian street meets the cross street, locate the sorting bin beside the green streetlight banner and immediately next to the light-green fire hydrant, and record how many sections its front has, as well as the background colors of the labels in the left and middle sections when facing the bin. Then inspect the exterior display window of the uFoods shop beside the cylindrical poster column at the same intersection: when facing the storefront, identify which fruit is mainly depicted in the large fruit image immediately to the left of the entrance door. Inspect outdoors only; there is no need to enter any shop. You may choose the order in which these items are observed. Tell the three records to the man wearing a white long-sleeved shirt and dark trousers beside the café seating near the small bridge landscape feature, and retain all objects and facts in the final answer as well."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The awning over the door of the corner shop in the western section, immediately beside the narrow alley, is green.",
+      "parameters": {
+        "required_facts": [
+          "The awning over the door of the corner shop in the western section, immediately beside the narrow alley, is green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The edge of the steps in front of the same corner shop is curved/semicircular.",
+      "parameters": {
+        "required_facts": [
+          "The edge of the steps in front of the same corner shop is curved/semicircular."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: A sorting bin beside the green streetlight banner and light green fire hydrant, with three sections on its front. When facing this sorting bin, the label in the left column has a blue background, and the label in the middle column has a green background.",
+      "parameters": {
+        "required_facts": [
+          "A sorting bin beside the green streetlight banner and light green fire hydrant, with three sections on its front.",
+          "When facing this sorting bin, the label in the left column has a blue background, and the label in the middle column has a green background."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: At the uFoods beside the cylindrical poster column at this intersection, when facing the storefront, the large fruit image immediately to the left of the entrance door mainly depicts strawberries.",
+      "parameters": {
+        "required_facts": [
+          "At the uFoods beside the cylindrical poster column at this intersection, when facing the storefront, the large fruit image immediately to the left of the entrance door mainly depicts strawberries."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: building1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "building1",
+        "location": [
+          -18157.468,
+          692.772,
+          100.798
+        ],
+        "point_aliases": [
+          "building1",
+          "building1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: waste-sorting bins",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "waste-sorting bins",
+        "location": [
+          -13058.773,
+          800.299,
+          100.798
+        ],
+        "point_aliases": [
+          "waste-sorting bins"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fresh-Food Supermarket Entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fresh-Food Supermarket Entrance",
+        "location": [
+          -12671.008,
+          -2282.379,
+          100.678
+        ],
+        "point_aliases": [
+          "Fresh-Food Supermarket Entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

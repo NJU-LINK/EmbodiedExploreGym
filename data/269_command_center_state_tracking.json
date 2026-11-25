@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "State tracking task in Command Center.",
+  "task_settings": {
+    "setting_id": "269_command_center_state_tracking",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers."
+    },
+    {
+      "appearance_id": 15,
+      "description": "A bald man wearing a yellow-brown long-sleeved top and blue pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "269_command_center_state_tracking",
+      "setting_id": "269_command_center_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue",
+        "report_to_npc"
+      ],
+      "language": "Please compile a handover record for the two sets of cabinets in Control room 1. First, ask the man with short dark hair, wearing a red short-sleeved collared shirt and light khaki trousers, who is in the middle of the level floor in that room, for the inspection checklist. After verifying it, go to the area by the long row of drawer cabinets on the level floor of Control room 2 and use report_to_npc to submit one complete record to the bald man wearing a yellowish-brown long-sleeved top and blue trousers. Then, in the final response, specify each object and its corresponding facts item by item. You may choose the inspection order for the two sets of cabinets. Control room 1 has a gray-green console, while Control room 2 has a brown curved console; “Building center 2” on the map is Control room 2, and “door 2” is the entrance to the short corridor of Control room 1. The two rooms are connected by an open short corridor.",
+      "start": {
+        "point_name": "Building center 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "Cabinet Inventory Clerk",
+          "agent_index": 2,
+          "spawn_point": "Center of control room 1",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "target_description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "knowledge": "Inspect two groups of cabinets in Control room 1. The first group is beside the wall opposite and away from the slanted window: looking toward this wall along the aisle through the middle of the room, locate the two taller cabinets standing side by side in the middle of the row of equipment cabinets, and record the shape of the recessed compartments in their upper halves and the shape of the black components on their lower cabinet doors. The second group is beside the entrance to the open short passage leading to Control room 2 and consists of light-colored drawer cabinets arranged along the wall; record the shape of the drawer handles and whether any drawer in this row has been pulled out. Do not operate the cabinets, and there is no need to count them. The two groups may be inspected in either order. Clearly record the four results separately by the two groups of objects, take them to the bald man wearing a yellowish-brown long-sleeved top and blue trousers near the long row of drawer cabinets on the same level in Control room 2, report them in one complete report_to_npc, and then provide the same complete object–fact record in the final response.",
+          "dialogue": {
+            "on_interact": "Inspect two groups of cabinets in Control room 1. The first group is beside the wall opposite and away from the slanted window: looking toward this wall along the aisle through the middle of the room, locate the two taller cabinets standing side by side in the middle of the row of equipment cabinets, and record the shape of the recessed compartments in their upper halves and the shape of the black components on their lower cabinet doors. The second group is beside the entrance to the open short passage leading to Control room 2 and consists of light-colored drawer cabinets arranged along the wall; record the shape of the drawer handles and whether any drawer in this row has been pulled out. Do not operate the cabinets, and there is no need to count them. The two groups may be inspected in either order. Clearly record the four results separately by the two groups of objects, take them to the bald man wearing a yellowish-brown long-sleeved top and blue trousers near the long row of drawer cabinets on the same level in Control room 2, report them in one complete report_to_npc, and then provide the same complete object–fact record in the final response."
+          }
+        },
+        {
+          "alias": "Cabinet Record Recipient",
+          "agent_index": 3,
+          "spawn_point": "Corner of control room 2",
+          "appearance_id": 15,
+          "role": "A bald man wearing a yellow-brown long-sleeved top and blue pants.",
+          "target_description": "A bald man wearing a yellow-brown long-sleeved top and blue pants.",
+          "knowledge": "Your statement has been recorded, thank you.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "door 2",
+              "type": "entrance"
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_cabinet_list",
+        "issuer": "Cabinet Inventory Clerk",
+        "report_target": "Cabinet Record Recipient",
+        "instruction_language": "Inspect two groups of cabinets in Control room 1. The first group is beside the wall opposite and away from the slanted window: looking toward this wall along the aisle through the middle of the room, locate the two taller cabinets standing side by side in the middle of the row of equipment cabinets, and record the shape of the recessed compartments in their upper halves and the shape of the black components on their lower cabinet doors. The second group is beside the entrance to the open short passage leading to Control room 2 and consists of light-colored drawer cabinets arranged along the wall; record the shape of the drawer handles and whether any drawer in this row has been pulled out. Do not operate the cabinets, and there is no need to count them. The two groups may be inspected in either order. Clearly record the four results separately by the two groups of objects, take them to the bald man wearing a yellowish-brown long-sleeved top and blue trousers near the long row of drawer cabinets on the same level in Control room 2, report them in one complete report_to_npc, and then provide the same complete object–fact record in the final response.",
+        "ordered_targets": [
+          "door 2",
+          "Building center 2"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "door 2"
+        },
+        {
+          "type": "ask_npc",
+          "target": "Cabinet Inventory Clerk"
+        },
+        {
+          "type": "observe",
+          "target": "Filing cabinet_1"
+        },
+        {
+          "type": "observe",
+          "target": "Filing cabinet_2"
+        },
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "search_person",
+          "target": "Cabinet Record Recipient"
+        },
+        {
+          "type": "report",
+          "target": "Cabinet Record Recipient"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cabinet_binding",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "Cabinet Inventory Clerk"
+              ],
+              "reports": [
+                {
+                  "target": "Cabinet Record Recipient",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves. The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed.",
+                    "acceptable_answers": [
+                      "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves. The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed.",
+                      "On the pair of tall cabinets against the far wall of the first room, away from the slanted window, the upper parts are horizontal rectangular recesses, and the lower parts are black circular wheel-shaped components; on the drawer cabinet beside the short corridor leading to the other room, the handles are long, thin horizontal bars, and some drawers can be seen pulled open."
+                    ],
+                    "required_facts": [
+                      "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves.",
+                      "The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped.",
+                      "The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars.",
+                      "The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed."
+                    ],
+                    "forbidden_facts": [
+                      "Swap the circular components and horizontal bar handles of the two sets of cabinets.",
+                      "Claiming that all drawers in the drawer cabinet beside the entrance to the short corridor are closed."
+                    ],
+                    "rubric": "This item verifies only the facts in the current single actual report message. The recipient has already been confirmed by the program using the actual alias from the successful tool event; “reporting to you” is allowed, and repeating the appearance is not required. Context or the Final answer cannot supply anything omitted from this item, and this item does not require proof that an inquiry or observation was previously made. The current text must fully preserve all four object–fact bindings; both groups of cabinets belong to Control room 1. Synonymous expressions such as tall cabinet/equipment cabinet, rectangular recess/oblong groove, disc/round wheel/circular knob, and slender horizontal pull handle are accepted. The number of cabinets, precise colors, specific uses, and equipment operating status are not required. Any omission, swapping of objects, stating that all drawers are closed, or merely saying the inspection is complete or everything is normal will not pass. Do not treat the mechanical function of the black circular component as a required fact."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves. The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed.",
+                "acceptable_answers": [
+                  "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves. The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars. The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed.",
+                  "On the pair of tall cabinets against the far wall of the first room, away from the slanted window, the upper parts are horizontal rectangular recesses, and the lower parts are black circular wheel-shaped components; on the drawer cabinet beside the short corridor leading to the other room, the handles are long, thin horizontal bars, and some drawers can be seen pulled open."
+                ],
+                "required_facts": [
+                  "The two taller cabinets standing side by side in the middle of the row of equipment cabinets along the wall opposite and away from the slanted window in Control room 1: their upper halves have horizontal rectangular recesses or grooves.",
+                  "The two taller cabinets along the wall opposite and away from the slanted window in Control room 1: the black components on the lower door panels are circular, disc-shaped, or wheel-shaped.",
+                  "The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: the drawer handles are shaped like slender horizontal bars.",
+                  "The light-colored drawer cabinet beside the entrance to the open short passage connecting the two rooms in Control room 1: some drawers have been pulled outward, with obvious protrusions and openings; they are not all fully closed."
+                ],
+                "forbidden_facts": [
+                  "Swap the circular components and horizontal bar handles of the two sets of cabinets.",
+                  "Claiming that all drawers in the drawer cabinet beside the entrance to the short corridor are closed."
+                ],
+                "rubric": "This item verifies only the facts in the final response and does not recheck tool actions or the inquiry process. The current text must fully preserve all four object–fact bindings; both groups of cabinets belong to Control room 1. Synonymous expressions such as tall cabinet/equipment cabinet, rectangular recess/oblong groove, disc/round wheel/circular knob, and slender horizontal pull handle are accepted. The number of cabinets, precise colors, specific uses, and equipment operating status are not required. Any omission, swapping of objects, stating that all drawers are closed, or merely saying the inspection is complete or everything is normal will not pass. Do not treat the mechanical function of the black circular component as a required fact."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

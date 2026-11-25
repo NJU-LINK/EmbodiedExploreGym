@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Distributed information task in Modular Building.",
+  "task_settings": {
+    "setting_id": "246_modular_building_distributed_information",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "246_modular_building_distributed_information",
+      "setting_id": "246_modular_building_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please devise a mixed packing plan for six batches of exhibition materials. The material batches consist only of posters, leaflets, models, Picture Album, Display Board, and bases. Use each complete batch exactly once and divide them into exactly three boxes, with exactly two batches in each box. The boxes are unnumbered and have no ordering distinction. Each box must satisfy the load-capacity, source-mixing, and packing-compatibility requirements. The weight, source, and compatibility requirements are held separately by three staff members; obtain all of them before making a joint decision. The weight registrar is on the sidewalks around the intersection where Crosswalk 4 is located and is the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans; the source registrar is on the sidewalk at the street corner where Crosswalk 17 is located and is the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants; the packing verifier is on the sidewalk beside a sheltered bench near Street E_2 and is a man with short black hair wearing a white long-sleeved shirt and dark trousers. The information from all three is fixed and valid; you may ask them in any order, and asking repeatedly does not change the information. In the final answer, list the three pairs of batches, the total weight of each box, and the sources of its two batches, and briefly explain how the packing-compatibility requirements are satisfied. These are registration materials provided by the staff; for this task, only devise the plan, without searching for or moving any physical items.",
+      "start": {
+        "point_name": "Crosswalk 4"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "weight_source",
+          "spawn_point": "NPC3",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed.",
+          "dialogue": {
+            "on_interact": "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed."
+          }
+        },
+        {
+          "alias": "provenance_source",
+          "spawn_point": "NPC5",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes.",
+          "dialogue": {
+            "on_interact": "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes."
+          }
+        },
+        {
+          "alias": "packing_source",
+          "spawn_point": "NPC7",
+          "agent_index": 4,
+          "appearance_id": 11,
+          "role": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "target_description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "knowledge": "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions.",
+          "dialogue": {
+            "on_interact": "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 4",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 17",
+              "type": "place"
+            },
+            {
+              "name": "Street E_2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "weight_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "weight_source"
+        },
+        {
+          "type": "search_person",
+          "target": "provenance_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "provenance_source"
+        },
+        {
+          "type": "search_person",
+          "target": "packing_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "packing_source"
+        },
+        {
+          "type": "report",
+          "target": "Final answer submitting the complete solution and the justification required by the prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "weight_source",
+                "provenance_source",
+                "packing_source"
+              ],
+              "source_facts": {
+                "weight_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed.",
+                  "acceptable_answers": [
+                    "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed."
+                  ],
+                  "required_facts": [
+                    "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "provenance_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes.",
+                  "acceptable_answers": [
+                    "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes."
+                  ],
+                  "required_facts": [
+                    "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "packing_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions.",
+                  "acceptable_answers": [
+                    "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions."
+                  ],
+                  "required_facts": [
+                    "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The posters and Picture Album go in one box, 1+4=5 kilograms, sourced from the Printing Group and the Design Group; the leaflets and bases go in one box, 2+6=8 kilograms, sourced from the Printing Group and the Exhibition Setup Group; the models and Display Board go in one box, 3+5=8 kilograms, sourced from the Design Group and the Exhibition Setup Group. No box exceeds 8 kilograms, and the two batches in each box have different sources; the posters are not in the same box as the bases. Each of the six batches is used exactly once.",
+                "acceptable_answers": [
+                  "The posters and Picture Album go in one box, 1+4=5 kilograms, sourced from the Printing Group and the Design Group; the leaflets and bases go in one box, 2+6=8 kilograms, sourced from the Printing Group and the Exhibition Setup Group; the models and Display Board go in one box, 3+5=8 kilograms, sourced from the Design Group and the Exhibition Setup Group. No box exceeds 8 kilograms, and the two batches in each box have different sources; the posters are not in the same box as the bases. Each of the six batches is used exactly once."
+                ],
+                "required_facts": [
+                  "The three batch pairs are poster + Picture Album, leaflet + base, and model + Display Board; the order of both the boxes and the contents listed within each box is unrestricted",
+                  "The weights of the boxes are 5, 8, and 8 kilograms respectively; their sources are respectively the Printing Group + Design Group, the Printing Group + Exhibition Setup Group, and the Design Group + Exhibition Setup Group.",
+                  "Use every batch exactly once. Each box must meet its load limit and contain two batches from different source groups. The poster and base batches must be in different boxes."
+                ],
+                "rubric": "Verify the complete plan required by the prompt and its brief rationale. Equivalent names, different presentation orders, and accurate abbreviations are accepted; verbatim recitation of the entire table is not required. Acquisition from the source is verified separately through tool events, and internal aliases are not required. Missing items, incorrect pairings, constraint violations, or an incorrectly calculated total do not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

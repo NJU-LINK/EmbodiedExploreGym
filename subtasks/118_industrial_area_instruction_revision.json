@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "118_industrial_area_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/118_industrial_area_instruction_revision.json",
+    "task_sha256": "a944106ef379a21f55182e164c7945c439d15dbdb776eebf697cd16180342971"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_issuer",
+        "expected_response": "The items and locations for this round are as follows: register “Fire Safety Inspection” at the “Fire Extinguisher_2”; register “Materials Recheck” at the “equipment box”; register “Equipment Inspection” at the “Pipe Valve”; register “Emergency Inspection” at the “Fire Extinguisher_1.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fire Safety Inspection” and “Equipment Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the corridor with a continuous row of windows on the second floor and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Emergency Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Materials Recheck” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher_2",
+      "parameters": {
+        "target": "Fire Extinguisher_2",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Fire-safety inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Pipe Valve",
+      "parameters": {
+        "target": "Pipe Valve",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Equipment inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_issuer",
+        "expected_response": "This round's adjustment takes effect from the first time this notice is received: “Materials Recheck” is moved to the “Oil Drum” and “Wooden crate”; all these locations must be registered, in any order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Oil Drum",
+      "parameters": {
+        "target": "Oil Drum",
+        "phase": "after_first_update",
+        "business_obligation": "Supply reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: Wooden crate",
+      "parameters": {
+        "target": "Wooden crate",
+        "phase": "after_first_update",
+        "business_obligation": "Supply reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher_1",
+      "parameters": {
+        "target": "Fire Extinguisher_1",
+        "phase": "after_first_update",
+        "business_obligation": "Emergency-equipment inspection",
+        "version": 2
+      }
+    }
+  ]
+}

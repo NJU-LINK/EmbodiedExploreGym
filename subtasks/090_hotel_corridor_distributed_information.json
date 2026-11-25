@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "090_hotel_corridor_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/090_hotel_corridor_distributed_information.json",
+    "task_sha256": "999eac3590941f5d59dd875ed4a4b1c6e0be45dd4496c586da64d0a478d4189e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "Complete target table for the six candidate plans: the Coordination Plan requires Assurance Approval and Collaboration Approval; the Linkage Plan requires Handover Approval and Reception Approval; the Balance Plan requires Publication Approval and Reception Approval; the Joint Assurance Plan requires Publication Approval and Handover Approval; the Consolidation Plan requires Liaison Approval and Reception Approval; the Continuation Plan requires Collaboration Approval and Publication Approval. Both approvals listed for each plan must hold, and there are no additional targets beyond them."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "All of these approvals must be derived during this task; no approval is already in effect. Complete prerequisite rules: the Assurance Approval requires both the Materials Registration and Authorization Registration to be valid; the Collaboration Approval requires both the Materials Registration and Time-Slot Registration to be valid; the Liaison Approval requires both the Liaison Registration and Assurance Approval to be valid; the Publication Approval requires both the Site Registration and Liaison Approval to be valid; the Handover Approval requires both the Personnel Registration and Liaison Approval to be valid; the Reception Approval requires both the Personnel Registration and Collaboration Approval to be valid. Here, “requires” denotes a prerequisite relationship that must be satisfied and cannot be inferred in reverse; the six registrations are basic materials and have no earlier prerequisites."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The only valid basic registrations for this task are Personnel Registration, Site Registration, and Materials Registration; all other basic registrations are missing. The complete set of permitted substitution rules is as follows: a missing Time-Slot Registration may be proven using a valid Materials Registration, consuming 2 substitution slots; a missing Liaison Registration may be proven using a valid Personnel Registration, consuming 1 substitution slot; a missing Authorization Registration may be proven using a valid Site Registration, consuming 1 substitution slot. There are 2 substitution slots in total; this total cannot be exceeded, and no other substitutions are permitted. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as proof for another substitution. A valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "Select the Joint Assurance Plan.",
+            "The correct expansion is the required basic registrations: Personnel Registration, Site Registration, Materials Registration, Liaison Registration, and Authorization Registration.",
+            "Missing registration and substitution correspondence: Liaison Registration is replaced by Personnel Registration; Authorization Registration is replaced by Site Registration.",
+            "Total substitution quota used: 2; limit: 2"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

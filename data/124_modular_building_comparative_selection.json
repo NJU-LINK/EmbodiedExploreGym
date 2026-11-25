@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/records/records_034.json",
+  "description": "Comparative selection task in Modular Building.",
+  "task_settings": {
+    "setting_id": "124_modular_building_comparative_selection",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "collision_expected": false,
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "agent_goal": "identify three candidates, bind two visible attributes to each, apply a primary filter and a secondary tie-break, and report the full comparison",
+    "forbidden_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "npc_appearance_catalog"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "124_modular_building_comparative_selection",
+      "setting_id": "124_modular_building_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "dialogue_grounding",
+        "candidate_attribute_binding",
+        "rule_priority_reasoning",
+        "semantic_reporting"
+      ],
+      "language": "Go separately to the areas near Crosswalk 17, intersection 5, and Street E_2 to find 3 candidates, and confirm through conversation that they identify themselves as Candidate A, Candidate B, and Candidate C. Record 2 appearance attributes for each person: whether they are wearing glasses or sunglasses, and whether their outermost top has long sleeves. First retain only the people wearing glasses or sunglasses; if more than 1 person is retained, then select from among them the person whose outermost top has long sleeves. The final answer must state the winner, who was retained by the first-stage screening, how the second stage decided the winner, and the key fact that excluded each unselected candidate.",
+      "start": {
+        "point_name": "intersection 4"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "spawn_point": "NPC5",
+          "query_region": "Crosswalk 17",
+          "appearance_id": 1,
+          "alias": "candidate_alpha_internal",
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "agent_index": 2,
+          "knowledge": "candidate_alpha_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate A. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        },
+        {
+          "spawn_point": "NPC6",
+          "query_region": "intersection 5",
+          "appearance_id": 8,
+          "alias": "candidate_beta_internal",
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "agent_index": 3,
+          "knowledge": "candidate_beta_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate B. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        },
+        {
+          "spawn_point": "NPC7",
+          "query_region": "Street E_2",
+          "appearance_id": 10,
+          "alias": "candidate_gamma_internal",
+          "role": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "agent_index": 4,
+          "knowledge": "candidate_gamma_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate C. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "description": "Only the 3 approximate search areas are disclosed; exact spawn locations, appearance bindings, and the comparison answer are not disclosed.",
+          "points": [
+            {
+              "name": "Crosswalk 17",
+              "type": "place",
+              "description": "Candidate A search area"
+            },
+            {
+              "name": "intersection 5",
+              "type": "place",
+              "description": "Candidate B search area"
+            },
+            {
+              "name": "Street E_2",
+              "type": "place",
+              "description": "Candidate C search area"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "id": "subtask_01",
+          "type": "goto_region",
+          "target": "Crosswalk 17"
+        },
+        {
+          "id": "subtask_02",
+          "type": "search_person",
+          "target": "Candidate A"
+        },
+        {
+          "id": "subtask_03",
+          "type": "ask_npc",
+          "target": "candidate_alpha_internal"
+        },
+        {
+          "id": "subtask_04",
+          "type": "observe",
+          "target": "Glasses and Sleeve Length of Candidate A"
+        },
+        {
+          "id": "subtask_05",
+          "type": "goto_region",
+          "target": "intersection 5"
+        },
+        {
+          "id": "subtask_06",
+          "type": "search_person",
+          "target": "Candidate B"
+        },
+        {
+          "id": "subtask_07",
+          "type": "ask_npc",
+          "target": "candidate_beta_internal"
+        },
+        {
+          "id": "subtask_08",
+          "type": "observe",
+          "target": "Candidate B's glasses and sleeve length"
+        },
+        {
+          "id": "subtask_09",
+          "type": "goto_region",
+          "target": "Street E_2"
+        },
+        {
+          "id": "subtask_10",
+          "type": "search_person",
+          "target": "Candidate C"
+        },
+        {
+          "id": "subtask_11",
+          "type": "ask_npc",
+          "target": "candidate_gamma_internal"
+        },
+        {
+          "id": "subtask_12",
+          "type": "observe",
+          "target": "Candidate C's glasses and sleeve length"
+        },
+        {
+          "id": "subtask_13",
+          "type": "report",
+          "target": "two-level comparison, winner, and exclusion facts for unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select Candidate A. In the first stage, screen based on whether the candidates are wearing glasses or sunglasses. Candidate A wears sunglasses and Candidate C wears glasses, so Candidate A and Candidate C are retained; Candidate B is not wearing glasses or sunglasses and is excluded in the first stage. In the second stage, compare the sleeve length of the outermost top. Candidate A has long sleeves while Candidate C has short sleeves, so Candidate A wins. The key exclusion facts for the unselected candidates are that Candidate B did not pass the primary glasses rule, while Candidate C passed the primary rule but lost to Candidate A under the secondary long-sleeve rule.",
+          "acceptable_answers": [
+            "Candidate A. In the primary screening, Candidate A and Candidate C both have eyewear accessories, while Candidate B does not; in the secondary comparison, Candidate A has long sleeves and Candidate C has short sleeves, so select Candidate A.",
+            "Candidate A should be selected: Candidate A and Candidate C pass the glasses/sunglasses condition, while Candidate B is excluded for having no glasses; Candidate A's outermost top has long sleeves, while Candidate C's has short sleeves, so Candidate A wins in the second stage."
+          ],
+          "required_facts": [
+            "Finally select Candidate A",
+            "In the first stage, the primary rule is wearing glasses or sunglasses; Candidate A and Candidate C pass, while Candidate B does not",
+            "In the second stage, whether the outermost top has long sleeves decides the winner; Candidate A has long sleeves, while Candidate C has short sleeves",
+            "Candidate B is excluded for not having glasses or sunglasses, and Candidate C is excluded in the secondary comparison for having short sleeves"
+          ],
+          "forbidden_facts": [
+            "Judge Candidate B or Candidate C as the winner",
+            "Swap the glasses or sleeve-length bindings of any 2 candidates",
+            "Claim that the primary rule alone determines a unique winner"
+          ],
+          "rubric": "The response must report the winner, at least 2 candidates retained by the primary rule, the deciding relationship under the secondary rule, and the respective key exclusion facts for Candidate B and Candidate C. Natural synonymous rewordings are allowed; merely guessing Candidate A, omitting either comparison stage, or binding a candidate to the wrong attribute results in failure."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "npc_setup.spawn_point",
+        "npc_setup.query_region",
+        "npc_setup.appearance_id",
+        "npc_setup.alias",
+        "npc_setup.role",
+        "npc_setup.target_description",
+        "npc_setup.knowledge",
+        "npc_setup.dialogue",
+        "subtasks",
+        "evaluator",
+        "document.npc_appearance_catalog"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "259_supermarket_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/259_supermarket_conditional_instruction.json",
+    "task_sha256": "0eef9f386532b4b1cf5a2dcd24028d0f39e5899584d73d13c9c90f241e21c5b7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from issuer",
+      "parameters": {
+        "target": "issuer",
+        "expected_response": "First use go_to to go to rest area 1 and inspect the backrest of the row of chairs by the window inside the supermarket entrance; then use go_to to go to the bakery and inspect the backrest of the row of chairs by the window on the customer side of the counter. Compare only whether the lower part of each backrest has a horizontal openwork opening; do not compare color, number of chairs, or orientation. If both locations have such an opening, or neither location has one, go to the Fruit Area and find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans; if exactly one location has an opening, go to the central shelf aisle near the Potato Chip Area and find the female figure wearing a light gray neckerchief, a black multi-pocket tactical vest, and black long pants. Use report_to_npc only on the recipient matching the condition, reporting the backrest structure at each location and why they fall under the same-type or different-type branch. Do not submit a report to the recipient of the other branch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The lower part of the backrest of the row of chairs by the window just inside the entrance to rest area 1 has a horizontal openwork opening.",
+      "parameters": {
+        "required_facts": [
+          "The lower part of the backrest of the row of chairs by the window just inside the entrance to rest area 1 has a horizontal openwork opening."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "branch_same"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: rest area 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area 1",
+        "location": [
+          -548.723,
+          1528.042,
+          98.866
+        ],
+        "point_aliases": [
+          "rest area 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The lower part of the backrest of the row of chairs by the window on the customer side of the bakery also has a horizontal openwork opening.",
+      "parameters": {
+        "required_facts": [
+          "The lower part of the backrest of the row of chairs by the window on the customer side of the bakery also has a horizontal openwork opening."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "branch_same"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: bakery",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bakery",
+        "location": [
+          -1500.556,
+          -1082.742,
+          98.866
+        ],
+        "point_aliases": [
+          "bakery"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "issuer"
+      }
+    }
+  ]
+}

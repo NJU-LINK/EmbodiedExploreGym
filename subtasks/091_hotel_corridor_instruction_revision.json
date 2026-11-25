@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "task_id": "091_hotel_corridor_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/091_hotel_corridor_instruction_revision.json",
+    "task_sha256": "223a7af1ae28c64f4227e142813cc3b66bdb8775ed62e795e4901b4ddd002212"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_issuer",
+        "expected_response": "The tasks and locations for this round are as follows: register “Tea-Break Inspection” at “Tea Tray”; register “Initial Dining Inspection” at “food cart 1”; register “Guest Supplies Patrol” at “food cart 2”; register “Luggage Transfer Inspection” at “luggage cart.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “Tea-Break Inspection” and “Initial Dining Inspection,” and only after completing them contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Go to the rest area in the middle section of the corridor and find the man wearing a black brimmed hat, glasses, and a black long-sleeved turtleneck top, and ask him about the subsequent arrangements. “Luggage Transfer Inspection” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Guest Supplies Patrol” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Tea Tray",
+      "parameters": {
+        "target": "Tea Tray",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Refreshment-area inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: food cart 1",
+      "parameters": {
+        "target": "food cart 1",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Initial food-service inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "update_issuer",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Guest Supplies Patrol” is moved to “suitcase.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: suitcase",
+      "parameters": {
+        "target": "suitcase",
+        "phase": "after_first_update",
+        "business_obligation": "Guest-supply patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: luggage cart",
+      "parameters": {
+        "target": "luggage cart",
+        "phase": "after_first_update",
+        "business_obligation": "Luggage-transfer inspection",
+        "version": 2
+      }
+    }
+  ]
+}

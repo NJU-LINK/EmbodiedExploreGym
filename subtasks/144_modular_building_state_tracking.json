@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "task_id": "144_modular_building_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/144_modular_building_state_tracking.json",
+    "task_sha256": "77153a093bfa0b72c8c0e0236bdd7f48aa067ec639a1c8f7842ecfa565788db5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from candidate_2_issuer",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "This inspection covers two building components along the street, and the project remains valid throughout. The first is the shop corner at the entrance to the alley between buildings near me: record the outline of the exterior corner close to the display window, as well as the surface finish on the corner and beneath the window. Walk along the sidewalk on this side of the street toward intersection 4. The second is the roofed entrance porch projecting toward the street from the base of the adjacent tall building before the intersection: record the material of the low wall at the bottom of the porch, as well as how the porch floor connects to the sidewalk. Categorize the four items separately under “Alley-Entrance Shop Corner” and “Intersection Porch,” deliver them to the bald man wearing a gray suit and a burgundy turtleneck around intersection 4, and finally give a complete answer. You only need to observe the two locations outdoors."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The exterior corner of the Alley-Entrance Shop Corner has a rounded or cylindrical wrapped-corner profile. The wrapped corner of the Alley-Entrance Shop Corner and the area beneath its window are faced with small white or light-colored square tiles.",
+      "parameters": {
+        "required_facts": [
+          "The exterior corner of the Alley-Entrance Shop Corner has a rounded or cylindrical wrapped-corner profile.",
+          "The wrapped corner of the Alley-Entrance Shop Corner and the area beneath its window are faced with small white or light-colored square tiles."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The lower low wall of the Intersection Porch is built of red brick. The Intersection Porch is higher than the sidewalk, and its entrance is connected by steps.",
+      "parameters": {
+        "required_facts": [
+          "The lower low wall of the Intersection Porch is built of red brick.",
+          "The Intersection Porch is higher than the sidewalk, and its entrance is connected by steps."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: House F corner point 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House F corner point 2",
+        "location": [
+          7459.101,
+          2319.968,
+          108.15
+        ],
+        "point_aliases": [
+          "House F corner point 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: House G corner point 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House G corner point 2",
+        "location": [
+          7494.825,
+          -542.712,
+          107.949
+        ],
+        "point_aliases": [
+          "House G corner point 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

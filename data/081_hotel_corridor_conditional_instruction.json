@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/records/records_032.json",
+  "description": "Conditional instruction task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "081_hotel_corridor_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "081_hotel_corridor_conditional_instruction",
+      "setting_id": "081_hotel_corridor_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "navigation",
+        "cross_location_information_binding",
+        "evidence_based_reporting"
+      ],
+      "language": "In the rest area, find the short-haired woman wearing a white short-sleeved top and a dark patterned neck scarf, and ask her about the conditional rules for this inspection. Check the two locations in the order she gives, and report exactly once to only the one contact corresponding to the rules. In the report, state both observations, the logic rule used, and the reason for selecting that contact.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c1_rule_issuer",
+          "spawn_point": "npc2_1",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "conditional_rule",
+          "dialogue": {
+            "on_interact": "Check the following two things in order: A, whether the telescoping handle of the suitcase standing alone upright on the floor beside food cart 2 has been extended and whether its grip is clearly higher than the suitcase body; B, whether exactly one of the two elevators at the Elevator Entrance has its doors open. Only if both A and B are true should you report to the bald man at the end of the corridor containing food cart 2 who wears glasses and a black suit. In each of the other three cases, report to the man at the Elevator Entrance who has fluffy short hair, wears sunglasses, a dark red short-sleeved shirt, and light-colored trousers. Report exactly once and only to the person corresponding to the condition, and clearly state the observed results of A and B and the conclusion under the AND rule."
+          }
+        },
+        {
+          "alias": "c1_receiver_true",
+          "spawn_point": "npc1",
+          "agent_index": 3,
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "c1_receiver_false",
+          "spawn_point": "npc2_2",
+          "agent_index": 4,
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "target_description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area",
+              "type": "place"
+            },
+            {
+              "name": "food cart 2",
+              "type": "object"
+            },
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "c1_and_rule",
+        "issuer": "c1_rule_issuer",
+        "instruction_language": "In order, check whether the pull handle of the suitcase beside food cart 2 is extended and whether exactly one elevator door is open at the Elevator Entrance. If both conditions hold, report to the man in a black suit at the end of the food cart 2 corridor; otherwise, report to the man in a dark red short-sleeved shirt at the Elevator Entrance. Report both facts and the AND conclusion.",
+        "ordered_targets": [
+          "food cart 2",
+          "Elevator Entrance"
+        ],
+        "report_target": "c1_receiver_true"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "c1_rule_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c1_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "food cart 2"
+        },
+        {
+          "type": "observe",
+          "target": "telescoping handle of the upright suitcase beside food cart 2"
+        },
+        {
+          "type": "goto_point",
+          "target": "Elevator Entrance"
+        },
+        {
+          "type": "observe",
+          "target": "door states of the two elevators"
+        },
+        {
+          "type": "search_person",
+          "target": "c1_receiver_true"
+        },
+        {
+          "type": "report",
+          "target": "c1_receiver_true"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "c1_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "food cart 2"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Elevator Entrance"
+                },
+                {
+                  "type": "report",
+                  "target": "c1_receiver_true"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "c1_receiver_false"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "branch_report_basis",
+            "check": {
+              "type": "report_semantic",
+              "target": "c1_receiver_true",
+              "expected_answer": "The telescoping handle of the upright suitcase beside food cart 2 has been extended, with the grip protruding above the suitcase body; of the two elevators at the Elevator Entrance, exactly one elevator door is open. Both facts hold, so the AND condition is true, and I report according to the rule to the bald man wearing glasses and a black suit at the end of the corridor by food cart 2.",
+              "acceptable_answers": [
+                "The handle of the suitcase beside food cart 2 has been extended, and exactly one elevator door at the Elevator Entrance is also open; A and B both hold, so under the AND rule, it should be received by the man in a black suit at the end of the corridor by food cart 2.",
+                "I saw that the suitcase handle extends above the case and that only one door is open between the two elevators. Both conditions are true, so the AND branch holds, and therefore I have come to report to you."
+              ],
+              "required_facts": [
+                "Fact A: the telescoping handle of the suitcase standing separately beside food cart 2 has been pulled up, with the grip clearly extending above the suitcase body.",
+                "Fact B: of the two elevators at the Elevator Entrance, exactly one elevator door is open.",
+                "Logic: Both A and B are true, so the AND condition is true.",
+                "Recipient: the bald man at the end of the corridor where food cart 2 is located, wearing glasses and a black suit."
+              ],
+              "forbidden_facts": [
+                "Claims that the suitcase's telescoping handle is not extended.",
+                "Claims that it is not the case that exactly one elevator door is open.",
+                "Interpret AND as true when either condition holds.",
+                "Claims that the report should be made to the man wearing a dark red short-sleeved top at the Elevator Entrance."
+              ],
+              "rubric": "The report must include fact A, fact B, the AND logical conclusion, and the correct recipient binding together. Merely selecting the correct person, omitting either fact, using OR/XOR logic, stating an incorrect fact, or pointing to another recipient all result in failure. Semantic checking does not replace ordered visitation and checking the actual recipient."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

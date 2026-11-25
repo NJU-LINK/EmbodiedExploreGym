@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "task_id": "164_museum_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/164_museum_state_tracking.json",
+    "task_sha256": "995338e0853477b774999d8202b3a865a56349b1a10391a0e180b91342baaa22"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_1",
+      "parameters": {
+        "target": "NPC_1",
+        "expected_response": "My record item is the large painting centered on the end wall of the long lower-level gallery far from the Stairs. Please record the main subject it depicts and the primary color of the flowers in it. In the final response, group these 2 items under “large painting on the lower-level end wall.”"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_2",
+      "parameters": {
+        "target": "NPC_2",
+        "expected_response": "My record item is in the rear area beneath the Stairs. Find the door with an exit sign on the rear wall, face this door, and record what is placed immediately to the left and immediately to the right of the door, including the corresponding left-right relationship in the final response. The recording scope is outside the door."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The main subject of the large painting on the lower-level end wall is a mass of sunflowers/a field of sunflowers. The primary color of the flowers in that large end-wall painting is yellow.",
+      "parameters": {
+        "required_facts": [
+          "The main subject of the large painting on the lower-level end wall is a mass of sunflowers/a field of sunflowers.",
+          "The primary color of the flowers in that large end-wall painting is yellow."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: Outside the rear exit door beneath the Stairs, the object immediately to the left when facing the door is a box/box-shaped object.",
+      "parameters": {
+        "required_facts": [
+          "Outside the rear exit door beneath the Stairs, the object immediately to the left when facing the door is a box/box-shaped object."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Outside the same door, the object immediately to the right when facing the door is a standalone chair/single chair.",
+      "parameters": {
+        "required_facts": [
+          "Outside the same door, the object immediately to the right when facing the door is a standalone chair/single chair."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: giant sunflower painting",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "giant sunflower painting",
+        "location": [
+          -780.542,
+          -204.962,
+          -611.725
+        ],
+        "point_aliases": [
+          "giant sunflower painting"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Chair_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Chair_2",
+        "location": [
+          3377.402,
+          -142.84,
+          -611.725
+        ],
+        "point_aliases": [
+          "Chair_2",
+          "Chair_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "task_id": "178_post_soviet_village_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/178_post_soviet_village_door_traversal.json",
+    "task_sha256": "138c8f8e1fa394dd63153aaf74ac05755fa103b3ddeb52d77f9f2f39103fdf8f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: snow-covered ground outside the kiosk to inside the kiosk",
+      "parameters": {
+        "target": "door of the convenience store next to House C",
+        "action": "cross_door",
+        "door_pair": "door of the convenience store next to House C",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "semantic_transition": {
+          "from_region": "snow-covered ground outside the kiosk",
+          "to_region": "inside the kiosk"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from the person inside",
+      "parameters": {
+        "target": "local_informant",
+        "expected_response": "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: inside the kiosk to snow-covered ground outside the kiosk",
+      "parameters": {
+        "target": "door of the convenience store next to House C",
+        "action": "cross_door",
+        "door_pair": "door of the convenience store next to House C",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "semantic_transition": {
+          "from_region": "inside the kiosk",
+          "to_region": "snow-covered ground outside the kiosk"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "After exiting, relay all the acquired information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Orders close at 4:00 this afternoon",
+            "Each household may order no more than 2 loaves of bread"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

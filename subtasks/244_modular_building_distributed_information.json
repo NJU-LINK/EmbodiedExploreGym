@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "task_id": "244_modular_building_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/244_modular_building_distributed_information.json",
+    "task_sha256": "a91a439eef96f6f805fbc6d68d68994fed5b92af062b69d06e508864c5d9bc5c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from availability_source",
+      "parameters": {
+        "target": "availability_source",
+        "expected_response": "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from handover_source",
+      "parameters": {
+        "target": "handover_source",
+        "expected_response": "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from staffing_source",
+      "parameters": {
+        "target": "staffing_source",
+        "expected_response": "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Submit the complete jointly feasible plan with its required justification",
+      "parameters": {
+        "required_facts": [
+          "09:00 Star Harbor, 10:00 Maple Bridge, 11:00 Cloud Terrace, 12:00 River Bend, 13:00 Stone Spring, complete and with no reuse",
+          "Explain that all selected time slots are permitted, Star Harbor is earlier than Maple Bridge and Cloud Terrace immediately follows Maple Bridge, River Bend is earlier than Stone Spring, and Star Harbor and River Bend are not adjacent"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "one coupled schedule/assignment/packing plan, including its costs and justification; no extra point per rule or row"
+      }
+    }
+  ]
+}

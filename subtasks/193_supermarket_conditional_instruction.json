@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "193_supermarket_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/193_supermarket_conditional_instruction.json",
+    "task_sha256": "6b1e0e8be997c9e2e54fc7e02cd9a427adf8206fd96ee6f132283fda52ae2bdd"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "c3_issuer",
+        "expected_response": "First check whether there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area; then go to the beer and beverage area and check whether rows of dark bottle-shaped containers are visible in the main wall-side display. As long as at least 1 condition holds, go to the parking lot and report to the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants; only if neither condition holds should you go to the Fruit Area and report to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans. Report exactly once to only the 1 person who satisfies the rule, and clearly state fact A, fact B, and the OR determination."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area."
+        ],
+        "observation_target": "Potato Chip Area",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c3_recipient_a"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: there are rows of dark bottle-shaped containers in the main wall-side display in the beer and beverage area.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: there are rows of dark bottle-shaped containers in the main wall-side display in the beer and beverage area."
+        ],
+        "observation_target": "beer and beverage area",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c3_recipient_a"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Potato Chip Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Potato Chip Area",
+        "location": [
+          708.813,
+          -472.729,
+          98.866
+        ],
+        "point_aliases": [
+          "Potato Chip Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: beer and beverage area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "beer and beverage area",
+        "location": [
+          -1762.914,
+          -586.609,
+          98.866
+        ],
+        "point_aliases": [
+          "beer and beverage area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

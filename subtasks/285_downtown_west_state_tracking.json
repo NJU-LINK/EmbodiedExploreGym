@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "task_id": "285_downtown_west_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/285_downtown_west_state_tracking.json",
+    "task_sha256": "cce979e66b69ff4c3bec98fe02b862f5463de8c425808f35b29664ed5131b421"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from recess_source",
+      "parameters": {
+        "target": "recess_source",
+        "expected_response": "The first shop is on this row of storefronts by the café seating near the small Bridge: proceed along the storefronts past the shop with a red doorframe immediately beside the café seating, and directly after it is a recessed dark-colored entrance. Record only the posters on the narrow windows immediately adjacent to both sides of this recessed entrance: how many there are in total and what their background color is. Do not count the red doorframe itself or the display windows of other shops as posters. The man wearing sunglasses near the street tree pit has the list for the second shop."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from opposite_source",
+      "parameters": {
+        "target": "opposite_source",
+        "expected_response": "For the second shop, return to the recessed dark-colored entrance specified by the woman near the Bridge and look for the storefront across the pedestrian street from that entrance, whose upper-story exterior wall consists of light-colored horizontal panels. Record the total number and background color of the matching posters on all the narrow windows across the shop's entire ground-floor frontage, including both sides of the entrance; use the façade seams on both sides of this light-colored paneled building as the boundaries. Do not record the shop beside me, and do not substitute another shop for the target merely because it has similar posters. After completing the records for both shops, deliver them to the man wearing a white long-sleeved shirt and dark-colored trousers beside the dining cart at the café-seating end of the small Bridge."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: On the narrow windows immediately flanking the recessed dark entrance beside the storefront with the red doorframe, in the same row as the café seating, there are two posters in total. / The two posters at this recessed entrance have red or orange-red backgrounds",
+      "parameters": {
+        "required_facts": [
+          "On the narrow windows immediately flanking the recessed dark entrance beside the storefront with the red doorframe, in the same row as the café seating, there are two posters in total.",
+          "The two posters at this recessed entrance have red or orange-red backgrounds"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: BRUN & PEREZ store",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "BRUN & PEREZ store",
+        "location": [
+          -8714.386,
+          -1199.473,
+          101.233
+        ],
+        "point_aliases": [
+          "BRUN & PEREZ store"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: There are a total of three matching posters on the narrow first-floor windows of the storefront with light-colored horizontal paneling upstairs, directly across the street from that entrance / The three posters at this light-colored paneled storefront have light-blue backgrounds",
+      "parameters": {
+        "required_facts": [
+          "There are a total of three matching posters on the narrow first-floor windows of the storefront with light-colored horizontal paneling upstairs, directly across the street from that entrance",
+          "The three posters at this light-colored paneled storefront have light-blue backgrounds"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    }
+  ]
+}

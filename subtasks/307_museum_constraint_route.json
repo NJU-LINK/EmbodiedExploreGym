@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "task_id": "307_museum_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/307_museum_constraint_route.json",
+    "task_sha256": "993d0e7c1099aa78091844cbfe9a27c26bd8506b22e00a4fd9267856952792cd"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Register station: Glass Structure Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Glass Structure Station",
+        "claimed_station": "Glass Structure Station",
+        "geometry": {
+          "location": [
+            -611.76,
+            -23.516,
+            98.275
+          ],
+          "point_name": "Two Chairs",
+          "additional_positions": [
+            {
+              "point_name": "museum_glass_side_witness_r2",
+              "location": [
+                -471.281,
+                -360.502,
+                98.275
+              ]
+            },
+            {
+              "point_name": "museum_glass_front_witness_r2",
+              "location": [
+                -438.898,
+                -76.542,
+                98.275
+              ]
+            },
+            {
+              "point_name": "museum_glass_middle_sample_r2",
+              "location": [
+                -512.563,
+                -247.376,
+                98.275
+              ]
+            }
+          ],
+          "arrival_bounds_xy": [
+            -650,
+            -400,
+            -420,
+            120
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Register station: Floor Object Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Floor Object Station",
+        "claimed_station": "Floor Object Station",
+        "geometry": {
+          "location": [
+            867.493,
+            -26.086,
+            98.275
+          ],
+          "point_name": "Black Bag",
+          "additional_positions": [
+            {
+              "point_name": "recovery_museum_Floor Object Station_1",
+              "location": [
+                1298.254,
+                26.144,
+                98.275
+              ]
+            },
+            {
+              "point_name": "recovery_museum_Floor Object Station_2",
+              "location": [
+                1090.0,
+                0.0,
+                98.275
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Register station: Sunflower Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Sunflower Station",
+        "claimed_station": "Sunflower Station",
+        "geometry": {
+          "location": [
+            -780.542,
+            -204.962,
+            -611.725
+          ],
+          "point_name": "Large Sunflower Painting",
+          "additional_positions": [
+            {
+              "point_name": "recovery_museum_Sunflower Station_1",
+              "location": [
+                -561.515,
+                -84.822,
+                -611.725
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Register station: Lower Stair Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Lower Stair Station",
+        "claimed_station": "Lower Stair Station",
+        "geometry": {
+          "location": [
+            1133.197,
+            -319.561,
+            -611.725
+          ],
+          "point_name": "Fourteen Paintings Between Columns 3 and 2",
+          "additional_positions": [
+            {
+              "point_name": "museum_stair_approach_witness_r2",
+              "location": [
+                1087.658,
+                89.037,
+                -611.725
+              ]
+            },
+            {
+              "point_name": "museum_stair_middle_witness_r2",
+              "location": [
+                1095.254,
+                -105.682,
+                -611.725
+              ]
+            }
+          ],
+          "arrival_bounds_xy": [
+            960,
+            -390,
+            1200,
+            150
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    }
+  ]
+}

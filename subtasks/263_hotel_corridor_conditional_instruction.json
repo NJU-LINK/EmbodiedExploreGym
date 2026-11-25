@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "263_hotel_corridor_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/263_hotel_corridor_conditional_instruction.json",
+    "task_sha256": "eac99abe740c8fa849fc3f45e81615de01d1396a8702831c8c1af1e97619c142"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from rule_issuer",
+      "parameters": {
+        "target": "rule_issuer",
+        "expected_response": "After receiving this rule, first go to the Sofa 1 inspection point on the map, and then to the Sofa 2 inspection point. At each, carefully count how many separate vertical picture panels make up the group of decorative pictures directly above that sofa. Count each picture panel as one; do not count the wall gaps between two panels as panels, and do not count other pictures on the corridor side wall. After checking both inspection points, add the two counts together: if the total is at least 8, go to the central rest area on the third floor and find the short-haired woman wearing a patterned neckerchief and a white short-sleeved top; if the total is less than 8, go to the Elevator Entrance and find the man with fluffy short hair who is wearing sunglasses, a dark red short-sleeved top, and light-colored trousers. Use report_to_npc to report to the selected person the respective panel counts for Sofa 1 and Sofa 2, the total, its comparison with 8, and the choice of recipient; do not report to the recipient from the other branch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The segmented decorative picture directly above Sofa 1 has 4 vertical picture panels.",
+      "parameters": {
+        "required_facts": [
+          "The segmented decorative picture directly above Sofa 1 has 4 vertical picture panels."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "receiver_threshold"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Sofa 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Sofa 1",
+        "location": [
+          -296.896,
+          -1865.349,
+          101.819
+        ],
+        "point_aliases": [
+          "Sofa 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "rule_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The segmented decorative picture directly above Sofa 2 has 4 vertical picture panels.",
+      "parameters": {
+        "required_facts": [
+          "The segmented decorative picture directly above Sofa 2 has 4 vertical picture panels."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "receiver_threshold"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Sofa 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Sofa 2",
+        "location": [
+          275.888,
+          -1825.697,
+          101.819
+        ],
+        "point_aliases": [
+          "Sofa 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "rule_issuer"
+      }
+    }
+  ]
+}

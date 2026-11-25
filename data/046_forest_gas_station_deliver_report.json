@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "Deliver report task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "046_forest_gas_station_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "entrance"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "entrance"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "046_forest_gas_station_deliver_report",
+      "setting_id": "046_forest_gas_station_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "npc_interaction",
+        "fact_reporting",
+        "local_navigation"
+      ],
+      "language": "Please inspect the facilities outside the gas station building and relay the observed facts in person to the designated recipient. The person beside the paved road at the entrance, with short black hair and wearing a white long-sleeved top and dark trousers, knows the inspection items, registration points, and recipient information for this task. Ask him for the requirements.",
+      "start": {
+        "point_name": "Auto Repair Workshop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_source",
+          "agent_index": 2,
+          "spawn_point": "Entrance A",
+          "appearance_id": 11,
+          "role": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "target_description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "The registration point for this task is fuel dispenser B on the map; use the map to go to that point before reporting. Inspect the storefronts in the auto-repair area: determine whether the wide metal door is open or closed, identify the direction of the main stripes on its door panels, and note the conspicuous marking on the upper part of the narrower storefront beside it. Report these three facts together to the person outside the coffee shop who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. Only inspect the storefronts visible from outside the doors. These are the fixed requirements for this task, and completed portions do not need to be redone."
+          }
+        },
+        {
+          "alias": "candidate_2_receiver",
+          "agent_index": 3,
+          "spawn_point": "Cafe",
+          "appearance_id": 16,
+          "role": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "target_description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "knowledge": "report_recording",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "fuel dispenser A",
+              "type": "object"
+            },
+            {
+              "name": "fuel dispenser B",
+              "type": "object"
+            }
+          ]
+        },
+        "start_pose": true
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_2_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_source"
+        },
+        {
+          "type": "goto_point",
+          "target": "fuel dispenser B"
+        },
+        {
+          "type": "observe",
+          "target": "Auto Repair Workshop"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_2_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "fuel dispenser B"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_2_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_2_receiver",
+              "expected_answer": "The wide metal door in the auto repair area is closed, and its door panel has vertical corrugations; the upper part of the adjacent narrower storefront has black graffiti.",
+              "acceptable_answers": [
+                "The wide metal door is closed, with surface patterns extending vertically; there is dark spray-painted graffiti above the narrow door beside it."
+              ],
+              "required_facts": [
+                "The wide metal door of the auto repair area is closed.",
+                "The surface of the wide metal door mainly has vertical corrugations.",
+                "The upper part of the adjacent narrower storefront has black/dark graffiti."
+              ],
+              "rubric": "The final successful report to the correct recipient must fully state that the wide metal gate is closed, its door panels have vertical corrugations, and the upper part of the adjacent narrow frontage has dark graffiti. Synonyms such as shut/closed, vertical grooves/extending up and down, and black or dark spray paint are accepted. Reading the graffiti text or describing the interior is not required. Merely saying that the Auto Repair Workshop door is closed while omitting the other two items, confusing the adjacent door, or claiming that the wide gate is open will not pass."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator",
+        "hidden_oracle_fields"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

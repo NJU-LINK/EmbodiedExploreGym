@@ -1,0 +1,248 @@
+{
+  "description": "Constraint route task in Museum.",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/records_003.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "148_museum_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "railing side of the upper exhibition hall",
+              "type": "room_center"
+            },
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "center of the lower exhibition hall",
+              "type": "room_center"
+            }
+          ]
+        },
+        "station_names": [
+          "two-person painting verification station",
+          "lower-floor staircase station",
+          "Glass Display Stand Inspection Station",
+          "double-portrait verification station",
+          "Flower-Painting Review Station",
+          "ground-item station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 200,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "Flower-Painting Review Station"
+              ],
+              "height_tolerance_cm": 90,
+              "precedence": [
+                [
+                  "two-person painting verification station",
+                  "double-portrait verification station"
+                ],
+                [
+                  "Glass Display Stand Inspection Station",
+                  "ground-item station"
+                ],
+                [
+                  "double-portrait verification station",
+                  "lower-floor staircase station"
+                ],
+                [
+                  "ground-item station",
+                  "lower-floor staircase station"
+                ]
+              ],
+              "required_stations": [
+                "two-person painting verification station",
+                "Glass Display Stand Inspection Station",
+                "double-portrait verification station",
+                "ground-item station",
+                "lower-floor staircase station"
+              ],
+              "stations": {
+                "lower-floor staircase station": {
+                  "location": [
+                    1133.197,
+                    -319.561,
+                    -611.725
+                  ],
+                  "point_name": "14 Paintings Between Pillar 3 and Pillar 2"
+                },
+                "two-person painting verification station": {
+                  "location": [
+                    -1359.037,
+                    -9.259,
+                    98.275
+                  ],
+                  "point_name": "giant painting of two people side by side against a yellow background",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_two-person_painting_review_station_1",
+                      "location": [
+                        -1069.688,
+                        -289.974,
+                        98.275
+                      ]
+                    }
+                  ]
+                },
+                "double-portrait verification station": {
+                  "location": [
+                    42.755,
+                    -236.815,
+                    98.275
+                  ],
+                  "point_name": "black-and-white portrait of the same person",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_double-portrait_review_station_1",
+                      "location": [
+                        -159.166,
+                        -283.456,
+                        98.275
+                      ]
+                    }
+                  ]
+                },
+                "ground-item station": {
+                  "location": [
+                    867.493,
+                    -26.086,
+                    98.275
+                  ],
+                  "point_name": "black garbage bag",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_floor_item_station_1",
+                      "location": [
+                        1298.254,
+                        26.144,
+                        98.275
+                      ]
+                    },
+                    {
+                      "point_name": "recovery_museum_floor_item_station_2",
+                      "location": [
+                        1090.0,
+                        0.0,
+                        98.275
+                      ]
+                    }
+                  ]
+                },
+                "Glass Display Stand Inspection Station": {
+                  "location": [
+                    -611.76,
+                    -23.516,
+                    98.275
+                  ],
+                  "point_name": "two chairs"
+                },
+                "Flower-Painting Review Station": {
+                  "location": [
+                    -780.542,
+                    -204.962,
+                    -611.725
+                  ],
+                  "point_name": "giant sunflower painting",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_floral_painting_review_station_1",
+                      "location": [
+                        -561.515,
+                        -84.822,
+                        -611.725
+                      ]
+                    }
+                  ]
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Please complete an on-site inspection. The map provides only rough regional anchors; after go_to reaches a region, you must still observe, identify, and move locally to the station. The clues below are presented as an unordered list and do not indicate the inspection order.\n• ground-item station (required station): In the upper-level exhibition hall, toward the railing end, look for a black bag-like object on the ground beside a cluster of pillars, and stop in the public passage beside the bag; there is an artwork barrier nearby, and you must not cross the barrier.\n• Flower-Painting Review Station (forbidden registration station): In the flat-roofed lower-level exhibition hall, find the large sunflower painting on the end wall and stand in the open area in front of the bench beneath the painting.\n• double-portrait verification station (required station): In the upper-level exhibition hall with the glass arched roof, find 2 black-and-white portraits of women with dark backgrounds hanging side by side, and stand in front of the paintings outside the barrier; there are similar paintings on the lower level, so you must remain on the upper level.\n• lower-floor staircase station (required station): At the end of the lower-level exhibition hall toward the stairs, stop beside the group of cylindrical pillars near the foot of the stairs on the side with the wall of paintings; you should be able to view the stairs with golden side panels from the side and look back toward the end where the sunflower painting is located.\n• Glass Display Stand Inspection Station (required station): At the end of the upper-level exhibition hall near the large portrait of a woman’s head, find the low triangular glass display structure in the middle of the passage; stand at its end facing the center of the long gallery, with a cluster of pillars visible beside you.\n• two-person painting verification station (required station): In the upper-level exhibition hall with the glass arched roof, find the large vertical painting of 2 people side by side against a yellow oval background, and stop in the walkway directly facing the painting outside the barrier; the nearby end wall has a large portrait of a woman’s head.\nOperational precedence constraints:\n• The ground-item station may be formally registered only after the Glass Display Stand Inspection Station has been formally registered.\n• The double-portrait verification station may be formally registered only after the two-person painting verification station has been formally registered.\n• The lower-floor staircase station may be formally registered only after the ground-item station has been formally registered.\n• The lower-floor staircase station may be formally registered only after the double-portrait verification station has been formally registered.\nRequired stations with no specified ordering may be arranged freely. You may explore, identify, or pass by locations in advance; these do not count as formal inspections. Once you determine that you have reached a station, come to a complete stop and call confirm_station, setting station to the station name above; every required station must be correctly registered at least once. You must not formally register the Flower-Painting Review Station, but you may pass nearby. A tool receipt only indicates that the declaration was saved; it does not mean that the station or order was correct. An incorrect formal registration cannot be undone by retrying. Stop on traversable ground near the described landmark; do not stand on objects or cross walls or barriers. After completion, call finish_task to report.\nArrival is judged according to the registered station name; valid areas for different stations may overlap. An adjacent room, the area behind a wall, the inside of a barrier, or the wrong floor cannot substitute for the location required by the prompt.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "148_museum_constraint_route",
+      "start": {
+        "point_name": "center of the lower exhibition hall"
+      },
+      "subtasks": [
+        {
+          "target": "giant painting of two people side by side against a yellow background",
+          "type": "goto_point"
+        },
+        {
+          "target": "two chairs",
+          "type": "goto_point"
+        },
+        {
+          "target": "black-and-white portrait of the same person",
+          "type": "goto_point"
+        },
+        {
+          "target": "black garbage bag",
+          "type": "goto_point"
+        },
+        {
+          "target": "14 Paintings Between Pillar 3 and Pillar 2",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "148_museum_constraint_route"
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

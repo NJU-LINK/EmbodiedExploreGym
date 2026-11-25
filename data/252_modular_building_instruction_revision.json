@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Instruction revision task in Modular Building.",
+  "task_settings": {
+    "setting_id": "252_modular_building_instruction_revision",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "252_modular_building_instruction_revision",
+      "setting_id": "252_modular_building_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "instruction_revision",
+        "incremental_plan_update",
+        "npc_visual_identification",
+        "preserved_obligation_tracking"
+      ],
+      "start": {
+        "point_name": "Crosswalk 3"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Please complete this round of neighborhood contact-point visits. First, find the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants on the roadside sidewalk near Street B_1 and use talk_to_npc to hear the initial schedule, then adjust the plan according to the incremental updates provided by coordinators along the way. The map shows candidate locations; personnel will explain the specific matters, stages, and location assignments. Use go_to for registration; choose your own route, and ordinary passage through a location does not count as registration.",
+      "npc_setup": [
+        {
+          "alias": "initial_dispatcher",
+          "agent_index": 2,
+          "spawn_point": "NPC4",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”. For this round, each task only requires using go_to to reach the corresponding map location and complete a visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration. Only registrations made after receiving the initial assignment are valid; within the same stage, the tasks may be completed in any order. After receiving the assignment, first complete “Street-Segment Contact”; only after completing it may you contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent assignment. “Southern-Segment Contact” must be registered after hearing the subsequent assignment for the first time; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receiving the assignment, whether before or after the update. “Crossing Liaison” and “Cross-Street Liaison” may be handled at any chosen time after receiving the assignment; if they are subsequently adjusted, follow the adjustment. When a location is changed, stop registering at the old location from the moment the adjustment is first heard, and register at the new location after the adjustment; even if the new location was visited earlier, that visit cannot count. For a canceled task, stop registering it from the moment of cancellation. Valid completion of an old task before an adjustment is not penalized; unchanged tasks and their valid records remain in effect and do not need to be repeated. Normal travel along roads is unrestricted. Asking any issuer again does not reset the stage, and hearing the initial instructions again does not restore canceled tasks.",
+          "dialogue": {
+            "on_interact": "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”. For this round, each task only requires using go_to to reach the corresponding map location and complete a visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration. Only registrations made after receiving the initial assignment are valid; within the same stage, the tasks may be completed in any order. After receiving the assignment, first complete “Street-Segment Contact”; only after completing it may you contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent assignment. “Southern-Segment Contact” must be registered after hearing the subsequent assignment for the first time; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receiving the assignment, whether before or after the update. “Crossing Liaison” and “Cross-Street Liaison” may be handled at any chosen time after receiving the assignment; if they are subsequently adjusted, follow the adjustment. When a location is changed, stop registering at the old location from the moment the adjustment is first heard, and register at the new location after the adjustment; even if the new location was visited earlier, that visit cannot count. For a canceled task, stop registering it from the moment of cancellation. Valid completion of an old task before an adjustment is not penalized; unchanged tasks and their valid records remain in effect and do not need to be repeated. Normal travel along roads is unrestricted. Asking any issuer again does not reset the stage, and hearing the initial instructions again does not restore canceled tasks."
+          }
+        },
+        {
+          "alias": "revision_dispatcher",
+          "agent_index": 3,
+          "spawn_point": "NPC5",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 6",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 17",
+              "type": "place"
+            },
+            {
+              "name": "Street B_1",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 5",
+              "type": "place"
+            },
+            {
+              "name": "intersection 4",
+              "type": "place"
+            },
+            {
+              "name": "Street B_3",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 3",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_incremental_notice",
+        "issuer": "revision_dispatcher",
+        "instruction_language": "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress."
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street B_1"
+        },
+        {
+          "type": "search_person",
+          "target": "bald man wearing a gray suit and a burgundy turtleneck"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 6"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street B_3"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 3"
+        },
+        {
+          "type": "goto_point",
+          "target": "intersection 4"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "incremental_revision",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_dispatcher",
+              "update_issuer": "revision_dispatcher",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”. For this round, each task only requires using go_to to reach the corresponding map location and complete a visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration. Only registrations made after receiving the initial assignment are valid; within the same stage, the tasks may be completed in any order. After receiving the assignment, first complete “Street-Segment Contact”; only after completing it may you contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent assignment. “Southern-Segment Contact” must be registered after hearing the subsequent assignment for the first time; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receiving the assignment, whether before or after the update. “Crossing Liaison” and “Cross-Street Liaison” may be handled at any chosen time after receiving the assignment; if they are subsequently adjusted, follow the adjustment. When a location is changed, stop registering at the old location from the moment the adjustment is first heard, and register at the new location after the adjustment; even if the new location was visited earlier, that visit cannot count. For a canceled task, stop registering it from the moment of cancellation. Valid completion of an old task before an adjustment is not penalized; unchanged tasks and their valid records remain in effect and do not need to be repeated. Normal travel along roads is unrestricted. Asking any issuer again does not reset the stage, and hearing the initial instructions again does not restore canceled tasks.",
+                "acceptable_answers": [
+                  "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”. For this round, each task only requires using go_to to reach the corresponding map location and complete a visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration. Only registrations made after receiving the initial assignment are valid; within the same stage, the tasks may be completed in any order. After receiving the assignment, first complete “Street-Segment Contact”; only after completing it may you contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent assignment. “Southern-Segment Contact” must be registered after hearing the subsequent assignment for the first time; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receiving the assignment, whether before or after the update. “Crossing Liaison” and “Cross-Street Liaison” may be handled at any chosen time after receiving the assignment; if they are subsequently adjusted, follow the adjustment. When a location is changed, stop registering at the old location from the moment the adjustment is first heard, and register at the new location after the adjustment; even if the new location was visited earlier, that visit cannot count. For a canceled task, stop registering it from the moment of cancellation. Valid completion of an old task before an adjustment is not penalized; unchanged tasks and their valid records remain in effect and do not need to be repeated. Normal travel along roads is unrestricted. Asking any issuer again does not reset the stage, and hearing the initial instructions again does not restore canceled tasks."
+                ],
+                "required_facts": [
+                  "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”.",
+                  "For each item in this round, simply use go_to to reach its corresponding map location and complete the visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration.",
+                  "Only registrations made after receiving the initial arrangements are valid; within the same stage for each, the order does not matter.",
+                  "After receiving this, first complete “Street-Segment Contact,” and only after completing it contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent arrangements.",
+                  "“Southern-Segment Contact” must be logged after the subsequent arrangements are first heard; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receipt, whether before or after the update.",
+                  "“Crossing Liaison” and “Cross-Street Liaison” may be carried out at any chosen time after they are received; if there are subsequent adjustments, follow the adjustments.",
+                  "When a location is changed, stop registering at the old location from the first time the adjustment is heard, and register at the new location after the adjustment; even if the new location was visited previously, that visit cannot count toward it. For a canceled item, stop registering it from that moment onward.",
+                  "Old items legally completed before the adjustment will not be investigated; unchanged items and their valid records are retained and do not need to be redone. Normal passage along roads is unrestricted. Repeatedly asking any issuer does not reset the stage, and hearing the initial order again does not restore revoked items."
+                ],
+                "rubric": "Only the local notification facts in this NPC's actual fixed reply on this occasion are checked; synonymous wording is accepted. Do not require this NPC to repeat facts from another source or to provide the agent's final plan, combined reasoning, or completed actions. The initial phase, update time, and actual visit are checked separately through events. This initial instruction does not include the specific cancellation or replacement content that will only be provided later by the coordinator; do not require this NPC to provide the update in advance."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "It takes effect from the first time the notice is received.",
+                  "“Crossing Liaison” is changed to “Crosswalk 6”.",
+                  "Cancel “Cross-Street Liaison”.",
+                  "Other matters and stage arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Only the local notification facts in this NPC's actual fixed reply on this occasion are checked; synonymous wording is accepted. Do not require this NPC to repeat facts from another source or to provide the agent's final plan, combined reasoning, or completed actions. The initial phase, update time, and actual visit are checked separately through events. This is an incremental notification that references the initial instruction by item name; there is no requirement to repeat the old location, the list of unchanged items, or the original phase rules."
+              },
+              "before_update_points": [
+                "Street B_1"
+              ],
+              "after_update_points": [
+                "Crosswalk 6",
+                "Street B_3"
+              ],
+              "cancelled_points": [
+                "Crosswalk 5",
+                "Crosswalk 17"
+              ],
+              "required_points": [
+                "Crosswalk 3",
+                "intersection 4",
+                "Street B_3"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      }
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

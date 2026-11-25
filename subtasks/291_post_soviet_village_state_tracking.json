@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "task_id": "291_post_soviet_village_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/291_post_soviet_village_state_tracking.json",
+    "task_sha256": "25ce8268e1ce7cfdc67c6f529a60e351b9e2df7a4ada00422b53299216125ca4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from residential inventory clerk at the junction",
+      "parameters": {
+        "target": "residential inventory clerk at the junction",
+        "expected_response": "I am responsible for the detached small log cabin at the intersection. Its gable faces the road leading to the street-facing shops, and there is no tall turquoise fence in front of it. Record how many framed windows are arranged side by side on the ground floor of this gable, and the roof’s current covering condition. Observe only from outdoors; do not enter. The other inventory clerk’s items must also be completed; my inventory remains unchanged even if you ask repeatedly."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from residential inventory clerk for the street section",
+      "parameters": {
+        "target": "residential inventory clerk for the street section",
+        "expected_response": "I am responsible for the log building beside the roadside hand pump and immediately adjacent to the blue wooden house, not the blue wooden house itself. Record the covering or framework condition of this log building’s roof and what currently blocks its street-facing window opening. Observe only from the road side; there is no need to enter the yard. Combine the items requested by the other inventory clerk into the record as well; repeated inquiries do not change this inventory."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The roadside gable wall of the freestanding small wooden building at the intersection has three framed windows side by side on the ground floor. / This freestanding small wooden cabin has a complete, continuous pitched roof covered with white snow.",
+      "parameters": {
+        "required_facts": [
+          "The roadside gable wall of the freestanding small wooden building at the intersection has three framed windows side by side on the ground floor.",
+          "This freestanding small wooden cabin has a complete, continuous pitched roof covered with white snow."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: npc A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "npc A",
+        "location": [
+          -155037.747,
+          -111383.684,
+          4888.283
+        ],
+        "point_aliases": [
+          "npc A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The roof of the log building beside the hand pump and immediately adjacent to the blue wooden house has its wooden roof frame exposed and lacks a complete roof covering. / The street-facing window opening of the round-log building beside this water pump is boarded over.",
+      "parameters": {
+        "required_facts": [
+          "The roof of the log building beside the hand pump and immediately adjacent to the blue wooden house has its wooden roof frame exposed and lacks a complete roof covering.",
+          "The street-facing window opening of the round-log building beside this water pump is boarded over."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: mailbox A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "mailbox A",
+        "location": [
+          -153706.563,
+          -119058.698,
+          4927.738
+        ],
+        "point_aliases": [
+          "mailbox A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

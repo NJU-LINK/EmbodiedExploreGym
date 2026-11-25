@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "110_industrial_area_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/110_industrial_area_dialogue_handoff.json",
+    "task_sha256": "9157df741109abf31a7a07f904831d660ffd95d781fbb7001cb7b24d73755dc7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "candidate_2_sender",
+        "expected_response": "This equipment handover form has now been handed to you, 1 copy in total. Deliver it to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift outdoors, so that the handover material can be brought back with the loading and unloading operation. When delivering it, clearly state that you are delivering 1 copy of the equipment handover form."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "candidate_2_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The material is the equipment handover form",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

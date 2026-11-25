@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "task_id": "060_hospital_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/060_hospital_deliver_report.json",
+    "task_sha256": "e947d903445770b0667c8d068c55d7e463764126105d7081782fbb0ca206f25b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_briefing",
+        "expected_response": "For this task, inspect the office along the long corridor where partitioned workstations can be seen through the open brown door. From the doorway, clearly determine the color of the workstation partitions, what is attached to the surface of the notice board inside, and the color of the freestanding warning sign indoors. Report these three facts together to the male figure near the Operating room, in the area just inside the corridor's double doors, who has short black hair and is wearing a dark red short-sleeved collared top and light-colored trousers."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The office workstation partitions are white/light gray.",
+      "parameters": {
+        "required_facts": [
+          "The office workstation partitions are white/light gray."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Several paper notices are posted on the noticeboard; the task does not require their color.",
+      "parameters": {
+        "required_facts": [
+          "Several paper notices are posted on the noticeboard; the task does not require their color."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The freestanding warning sign in the office is yellow.",
+      "parameters": {
+        "required_facts": [
+          "The freestanding warning sign in the office is yellow."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: office",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "office",
+        "location": [
+          -108.841,
+          -2280.989,
+          138.15
+        ],
+        "point_aliases": [
+          "office",
+          "office",
+          "office"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

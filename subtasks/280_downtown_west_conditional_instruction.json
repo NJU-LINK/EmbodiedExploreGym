@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "280_downtown_west_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/280_downtown_west_conditional_instruction.json",
+    "task_sha256": "6edde4e8d4810ed61d7b1d92da33ef17d9a1e74992e5b89c2a7bb8086a910216"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from DW_C2_ISSUER",
+      "parameters": {
+        "target": "DW_C2_ISSUER",
+        "expected_response": "After receiving this, first use go_to to reach the “small bridge landscape feature,” and then use go_to to reach the “40th-anniversary performance poster.” At the small bridge, determine whether the upper edges of the handrails on both sides arch upward toward the middle along the length of the bridge. At the poster, determine whether the main body of the pavilion holding this poster is cylindrical; inspect the side of the main body and do not count the top cover above it as part of the main body. If exactly one of the two judgments is “yes,” go outside the corner café at the “commercial street entrance” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if both judgments are “yes” or both are “no,” find the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers in the pedestrian-street passage near the “40th-anniversary performance poster” and report to him. Use report_to_npc to state the actual shapes at both locations, the truth values of both judgments, and why they fall under the exactly-one branch or the both-true/both-false branch. Report only to the corresponding person."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The upper edges of the handrails on both sides of the small Bridge arch upward toward the middle along the length of the Bridge, so the first item is true.",
+      "parameters": {
+        "required_facts": [
+          "The upper edges of the handrails on both sides of the small Bridge arch upward toward the middle along the length of the Bridge, so the first item is true."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "DW_C2_A"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: small bridge landscape feature",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "small bridge landscape feature",
+        "location": [
+          -6427.664,
+          118.097,
+          100.842
+        ],
+        "point_aliases": [
+          "small bridge landscape feature"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "DW_C2_ISSUER"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The main body of the 40th-anniversary poster kiosk is a rectangular prism with flat faces and edges, not a cylinder, so the second item is false.",
+      "parameters": {
+        "required_facts": [
+          "The main body of the 40th-anniversary poster kiosk is a rectangular prism with flat faces and edges, not a cylinder, so the second item is false."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "DW_C2_A"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: 40th-anniversary performance poster",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "40th-anniversary performance poster",
+        "location": [
+          -5001.01,
+          422.634,
+          112.645
+        ],
+        "point_aliases": [
+          "40th-anniversary performance poster"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "DW_C2_ISSUER"
+      }
+    }
+  ]
+}

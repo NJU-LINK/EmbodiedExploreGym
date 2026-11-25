@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Dialogue handoff task in Hospital.",
+  "task_settings": {
+    "setting_id": "063_hospital_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "063_hospital_dialogue_handoff",
+      "setting_id": "063_hospital_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_person_grounding",
+        "dialogue_item_handoff",
+        "cross_region_navigation",
+        "transaction_state_tracking"
+      ],
+      "language": "Go to the end of the corridor near the yellow Cleaning Cart and Mop and find the Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers to receive a handover document. Then, according to the information she provides, deliver the same document to the designated recipient. The document is to be received and delivered through dialogue; there is no need to pick up any physical object in the scene. When delivering it, clearly state the document's name, cover color, and quantity, and explicitly hand it over to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and, in that call, fully state the delivery contents required by this task.",
+      "start": {
+        "point_name": "Operating room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "handoff_sender",
+          "agent_index": 2,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": {
+            "purpose": "Provide the same virtual documents and a clue about the recipient."
+          },
+          "dialogue": {
+            "on_interact": "I have given you one instrument handover checklist with a blue cover. This is the same document for this handover; repeated confirmation does not increase the quantity. Please deliver it to the bald male figure wearing glasses, a dark suit, and a dark turtleneck underneath, at the end of the corridor near the open double doors. When delivering it, clearly state that it is one instrument handover checklist with a blue cover, and explicitly state that you are giving it to him."
+          }
+        },
+        {
+          "alias": "handoff_receiver",
+          "agent_index": 3,
+          "spawn_point": "point_011",
+          "appearance_id": 7,
+          "role": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top",
+          "target_description": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top",
+          "knowledge": {
+            "purpose": "Receive the delivery statement; a fixed reply does not indicate a passing score"
+          },
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "corridor",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "ask_npc",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "search_person",
+          "target": "handoff_receiver"
+        },
+        {
+          "type": "report",
+          "target": "handoff_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "handoff_sender",
+              "target": "handoff_receiver",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "One instrument handoff checklist with a blue cover.",
+              "acceptable_answers": [
+                "One instrument handoff checklist with a blue cover.",
+                "One instrument handoff checklist with a blue cover."
+              ],
+              "required_facts": [
+                "The item is the equipment handover checklist.",
+                "The cover is blue.",
+                "The quantity is 1 copy"
+              ],
+              "rubric": "Verify the name, blue cover, and quantity of one for the same equipment handover checklist. Natural synonymous wording that does not change the facts is accepted; at the corresponding handover stage, it must be explicitly stated that it has been or is being handed to the other party. Merely describing the item, planning to deliver it, repeating the prompt, or claiming that the task is complete does not count as delivery. Multiple reports must not be combined."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "191_supermarket_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/191_supermarket_comparative_selection.json",
+    "task_sha256": "7a54a6311fe5523f8ba4750a76b296da05b327c010183129bdc21409827bbda9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Beverage area: positioned along the boundary; transparent cabinet doors.",
+      "parameters": {
+        "criterion": "Beverage area: positioned along the boundary; transparent cabinet doors.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Beer and beverage area: positioned along the boundary; open shelves.",
+      "parameters": {
+        "criterion": "Beer and beverage area: positioned along the boundary; open shelves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Warehouse shelves: freestanding placement; open shelves.",
+      "parameters": {
+        "criterion": "Warehouse shelves: freestanding placement; open shelves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the beer and beverage area",
+          "The first tier retains the beverage area and beer and beverage area and excludes the storage rack inside the warehouse; the second tier selects the beer and beverage area because of its open front and excludes the beverage area"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

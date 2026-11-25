@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "279_downtown_west_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/279_downtown_west_conditional_instruction.json",
+    "task_sha256": "7922a500ffcafa6079a116cf297af302a66acad3aecd7ef7e5ef3a76e35790dc"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from DW_C1_ISSUER",
+      "parameters": {
+        "target": "DW_C1_ISSUER",
+        "expected_response": "After receiving this rule, use go_to to reach the map point “waste-sorting bins,” and inspect only the horizontally aligned category signs above the group of bins directly in front of this point; do not mix in other bins on the street. Evaluate two conditions: there are exactly three signs; the sign in the exact center of this row is green. Only if both conditions hold should you go to the outdoor pedestrian area near “building1” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if either condition does not hold, go to the pedestrian area at the bridgehead near “a coffee shop” and report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers. Use report_to_npc to clearly state the number of signs, the color of the central sign, whether each of the two conditions holds, and the branch selected on that basis; report only to the recipient for that branch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: Bind to the group in front of the map point “waste-sorting bins”; do not mix it with other duplicate garbage bins on the street. / There are exactly three side-by-side category signs above, and the center one is green.",
+      "parameters": {
+        "required_facts": [
+          "Bind to the group in front of the map point “waste-sorting bins”; do not mix it with other duplicate garbage bins on the street.",
+          "There are exactly three side-by-side category signs above, and the center one is green."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "DW_C1_A"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: waste-sorting bins",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "waste-sorting bins",
+        "location": [
+          -13058.773,
+          800.299,
+          100.798
+        ],
+        "point_aliases": [
+          "waste-sorting bins"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "DW_C1_ISSUER"
+      }
+    }
+  ]
+}

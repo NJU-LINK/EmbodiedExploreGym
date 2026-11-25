@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/records/records_037.json",
+  "description": "Comparative selection task in Supermarket.",
+  "task_settings": {
+    "setting_id": "191_supermarket_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "191_supermarket_comparative_selection",
+      "setting_id": "191_supermarket_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "navigation",
+        "cross_room_comparison",
+        "object_fact_binding",
+        "rule_priority_reasoning",
+        "semantic_reporting"
+      ],
+      "language": "Please compare the tall, upright storage or display fixtures nearest to each of the 3 map points: the beverage area, beer and beverage area, and storage rack inside the warehouse. Compare only whether the fixture is placed along the boundary of the room or sales floor, and whether its front has open shelves or is enclosed by transparent cabinet doors; do not read product packaging, prices, labels, or inventory. In the first tier, retain candidates placed along the boundary; in the second tier, select from those retained the one with open shelves on the front. In the final answer, state the selected location, explain which candidates are retained in the first tier and how the second tier determines the winner, and report the boundary-adjacent/freestanding layout and open/transparent-door state of all 3 candidates, as well as the key exclusion fact for each unselected candidate.",
+      "start": {
+        "point_name": "warehouse"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "beverage area",
+              "type": "place",
+              "description": "Near the main beverage display fixture"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place",
+              "description": "Near the main alcoholic-beverage display fixture"
+            },
+            {
+              "name": "storage rack inside the warehouse",
+              "type": "object",
+              "description": "The storage rack inside the warehouse"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "storage rack inside the warehouse"
+        },
+        {
+          "type": "goto_region",
+          "target": "beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "nearest tall upright display fixture to the beverage area"
+        },
+        {
+          "type": "goto_region",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "nearest tall freestanding display fixture to the beer and beverage area"
+        },
+        {
+          "type": "report",
+          "target": "winner, two-stage comparison result, and key facts about the three candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the beer and beverage area. The target fixture in the beverage area is placed along the boundary but has transparent cabinet doors on the front; the target fixture in the beer and beverage area is placed along the boundary and has open shelves on the front; the storage rack inside the warehouse is freestanding and has open shelves on the front. When filtering by boundary-adjacent placement in the first tier, the beverage area and beer and beverage area are retained, while the storage rack inside the warehouse is excluded because it is freestanding; in the second tier, the open-front criterion determines the winner between the 2 retained options, so the beer and beverage area wins, while the beverage area is eliminated because of its transparent cabinet doors.",
+          "acceptable_answers": [
+            "The beer and beverage area should be selected. The beverage area and beer and beverage area are both along the boundary, while the storage rack inside the warehouse is freestanding and is therefore excluded first; the beer and beverage area has open shelves, while the beverage area has transparent doors, so the second tier selects the beer and beverage area.",
+            "The beer and beverage area wins: the 3 locations respectively have a boundary-adjacent cabinet with transparent doors, a boundary-adjacent open rack, and a freestanding open rack. First retain the 2 boundary-adjacent candidates, then select the beer and beverage area based on its open front."
+          ],
+          "required_facts": [
+            "The winner is the beer and beverage area",
+            "The target fixture in the beverage area is along the boundary and has transparent cabinet doors on the front",
+            "The target fixture in the beer and beverage area is along the boundary and has open shelves on the front",
+            "The storage rack inside the warehouse is freestanding and has open shelves on the front",
+            "The first tier retains the beverage area and beer and beverage area and excludes the storage rack inside the warehouse; the second tier selects the beer and beverage area because of its open front and excludes the beverage area"
+          ],
+          "forbidden_facts": [
+            "Swap the layout or opening/closing attribute bindings among the 3 candidates",
+            "Select the beverage area or storage rack inside the warehouse",
+            "Claim that the first-tier boundary-adjacent condition alone already uniquely determines the winner"
+          ],
+          "rubric": "The answer must include the winner, the first-tier filtering result, the second-tier tiebreak result, and the layout/opening bindings of all 3 candidates. Merely guessing the winner, omitting any candidate or exclusion reason, swapping the attributes of the sales floor and warehouse fixtures, or reversing the rule priority will all fail; semantically equivalent wording is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

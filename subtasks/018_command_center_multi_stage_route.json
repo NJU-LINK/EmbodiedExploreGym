@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "018_command_center_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/018_command_center_multi_stage_route.json",
+    "task_sha256": "f457edaaf6e850450262c9d936e8c3b6b406277ada970c72bfaba00f1b05d71e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "route_issuer",
+        "expected_response": "This inspection tour includes only three locations: office area 2, large red LED digital tube display, and Monitor 1. Go directly to office area 2 after Monitor 1; large red LED digital tube display must come before Monitor 1. Visit these three registration points in that order, then go to the Control room containing the brown curved console and report the completion of the inspection tour to the man with short hair who is wearing a green short-sleeved top and dark loose trousers. This is the same continuously valid arrangement; asking again only repeats it, and completed stops do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: large red LED digital tube display",
+      "parameters": {
+        "target": "large red LED digital tube display"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Monitor 1",
+      "parameters": {
+        "target": "Monitor 1"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: office area 2",
+      "parameters": {
+        "target": "office area 2"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "route_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

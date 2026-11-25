@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "102_industrial_area_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/102_industrial_area_comparative_selection.json",
+    "task_sha256": "9fed660937075f16c17356b45707d2fc6ae964320950ad36f21b88d0ea49ddef"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Fire Extinguisher 1: not mounted on a brick wall; a red main body.",
+      "parameters": {
+        "criterion": "Fire Extinguisher 1: not mounted on a brick wall; a red main body.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fire Extinguisher 2: mounted on a brick wall; a red main body.",
+      "parameters": {
+        "criterion": "Fire Extinguisher 2: mounted on a brick wall; a red main body.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Instrument: mounted on a brick wall; the main body is not red.",
+      "parameters": {
+        "criterion": "Instrument: mounted on a brick wall; the main body is not red.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is Fire Extinguisher_2",
+          "The first layer retains Fire Extinguisher_2 and the instrument and excludes Fire Extinguisher_1",
+          "In the second layer, Fire Extinguisher_2 is selected from the items retained by the first layer based on its clearly red subject",
+          "The key exclusion reasons for Fire Extinguisher_1 and the instrument are each stated"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

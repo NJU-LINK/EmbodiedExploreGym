@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "180_post_soviet_village_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/180_post_soviet_village_instruction_revision.json",
+    "task_sha256": "4d71d855989d0115dc61c8559af121b684fa92220da37bf585710aff5932e78d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_issuer",
+        "expected_response": "The items and locations for this round are as follows: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\". Each item requires only a visit and registration according to the map; no item interaction is required, and merely passing by does not count. After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round. \"Rest-Point Inspection\" is scheduled for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. \"Village Patrol\" may be handled at any time after receiving the arrangements, and any subsequent adjustment takes precedence. If an item's location is changed, registration at the original location is no longer valid from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Road B_1",
+      "parameters": {
+        "target": "Road B_1",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Access inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_issuer",
+        "expected_response": "The adjustment for this round takes effect upon first receipt of this notice: \"Village Patrol\" is moved to \"mailbox B\". All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: mailbox B",
+      "parameters": {
+        "target": "mailbox B",
+        "phase": "after_first_update",
+        "business_obligation": "Village patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Bench A",
+      "parameters": {
+        "target": "Bench A",
+        "phase": "after_first_update",
+        "business_obligation": "Rest-point inspection",
+        "version": 2
+      }
+    }
+  ]
+}

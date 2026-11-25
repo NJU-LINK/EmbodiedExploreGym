@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "213_university_classroom_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/213_university_classroom_comparative_selection.json",
+    "task_sha256": "b089141b014c6446e38b89586aeee085cdf702985da59c4b2e890111839d980c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate A: at the right outer edge, toward the front.",
+      "parameters": {
+        "criterion": "Candidate A: at the right outer edge, toward the front.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate B: at the right outer edge of the fifth row.",
+      "parameters": {
+        "criterion": "Candidate B: at the right outer edge of the fifth row.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate C: near the central aisle, toward the back.",
+      "parameters": {
+        "criterion": "Candidate C: near the central aisle, toward the back.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is A",
+          "The primary rule first retains seats in the outer seating area on the right side of the Classroom; A and B remain selected",
+          "The secondary rule determines the winner by selecting, from among those retained, the seat closer to the podium.",
+          "The key exclusion fact for each unselected candidate."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

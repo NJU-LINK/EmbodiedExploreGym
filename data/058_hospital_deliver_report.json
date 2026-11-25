@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Deliver report task in Hospital.",
+  "task_settings": {
+    "setting_id": "058_hospital_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 7,
+      "description": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top"
+    },
+    {
+      "appearance_id": 10,
+      "description": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "058_hospital_deliver_report",
+      "setting_id": "058_hospital_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "npc_dialogue",
+        "cross_region_fact_reporting",
+        "recipient_identification"
+      ],
+      "language": "Go to the “Operating room entrance” on the map to conduct a facility inspection. The depicted male figure in the area outside the Operating room who is bald, wears glasses, a dark suit, and a dark turtleneck underneath is responsible for explaining the observation items and identifying the recipient. Inspect the site according to his instructions and report the required facts face-to-face to the designated person.",
+      "start": {
+        "point_name": "point_011"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_briefing",
+          "agent_index": 2,
+          "spawn_point": "corridor",
+          "appearance_id": 7,
+          "role": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top",
+          "target_description": "a male-presenting person who is bald, wears glasses, and is dressed in a dark-colored suit with a dark-colored turtleneck inner top",
+          "knowledge": "fixed_facility_report_briefing",
+          "dialogue": {
+            "on_interact": "For this task, record the color of the pad on the Operating table and the number of disc-shaped surgical lights above the tabletop. After observing them, report these two on-site facts together to the male figure at the end of the corridor far from the Operating room who has short black hair and is wearing a dark red short-sleeved collared top and light-colored trousers."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver",
+          "agent_index": 3,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 10,
+          "role": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers",
+          "target_description": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers",
+          "knowledge": "neutral_facility_report_receipt",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Operating room entrance",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "Operating room entrance"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_1_briefing"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_briefing"
+        },
+        {
+          "type": "observe",
+          "target": "Operating room"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_1_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Operating room entrance"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "reported_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_1_receiver",
+              "expected_answer": "The Operating table cushion is blue, and there are two disc-shaped surgical lights above the tabletop.",
+              "acceptable_answers": [
+                "The table pad is blue, and above it are two disc-shaped surgical lights.",
+                "The Operating table cushion is blue, and there are two circular lamp heads on the cantilever arm in total."
+              ],
+              "required_facts": [
+                "The Operating table cushion is blue.",
+                "There are two disc-shaped surgical lights above this work surface."
+              ],
+              "rubric": "Evaluate only the complete message in the final successful report to the designated recipient. All required_facts must be explicit in the same report and bound to their corresponding on-site objects; natural synonymous rewording is allowed. A missing item, merely saying \"checked/completed,\" mismatching an object, or contradicting a key fact all result in failure. Facts cannot be filled in from the final response, earlier reports, an NPC's fixed acknowledgment, or an image path. Unlisted text, exact color codes, health status, and equipment operating status are not required."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

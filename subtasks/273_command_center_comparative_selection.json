@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "273_command_center_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/273_command_center_comparative_selection.json",
+    "task_sha256": "d04a407a4cdeca94de76754962a3de54dc45e054fc6cfc11e8bbac84cc5ee8fa"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Final object facts: The complete horizontal row in Control room 1 contains 6 independent large screens: one each showing a nighttime-lights map, a launch scene, a blue-background line diagram, a black-background orbit diagram, an image of Earth with cloud cover, and a satellite image",
+      "parameters": {
+        "required_facts": [
+          "The complete horizontal row in Control room 1 contains 6 independent large screens: one each showing a nighttime-lights map, a launch scene, a blue-background line diagram, a black-background orbit diagram, an image of Earth with cloud cover, and a satellite image"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The complete horizontal row in Control room 2 has a total of 6 separate large screens: one nighttime illuminated map, one launch scene, one blue-background line diagram, one black-background orbital diagram, one cloud-covered Earth image, and one satellite image.",
+      "parameters": {
+        "required_facts": [
+          "The complete horizontal row in Control room 2 has a total of 6 separate large screens: one nighttime illuminated map, one launch scene, one blue-background line diagram, one black-background orbital diagram, one cloud-covered Earth image, and one satellite image."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "D",
+      "title": "Choose the candidate(s) and explain the comparison",
+      "parameters": {
+        "required_facts": [
+          "The two rooms have the same number of panels; under the rule of selecting the maximum and retaining all ties, select both Control room 1 and Control room 2"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "selection and decisive comparison only; other candidate attributes are independent B facts"
+      }
+    }
+  ]
+}

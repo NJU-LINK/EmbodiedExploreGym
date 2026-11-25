@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "240_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/240_downtown_west_npc_search.json",
+    "task_sha256": "e8ffd776a5d1b63458318e953b87438d2fe272fcde7970406d6f36b21c2d802c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_b",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for the Early-Morning Broadcast Sound-Check Schedule. Tomorrow morning's broadcast sound check lasts twelve minutes.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            -17807.215,
+            -585.381,
+            102.71
+          ],
+          "person_b": [
+            -13260.613,
+            146.976,
+            100.798
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for the Early-Morning Broadcast Sound-Check Schedule. Tomorrow morning's broadcast sound check lasts twelve minutes.",
+          "required_facts": [
+            "The speaker is responsible for the Early-Morning Broadcast Sound-Check Schedule.",
+            "Tomorrow morning's broadcast sound check will last twelve minutes."
+          ],
+          "rubric": "This stage verifies only the fixed reply from the NPC who was successfully questioned: the NPC personally affirms being responsible for the sought duty and provides the requested fact. A denial of responsibility cannot be treated as affirmation; facts from other NPCs, the search order, and a final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tomorrow morning's broadcast sound check will last twelve minutes."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

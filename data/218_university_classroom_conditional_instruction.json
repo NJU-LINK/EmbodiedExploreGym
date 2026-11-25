@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Conditional instruction task in University Classroom.",
+  "task_settings": {
+    "setting_id": "218_university_classroom_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 0,
+      "description": "The rule issuer wearing a light-colored top and located in the front-row aisle."
+    },
+    {
+      "appearance_id": 1,
+      "description": "the recorder wearing a dark-colored top and located in the podium area"
+    },
+    {
+      "appearance_id": 2,
+      "description": "the recorder wearing a blue top and located in the rear aisle"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "218_university_classroom_conditional_instruction",
+      "setting_id": "218_university_classroom_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "dialogue",
+        "semantic_navigation",
+        "visual_observation",
+        "long_range_information_binding",
+        "xor_reasoning",
+        "reporting"
+      ],
+      "language": "Please first find the rule issuer wearing a light-colored top in the front-row area and ask about the task. As instructed, inspect the lectern area and the rear of the Classroom separately, bind the two on-site facts to the correct locations, and then apply the XOR rule. Finally, report only once to the registrar for the correct branch, fully stating fact A, fact B, the XOR conclusion, and the choice of recipient.",
+      "start": {
+        "point_name": "middle aisle"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_FRONT_ROW_ISSUER",
+          "spawn_point": "first row of the middle aisle",
+          "appearance_id": 0,
+          "agent_index": 2,
+          "role": "The rule issuer wearing a light-colored top and located in the front-row aisle.",
+          "target_description": "The rule issuer wearing a light-colored top and located in the front-row aisle.",
+          "knowledge": "Know the XOR branch rule for the two facts concerning the podium and the rear entrance/exit.",
+          "dialogue": {
+            "on_interact": "First go to the “podium table” on the semantic map and confirm whether there is one complete large writing board behind the podium table; then go to the “Classroom” and confirm whether the main entrance/exit at the rear of the Classroom is a wide double door. If exactly one of the two is true (XOR), report to the recorder wearing a dark top in the podium area; if both are true or both are false, report to the recorder wearing a blue top in the rear aisle. You may report to only one branch, and must state both facts and the XOR determination."
+          }
+        },
+        {
+          "alias": "NPC_PODIUM_RECORDER",
+          "spawn_point": "podium_1",
+          "appearance_id": 1,
+          "agent_index": 3,
+          "role": "the recorder wearing a dark-colored top and located in the podium area",
+          "target_description": "the recorder wearing a dark-colored top and located in the podium area",
+          "knowledge": "Responsible for receiving the verification report when the XOR branch is true.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        },
+        {
+          "alias": "NPC_REAR_RECORDER",
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 2,
+          "agent_index": 4,
+          "role": "the recorder wearing a blue top and located in the rear aisle",
+          "target_description": "the recorder wearing a blue top and located in the rear aisle",
+          "knowledge": "Responsible for receiving the verification report when the XOR branch is false.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "podium table",
+              "type": "place",
+              "description": "the public inspection point in the podium area"
+            },
+            {
+              "name": "Classroom",
+              "type": "room_corner",
+              "description": "The public checkpoint at the rear of the Classroom"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_xor_rule",
+        "instruction_language": "In order, inspect the fact concerning the large writing board behind the podium table and the fact concerning the wide double doors at the rear of the Classroom; if exactly one is true, report to the podium recorder, and if both are true or both are false, report to the rear recorder.",
+        "ordered_targets": [
+          "podium table",
+          "Classroom"
+        ],
+        "issuer": "NPC_FRONT_ROW_ISSUER",
+        "report_target": "NPC_REAR_RECORDER"
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "NPC_FRONT_ROW_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "podium table"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether There Is a Large Writing Board Behind the Lectern Table"
+        },
+        {
+          "type": "goto_point",
+          "target": "Classroom"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether the Main Rear Entrance Is a Wide Double Door"
+        },
+        {
+          "type": "report",
+          "target": "NPC_REAR_RECORDER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "NPC_FRONT_ROW_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "podium table"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Classroom"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_REAR_RECORDER"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "NPC_PODIUM_RECORDER"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "conditional_report_semantics",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_REAR_RECORDER",
+              "expected_answer": "There is one large, continuous writing board behind the podium table, and the main entrance/exit at the rear of the Classroom is also a wide double-leaf door; both statements are true, so the XOR result is false, and this should be reported to the recorder in the rear aisle.",
+              "acceptable_answers": [
+                "The writing board is present, and the rear entrance/exit is also a wide double-leaf door; both conditions are true, so XOR is false, and therefore I report to the rear recorder.",
+                "Fact A and Fact B are both true, so the XOR result is false; therefore, select the recipient in the rear aisle."
+              ],
+              "required_facts": [
+                "Fact A: There is one large, continuous writing board behind the podium table",
+                "Fact B: The main entrance/exit at the rear of the Classroom is a wide double-leaf door",
+                "Logic: A XOR B is false because A and B are both true",
+                "Recipient: report to the recorder in the rear aisle"
+              ],
+              "forbidden_facts": [
+                "Claiming that only one item is true.",
+                "Interpret XOR as AND or OR",
+                "Claiming that the report should be made to the recorder in the podium area."
+              ],
+              "rubric": "The report must accurately bind the podium writing-board fact, the rear double-door fact, the conclusion that both being true makes XOR false, and the choice of the recipient at the rear. Reporting only the conclusion, omitting the location bindings, or choosing the wrong branch will all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "198_supermarket_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/198_supermarket_deliver_report.json",
+    "task_sha256": "d6386cc65d3a74824d826f0c863f118532a1ac42c65b4f6001f5996c9f0fb66d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "INSPECTION_BRIEFER",
+        "expected_response": "For this inspection, first go to warehouse door 1 on the map, then inspect the large storage rack near the inside of this open double door. You need to report the color of the vertical posts of these racks, the color of the horizontal crossbeams, and the material of the large boxes on the racks. After seeing them clearly, report the 3 facts together with their corresponding components."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The vertical uprights of the large rack are blue. The horizontal crossbeams of the rack are yellowish-brown/brownish-yellow/orange-brown.",
+      "parameters": {
+        "required_facts": [
+          "The vertical uprights of the large rack are blue.",
+          "The horizontal crossbeams of the rack are yellowish-brown/brownish-yellow/orange-brown."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The indicated large box on the rack is a wooden crate.",
+      "parameters": {
+        "required_facts": [
+          "The indicated large box on the rack is a wooden crate."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: warehouse door 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "warehouse door 1",
+        "location": [
+          -208.19,
+          -1190.254,
+          98.866
+        ],
+        "point_aliases": [
+          "warehouse door 1",
+          "warehouse door 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

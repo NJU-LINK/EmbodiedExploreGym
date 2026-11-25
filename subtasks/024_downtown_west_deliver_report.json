@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "task_id": "024_downtown_west_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/024_downtown_west_deliver_report.json",
+    "task_sha256": "88eee2376de29cfdb28145b9b1f80680b9e653b5b076325ba95347f57b09f3d5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "Record the plaza across from the street entrance, the advertising column near the street entrance, and the adjacent row of canopy frames: how the advertisements on the column body are divided and arranged, what structure the top of the canopy frame has, and what shape the bases of the canopy supports are. After completing this, go to the area marked \"a coffee shop\" on the map and, near the outdoor seating, find the Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers, then tell him all three facts about the advertising column and canopy frames together. This requirement remains fixed; asking again does not mean it needs to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Multiple separate rectangular posters are wrapped around the advertising column in rows; they are not one continuous image.",
+      "parameters": {
+        "required_facts": [
+          "Multiple separate rectangular posters are wrapped around the advertising column in rows; they are not one continuous image."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_recipient"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The top surface of the canopy frame has a slatted/grille structure with gaps. The lower sections of the canopy supports have block-shaped/square-column-shaped bases.",
+      "parameters": {
+        "required_facts": [
+          "The top surface of the canopy frame has a slatted/grille structure with gaps.",
+          "The lower sections of the canopy supports have block-shaped/square-column-shaped bases."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_recipient"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: advertising board",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "advertising board",
+        "location": [
+          1273.514,
+          -751.21,
+          100.798
+        ],
+        "point_aliases": [
+          "advertising board"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: commercial street entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "commercial street entrance",
+        "location": [
+          -370.314,
+          656.035,
+          100.798
+        ],
+        "point_aliases": [
+          "commercial street entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

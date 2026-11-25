@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "297_university_classroom_npc_search",
+  "task_type": "npc_search",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/297_university_classroom_npc_search.json",
+    "task_sha256": "484607f2e0cc7d9539f42b54e4d39611d709fc037578e98c1319c5e1cdfa41b6"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_r",
+      "parameters": {
+        "target": "person_r",
+        "expected_response": "I am responsible for classroom recording authorization registration. This week’s classroom recording authorization registration closes at 3:00 p.m. on Thursday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_k": [
+            -711.225,
+            -874.307,
+            183.788
+          ],
+          "person_r": [
+            1104.734,
+            -320.505,
+            120.59
+          ],
+          "person_m": [
+            -38.199,
+            455.615,
+            253.968
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for classroom recording authorization registration. This week’s classroom recording authorization registration closes at 3:00 p.m. on Thursday.",
+          "required_facts": [
+            "The speaker is responsible for registering classroom recording authorizations.",
+            "Registration for classroom-recording authorization this week closes at 3:00 p.m. on Thursday."
+          ],
+          "rubric": "This stage verifies only the current NPC's fixed reply: affirming their own target responsibility and fully providing the information requested in the prompt. Denying responsibility, providing only the responsibility without the information, or providing only the information without the responsibility will not pass. Information from other NPCs, a final report, and route descriptions are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Registration for classroom-recording authorization this week closes at 3:00 p.m. on Thursday."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

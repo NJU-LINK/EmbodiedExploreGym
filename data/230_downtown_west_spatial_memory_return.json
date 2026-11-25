@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Spatial memory return task in Downtown West.",
+  "task_settings": {
+    "setting_id": "230_downtown_west_spatial_memory_return",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "230_downtown_west_spatial_memory_return",
+      "setting_id": "230_downtown_west_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "spatial_memory_return",
+        "visual_route_following",
+        "npc_interaction",
+        "navigation"
+      ],
+      "language": "First remember your current position on this corner sidewalk. Look around and find the roadway between two rows of shops; do not take the outer road with an open grassy area opposite it. Proceed along the road between the two rows of shops, using the sidewalk immediately beside the building where you are, and keep this building on your right. After reaching the brick-paved plaza at the building corner, where there is a blue-and-white striped awning and a cylindrical poster column ahead, follow the building corner and turn right. Walk along the passage between the storefronts and the tree planters, keeping the shops on your right and the wooden pergola on your left. Pass the food cart beneath the red-and-yellow umbrella, then continue along this passage to the low brick-enclosed flowerbed beside the roadway, which contains a sculpture of a bird with spread wings. Do not pass through the flowerbed or cross the road. Ask the male figure with short hair, wearing a white long-sleeved shirt and dark long pants, who is outside the flowerbed on the pergola side, about the next arrangement.",
+      "start": {
+        "point_name": "back of building6"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_dispatch_2",
+          "agent_index": 2,
+          "spawn_point": "npc5",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "fixed_return_instruction",
+          "dialogue": {
+            "on_interact": "Next, retrace the exact route by which you just came, return to the location where you originally started this task, and stop there to end the task. There is no need to come back to me; repeated inquiries will still receive this same instruction."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "npc5"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_dispatch_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "back of building6"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "back of building6",
+                  "location": [
+                    1865.369,
+                    5828.001,
+                    100.723
+                  ]
+                },
+                {
+                  "point_name": "building6",
+                  "location": [
+                    1654.587,
+                    668.807,
+                    100.798
+                  ]
+                },
+                {
+                  "point_name": "mobile food cart",
+                  "location": [
+                    5202.658,
+                    219.774,
+                    100.798
+                  ]
+                },
+                {
+                  "point_name": "npc5",
+                  "location": [
+                    9984.645,
+                    -383.336,
+                    100.798
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 200,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_dispatch_2",
+              "npc_location": [
+                9984.645,
+                -383.336,
+                100.798
+              ],
+              "interaction_radius_cm": 200
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

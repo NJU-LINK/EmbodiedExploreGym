@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "069_hospital_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/069_hospital_multi_stage_route.json",
+    "task_sha256": "4f25256b6c9dc9f128241bea0c9a04b4f4bdedd8f12158652b439ad0902a274d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "ROUTE_ISSUER",
+        "expected_response": "This route has only three stops. The office where partitioned workstations can be seen through the open doorway is in the middle; before it, go beside the wheelchair with a blue seat and large rear wheels, and after it, go beside the wall-mounted Fire Extinguisher at this end by the corridor corner. Only go to the office doorway. After visiting them in this order, go near the corner at the other end of the corridor and report to the person wearing a dark brimmed hat and a black long-sleeved turtleneck top. This is the same route; repeated inquiries do not add stops, and completed stops do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: wheelchair",
+      "parameters": {
+        "target": "wheelchair"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: office",
+      "parameters": {
+        "target": "office"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher",
+      "parameters": {
+        "target": "Fire Extinguisher"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

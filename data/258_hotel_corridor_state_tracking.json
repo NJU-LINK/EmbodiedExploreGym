@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "State tracking task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "258_hotel_corridor_state_tracking",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers."
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "258_hotel_corridor_state_tracking",
+      "setting_id": "258_hotel_corridor_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue",
+        "complete_report"
+      ],
+      "language": "Please compile a record of the furniture configurations in the public rest area and guest room 302. First, ask the short-haired woman in the central rest area who is wearing a black short-sleeved low-V-neck top and dark trousers for the complete verification checklist, and then make observations according to the checklist. The observation order is unrestricted. Record each specific location separately, and do not mix together the quantities or states from different locations. After completing the observations, use report_to_npc to submit one complete record to the bald man in room 302 who is wearing framed glasses and a dark red turtleneck. Also provide the complete record in the final response.",
+      "start": {
+        "point_name": "npc2_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "furniture_scope",
+          "agent_index": 2,
+          "spawn_point": "npc2_1",
+          "appearance_id": 3,
+          "role": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "target_description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "knowledge": "visual_inspection_scope",
+          "dialogue": {
+            "on_interact": "This furniture checklist has two groups. Central rest area: verify the main type and total number of seating items beside the double doors on both sides of the red carpet; do not count seat cushions or back cushions. Inside room 302: record what type of seating is paired with the dining Table beside the curtains and how many pieces there are; how many pillows are on the bed; how the table lamps are distributed across the bedside cabinets and how many there are in total; and whether the doors of the tall wooden wardrobe by the entrance are open or closed. The observation order is unrestricted. Clearly record every item by location, use report_to_npc to submit one complete record to the bald man in room 302 who is wearing glasses and a dark red turtleneck, and preserve the complete record in the final response."
+          }
+        },
+        {
+          "alias": "furniture_receiver",
+          "agent_index": 3,
+          "spawn_point": "Room 302",
+          "appearance_id": 14,
+          "role": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "target_description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "rest area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_scope",
+        "issuers": [
+          "furniture_scope"
+        ],
+        "instruction_language": "This furniture checklist has two groups. Central rest area: verify the main type and total number of seating items beside the double doors on both sides of the red carpet; do not count seat cushions or back cushions. Inside room 302: record what type of seating is paired with the dining Table beside the curtains and how many pieces there are; how many pillows are on the bed; how the table lamps are distributed across the bedside cabinets and how many there are in total; and whether the doors of the tall wooden wardrobe by the entrance are open or closed. The observation order is unrestricted. Clearly record every item by location, use report_to_npc to submit one complete record to the bald man in room 302 who is wearing glasses and a dark red turtleneck, and preserve the complete record in the final response.",
+        "ordered_targets": [
+          "rest area"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "furniture_scope"
+        },
+        {
+          "type": "observe",
+          "target": "rest area"
+        },
+        {
+          "type": "observe",
+          "target": "Room 302"
+        },
+        {
+          "type": "observe",
+          "target": "bed"
+        },
+        {
+          "type": "observe",
+          "target": "wardrobe"
+        },
+        {
+          "type": "report",
+          "target": "furniture_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_record",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "furniture_scope"
+              ],
+              "reports": [
+                {
+                  "target": "furniture_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas. In room 302, there is one wooden chair at the dining table beside the curtains. There are two pillows on the bed in room 302. There is one table lamp on each bedside cabinet on the two sides of the bed in room 302, for a total of two table lamps. The doors of the tall wooden wardrobe at the entrance to room 302 are closed.",
+                    "acceptable_answers": [
+                      "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas. In room 302, there is one wooden chair at the dining table beside the curtains. There are two pillows on the bed in room 302. There is one table lamp on each bedside cabinet on the two sides of the bed in room 302, for a total of two table lamps. The doors of the tall wooden wardrobe at the entrance to room 302 are closed.",
+                      "The public rest area has one sofa on each side, for a total of two; the small dining table by the window in room 302 has one wooden chair. There are two pillows on the bed, and each of the small bedside cabinets on the two sides has one table lamp, for a total of two; the doors of the tall wooden cabinet by the entrance are closed."
+                    ],
+                    "required_facts": [
+                      "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas.",
+                      "There is one wooden chair at the dining table beside the curtains in Room 302.",
+                      "There are two pillows on the bed in Room 302.",
+                      "The bedside cabinet on each side of the head of the bed in Room 302 has one table lamp, for a total of two table lamps.",
+                      "The doors of the tall wooden wardrobe at the entrance to Room 302 are closed."
+                    ],
+                    "rubric": "Evaluate only the complete observation record in this actual report_to_npc message. The program has independently verified the recipient and source interaction; “reporting to you” does not require restating the appearance. Every required_facts item must be explicit, preserving the location–object–attribute bindings. Synonymous expressions and spelled-out numbers or Arabic numerals are accepted; no fixed sentence pattern or order is required. Omissions, swapping object or location attributes, replacing itemized quantities with a total, vague statements such as “normal/completed,” and unresolved contradictions all result in failure. Missing facts in this message must not be filled in from other messages, the NPC’s fixed reply, or final/previous text; explaining the reasoning or proving the movement process is not required."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas. In room 302, there is one wooden chair at the dining table beside the curtains. There are two pillows on the bed in room 302. There is one table lamp on each bedside cabinet on the two sides of the bed in room 302, for a total of two table lamps. The doors of the tall wooden wardrobe at the entrance to room 302 are closed.",
+                "acceptable_answers": [
+                  "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas. In room 302, there is one wooden chair at the dining table beside the curtains. There are two pillows on the bed in room 302. There is one table lamp on each bedside cabinet on the two sides of the bed in room 302, for a total of two table lamps. The doors of the tall wooden wardrobe at the entrance to room 302 are closed.",
+                  "The public rest area has one sofa on each side, for a total of two; the small dining table by the window in room 302 has one wooden chair. There are two pillows on the bed, and each of the small bedside cabinets on the two sides has one table lamp, for a total of two; the doors of the tall wooden cabinet by the entrance are closed."
+                ],
+                "required_facts": [
+                  "There is one sofa on each side of the red carpet in the central rest area, for a total of two sofas.",
+                  "There is one wooden chair at the dining table beside the curtains in Room 302.",
+                  "There are two pillows on the bed in Room 302.",
+                  "The bedside cabinet on each side of the head of the bed in Room 302 has one table lamp, for a total of two table lamps.",
+                  "The doors of the tall wooden wardrobe at the entrance to Room 302 are closed."
+                ],
+                "rubric": "Evaluate only the complete observation record in this final answer. Every required_facts item must be explicit, preserving the location–object–attribute bindings. Synonymous expressions and spelled-out numbers or Arabic numerals are accepted; no fixed sentence pattern or order is required. Omissions, swapping object or location attributes, replacing itemized quantities with a total, vague statements such as “normal/completed,” and unresolved contradictions all result in failure. Missing facts in this text must not be filled in from other messages, the NPC’s fixed reply, or final/previous text; explaining the reasoning or proving the movement process is not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "132_modular_building_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/132_modular_building_distributed_information.json",
+    "task_sha256": "130a8e822859dffbacbc3ec9206023ca9f0079bd4d5ac9518cbc114d55af5544"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "Complete objective table for the 6 candidate plans: the Coordination Plan requires Collaboration Approval and Assurance Approval; the Linkage Plan requires Reception Approval and Assurance Approval; the Balance Plan requires Reception Approval and Collaboration Approval; the Joint Assurance Plan requires Collaboration Approval and Publication Approval; the Consolidation Plan requires Liaison Approval and Reception Approval; the Continuation Plan requires Handover Approval and Publication Approval. Both approvals listed for each plan must hold, and there are no additional objectives."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "All these approvals must be derived during this effort; no approvals are already in effect. Complete prerequisite rules: Liaison Approval requires both Materials Registration and Authorization Registration to hold; Handover Approval requires both Authorization Registration and Liaison Approval to hold; Reception Approval requires both Personnel Registration and Authorization Registration to hold; Collaboration Approval requires both Site Registration and Handover Approval to hold; Publication Approval requires both Liaison Registration and Reception Approval to hold; Assurance Approval requires both Liaison Registration and Handover Approval to hold. Here, “requires” denotes a prerequisite relationship that must be satisfied and cannot be inferred in reverse; the 6 registrations are basic materials and have no earlier prerequisites."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The only valid basic registrations for this effort are Materials Registration, Time-Slot Registration, and Liaison Registration; all other basic registrations are missing. All permitted substitution rules are: missing Personnel Registration may be proven using valid Materials Registration, consuming 2 substitution slots; missing Site Registration may be proven using valid Time-Slot Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using valid Liaison Registration, consuming 1 substitution slot. The total substitution quota is 2 and cannot be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot in turn be used as substitution proof. Valid proof may be used for multiple substitutions, but each different missing registration is still charged separately."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "Select the Coordination Plan",
+            "The correct expansion yields the required basic registrations: Site Registration, Materials Registration, Liaison Registration, and Authorization Registration",
+            "Missing registrations and corresponding substitutions: Time-Slot Registration substitutes for Site Registration; Liaison Registration substitutes for Authorization Registration",
+            "Total substitution quota used: 2; limit: 2"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

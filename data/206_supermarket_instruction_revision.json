@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Instruction revision task in Supermarket.",
+  "task_settings": {
+    "setting_id": "206_supermarket_instruction_revision",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "206_supermarket_instruction_revision",
+      "setting_id": "206_supermarket_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "instruction_revision",
+        "staged_dialogue",
+        "obligation_tracking",
+        "semantic_map_navigation",
+        "visual_person_identification"
+      ],
+      "language": "Please complete this round of visit registration on the sales floor. First, find the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants near the wooden display platform in the Fruit Area and receive the schedule from him. Contact the subsequent persons in charge according to the stages he specifies. The visit schedule uses map stations as its units, and you may choose your own aisles along the way; only visit registration is required, with no requirement to operate or count merchandise. After completion, briefly state the earlier-stage schedule, the final effective station schedule, which original requirements changed, and the completion status of each item.",
+      "start": {
+        "point_name": "beverage area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "roving publisher",
+          "spawn_point": "npc4",
+          "agent_index": 2,
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "knowledge": "The items and locations for this round are as follows: register “Snack Inspection” in the “Potato Chip Area”; register “Sales-Floor Patrol” in the “Laundry Supplies Area”; register “Rest-Point Inspection” in “rest area 1.” Each item only requires visiting the location on the map to register it; no object interaction is required, and merely passing through does not count. After receiving the arrangement, first complete “Snack Inspection,” then contact the person responsible for the subsequent arrangements after it is complete; the order within the same stage is unrestricted. After all of them are complete, go to the shelf aisle on the inner side of the turnstile area, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round. “Rest-Point Inspection” is scheduled for the stage after confirmation and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Sales-Floor Patrol” may be handled at any time after receiving the arrangement; if it is subsequently adjusted, follow the adjustment. If an item's location is changed, stop registering it at the original location from the first time the adjustment is received, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment is not penalized, and ordinary passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore withdrawn requirements.",
+          "dialogue": {
+            "on_interact": "The items and locations for this round are as follows: register “Snack Inspection” in the “Potato Chip Area”; register “Sales-Floor Patrol” in the “Laundry Supplies Area”; register “Rest-Point Inspection” in “rest area 1.” Each item only requires visiting the location on the map to register it; no object interaction is required, and merely passing through does not count. After receiving the arrangement, first complete “Snack Inspection,” then contact the person responsible for the subsequent arrangements after it is complete; the order within the same stage is unrestricted. After all of them are complete, go to the shelf aisle on the inner side of the turnstile area, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round. “Rest-Point Inspection” is scheduled for the stage after confirmation and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Sales-Floor Patrol” may be handled at any time after receiving the arrangement; if it is subsequently adjusted, follow the adjustment. If an item's location is changed, stop registering it at the original location from the first time the adjustment is received, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment is not penalized, and ordinary passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore withdrawn requirements."
+          }
+        },
+        {
+          "alias": "roving coordinator",
+          "spawn_point": "npc3",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery”; both locations must be registered, in either order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery”; both locations must be registered, in either order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "supermarket hall",
+              "type": "place"
+            },
+            {
+              "name": "turnstile area",
+              "type": "place"
+            },
+            {
+              "name": "Fruit Area",
+              "type": "place"
+            },
+            {
+              "name": "beverage area",
+              "type": "place"
+            },
+            {
+              "name": "rest area 1",
+              "type": "place"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place"
+            },
+            {
+              "name": "bakery",
+              "type": "place"
+            },
+            {
+              "name": "Potato Chip Area",
+              "type": "place"
+            },
+            {
+              "name": "Laundry Supplies Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "146_s2_037_supermarket_instruction-revision_delta_state_v1_update",
+        "issuer": "roving coordinator",
+        "instruction_language": "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery”; both locations must be registered, in either order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants"
+        },
+        {
+          "type": "ask_npc",
+          "target": "roving publisher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Potato Chip Area"
+        },
+        {
+          "type": "goto_region",
+          "target": "turnstile area"
+        },
+        {
+          "type": "search_person",
+          "target": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+        },
+        {
+          "type": "ask_npc",
+          "target": "roving coordinator"
+        },
+        {
+          "type": "goto_point",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "goto_point",
+          "target": "bakery"
+        },
+        {
+          "type": "goto_point",
+          "target": "rest area 1"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revise_and_preserve",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "roving publisher",
+              "update_issuer": "roving coordinator",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The items and locations for this round are as follows: register “Snack Inspection” in the “Potato Chip Area”; register “Sales-Floor Patrol” in the “Laundry Supplies Area”; register “Rest-Point Inspection” in “rest area 1.” Each item only requires visiting the location on the map to register it; no object interaction is required, and merely passing through does not count. After receiving the arrangement, first complete “Snack Inspection,” then contact the person responsible for the subsequent arrangements after it is complete; the order within the same stage is unrestricted. After all of them are complete, go to the shelf aisle on the inner side of the turnstile area, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round. “Rest-Point Inspection” is scheduled for the stage after confirmation and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Sales-Floor Patrol” may be handled at any time after receiving the arrangement; if it is subsequently adjusted, follow the adjustment. If an item's location is changed, stop registering it at the original location from the first time the adjustment is received, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment is not penalized, and ordinary passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore withdrawn requirements.",
+                "acceptable_answers": [
+                  "The items and locations for this round are as follows: register “Snack Inspection” in the “Potato Chip Area”; register “Sales-Floor Patrol” in the “Laundry Supplies Area”; register “Rest-Point Inspection” in “rest area 1.” Each item only requires visiting the location on the map to register it; no object interaction is required, and merely passing through does not count. After receiving the arrangement, first complete “Snack Inspection,” then contact the person responsible for the subsequent arrangements after it is complete; the order within the same stage is unrestricted. After all of them are complete, go to the shelf aisle on the inner side of the turnstile area, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round. “Rest-Point Inspection” is scheduled for the stage after confirmation and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Sales-Floor Patrol” may be handled at any time after receiving the arrangement; if it is subsequently adjusted, follow the adjustment. If an item's location is changed, stop registering it at the original location from the first time the adjustment is received, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment is not penalized, and ordinary passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore withdrawn requirements."
+                ],
+                "required_facts": [
+                  "The correspondences between tasks and registration locations are: “Snack Inspection” is registered in the “Potato Chip Area”; “Sales-Floor Patrol” is registered in the “Laundry Supplies Area”; “Rest-Point Inspection” is registered in “rest area 1”.",
+                  "After receiving the assignment, first complete “Snack Inspection”; only after all are complete should you contact the subsequent person in charge. Within the same stage, the order is unrestricted.",
+                  "After completing everything, go to the shelf aisle on the inner side of the turnstile area, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round.",
+                  "“Rest-Point Inspection” must be logged after the subsequent arrangements are first obtained; visiting early is not a violation, but cannot count toward this stage.",
+                  "“Sales-Floor Patrol” may be carried out at any chosen time after the arrangements are received; subsequent updates take priority.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery”; both locations must be registered, in either order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery”; both locations must be registered, in either order. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "“Sales-Floor Patrol” is changed to the “beer and beverage area” and the “bakery”; every listed location must be logged, in any order.",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "Potato Chip Area"
+              ],
+              "after_update_points": [
+                "beer and beverage area",
+                "bakery",
+                "rest area 1"
+              ],
+              "cancelled_points": [
+                "Laundry Supplies Area"
+              ],
+              "required_points": [
+                "rest area 1"
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "First complete “Snack Inspection,” then obtain the adjustment; under the update, “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery” and has been registered, while “Rest-Point Inspection” is retained and was completed after verification. After the change took effect, the old target was not registered again, and the preceding-stage records remain valid.",
+                "acceptable_answers": [
+                  "First complete “Snack Inspection,” then obtain the adjustment; under the update, “Sales-Floor Patrol” is changed to “beer and beverage area” and “bakery” and has been registered, while “Rest-Point Inspection” is retained and was completed after verification. After the change took effect, the old target was not registered again, and the preceding-stage records remain valid."
+                ],
+                "required_facts": [
+                  "First complete “Snack Inspection,” then obtain the update; the corresponding location in the preceding stage is “Potato Chip Area”.",
+                  "According to the update, “Sales-Floor Patrol” is changed to the “beer and beverage area” and the “bakery,” and has been logged after the update.",
+                  "The retained item “Rest-Point Inspection” was completed after the update, and its corresponding location is “rest area 1”.",
+                  "After the update, registration did not continue at the invalidated old target, “Laundry Supplies Area.”"
+                ],
+                "rubric": "Verify completion semantically; concise synonymous expressions are accepted. It is sufficient if either the item name or the corresponding location is clearly stated; there is no requirement to repeat both the item name and the full location name, nor to explain the correspondence. Actual actions are verified through event evidence; self-reports cannot substitute for them."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

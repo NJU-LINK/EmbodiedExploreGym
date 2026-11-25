@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "task_id": "135_modular_building_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/135_modular_building_instruction_revision.json",
+    "task_sha256": "11c51963c0ada623b3c961c4a79894418849f020019cbe70e928e193e56fb580"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_dispatcher",
+        "expected_response": "The tasks and locations for this round are as follows: register “Intersection Inspection” at “intersection 9”; register “Road Surface Review” at “Crosswalk 24”; register “Crossing Inspection” at “Crosswalk 1”; register “Side-Road Inspection” at “intersection 8.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Intersection Inspection” and “Road Surface Review,” and contact the subsequent person in charge only after completing them; order within the same stage is unrestricted. The coordinator is the man wearing a dark knit cap, a dark charcoal-gray turtleneck top, and gray trousers, on the cross street between Crosswalk 24 and intersection 8. “Side-Road Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: intersection 9",
+      "parameters": {
+        "target": "intersection 9",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Intersection inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Crosswalk 24",
+      "parameters": {
+        "target": "Crosswalk 24",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Road-surface reinspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_dispatcher",
+        "expected_response": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 22.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Crosswalk 22",
+      "parameters": {
+        "target": "Crosswalk 22",
+        "phase": "after_first_update",
+        "business_obligation": "Street-crossing inspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: intersection 8",
+      "parameters": {
+        "target": "intersection 8",
+        "phase": "after_first_update",
+        "business_obligation": "Side-road inspection",
+        "version": 2
+      }
+    }
+  ]
+}

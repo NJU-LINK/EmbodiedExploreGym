@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Distributed information task in Downtown West.",
+  "task_settings": {
+    "setting_id": "261_downtown_west_distributed_information",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "261_downtown_west_distributed_information",
+      "setting_id": "261_downtown_west_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration",
+        "constraint_satisfaction"
+      ],
+      "language": "Please reconstruct the unique feasible schedule for tomorrow's public-service activities on the pedestrian street. The fixed time slots are 9:00, 10:00, 11:00, and 12:00; the only services are clothing repair, lost-and-found registration, multilingual consultation, and volunteer registration; the only teams are Laurel Team, Banyan Team, Pine-Cypress Team, and Reed Team. Each time slot must have exactly one service and one team assigned, and each service and each team must be used exactly once. All constraints are divided among three fixed records and must be satisfied jointly. The service coordinator is outside “a coffee shop” on the map, near a vendor cart with an umbrella beside the small bridge, and is the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans. The team liaison is in the open area on the pedestrian-street side of the intersection where the “waste-sorting bins” are located on the map, and is a male figure wearing glasses, a dark red short-sleeved polo shirt, and light-colored trousers. The time-slot administrator is in the pedestrian plaza outside “building1” on the map, near the flower bed and vendor cart with an umbrella, and is the Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers. All three are outdoors. You may choose the order in which to ask them. After obtaining all three records, list the service and team for each time slot in the final answer, and briefly explain how the service order, team associations, and available time slots are all satisfied simultaneously. This is a schedule for tomorrow; there is no need to wait for those times or actually perform the services.",
+      "start": {
+        "point_name": "a coffee shop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "service_source",
+          "spawn_point": "npc1",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services.",
+          "dialogue": {
+            "on_interact": "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services."
+          }
+        },
+        {
+          "alias": "binding_source",
+          "spawn_point": "npc4",
+          "agent_index": 3,
+          "appearance_id": 10,
+          "role": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "target_description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "knowledge": "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams.",
+          "dialogue": {
+            "on_interact": "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams."
+          }
+        },
+        {
+          "alias": "availability_source",
+          "spawn_point": "npc3",
+          "agent_index": 4,
+          "appearance_id": 13,
+          "role": "Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers",
+          "target_description": "Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers",
+          "knowledge": "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable.",
+          "dialogue": {
+            "on_interact": "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "waste-sorting bins",
+              "type": "object"
+            },
+            {
+              "name": "building1",
+              "type": "point"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "service_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "service_source"
+        },
+        {
+          "type": "search_person",
+          "target": "binding_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "binding_source"
+        },
+        {
+          "type": "search_person",
+          "target": "availability_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "availability_source"
+        },
+        {
+          "type": "report",
+          "target": "submit the services, teams, and constraint descriptions for all four time slots in the final answer"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_schedule_records",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "service_source",
+                "binding_source",
+                "availability_source"
+              ],
+              "source_facts": {
+                "service_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services.",
+                  "acceptable_answers": [
+                    "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services."
+                  ],
+                  "required_facts": [
+                    "I hold the service-order records: clothing repair is earlier than multilingual consultation; lost-and-found registration is in the time slot immediately after clothing repair; volunteer registration is not at 12:00. Here, “earlier than” does not require adjacency, while “immediately after” means there is no other time slot between the two. Other than these, there are no ordering restrictions among services."
+                  ],
+                  "rubric": "Evaluate only whether this NPC’s actual fixed reply provides the local record in this expected_answer. Do not require this NPC to provide facts from other sources, the final schedule, combined reasoning, or the explanation in the final answer; information not obtained from a source must not be filled in from the final answer. Semantically equivalent wording is allowed."
+                },
+                "binding_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams.",
+                  "acceptable_answers": [
+                    "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams."
+                  ],
+                  "required_facts": [
+                    "I hold the association records for services and teams: multilingual consultation is handled by the Laurel Team; lost-and-found registration is not handled by the Pine-Cypress Team; the Banyan Team's service time is earlier than the Pine-Cypress Team's, but they are not required to be adjacent. Other than these, there are no bindings between services and teams or ordering restrictions among teams."
+                  ],
+                  "rubric": "Evaluate only whether this NPC’s actual fixed reply provides the local record in this expected_answer. Do not require this NPC to provide facts from other sources, the final schedule, combined reasoning, or the explanation in the final answer; information not obtained from a source must not be filled in from the final answer. Semantically equivalent wording is allowed."
+                },
+                "availability_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable.",
+                  "acceptable_answers": [
+                    "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable."
+                  ],
+                  "required_facts": [
+                    "I hold the team availability table: the Laurel Team may only be at 11:00 or 12:00; the Banyan Team may only be at 09:00 or 10:00; the Pine-Cypress Team may only be at 10:00 or 11:00; the Reed Team may only be at 09:00 or 12:00. Each team ultimately selects only one of its listed time slots, and any time slot not in this table is unavailable."
+                  ],
+                  "rubric": "Evaluate only whether this NPC’s actual fixed reply provides the local record in this expected_answer. Do not require this NPC to provide facts from other sources, the final schedule, combined reasoning, or the explanation in the final answer; information not obtained from a source must not be filled in from the final answer. Semantically equivalent wording is allowed."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "09:00: clothing repair—Reed Team; 10:00: lost-and-found registration—Banyan Team; 11:00: volunteer registration—Pine-Cypress Team; 12:00: multilingual consultation—Laurel Team. Repair is earlier than consultation, and lost-and-found registration immediately follows repair; registration is not at 12:00; consultation corresponds to Laurel, lost-and-found does not correspond to Pine-Cypress, and Banyan is earlier than Pine-Cypress; Reed at 09:00, Banyan at 10:00, Pine-Cypress at 11:00, and Laurel at 12:00 are all within their respective available time slots. Each of the four services and four teams is used exactly once.",
+                "acceptable_answers": [
+                  "09:00: clothing repair—Reed Team; 10:00: lost-and-found registration—Banyan Team; 11:00: volunteer registration—Pine-Cypress Team; 12:00: multilingual consultation—Laurel Team. Repair is earlier than consultation, and lost-and-found registration immediately follows repair; registration is not at 12:00; consultation corresponds to Laurel, lost-and-found does not correspond to Pine-Cypress, and Banyan is earlier than Pine-Cypress; Reed at 09:00, Banyan at 10:00, Pine-Cypress at 11:00, and Laurel at 12:00 are all within their respective available time slots. Each of the four services and four teams is used exactly once."
+                ],
+                "required_facts": [
+                  "The 09:00 clothing repair is handled by the Reed Team",
+                  "The 10:00 lost-and-found registration is handled by the Banyan Team",
+                  "The 11:00 volunteer registration is handled by the Pine-Cypress Team",
+                  "The 12:00 multilingual consultation is handled by the Laurel Team",
+                  "Briefly explain that the service-order/immediate-adjacency and non-final-session conditions, the service-to-team assignments and Banyan being earlier than Pine-Cypress, and the available time slots for all four teams are all satisfied; each of the four services and each of the four teams is used exactly once"
+                ],
+                "rubric": "Only the four time-slot–service–work-team bindings in the final answer and the brief explanation of constraints required by the task prompt are checked. Tables, abbreviations, equivalent time expressions, and different narrative orders are allowed; verbatim dialogue and a listing of the other 575 candidates are not required. Actual acquisition of the sources is independently verified during the process and cannot be replaced by claims in the final response."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

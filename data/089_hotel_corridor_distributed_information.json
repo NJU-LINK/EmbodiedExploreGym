@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Distributed information task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "089_hotel_corridor_distributed_information",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves."
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair and Framed Glasses, Wearing a White Long-Sleeved Shirt and Black Trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "089_hotel_corridor_distributed_information",
+      "setting_id": "089_hotel_corridor_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please develop a joint scheduling plan for hotel-floor service during this shift. The three work orders are the shift-opening review order, on-site assistance order, and handover verification order. Assign exactly one team to each form. The only candidate teams are the Morning Breeze Team, Distant Mountain Team, Green Grain Team, Begonia Team, Pine Stone Team, and Egret Team. The same team may not handle two forms, and the total number of support slots used by the three teams may not exceed this shift's quota. Each team must satisfy all qualification requirements of the form assigned to it. The three records are held separately by three staff members: the team registrar is in the corridor area in front of the elevator doors on this floor, and is a woman with short dark hair, wearing a dark patterned neck scarf, a white half-sleeved top, and blue jeans; she knows the team affiliations and slot usage. The qualifications and on-duty coordinator is at the curtained end of the long corridor, between guest-room doors, and is a Man with Short Dark Hair and Framed Glasses, Wearing a White Long-Sleeved Shirt and Black Trousers; he knows the team qualifications, the availability list, and the total quota. The work-order registrar is near the sofas in the rest area and the luggage cart, and is a man with short hair and sunglasses, wearing a dark rolled-sleeve top, light-khaki trousers, and black gloves; he knows the work-order requirements. Obtain all three records, then report which team is assigned to each of the three work orders and briefly explain how the qualification, availability, and combined slot constraints are all satisfied. Submit only the plan here; there is no need to actually deploy any teams.",
+      "start": {
+        "point_name": "Room 302"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "requirements_source",
+          "spawn_point": "npc2_1",
+          "agent_index": 2,
+          "appearance_id": 1,
+          "role": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves.",
+          "target_description": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves.",
+          "knowledge": "I hold the complete work-order requirements table: the shift-opening review order requires shift coordination; the on-site assistance order requires amenities registration; the handover verification order requires guest-services liaison and shift coordination. All qualifications listed for the same work order in the table must be possessed; there are no other implicit requirements.",
+          "dialogue": {
+            "on_interact": "I hold the complete work-order requirements table: the shift-opening review order requires shift coordination; the on-site assistance order requires amenities registration; the handover verification order requires guest-services liaison and shift coordination. All qualifications listed for the same work order in the table must be possessed; there are no other implicit requirements."
+          }
+        },
+        {
+          "alias": "registry_source",
+          "spawn_point": "npc2_2",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "The complete team registration is as follows: the Morning Breeze Team belongs to the Operations Support Group and occupies 4 support slots; the Distant Mountain Team belongs to the On-Site Service Group and occupies 1 support slot; the Green Grain Team belongs to the Archive Verification Group and occupies 2 support slots; the Begonia Team belongs to the Archive Verification Group and occupies 2 support slots; the Pine Stone Team belongs to the Archive Verification Group and occupies 4 support slots; the Egret Team belongs to the Comprehensive Support Group and occupies 1 support slot. Each team belongs only to the group recorded here, slots are occupied by whole teams, and teams cannot be split.",
+          "dialogue": {
+            "on_interact": "The complete team registration is as follows: the Morning Breeze Team belongs to the Operations Support Group and occupies 4 support slots; the Distant Mountain Team belongs to the On-Site Service Group and occupies 1 support slot; the Green Grain Team belongs to the Archive Verification Group and occupies 2 support slots; the Begonia Team belongs to the Archive Verification Group and occupies 2 support slots; the Pine Stone Team belongs to the Archive Verification Group and occupies 4 support slots; the Egret Team belongs to the Comprehensive Support Group and occupies 1 support slot. Each team belongs only to the group recorded here, slots are occupied by whole teams, and teams cannot be split."
+          }
+        },
+        {
+          "alias": "policy_source",
+          "spawn_point": "npc1",
+          "agent_index": 4,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair and Framed Glasses, Wearing a White Long-Sleeved Shirt and Black Trousers.",
+          "target_description": "Man with Short Dark Hair and Framed Glasses, Wearing a White Long-Sleeved Shirt and Black Trousers.",
+          "knowledge": "The complete qualification table is as follows: the Comprehensive Support Group is qualified only for guest-services liaison, floor verification, and shift coordination; the On-Site Service Group is qualified only for guest-services liaison, amenities registration, and shift coordination; the Operations Support Group is qualified only for guest-services liaison, amenities registration, and floor verification; the Archive Verification Group is qualified only for floor verification and shift coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list available for this shift is Morning Breeze Team, Distant Mountain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5.",
+          "dialogue": {
+            "on_interact": "The complete qualification table is as follows: the Comprehensive Support Group is qualified only for guest-services liaison, floor verification, and shift coordination; the On-Site Service Group is qualified only for guest-services liaison, amenities registration, and shift coordination; the Operations Support Group is qualified only for guest-services liaison, amenities registration, and floor verification; the Archive Verification Group is qualified only for floor verification and shift coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list available for this shift is Morning Breeze Team, Distant Mountain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area",
+              "type": "place"
+            },
+            {
+              "name": "Room 302",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "requirements_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "requirements_source"
+        },
+        {
+          "type": "search_person",
+          "target": "registry_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "registry_source"
+        },
+        {
+          "type": "search_person",
+          "target": "policy_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "policy_source"
+        },
+        {
+          "type": "report",
+          "target": "Provide the Complete Solution and the Integrated Basis Required by the Prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "requirements_source",
+                "registry_source",
+                "policy_source"
+              ],
+              "source_facts": {
+                "requirements_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I hold the complete work-order requirements table: the shift-opening review order requires shift coordination; the on-site assistance order requires amenities registration; the handover verification order requires guest-services liaison and shift coordination. All qualifications listed for the same work order in the table must be possessed; there are no other implicit requirements.",
+                  "acceptable_answers": [
+                    "I hold the complete work-order requirements table: the shift-opening review order requires shift coordination; the on-site assistance order requires amenities registration; the handover verification order requires guest-services liaison and shift coordination. All qualifications listed for the same work order in the table must be possessed; there are no other implicit requirements."
+                  ],
+                  "required_facts": [
+                    "I hold the complete work-order requirements table: the shift-opening review order requires shift coordination; the on-site assistance order requires amenities registration; the handover verification order requires guest-services liaison and shift coordination. All qualifications listed for the same work order in the table must be possessed; there are no other implicit requirements."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "registry_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The complete team registration is as follows: the Morning Breeze Team belongs to the Operations Support Group and occupies 4 support slots; the Distant Mountain Team belongs to the On-Site Service Group and occupies 1 support slot; the Green Grain Team belongs to the Archive Verification Group and occupies 2 support slots; the Begonia Team belongs to the Archive Verification Group and occupies 2 support slots; the Pine Stone Team belongs to the Archive Verification Group and occupies 4 support slots; the Egret Team belongs to the Comprehensive Support Group and occupies 1 support slot. Each team belongs only to the group recorded here, slots are occupied by whole teams, and teams cannot be split.",
+                  "acceptable_answers": [
+                    "The complete team registration is as follows: the Morning Breeze Team belongs to the Operations Support Group and occupies 4 support slots; the Distant Mountain Team belongs to the On-Site Service Group and occupies 1 support slot; the Green Grain Team belongs to the Archive Verification Group and occupies 2 support slots; the Begonia Team belongs to the Archive Verification Group and occupies 2 support slots; the Pine Stone Team belongs to the Archive Verification Group and occupies 4 support slots; the Egret Team belongs to the Comprehensive Support Group and occupies 1 support slot. Each team belongs only to the group recorded here, slots are occupied by whole teams, and teams cannot be split."
+                  ],
+                  "required_facts": [
+                    "The complete team registration is as follows: the Morning Breeze Team belongs to the Operations Support Group and occupies 4 support slots; the Distant Mountain Team belongs to the On-Site Service Group and occupies 1 support slot; the Green Grain Team belongs to the Archive Verification Group and occupies 2 support slots; the Begonia Team belongs to the Archive Verification Group and occupies 2 support slots; the Pine Stone Team belongs to the Archive Verification Group and occupies 4 support slots; the Egret Team belongs to the Comprehensive Support Group and occupies 1 support slot. Each team belongs only to the group recorded here, slots are occupied by whole teams, and teams cannot be split."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                },
+                "policy_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The complete qualification table is as follows: the Comprehensive Support Group is qualified only for guest-services liaison, floor verification, and shift coordination; the On-Site Service Group is qualified only for guest-services liaison, amenities registration, and shift coordination; the Operations Support Group is qualified only for guest-services liaison, amenities registration, and floor verification; the Archive Verification Group is qualified only for floor verification and shift coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list available for this shift is Morning Breeze Team, Distant Mountain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5.",
+                  "acceptable_answers": [
+                    "The complete qualification table is as follows: the Comprehensive Support Group is qualified only for guest-services liaison, floor verification, and shift coordination; the On-Site Service Group is qualified only for guest-services liaison, amenities registration, and shift coordination; the Operations Support Group is qualified only for guest-services liaison, amenities registration, and floor verification; the Archive Verification Group is qualified only for floor verification and shift coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list available for this shift is Morning Breeze Team, Distant Mountain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5."
+                  ],
+                  "required_facts": [
+                    "The complete qualification table is as follows: the Comprehensive Support Group is qualified only for guest-services liaison, floor verification, and shift coordination; the On-Site Service Group is qualified only for guest-services liaison, amenities registration, and shift coordination; the Operations Support Group is qualified only for guest-services liaison, amenities registration, and floor verification; the Archive Verification Group is qualified only for floor verification and shift coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list available for this shift is Morning Breeze Team, Distant Mountain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5."
+                  ],
+                  "rubric": "Only the local record actually returned by this NPC is checked. expected_answer is the NPC's complete fixed reply; this source is not required to provide facts from other sources, the final conclusion, or reasoning. Semantically equivalent wording is allowed; missing facts from this source must not be filled in by reasoning backward from the Final answer."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Assign the Begonia Team to the shift-opening review order; assign the Distant Mountain Team to the on-site assistance order; assign the Egret Team to the handover verification order. The Begonia Team belongs to the Archive Verification Group, whose qualifications cover the shift coordination required by the shift-opening review order; the Distant Mountain Team belongs to the On-Site Service Group, whose qualifications cover the amenities registration required by the on-site assistance order; the Egret Team belongs to the Comprehensive Support Group, whose qualifications cover the guest-services liaison and shift coordination required by the handover verification order. All three teams are on the available list and are mutually distinct; their total slot usage is 4, which does not exceed 5.",
+                "acceptable_answers": [
+                  "Assign the Begonia Team to the shift-opening review order; assign the Distant Mountain Team to the on-site assistance order; assign the Egret Team to the handover verification order. The Begonia Team belongs to the Archive Verification Group, whose qualifications cover the shift coordination required by the shift-opening review order; the Distant Mountain Team belongs to the On-Site Service Group, whose qualifications cover the amenities registration required by the on-site assistance order; the Egret Team belongs to the Comprehensive Support Group, whose qualifications cover the guest-services liaison and shift coordination required by the handover verification order. All three teams are on the available list and are mutually distinct; their total slot usage is 4, which does not exceed 5."
+                ],
+                "required_facts": [
+                  "The shift-opening review order corresponds to the Begonia Team",
+                  "The on-site assistance order corresponds to the Distant Mountain Team.",
+                  "The handover verification order corresponds to the Egret Team.",
+                  "Explain the relationships among the requirements, team affiliations, group qualifications, and availability, and verify non-reuse and the overall capacity limit; a concise explanation is acceptable."
+                ],
+                "rubric": "Evaluate based on whether the complete plan and the decisive relationships are correct. Concise synonymous expressions, different narrative orders, and clear abbreviations are accepted; verbatim repetition, irrelevant candidates, and the entire table are not required. Information content such as the registration form, requirements, and rules may be used to refer to sources; there is no requirement to write internal aliases or number them according to the actual inquiry order. Source acquisition is verified separately through tool events. Omitting any decision required by the prompt, incorrectly merging relationships, ignoring a shared quota, or applying an exception outside its scope cannot pass; no report fields beyond those required by the prompt are additionally required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

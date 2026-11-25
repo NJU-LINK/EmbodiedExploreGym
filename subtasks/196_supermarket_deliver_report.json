@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "task_id": "196_supermarket_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/196_supermarket_deliver_report.json",
+    "task_sha256": "a5418e4229b877d60344530a992d45da69ef36903f9ffd97e479f1b32d2fe3b1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "INSPECTION_BRIEFER",
+        "expected_response": "The requirements for this inspection are: first go to the Fruit Area on the map, then inspect the Cleaning Cart in the aisle beside the fruit-and-vegetable display. You need to report the color of the cart frame, the color of the storage bag hanging from the cart, and the color and unfolded form of the nearby floor warning sign. The report must clearly associate these items with the corresponding objects."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The cart frame is blue. The storage bag hanging from the cart is yellow.",
+      "parameters": {
+        "required_facts": [
+          "The cart frame is blue.",
+          "The storage bag hanging from the cart is yellow."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The nearby floor warning sign is yellow. The warning sign is an unfolded, upright folding/A-frame sign.",
+      "parameters": {
+        "required_facts": [
+          "The nearby floor warning sign is yellow.",
+          "The warning sign is an unfolded, upright folding/A-frame sign."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fruit Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fruit Area",
+        "location": [
+          1467.863,
+          511.247,
+          98.866
+        ],
+        "point_aliases": [
+          "Fruit Area",
+          "Fruit Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

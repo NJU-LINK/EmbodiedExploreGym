@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Deliver report task in Supermarket.",
+  "task_settings": {
+    "setting_id": "196_supermarket_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "196_supermarket_deliver_report",
+      "setting_id": "196_supermarket_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_interaction",
+        "semantic_navigation",
+        "fact_to_object_binding",
+        "directed_reporting"
+      ],
+      "language": "Please complete an on-site facility inspection. The Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans around the fruit display will explain the inspection items and destination point for this inspection. After obtaining the instructions and completing the inspection, go near the bakery and pastry counter and fully report the observation results to the bald male figure wearing a gray suit jacket and a burgundy turtleneck underneath.",
+      "start": {
+        "point_name": "beverage area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "npc4",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "The requirements for this inspection are: first go to the Fruit Area on the map, then inspect the Cleaning Cart in the aisle beside the fruit-and-vegetable display. You need to report the color of the cart frame, the color of the storage bag hanging from the cart, and the color and unfolded form of the nearby floor warning sign. The report must clearly associate these items with the corresponding objects."
+          }
+        },
+        {
+          "alias": "REPORT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc7",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fruit Area",
+              "type": "place"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place"
+            },
+            {
+              "name": "Laundry Supplies Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fruit Area"
+        },
+        {
+          "type": "observe",
+          "target": "Cleaning Cart"
+        },
+        {
+          "type": "search_person",
+          "target": "REPORT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "REPORT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Fruit Area"
+                },
+                {
+                  "type": "report",
+                  "target": "REPORT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "REPORT_RECEIVER",
+              "expected_answer": "The frame of the Cleaning Cart beside the fruit-and-vegetable display is blue, and the hanging storage bag is yellow; nearby on the floor is a yellow folding warning sign opened into an A-frame shape.",
+              "acceptable_answers": [
+                "The Cleaning Cart has a blue frame and a yellow bag hanging from it, and the warning sign on the floor beside it is a yellow folding upright sign.",
+                "Cart beside the fruit-and-vegetable display: blue frame and yellow storage bag; the nearby yellow caution-wet-floor sign is opened into an inverted-V/A-frame shape and placed on the floor."
+              ],
+              "required_facts": [
+                "The cart frame is blue.",
+                "The storage bag hanging from the cart is yellow.",
+                "The nearby floor warning sign is yellow.",
+                "The warning sign is an unfolded, upright folding/A-frame sign."
+              ],
+              "rubric": "Judge only the full body text of the last report successfully sent to the actual REPORT_RECEIVER. All required_facts must be explicitly provided in that report and correctly bound to the corresponding objects or components in the area specified for this inspection; natural synonymous rewording is allowed. Missing any item, merely saying that the inspection has been completed/the task is complete, assigning an attribute to the wrong component, or contradicting the reference facts results in failure. Facts must not be supplied from the final answer, earlier reports, or an NPC’s fixed confirmation dialogue."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

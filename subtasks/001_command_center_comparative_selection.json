@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "001_command_center_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/001_command_center_comparative_selection.json",
+    "task_sha256": "1b13bb913b22cc150c7a01cfdde39176bdd4f5299c5b027a01abe48191230720"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Long table: no qualifying seat; warm-colored work surface.",
+      "parameters": {
+        "criterion": "Long table: no qualifying seat; warm-colored work surface.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Conference table: qualifying seating; warm-colored work surface.",
+      "parameters": {
+        "criterion": "Conference table: qualifying seating; warm-colored work surface.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Workstation: qualifying seating; work surface is not warm-colored.",
+      "parameters": {
+        "criterion": "Workstation: qualifying seating; work surface is not warm-colored.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the conference table inside the fence in Control Room 2.",
+          "The first stage retains the meeting table and the foreground workstation; the second stage eliminates the foreground workstation and selects the meeting table. The long table is eliminated in the first stage."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

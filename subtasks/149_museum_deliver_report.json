@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "149_museum_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/149_museum_deliver_report.json",
+    "task_sha256": "b04d9c2ec9ec67dc9cfe4421356f98016e333f985194d858906811d1e31a37b2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_1_briefing",
+        "expected_response": "The requirements for this inspection are as follows: first go to “exhibition hall” on the map, then inspect the large painting on the end wall of this floor’s long gallery far from the grand staircase. Note what the painting mainly depicts, the outer contour shape of the frame, and its main color, and tell these 3 items in person to the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers near the 2nd-floor stair entrance. The requirements for this round remain valid throughout; parts already completed do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The report target is the large painting on the end wall of the 1st floor far from the grand staircase, and its subject is sunflowers or a field of sunflowers. The painting's outer frame is rectangular. The main color of the painting's frame is gold or golden brown.",
+      "parameters": {
+        "required_facts": [
+          "The report target is the large painting on the end wall of the 1st floor far from the grand staircase, and its subject is sunflowers or a field of sunflowers.",
+          "The painting's outer frame is rectangular.",
+          "The main color of the painting's frame is gold or golden brown."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_recipient"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: exhibition hall",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "exhibition hall",
+        "location": [
+          138.652,
+          -54.54,
+          -611.725
+        ],
+        "point_aliases": [
+          "exhibition hall"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

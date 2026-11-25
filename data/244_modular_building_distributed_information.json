@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Distributed information task in Modular Building.",
+  "task_settings": {
+    "setting_id": "244_modular_building_distributed_information",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "244_modular_building_distributed_information",
+      "setting_id": "244_modular_building_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please devise a same-day recording-studio reservation schedule for the Maple Bridge, River Bend, Star Harbor, Stone Spring, and Cloud Terrace interview groups. The only available start times are 09:00, 10:00, 11:00, 12:00, and 13:00. Each group occupies one hour, exactly one group must be assigned to each time slot, and each group must appear exactly once. All requirements are stored separately with three staff members and must be obtained from each of them. The reservation registrar is on the sidewalks on both sides of the street segment leading from Crosswalk 3 to Street B_1 and is the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans; the equipment liaison is on the sidewalk at the street corner where Crosswalk 17 is located and is the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants; the personnel coordinator is on the sidewalk beside a sheltered bench near Street E_2 and is a man with short black hair wearing a white long-sleeved shirt and dark trousers. The information from all three is fixed and valid; you may ask them in any order, and asking repeatedly does not change the information. In the final answer, list the complete schedule for all five groups in chronological order, and give one brief justification each based on available time slots, equipment handoff relationships, and personnel arrangements. This task is to prepare a reservation plan; the interview groups are not deployed on the street, and there is no need to actually use the recording studio.",
+      "start": {
+        "point_name": "intersection 4"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "availability_source",
+          "spawn_point": "NPC4",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots.",
+          "dialogue": {
+            "on_interact": "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots."
+          }
+        },
+        {
+          "alias": "handover_source",
+          "spawn_point": "NPC5",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions.",
+          "dialogue": {
+            "on_interact": "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions."
+          }
+        },
+        {
+          "alias": "staffing_source",
+          "spawn_point": "NPC7",
+          "agent_index": 4,
+          "appearance_id": 11,
+          "role": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "target_description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "knowledge": "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions.",
+          "dialogue": {
+            "on_interact": "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 4",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 3",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 17",
+              "type": "place"
+            },
+            {
+              "name": "Street E_2",
+              "type": "place"
+            },
+            {
+              "name": "Street B_1",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "availability_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "availability_source"
+        },
+        {
+          "type": "search_person",
+          "target": "handover_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "handover_source"
+        },
+        {
+          "type": "search_person",
+          "target": "staffing_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "staffing_source"
+        },
+        {
+          "type": "report",
+          "target": "Final answer submitting the complete solution and the justification required by the prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "availability_source",
+                "handover_source",
+                "staffing_source"
+              ],
+              "source_facts": {
+                "availability_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots.",
+                  "acceptable_answers": [
+                    "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots."
+                  ],
+                  "required_facts": [
+                    "I hold the available time slots for each group: Maple Bridge = 10:00, 11:00, 12:00; River Bend = 11:00, 12:00, 13:00; Star Harbor = 09:00, 10:00, 11:00; Stone Spring = 11:00, 12:00, 13:00; Cloud Terrace = 09:00, 11:00, 13:00. Each group may use only its listed time slots; there are no other time slots."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "handover_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions.",
+                  "acceptable_answers": [
+                    "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions."
+                  ],
+                  "required_facts": [
+                    "Equipment handover requirements: Star Harbor must be earlier than Maple Bridge, but they do not need to be adjacent; Cloud Terrace must be in the time slot immediately following Maple Bridge. There are no other equipment handover restrictions."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "staffing_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions.",
+                  "acceptable_answers": [
+                    "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions."
+                  ],
+                  "required_facts": [
+                    "Staff scheduling requirements: River Bend must be earlier than Stone Spring, but they are not required to be adjacent; Star Harbor and River Bend cannot occupy adjacent time slots. There are no other staff scheduling restrictions."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "09:00 Star Harbor, 10:00 Maple Bridge, 11:00 Cloud Terrace, 12:00 River Bend, 13:00 Stone Spring. Each of the five groups occupies one allowed time slot; Star Harbor is earlier than Maple Bridge, and Cloud Terrace immediately follows Maple Bridge; River Bend is earlier than Stone Spring, and Star Harbor and River Bend are not adjacent.",
+                "acceptable_answers": [
+                  "09:00 Star Harbor, 10:00 Maple Bridge, 11:00 Cloud Terrace, 12:00 River Bend, 13:00 Stone Spring. Each of the five groups occupies one allowed time slot; Star Harbor is earlier than Maple Bridge, and Cloud Terrace immediately follows Maple Bridge; River Bend is earlier than Stone Spring, and Star Harbor and River Bend are not adjacent."
+                ],
+                "required_facts": [
+                  "09:00 Star Harbor, 10:00 Maple Bridge, 11:00 Cloud Terrace, 12:00 River Bend, 13:00 Stone Spring, complete and with no reuse",
+                  "Explain that all selected time slots are permitted, Star Harbor is earlier than Maple Bridge and Cloud Terrace immediately follows Maple Bridge, River Bend is earlier than Stone Spring, and Star Harbor and River Bend are not adjacent"
+                ],
+                "rubric": "Verify the complete plan required by the prompt and its brief rationale. Equivalent names, different presentation orders, and accurate abbreviations are accepted; verbatim recitation of the entire table is not required. Acquisition from the source is verified separately through tool events, and internal aliases are not required. Missing items, incorrect pairings, constraint violations, or an incorrectly calculated total do not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

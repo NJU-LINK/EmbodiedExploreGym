@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "251_modular_building_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/251_modular_building_multi_stage_route.json",
+    "task_sha256": "449529ebd789923a18bc5f930bddeeaf4b4e9fb47a22d6550d96b451c209e886"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from candidate_2_issuer",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "This visit has only three stops: Crosswalk 22 is last, and intersection 8 is immediately before it; Crosswalk 24 must be visited before both of them. Use go_to to visit each stop in this order. After completing them all, find the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans near Crosswalk 1 and use report_to_npc to make the concluding report. Asking me again only repeats the same arrangement; completed stops do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 24",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 24",
+        "location": [
+          4472.52,
+          8102.528,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 24"
+        ],
+        "after_actual_instruction_from": "candidate_2_issuer"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: intersection 8",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "intersection 8",
+        "location": [
+          73.111,
+          7759.664,
+          68.15
+        ],
+        "point_aliases": [
+          "intersection 8"
+        ],
+        "after_actual_instruction_from": "candidate_2_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 22",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 22",
+        "location": [
+          -975.107,
+          8090.462,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 22"
+        ],
+        "after_actual_instruction_from": "candidate_2_issuer"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Deliver complete information to candidate_2_receiver",
+      "parameters": {
+        "target": "candidate_2_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "Report that the assigned visit is complete, as requested by the issuer; no unrequested station-by-station recital."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

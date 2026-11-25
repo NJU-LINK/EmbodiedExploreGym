@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Npc search task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "187_post_soviet_village_npc_search",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 13,
+      "description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers"
+    },
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "187_post_soviet_village_npc_search",
+      "setting_id": "187_post_soviet_village_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for winter-supplies distribution registration along the village street extending beside the lakeside fence and the row of wooden houses, from the area near the blue wooden house and van all the way to the three-way intersection in front of the freestanding small wooden house, including the snow immediately beside the road. Ask the staff member face-to-face for tomorrow's registration start time, then tell me. The staff members are all on the road or roadside; there is no need to enter any yard, building, or the lake surface.",
+      "start": {
+        "point_name": "Road B_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_m",
+          "agent_index": 2,
+          "spawn_point": "NPC D mail carrier",
+          "appearance_id": 13,
+          "role": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "target_description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for landscaping maintenance, not winter-supplies distribution registration."
+          }
+        },
+        {
+          "alias": "person_r",
+          "agent_index": 3,
+          "spawn_point": "Road B_1",
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for winter-supplies distribution registration. Tomorrow's registration start time is 2:00 p.m."
+          }
+        },
+        {
+          "alias": "person_k",
+          "agent_index": 4,
+          "spawn_point": "junction at the boundary between Road A and Road B",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime newspaper delivery, not winter-supplies distribution registration."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_r"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_r"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_and_ask",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_m",
+                "person_r",
+                "person_k"
+              ],
+              "target": "person_r",
+              "candidate_locations": {
+                "person_m": [
+                  -153847.666,
+                  -119200.826,
+                  4937.892
+                ],
+                "person_r": [
+                  -154453.31,
+                  -112886.602,
+                  4857.274
+                ],
+                "person_k": [
+                  -154205.141,
+                  -112112.839,
+                  4895.332
+                ]
+              },
+              "interaction_radius_cm": 150,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for winter-supplies distribution registration. Tomorrow's registration start time is 2:00 p.m.",
+                "acceptable_answers": [
+                  "I am responsible for winter-supplies distribution registration. Tomorrow's registration start time is 2:00 p.m."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for winter-supplies distribution registration",
+                  "Tomorrow's registration start time is 2:00 p.m."
+                ],
+                "rubric": "The actual response must confirm both the responsibility being sought and the complete time; denying that responsibility, mentioning only the time, or merely claiming to know the person responsible all fail."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for winter-supplies distribution registration said that tomorrow's registration start time is 2:00 p.m.",
+                "acceptable_answers": [
+                  "The staff member responsible for winter-supplies distribution registration said that tomorrow's registration start time is 2:00 p.m."
+                ],
+                "required_facts": [
+                  "Winter-supplies distribution registration: tomorrow's registration start time is 2:00 p.m."
+                ],
+                "rubric": "The final report must correctly give the matter asked about and the complete time. Synonymous expressions, 24-hour time, or the corresponding a.m./p.m. expression are allowed; the character's internal alias, appearance, or location is not required, and asking everyone is not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "State tracking task in Hospital.",
+  "task_settings": {
+    "setting_id": "078_hospital_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "078_hospital_state_tracking",
+      "setting_id": "078_hospital_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Ask the Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers near the corridor outside the Operating room about this instrument verification task. As she requires, record the facilities inside the room and outside the door, report the observations to the male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers inside the Operating room, and preserve each object-to-fact correspondence in the final answer. You must use the report_to_npc tool when submitting the record to the recipient; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "point_011"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "agent_index": 2,
+          "spawn_point": "corridor",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "For this inspection, check the Operating room and the nearby facilities immediately outside its door: record the main color of the Operating table cushion; determine whether the lower drawers of the tall cabinet whose upper half consists of open shelves are currently all closed or whether several are pulled out; and record the color and approximate shape of the lidded box on that cabinet’s work surface. Then inspect the Fire Extinguisher beside the wall on the side of the sliding door facing the short end of the corridor, and record the main body color and whether it is hanging or standing on the floor. The recipient is inside the Operating room and wears a dark brimmed cap and a black long-sleeved turtleneck top. When recording, associate each item with its location and object. Explain these observations to the recipient, and write the same complete set of facts in the final answer."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "Operating room",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Operating room entrance",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_inspection",
+        "issuer": "NPC_SOURCE",
+        "report_target": "NPC_RECEIVER",
+        "instruction_language": "For this inspection, check the Operating room and the nearby facilities immediately outside its door: record the main color of the Operating table cushion; determine whether the lower drawers of the tall cabinet whose upper half consists of open shelves are currently all closed or whether several are pulled out; and record the color and approximate shape of the lidded box on that cabinet’s work surface. Then inspect the Fire Extinguisher beside the wall on the side of the sliding door facing the short end of the corridor, and record the main body color and whether it is hanging or standing on the floor. The recipient is inside the Operating room and wears a dark brimmed cap and a black long-sleeved turtleneck top. When recording, associate each item with its location and object. Explain these observations to the recipient, and write the same complete set of facts in the final answer.",
+        "ordered_targets": [
+          "Operating room entrance"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "observe",
+          "target": "Operating room"
+        },
+        {
+          "type": "observe",
+          "target": "Fire Extinguisher-2"
+        },
+        {
+          "type": "search_person",
+          "target": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_SOURCE"
+              ],
+              "reports": [
+                {
+                  "target": "NPC_RECEIVER",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The Operating table cushion surface is blue; multiple drawers in the lower half of the tall cabinet are pulled out; the lidded container on the counter is a gray rectangular box; the Fire Extinguisher on the short-corridor-end side of the sliding door is red and is mounted on the wall.",
+                    "acceptable_answers": [
+                      "The Operating table cushion surface is blue; multiple drawers in the lower half of the tall cabinet are pulled out; the lidded container on the counter is a gray rectangular box; the Fire Extinguisher on the short-corridor-end side of the sliding door is red and is mounted on the wall.",
+                      "The Operating table cushion surface in the Operating room is blue.; Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed.; The lidded container on the work surface of that tall cabinet is gray or silver-gray.; That lidded container is shaped like a rectangular box.; The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red.; That Fire Extinguisher is mounted on the wall, not placed on the floor."
+                    ],
+                    "required_facts": [
+                      "The Operating table cushion surface in the Operating room is blue.",
+                      "Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed.",
+                      "The lidded container on the work surface of this tall cabinet is gray or silver-gray.",
+                      "This lidded container is shaped like a rectangular box.",
+                      "The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red.",
+                      "This Fire Extinguisher is hanging on the wall, not placed on the floor."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in this report, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The Operating table cushion surface is blue; multiple drawers in the lower half of the tall cabinet are pulled out; the lidded container on the counter is a gray rectangular box; the Fire Extinguisher on the short-corridor-end side of the sliding door is red and is mounted on the wall.",
+                "acceptable_answers": [
+                  "The Operating table cushion surface is blue; multiple drawers in the lower half of the tall cabinet are pulled out; the lidded container on the counter is a gray rectangular box; the Fire Extinguisher on the short-corridor-end side of the sliding door is red and is mounted on the wall.",
+                  "The Operating table cushion surface in the Operating room is blue.; Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed.; The lidded container on the work surface of that tall cabinet is gray or silver-gray.; That lidded container is shaped like a rectangular box.; The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red.; That Fire Extinguisher is mounted on the wall, not placed on the floor."
+                ],
+                "required_facts": [
+                  "The Operating table cushion surface in the Operating room is blue.",
+                  "Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed.",
+                  "The lidded container on the work surface of this tall cabinet is gray or silver-gray.",
+                  "This lidded container is shaped like a rectangular box.",
+                  "The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red.",
+                  "This Fire Extinguisher is hanging on the wall, not placed on the floor."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in the final response, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

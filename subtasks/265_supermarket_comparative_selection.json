@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "task_id": "265_supermarket_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/265_supermarket_comparative_selection.json",
+    "task_sha256": "bd955d88c521a9a7f589a260767defdd3a46197ad86b2cfa0ade64f0483b8a09"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Final object facts: The continuous row beneath the front window of rest area 1 has 4 seats",
+      "parameters": {
+        "required_facts": [
+          "The continuous row beneath the front window of rest area 1 has 4 seats"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The separate standalone group beside the lobby signboard has 2 seats.",
+      "parameters": {
+        "required_facts": [
+          "The separate standalone group beside the lobby signboard has 2 seats."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The continuous row beneath the window on the customer side of the bakery has 4 seats",
+      "parameters": {
+        "required_facts": [
+          "The continuous row beneath the window on the customer side of the bakery has 4 seats"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "D",
+      "title": "Choose the candidate(s) and explain the comparison",
+      "parameters": {
+        "required_facts": [
+          "The maximum number of seats is 4.",
+          "The complete selected set consists exactly of the window-side group in rest area 1 and the window-side group at the bakery, with the two groups selected in parallel; the standalone lobby group is not selected."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "selection and decisive comparison only; other candidate attributes are independent B facts"
+      }
+    }
+  ]
+}

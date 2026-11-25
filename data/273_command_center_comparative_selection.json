@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Comparative selection task in Command Center.",
+  "task_settings": {
+    "setting_id": "273_command_center_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "273_command_center_comparative_selection",
+      "setting_id": "273_command_center_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_room_comparison",
+        "object_counting",
+        "tie_handling",
+        "semantic_reporting"
+      ],
+      "language": "Please select a Control room for joint monitoring. The only candidates are Control room 1 and Control room 2 (“Building center 2” on the map is located in Control room 2). Compare the complete row of large image display screens mounted high in each Control room, arranged horizontally and facing the work area, and select the Control room with the greatest number of large screen panels. If the counts are equal, all tied Control rooms must be listed as selected, with no additional priority rule. Count each independently framed panel as one; the same panel seen from different positions still counts only once. Include both ends of the complete row, but do not count red digital strips or small desktop displays. In the final answer, give the panel count for each room, list the screens counted in each room by their approximate image themes to clarify the counting scope, and then provide the comparison result and all selected Control rooms. The image themes are only for distinguishing the screens; there is no need to read any small text.",
+      "start": {
+        "point_name": "Center of control room 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Center of control room 1",
+              "type": "room_center"
+            },
+            {
+              "name": "door 2",
+              "type": "entrance"
+            },
+            {
+              "name": "door 3",
+              "type": "entrance"
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Center of control room 1"
+        },
+        {
+          "type": "observe",
+          "target": "Complete elevated horizontal row of large screens and both ends in control room 1"
+        },
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "observe",
+          "target": "Complete elevated horizontal row of large screens and both ends in control room 2"
+        },
+        {
+          "type": "report",
+          "target": "Final answer: room-by-room count evidence, comparison result, and all tied selected control rooms"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Control room 1 and Control room 2 are both selected in a tie, each with 6 panels, for a count difference of 0. The six panels in Control room 1 respectively display a nighttime-lights map, a launch-tower or rocket scene, a blue-background line diagram, a black-background celestial-orbit diagram, an image of Earth with cloud cover, and an image of a satellite in front of an Earth background; the six panels in Control room 2 also respectively display the same six types of images. In both rooms, the large screens at both ends of the horizontal row are counted, while the red numeric strips and desktop monitors are not. Under the rule of retaining all locations tied for the highest count, only one room cannot be selected.",
+          "acceptable_answers": [
+            "Control room 1 and Control room 2 are both selected in a tie, each with 6 panels, for a count difference of 0. The six panels in Control room 1 respectively display a nighttime-lights map, a launch-tower or rocket scene, a blue-background line diagram, a black-background celestial-orbit diagram, an image of Earth with cloud cover, and an image of a satellite in front of an Earth background; the six panels in Control room 2 also respectively display the same six types of images. In both rooms, the large screens at both ends of the horizontal row are counted, while the red numeric strips and desktop monitors are not. Under the rule of retaining all locations tied for the highest count, only one room cannot be selected.",
+            "Select both rooms; each has six panels, tied for the maximum. The screens in each room include all six of the following: a night-view map, a launch facility, a blue chart, an orbital diagram, Earth with cloud cover, and a satellite; the two end screens have already been counted, while the red digital strip and desktop screens do not count."
+          ],
+          "required_facts": [
+            "The complete horizontal row in Control room 1 contains 6 independent large screens: one each showing a nighttime-lights map, a launch scene, a blue-background line diagram, a black-background orbit diagram, an image of Earth with cloud cover, and a satellite image",
+            "The complete horizontal row in Control room 2 has a total of 6 separate large screens: one nighttime illuminated map, one launch scene, one blue-background line diagram, one black-background orbital diagram, one cloud-covered Earth image, and one satellite image.",
+            "The two rooms have the same number of panels; under the rule of selecting the maximum and retaining all ties, select both Control room 1 and Control room 2",
+            "The count covers both ends of the entire row; the red number strips, small desktop displays, and repeated viewpoints do not increase the number of blocks"
+          ],
+          "forbidden_facts": [
+            "Record Control room 1 as having 4 panels or Control room 2 as having 5 panels",
+            "The quantities are the same, yet only one room is retained.",
+            "Include the red numeric strip or desktop monitors in the large-screen count"
+          ],
+          "rubric": "Verify the selection of all tied options, with 6 panels in each of the two rooms, and ensure that each room has rough visual evidence corresponding to six separate frames. Synonymous descriptions and any enumeration order are allowed, as is a shared list for both rooms provided it is made clear that each room has all six types of images; left/right numbering, small text, exact geographic names, and orbital terminology are not required. Omission of the count or evidence for any candidate, omission of an end panel in a horizontal row, guessing the selected set correctly but giving the wrong quantity, or incorrectly splitting a tie all result in failure. The counting scope may be conveyed by the six-panel list; the exclusions do not need to be repeated verbatim. Evaluate only the final answer; do not infer visiting, movement, or observation actions from the answer."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Dialogue handoff task in Supermarket.",
+  "task_settings": {
+    "setting_id": "200_supermarket_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "200_supermarket_dialogue_handoff",
+      "setting_id": "200_supermarket_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue_pickup",
+        "same_item_delivery",
+        "visual_npc_grounding",
+        "cross_region_navigation"
+      ],
+      "language": "Find the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants beside the blue tall rack in the storeroom, collect the materials awaiting delivery from him, and then deliver them according to the recipient information he provides. The materials are collected and delivered through dialogue; after collecting them, use one complete statement to tell the recipient the name and quantity of the materials being delivered, and explicitly state that you are handing them to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and fully state the delivery contents required by this task in that call.",
+      "start": {
+        "point_name": "warehouse"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "handoff_sender",
+          "agent_index": 2,
+          "spawn_point": "npc6",
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "knowledge": "handoff_source",
+          "dialogue": {
+            "on_interact": "I am now handing you the 1 cleaning supplies replenishment request form that must be delivered this time. Please deliver this material to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans between the shelves displaying large bottles of laundry supplies on the sales floor. When delivering it, clearly state the material's name and quantity, and explicitly say that you are handing it to her."
+          }
+        },
+        {
+          "alias": "handoff_receiver",
+          "agent_index": 3,
+          "spawn_point": "Laundry Supplies Area",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "handoff_recipient",
+          "dialogue": {
+            "on_interact": "I heard your statement, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "warehouse",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "ask_npc",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "search_person",
+          "target": "handoff_receiver"
+        },
+        {
+          "type": "report",
+          "target": "handoff_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "handoff_sender",
+              "target": "handoff_receiver",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "1 cleaning supplies replenishment request form",
+              "acceptable_answers": [
+                "1 cleaning supplies replenishment request form",
+                "This cleaning supplies replenishment request form (clearly referring to the 1 form collected this time)"
+              ],
+              "required_facts": [
+                "The item is a cleaning supplies replenishment request form",
+                "The quantity is 1 copy"
+              ],
+              "rubric": "Verify that what is handed over is the same cleaning supplies replenishment request form from this task; natural synonymous expressions that do not change its purpose or quantity are allowed. Merely mentioning the materials, having collected them, arriving, intending to deliver them in the future, or generally stating completion must not be treated as delivery. The same report to the actual recipient must independently contain the complete item facts and delivery action; multiple messages must not be combined. The source NPC's fixed response that actually gives the item is used to verify collection, while the recipient's neutral response does not constitute proof of receipt."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

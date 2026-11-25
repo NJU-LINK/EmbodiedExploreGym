@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "task_id": "123_industrial_area_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/123_industrial_area_state_tracking.json",
+    "task_sha256": "ae4d435947bacab2736db197689cfec760b79338f8067ee9a8c16fbbe061ffa1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from Registration Issuer",
+      "parameters": {
+        "target": "Registration Issuer",
+        "expected_response": "Record the room where the female recorder and I are in a separate section: record the material and primary color of the ordinary packing box on the central tray, then record the colors of the illuminated lights on the large instrument cabinet beside the door. Along the corridor on this floor, find another room containing a barrel and tall wooden crates, and record it in another section: record the primary color of the barrel body; record how many tall, long wooden crates stand side by side near the window, as well as the shape of the border around the repeated warning pattern on these tall crates. After verifying the information, submit it to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans who is in the same room as me. Both sections must be completed in the final answer. This is always the same registration form; for items already verified, simply retain the original records."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The ordinary packing box on the central tray in the recorder's room is a tan cardboard box.",
+      "parameters": {
+        "required_facts": [
+          "The ordinary packing box on the central tray in the recorder's room is a tan cardboard box."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The illuminated lights on the large instrument cabinet beside the door in the recorder's room are red and green.",
+      "parameters": {
+        "required_facts": [
+          "The illuminated lights on the large instrument cabinet beside the door in the recorder's room are red and green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The primary color of the barrel body in the other barrel room is reddish-brown or rust-red.",
+      "parameters": {
+        "required_facts": [
+          "The primary color of the barrel body in the other barrel room is reddish-brown or rust-red."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: There are 2 tall, long wooden crates standing side by side near the window in the barrel room. The border around the repeated warning pattern on these 2 tall, long wooden crates is triangular.",
+      "parameters": {
+        "required_facts": [
+          "There are 2 tall, long wooden crates standing side by side near the window in the barrel room.",
+          "The border around the repeated warning pattern on these 2 tall, long wooden crates is triangular."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: equipment box",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "equipment box",
+        "location": [
+          -423.695,
+          -2248.594,
+          561.15
+        ],
+        "point_aliases": [
+          "equipment box"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: instrument",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "instrument",
+        "location": [
+          -400.69,
+          -1981.228,
+          561.15
+        ],
+        "point_aliases": [
+          "instrument"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Oil Drum",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Oil Drum",
+        "location": [
+          1139.978,
+          -1843.974,
+          561.15
+        ],
+        "point_aliases": [
+          "Oil Drum"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site04",
+      "unit_type": "C",
+      "title": "Visit inspection location: Wooden crate",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Wooden crate",
+        "location": [
+          1293.315,
+          -2407.502,
+          561.15
+        ],
+        "point_aliases": [
+          "Wooden crate"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

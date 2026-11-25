@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "058_hospital_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/058_hospital_deliver_report.json",
+    "task_sha256": "e8632acc528b585196e69ee15cb051806d5ab61c5df029057da472c651d275e3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_1_briefing",
+        "expected_response": "For this task, record the color of the pad on the Operating table and the number of disc-shaped surgical lights above the tabletop. After observing them, report these two on-site facts together to the male figure at the end of the corridor far from the Operating room who has short black hair and is wearing a dark red short-sleeved collared top and light-colored trousers."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The Operating table cushion is blue.",
+      "parameters": {
+        "required_facts": [
+          "The Operating table cushion is blue."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: There are two disc-shaped surgical lights above this work surface.",
+      "parameters": {
+        "required_facts": [
+          "There are two disc-shaped surgical lights above this work surface."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Operating room entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Operating room entrance",
+        "location": [
+          -110.351,
+          -856.598,
+          138.15
+        ],
+        "point_aliases": [
+          "Operating room entrance",
+          "Operating room entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

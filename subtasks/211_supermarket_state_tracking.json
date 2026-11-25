@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "task_id": "211_supermarket_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/211_supermarket_state_tracking.json",
+    "task_sha256": "925bb8eb7e3ed9e0fe52c73bc9450705976a1e2e7895e9fe55e361b6a9e1863e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer_a",
+      "parameters": {
+        "target": "inspection_issuer_a",
+        "expected_response": "I am responsible for the bottled-beverage portion: find the open bottled-beverage rack by the window near the bakery counter. A group of dark plastic beverage bottles is placed alongside the orange plastic beverage bottles; record the cap color and label background color of this group of dark bottles. The bald colleague wearing a gray suit over a burgundy turtleneck in front of the bakery counter will provide the additional inspection items for the counter and seating."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer_b",
+      "parameters": {
+        "target": "inspection_issuer_b",
+        "expected_response": "I am responsible for this part of the bread area: record the color of the casing on the lower half of the handheld card reader on the counter, the color of the outer edges of the two wall-side bread racks behind it, and the number of seats and seat-surface color of the row of connected chairs by the window beside the counter. Combine these with the record for the open beverage rack into one final record."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: On the open drink rack by the window near the bakery counter, the dark plastic beverage bottle placed alongside the orange plastic bottle has a red or dark red cap. The background color of the labels on the same group of dark plastic beverage bottles is white.",
+      "parameters": {
+        "required_facts": [
+          "On the open drink rack by the window near the bakery counter, the dark plastic beverage bottle placed alongside the orange plastic bottle has a red or dark red cap.",
+          "The background color of the labels on the same group of dark plastic beverage bottles is white."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The lower housing of the handheld card reader on the bakery checkout counter is yellow or yellow-green.",
+      "parameters": {
+        "required_facts": [
+          "The lower housing of the handheld card reader on the bakery checkout counter is yellow or yellow-green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The outer-edge trim of the two wall-side bread racks behind the bakery counter is green.",
+      "parameters": {
+        "required_facts": [
+          "The outer-edge trim of the two wall-side bread racks behind the bakery counter is green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: The row of connected chairs by the window beside the bakery counter has four seats in total. The seat surface of the connected chair beside the bread counter described above is green.",
+      "parameters": {
+        "required_facts": [
+          "The row of connected chairs by the window beside the bakery counter has four seats in total.",
+          "The seat surface of the connected chair beside the bread counter described above is green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: bakery",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bakery",
+        "location": [
+          -1500.556,
+          -1082.742,
+          98.866
+        ],
+        "point_aliases": [
+          "bakery",
+          "bakery",
+          "bakery",
+          "bakery"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

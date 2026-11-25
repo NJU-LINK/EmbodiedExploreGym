@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "162_museum_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/162_museum_multi_stage_route.json",
+    "task_sha256": "3f0500e5e4eb22ad018a4c909ce92b13a9284232f5441c385e5833a3953a0bb4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "NPC_ROUTE_ISSUER",
+        "expected_response": "All 3 stations in this round are on the 2nd floor: first visit the black-toned bag station on the floor in front of the group of pillars at the end near the Stairs; next, visit the giant portrait of a woman on the end wall between 2 groups of pillars; last, visit the 2 black-and-white portraits of women side by side on the side wall. Please proceed to the corresponding stations on the map in sequence, then go to the middle section of the long gallery on the 1st floor and report to the male figure wearing a dark long-sleeved top and light-colored loose trousers. These instructions remain valid when asked repeatedly, and stations already completed do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: black garbage bag",
+      "parameters": {
+        "target": "black garbage bag"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: giant painting of a woman",
+      "parameters": {
+        "target": "giant painting of a woman"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: black-and-white portrait of the same person",
+      "parameters": {
+        "target": "black-and-white portrait of the same person"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "NPC_ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

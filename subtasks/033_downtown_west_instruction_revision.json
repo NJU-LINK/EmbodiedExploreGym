@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "033_downtown_west_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/033_downtown_west_instruction_revision.json",
+    "task_sha256": "2a40fd004c47ed5e875ef106f0529bbc4f0cabff85185479e5123fb9202d7066"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "The items and locations for this round are as follows: \"Publicity Inspection\" is registered at \"advertising board\"; \"Mobile Stall Inspection\" is registered at \"mobile food cart\"; \"Streetside Patrol\" is registered at \"40th-anniversary performance poster\"; and \"Shop Inspection\" is registered at \"a coffee shop.\" Each item only requires visiting its location on the map to register it; no object interaction is required, and merely passing by does not count. After receiving the arrangement, first complete \"Publicity Inspection\" and \"Mobile Stall Inspection\"; once both are complete, contact the follow-up person in charge. Their order within the same stage is unrestricted. After completing them, go to the outdoor paved area near the eagle statue and outside the flower bed, and find the Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers to verify the follow-up arrangement. This contact is mandatory and cannot be made early. \"Shop Inspection\" is assigned to the post-verification stage and must be registered after first hearing the follow-up arrangement; visiting it early is not a violation, but cannot count toward this stage. \"Streetside Patrol\" may be completed at any chosen time after receiving the arrangement, and if it is later adjusted, follow the adjustment. If an item's location changes, the original location no longer registers that item from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and any earlier visit cannot count. If an item is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be called into question, and normal transit is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: advertising board",
+      "parameters": {
+        "target": "advertising board",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Publicity display inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: mobile food cart",
+      "parameters": {
+        "target": "mobile food cart",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Mobile-stall inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "candidate_3_updater",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Streetside Patrol” is moved to “Pedestrian Street” and “small bridge landscape feature”; registration is required at both locations, in either order. All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Pedestrian Street",
+      "parameters": {
+        "target": "Pedestrian Street",
+        "phase": "after_first_update",
+        "business_obligation": "Street patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: small bridge landscape feature",
+      "parameters": {
+        "target": "small bridge landscape feature",
+        "phase": "after_first_update",
+        "business_obligation": "Street patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: a coffee shop",
+      "parameters": {
+        "target": "a coffee shop",
+        "phase": "after_first_update",
+        "business_obligation": "Shop inspection",
+        "version": 2
+      }
+    }
+  ]
+}

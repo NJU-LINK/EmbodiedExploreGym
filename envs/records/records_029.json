@@ -1,0 +1,845 @@
+{
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "points": [
+    {
+      "id": 2,
+      "name": "BRUN & PEREZ store",
+      "type": "point",
+      "note": "A store holding a major discount sale, in the middle of the commercial street, building4",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -8714.386,
+        -1199.473,
+        101.233,
+        0.0,
+        -82.578,
+        0.0
+      ],
+      "location": [
+        -8714.386,
+        -1199.473,
+        101.233
+      ],
+      "rotation": [
+        0.0,
+        -82.578,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "npc1",
+      "type": "npc_spawn",
+      "note": "beside a small ice-cream cart, next to a coffee shop with many tables",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6702.916,
+        -1078.09,
+        100.798,
+        0.0,
+        78.247,
+        -0.0
+      ],
+      "location": [
+        -6702.916,
+        -1078.09,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        78.247,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "a coffee shop",
+      "type": "place",
+      "note": "Outside the door are many tables where people can rest, enjoy the streetside scenery, and drink coffee; located in the middle of the commercial street",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -7619.769,
+        -1272.732,
+        100.798,
+        0.0,
+        -35.018,
+        0.0
+      ],
+      "location": [
+        -7619.769,
+        -1272.732,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -35.018,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "Pedestrian Street",
+      "type": "place",
+      "note": "There are many shops on both sides, along with trees and seats, and the scenery is beautiful.",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4265.985,
+        -417.47,
+        116.001,
+        0.0,
+        34.173,
+        -0.0
+      ],
+      "location": [
+        -4265.985,
+        -417.47,
+        116.001
+      ],
+      "rotation": [
+        0.0,
+        34.173,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "streetside café",
+      "type": "place",
+      "note": "at one end of the pedestrian street, with red tables and chairs and a prominent sign",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -674.241,
+        -1319.103,
+        100.798,
+        0.0,
+        -118.833,
+        0.0
+      ],
+      "location": [
+        -674.241,
+        -1319.103,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -118.833,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "commercial street entrance",
+      "type": "place",
+      "note": "Pedestrian street, commercial street entrance",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -370.314,
+        656.035,
+        100.798,
+        0.0,
+        -157.595,
+        0.0
+      ],
+      "location": [
+        -370.314,
+        656.035,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -157.595,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "npc2",
+      "type": "npc_spawn",
+      "note": "beside the commercial street entrance",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -137.602,
+        1199.975,
+        101.635,
+        0.0,
+        66.837,
+        -0.0
+      ],
+      "location": [
+        -137.602,
+        1199.975,
+        101.635
+      ],
+      "rotation": [
+        0.0,
+        66.837,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "mobile food cart",
+      "type": "place",
+      "note": "German pretzels, cola, and other beverages are sold",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5202.658,
+        219.774,
+        100.798,
+        0.0,
+        -158.997,
+        0.0
+      ],
+      "location": [
+        5202.658,
+        219.774,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -158.997,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "advertising board",
+      "type": "point",
+      "note": "Column-shaped, with many advertisements posted on it",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1273.514,
+        -751.21,
+        100.798,
+        0.0,
+        -66.313,
+        0.0
+      ],
+      "location": [
+        1273.514,
+        -751.21,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -66.313,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "npc3",
+      "type": "npc_spawn",
+      "note": "in the middle of the plaza, on the side closest to the sunset",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -17807.215,
+        -585.381,
+        102.71,
+        0.0,
+        150.099,
+        -0.0
+      ],
+      "location": [
+        -17807.215,
+        -585.381,
+        102.71
+      ],
+      "rotation": [
+        0.0,
+        150.099,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "Westernmost point",
+      "type": "point",
+      "note": "Westernmost point",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -22398.107,
+        -3473.804,
+        100.798,
+        0.0,
+        -8.046,
+        0.0
+      ],
+      "location": [
+        -22398.107,
+        -3473.804,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -8.046,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "viewpoint",
+      "type": "point",
+      "note": "This location offers an unobstructed view of expansive mountains and the sunset, with no buildings blocking the view",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -22396.543,
+        296.642,
+        100.851,
+        0.0,
+        120.779,
+        -0.0
+      ],
+      "location": [
+        -22396.543,
+        296.642,
+        100.851
+      ],
+      "rotation": [
+        0.0,
+        120.779,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "building1",
+      "type": "point",
+      "note": "The westernmost, the first building on the left",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -18157.468,
+        692.772,
+        100.798,
+        0.0,
+        100.933,
+        -0.0
+      ],
+      "location": [
+        -18157.468,
+        692.772,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        100.933,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "waste-sorting bins",
+      "type": "object",
+      "note": "There are three categories of trash bins on the west side, beside the second building on the left",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -13058.773,
+        800.299,
+        100.798,
+        0.0,
+        9.376,
+        -0.0
+      ],
+      "location": [
+        -13058.773,
+        800.299,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        9.376,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "building2",
+      "type": "place",
+      "note": "at the westernmost end of the commercial street, on the left-hand side, the second building",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -13205.501,
+        1000.252,
+        100.798,
+        0.0,
+        126.272,
+        -0.0
+      ],
+      "location": [
+        -13205.501,
+        1000.252,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        126.272,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "npc4",
+      "type": "npc_spawn",
+      "note": "in the western part of the commercial street, at the entrance",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -13260.613,
+        146.976,
+        100.798,
+        0.0,
+        -106.361,
+        0.0
+      ],
+      "location": [
+        -13260.613,
+        146.976,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -106.361,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "building3",
+      "type": "point",
+      "note": "in the western commercial street, the first building on the right-hand side",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -12744.012,
+        -1350.813,
+        100.678,
+        0.0,
+        -157.482,
+        0.0
+      ],
+      "location": [
+        -12744.012,
+        -1350.813,
+        100.678
+      ],
+      "rotation": [
+        0.0,
+        -157.482,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "Fresh-Food Supermarket Entrance",
+      "type": "point",
+      "note": "building3, at the easternmost location, closest to the roadside.",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -12671.008,
+        -2282.379,
+        100.678,
+        0.0,
+        -176.132,
+        0.0
+      ],
+      "location": [
+        -12671.008,
+        -2282.379,
+        100.678
+      ],
+      "rotation": [
+        0.0,
+        -176.132,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "building4",
+      "type": "point",
+      "note": "in the middle of the commercial street, the building on the right",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -10355.182,
+        -1053.911,
+        116.013,
+        0.0,
+        -31.462,
+        0.0
+      ],
+      "location": [
+        -10355.182,
+        -1053.911,
+        116.013
+      ],
+      "rotation": [
+        0.0,
+        -31.462,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "building5",
+      "type": "point",
+      "note": "in the middle of the commercial street, the building on the right-hand side",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -10048.777,
+        503.621,
+        100.978,
+        0.0,
+        54.821,
+        -0.0
+      ],
+      "location": [
+        -10048.777,
+        503.621,
+        100.978
+      ],
+      "rotation": [
+        0.0,
+        54.821,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "building6",
+      "type": "point",
+      "note": "the building in the eastern commercial street, the only building in the east, with a restaurant at the street corner",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1654.587,
+        668.807,
+        100.798,
+        0.0,
+        53.522,
+        -0.0
+      ],
+      "location": [
+        1654.587,
+        668.807,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        53.522,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "back of building6",
+      "type": "place",
+      "note": "The side of building6 near the road, which is relatively quiet.",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1865.369,
+        5828.001,
+        100.723,
+        0.0,
+        -34.62,
+        0.0
+      ],
+      "location": [
+        1865.369,
+        5828.001,
+        100.723
+      ],
+      "rotation": [
+        0.0,
+        -34.62,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "back of building5",
+      "type": "place",
+      "note": "The rear area of building5, outside the commercial street area, near the road.",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3891.14,
+        5960.054,
+        100.862,
+        0.0,
+        -136.583,
+        0.0
+      ],
+      "location": [
+        -3891.14,
+        5960.054,
+        100.862
+      ],
+      "rotation": [
+        0.0,
+        -136.583,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "highway-facing side of the western commercial street",
+      "type": "place",
+      "note": "on the highway-facing side of the western commercial street, beside a black door, near building2",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -19871.793,
+        5544.641,
+        100.798,
+        0.0,
+        -26.307,
+        0.0
+      ],
+      "location": [
+        -19871.793,
+        5544.641,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        -26.307,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "small bridge landscape feature",
+      "type": "place",
+      "note": "an artificial small bridge landscape feature in the middle of the commercial street, with some large rocks beside the bridge",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6427.664,
+        118.097,
+        100.842,
+        0.0,
+        -120.617,
+        0.0
+      ],
+      "location": [
+        -6427.664,
+        118.097,
+        100.842
+      ],
+      "rotation": [
+        0.0,
+        -120.617,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "40th-anniversary performance poster",
+      "type": "object",
+      "note": "in the middle of the commercial street, on the four-sided advertising board",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5001.01,
+        422.634,
+        112.645,
+        0.0,
+        56.295,
+        -0.0
+      ],
+      "location": [
+        -5001.01,
+        422.634,
+        112.645
+      ],
+      "rotation": [
+        0.0,
+        56.295,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "eagle statue",
+      "type": "object",
+      "note": "in the eastern commercial street, toward the east, on the plaza",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9881.11,
+        667.758,
+        122.39,
+        0.0,
+        -179.474,
+        0.0
+      ],
+      "location": [
+        9881.11,
+        667.758,
+        122.39
+      ],
+      "rotation": [
+        0.0,
+        -179.474,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "npc5",
+      "type": "npc_spawn",
+      "note": "in the eastern commercial street, beside the eagle statue",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9984.645,
+        -383.336,
+        100.798,
+        0.0,
+        117.018,
+        -0.0
+      ],
+      "location": [
+        9984.645,
+        -383.336,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        117.018,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+      "location": [
+        -25398.107,
+        -6473.804,
+        100.798
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -25398.107,
+        -6473.804,
+        100.798,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

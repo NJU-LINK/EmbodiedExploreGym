@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "task_id": "021_downtown_west_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/021_downtown_west_comparative_selection.json",
+    "task_sha256": "98ae781ed7f9d3e74f6a987af62b0262006ecdebc8020a985b671dfb70344214"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Bridge seating area: a freestanding umbrella; no red chairs.",
+      "parameters": {
+        "criterion": "Bridge seating area: a freestanding umbrella; no red chairs.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Street-corner seating area: a freestanding umbrella; red chairs.",
+      "parameters": {
+        "criterion": "Street-corner seating area: a freestanding umbrella; red chairs.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Food-cart seating area: no freestanding umbrella; red chairs.",
+      "parameters": {
+        "criterion": "Food-cart seating area: no freestanding umbrella; red chairs.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The only selection is the street-corner seating area, namely the streetside café.",
+          "The primary rule precedes the secondary rule; the red seats of the food cart cannot be used to bypass the first-layer condition.",
+          "The first stage excludes the food-cart seating area because it has no separate freestanding sun umbrella. The second stage selects the street-corner seating area because the bridge seating area has no red chairs."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

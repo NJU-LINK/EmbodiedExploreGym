@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "192_supermarket_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/192_supermarket_conditional_instruction.json",
+    "task_sha256": "3d1985859a0f50281100fe72d010027b56505c603e73215ea90e27e75cb817ae"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "c2_issuer",
+        "expected_response": "First check whether there is a row of large, round fruits with green skin on the front of the central island display in the Fruit Area; then check whether the wall-side shelving in the beverage area has a full row of bottled containers with clearly transparent bottle bodies. If exactly 1 of the 2 conditions holds, go to the center of the shelves and report to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans; if both conditions hold or neither condition holds, go to the warehouse and report to the female figure wearing a light gray neckerchief, a black multi-pocket tactical vest, and black pants. Report exactly once to only the 1 person who satisfies the rule, and clearly state fact A, fact B, and the XOR determination."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: there is a row of large, round fruits with green skin on the front of the central island display in the Fruit Area.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: there is a row of large, round fruits with green skin on the front of the central island display in the Fruit Area."
+        ],
+        "observation_target": "Fruit Area",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c2_recipient_b"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: the wall-side shelving in the beverage area has a full row of bottled containers with clearly transparent bottle bodies.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: the wall-side shelving in the beverage area has a full row of bottled containers with clearly transparent bottle bodies."
+        ],
+        "observation_target": "beverage area",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c2_recipient_b"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fruit Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fruit Area",
+        "location": [
+          1467.863,
+          511.247,
+          98.866
+        ],
+        "point_aliases": [
+          "Fruit Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: beverage area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "beverage area",
+        "location": [
+          1610.564,
+          20.393,
+          98.866
+        ],
+        "point_aliases": [
+          "beverage area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

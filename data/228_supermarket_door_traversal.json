@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Door traversal task in Supermarket.",
+  "task_settings": {
+    "setting_id": "228_supermarket_door_traversal",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "228_supermarket_door_traversal",
+      "setting_id": "228_supermarket_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_navigation",
+        "door_traversal",
+        "dialogue_information",
+        "ordered_region_return"
+      ],
+      "language": "You are on the walkway in front of the doors outside the supermarket entrance. Follow this row of glass doors to the central opening: two glass door leaves are open, and the opening directly faces the dark barrier post outside the doors. Pass through here into the sales floor. In the hall between the glass doors and the checkout counters, find the female staff member wearing a white top, a gray triangular neckerchief, and blue jeans, and ask her for the shift designation for this receiving registration and how arrivals with damaged packaging should be recorded. After receiving the response, pass back outdoors through the same central glass doors, then restate these two registration criteria.",
+      "start": {
+        "point_name": "npc2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "receiving_information_clerk",
+          "spawn_point": "supermarket hall",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts.",
+          "dialogue": {
+            "on_interact": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "You are on the walkway in front of the doors outside the supermarket entrance. Follow this row of glass doors to the central opening: two glass door leaves are open, and the opening directly faces the dark barrier post outside the doors. Pass through here into the sales floor. In the hall between the glass doors and the checkout counters, find the female staff member wearing a white top, a gray triangular neckerchief, and blue jeans, and ask her for the shift designation for this receiving registration and how arrivals with damaged packaging should be recorded. After receiving the response, pass back outdoors through the same central glass doors, then restate these two registration criteria.",
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "sales floor"
+        },
+        {
+          "type": "ask_npc",
+          "target": "receiving_information_clerk"
+        },
+        {
+          "type": "goto_region",
+          "target": "outdoors"
+        },
+        {
+          "type": "report",
+          "target": "repeat the registration wording communicated by the staff"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_ask_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "supermarket doorway"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "supermarket doorway",
+                  "source_side": "inside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "receiving_information_clerk",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts.",
+                    "acceptable_answers": [
+                      "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts."
+                    ],
+                    "required_facts": [
+                      "This receipt registration is marked as the Wednesday evening shift.",
+                      "Arrivals with damaged packaging are registered separately and are not included with normal receiving"
+                    ],
+                    "rubric": "Only the following operational information in the NPC's actual reply on this occasion is checked; returning through the door or repeating it in the final response is not required at this stage. Actual execution of these operational registrations is not required."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "supermarket doorway",
+                  "source_side": "outside"
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts.",
+                "acceptable_answers": [
+                  "This receipt registration is marked as the Wednesday evening shift; arrivals with damaged packaging are registered separately and are not included with normal receipts."
+                ],
+                "required_facts": [
+                  "This receipt registration is marked as the Wednesday evening shift.",
+                  "Arrivals with damaged packaging are registered separately and are not included with normal receiving"
+                ],
+                "rubric": "The Final answer must fully restate the following operational information; synonymous expressions are accepted. Passing through doors and interactions are verified separately by the process contract. Actual execution of these operational registrations is not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

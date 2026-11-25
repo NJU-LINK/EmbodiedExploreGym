@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Deliver report task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "170_post_soviet_village_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit and a burgundy turtleneck inner top"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "170_post_soviet_village_deliver_report",
+      "setting_id": "170_post_soviet_village_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_dialogue",
+        "person_discrimination",
+        "navigation",
+        "fact_reporting"
+      ],
+      "language": "Please find the Bald Male Figure Wearing a Gray Suit with a Burgundy Turtleneck Underneath near the intersection, learn from him the items and recipient for this roadside-facility registration, and then deliver the observed on-site facts.",
+      "start": {
+        "point_name": "junction at the boundary between Road A and Road B"
+      },
+      "environment_setup": {
+        "num_agents": 4,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "fixed_agent_start": true,
+        "fixed_npc_spawn": true
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc A",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit and a burgundy turtleneck inner top",
+          "knowledge": "fixed_inspection_brief",
+          "dialogue": {
+            "on_interact": "This patrol proceeds via Road B_1 on the map. Observe the side of the wooden house beside the street-facing convenience store: clearly state what the long tool leaning diagonally against the wooden wall is, and what is piled on the wooden platform under the shed roof. The convenience store is a separate teal sales kiosk. Report both observations in full to the Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers inside this convenience store. The registration items remain unchanged."
+          }
+        },
+        {
+          "alias": "candidate_2_receiver",
+          "agent_index": 3,
+          "spawn_point": "NPC C convenience store owner",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "junction at the boundary between Road A and Road B",
+              "type": "place"
+            },
+            {
+              "name": "Road B_1",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_2_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Road B_1"
+        },
+        {
+          "type": "observe",
+          "target": "Bench A; door of the convenience store next to House C door_in"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_2_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Road B_1"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_2_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_2_receiver",
+              "expected_answer": "A ladder leans diagonally against the side wall of the wooden house beside the convenience store; cut logs or firewood are piled on the wooden platform under the shed roof.",
+              "acceptable_answers": [
+                "A ladder is leaning against the wooden wall, and there is a pile of firewood cut into sections on the roofed wooden platform."
+              ],
+              "required_facts": [
+                "The long tool leaning diagonally against the side wall of the wooden house beside the convenience store is a ladder",
+                "Cut logs or firewood are piled on the wooden platform under the shed roof of the same wooden house"
+              ],
+              "forbidden_facts": [
+                "An axe is leaning diagonally against the wall",
+                "Crates or garbage bags are piled under the shed"
+              ],
+              "rubric": "The same report must bind the ladder to its position leaning diagonally against the side wall of the wooden house, and bind the cut logs/firewood to the wooden platform under that wooden house's shed roof. There is no need to identify merchandise, count the logs, or report facility operations; merely saying wood without binding it to the pile under the shed is not accepted, nor are statements that it has been inspected/repaired."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

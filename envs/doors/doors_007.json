@@ -1,0 +1,5544 @@
+{
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "House A door 1",
+      "type": "entrance",
+      "note": "the first door of House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -965.418,
+        5310.484,
+        108.252,
+        0.0,
+        172.828,
+        -0.0
+      ],
+      "location": [
+        -965.418,
+        5310.484,
+        108.252
+      ],
+      "rotation": [
+        0.0,
+        172.828,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "House A door 2",
+      "type": "entrance",
+      "note": "the second door of House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1952.556,
+        5851.271,
+        111.785,
+        0.0,
+        -81.839,
+        0.0
+      ],
+      "location": [
+        -1952.556,
+        5851.271,
+        111.785
+      ],
+      "rotation": [
+        0.0,
+        -81.839,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "center",
+      "type": "room_center",
+      "note": "the center point of House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1732.321,
+        5272.866,
+        111.785,
+        0.0,
+        2.953,
+        -0.0
+      ],
+      "location": [
+        -1732.321,
+        5272.866,
+        111.785
+      ],
+      "rotation": [
+        0.0,
+        2.953,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "House A inner corner point 1",
+      "type": "room_corner",
+      "note": "turning point 1 inside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1196.498,
+        4710.413,
+        110.648,
+        0.0,
+        112.524,
+        -0.0
+      ],
+      "location": [
+        -1196.498,
+        4710.413,
+        110.648
+      ],
+      "rotation": [
+        0.0,
+        112.524,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "House A inner corner point 2",
+      "type": "room_corner",
+      "note": "turning point 2 inside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2207.167,
+        4674.511,
+        111.785,
+        0.0,
+        37.72,
+        -0.0
+      ],
+      "location": [
+        -2207.167,
+        4674.511,
+        111.785
+      ],
+      "rotation": [
+        0.0,
+        37.72,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "NPC1",
+      "type": "npc_spawn",
+      "note": "NPC inside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2044.324,
+        4814.942,
+        111.785,
+        0.0,
+        32.109,
+        -0.0
+      ],
+      "location": [
+        -2044.324,
+        4814.942,
+        111.785
+      ],
+      "rotation": [
+        0.0,
+        32.109,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "NPC2",
+      "type": "npc_spawn",
+      "note": "NPC near House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -774.345,
+        6307.252,
+        108.342,
+        0.0,
+        87.469,
+        -0.0
+      ],
+      "location": [
+        -774.345,
+        6307.252,
+        108.342
+      ],
+      "rotation": [
+        0.0,
+        87.469,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "Crosswalk 1",
+      "type": "place",
+      "note": "the crosswalk beside House A on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -55.229,
+        6434.723,
+        68.337,
+        0.0,
+        9.311,
+        -0.0
+      ],
+      "location": [
+        -55.229,
+        6434.723,
+        68.337
+      ],
+      "rotation": [
+        0.0,
+        9.311,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Street A_1",
+      "type": "place",
+      "note": "near House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        346.667,
+        5467.181,
+        68.337,
+        0.0,
+        -94.028,
+        0.0
+      ],
+      "location": [
+        346.667,
+        5467.181,
+        68.337
+      ],
+      "rotation": [
+        0.0,
+        -94.028,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "Building B",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1204.352,
+        2898.466,
+        234.865,
+        0.0,
+        -82.672,
+        0.0
+      ],
+      "location": [
+        -1204.352,
+        2898.466,
+        234.865
+      ],
+      "rotation": [
+        0.0,
+        -82.672,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "Street A_2",
+      "type": "place",
+      "note": "near Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        67.556,
+        2833.533,
+        68.167,
+        0.0,
+        -65.969,
+        0.0
+      ],
+      "location": [
+        67.556,
+        2833.533,
+        68.167
+      ],
+      "rotation": [
+        0.0,
+        -65.969,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "Crosswalk 2",
+      "type": "place",
+      "note": "the crosswalk beside Building B on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        395.141,
+        776.486,
+        68.167,
+        0.0,
+        -3.892,
+        0.0
+      ],
+      "location": [
+        395.141,
+        776.486,
+        68.167
+      ],
+      "rotation": [
+        0.0,
+        -3.892,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "House C",
+      "type": "static_or_facade",
+      "note": "Not enterable.",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2004.908,
+        1833.156,
+        108.102,
+        0.0,
+        -1.636,
+        0.0
+      ],
+      "location": [
+        2004.908,
+        1833.156,
+        108.102
+      ],
+      "rotation": [
+        0.0,
+        -1.636,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "bench 1",
+      "type": "object",
+      "note": "near House C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1769.632,
+        1978.477,
+        108.102,
+        0.0,
+        164.402,
+        -0.0
+      ],
+      "location": [
+        1769.632,
+        1978.477,
+        108.102
+      ],
+      "rotation": [
+        0.0,
+        164.402,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "House D",
+      "type": "static_or_facade",
+      "note": "Not enterable.",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1944.487,
+        5642.384,
+        108.104,
+        0.0,
+        11.521,
+        -0.0
+      ],
+      "location": [
+        1944.487,
+        5642.384,
+        108.104
+      ],
+      "rotation": [
+        0.0,
+        11.521,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "House E",
+      "type": "static_or_facade",
+      "note": "Not enterable.",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7427.391,
+        1502.035,
+        108.15,
+        0.0,
+        8.11,
+        -0.0
+      ],
+      "location": [
+        7427.391,
+        1502.035,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        8.11,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "Crosswalk 3",
+      "type": "place",
+      "note": "the crosswalk beside House F on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6241.315,
+        819.793,
+        68.15,
+        0.0,
+        -167.998,
+        0.0
+      ],
+      "location": [
+        6241.315,
+        819.793,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -167.998,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "Street B_1",
+      "type": "place",
+      "note": "near House F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6196.371,
+        1706.552,
+        68.15,
+        0.0,
+        92.901,
+        -0.0
+      ],
+      "location": [
+        6196.371,
+        1706.552,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        92.901,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "House F",
+      "type": "static_or_facade",
+      "note": "Not enterable.",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7268.101,
+        1369.087,
+        108.021,
+        0.0,
+        -26.391,
+        0.0
+      ],
+      "location": [
+        7268.101,
+        1369.087,
+        108.021
+      ],
+      "rotation": [
+        0.0,
+        -26.391,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "Street B_2",
+      "type": "place",
+      "note": "near House E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6299.329,
+        4315.957,
+        68.15,
+        0.0,
+        92.901,
+        -0.0
+      ],
+      "location": [
+        6299.329,
+        4315.957,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        92.901,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "Crosswalk 4",
+      "type": "place",
+      "note": "the crosswalk beside House E on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6195.405,
+        6366.439,
+        68.15,
+        0.0,
+        -18.042,
+        0.0
+      ],
+      "location": [
+        6195.405,
+        6366.439,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -18.042,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "House G",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7620.757,
+        -720.158,
+        234.869,
+        0.0,
+        -89.84,
+        0.0
+      ],
+      "location": [
+        7620.757,
+        -720.158,
+        234.869
+      ],
+      "rotation": [
+        0.0,
+        -89.84,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "Crosswalk 5",
+      "type": "place",
+      "note": "the crosswalk beside House G on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6480.032,
+        -1181.427,
+        68.18,
+        0.0,
+        -177.719,
+        0.0
+      ],
+      "location": [
+        6480.032,
+        -1181.427,
+        68.18
+      ],
+      "rotation": [
+        0.0,
+        -177.719,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "House H",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7756.398,
+        -6479.213,
+        234.865,
+        0.0,
+        -73.758,
+        0.0
+      ],
+      "location": [
+        7756.398,
+        -6479.213,
+        234.865
+      ],
+      "rotation": [
+        0.0,
+        -73.758,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "Crosswalk 6",
+      "type": "place",
+      "note": "the crosswalk beside House H on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6420.055,
+        -6975.162,
+        68.15,
+        0.0,
+        -167.998,
+        0.0
+      ],
+      "location": [
+        6420.055,
+        -6975.162,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -167.998,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "House I",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4623.485,
+        -5756.671,
+        108.15,
+        0.0,
+        108.361,
+        -0.0
+      ],
+      "location": [
+        4623.485,
+        -5756.671,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        108.361,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "Street B_3",
+      "type": "place",
+      "note": "near House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5349.12,
+        -4546.955,
+        68.15,
+        0.0,
+        81.808,
+        -0.0
+      ],
+      "location": [
+        5349.12,
+        -4546.955,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        81.808,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "Crosswalk 7",
+      "type": "place",
+      "note": "the crosswalk beside House I on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        786.942,
+        -1213.713,
+        68.245,
+        0.0,
+        175.298,
+        -0.0
+      ],
+      "location": [
+        786.942,
+        -1213.713,
+        68.245
+      ],
+      "rotation": [
+        0.0,
+        175.298,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "Street A_3",
+      "type": "place",
+      "note": "near House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        739.562,
+        -3601.965,
+        68.245,
+        0.0,
+        -91.212,
+        0.0
+      ],
+      "location": [
+        739.562,
+        -3601.965,
+        68.245
+      ],
+      "rotation": [
+        0.0,
+        -91.212,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "House J",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1339.425,
+        -3633.5,
+        234.91,
+        0.0,
+        100.496,
+        -0.0
+      ],
+      "location": [
+        -1339.425,
+        -3633.5,
+        234.91
+      ],
+      "rotation": [
+        0.0,
+        100.496,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "House K",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -886.697,
+        -5172.646,
+        108.15,
+        0.0,
+        153.252,
+        -0.0
+      ],
+      "location": [
+        -886.697,
+        -5172.646,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        153.252,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "bench 2",
+      "type": "object",
+      "note": "near House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1532.218,
+        -4979.815,
+        107.824,
+        0.0,
+        -64.391,
+        0.0
+      ],
+      "location": [
+        1532.218,
+        -4979.815,
+        107.824
+      ],
+      "rotation": [
+        0.0,
+        -64.391,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "Crosswalk 8",
+      "type": "place",
+      "note": "the crosswalk beside House K on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        659.943,
+        -6910.211,
+        68.15,
+        0.0,
+        172.96,
+        -0.0
+      ],
+      "location": [
+        659.943,
+        -6910.211,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        172.96,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 35,
+      "name": "bench 3",
+      "type": "place",
+      "note": "near House J",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1362.082,
+        -1039.034,
+        108.15,
+        0.0,
+        -166.847,
+        0.0
+      ],
+      "location": [
+        -1362.082,
+        -1039.034,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -166.847,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 36,
+      "name": "House L",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6368.185,
+        5318.644,
+        108.15,
+        0.0,
+        126.961,
+        -0.0
+      ],
+      "location": [
+        -6368.185,
+        5318.644,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        126.961,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 37,
+      "name": "House M",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6631.99,
+        8276.762,
+        108.127,
+        0.0,
+        159.879,
+        -0.0
+      ],
+      "location": [
+        -6631.99,
+        8276.762,
+        108.127
+      ],
+      "rotation": [
+        0.0,
+        159.879,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 38,
+      "name": "Crosswalk 9",
+      "type": "place",
+      "note": "the crosswalk beside House L on street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5312.059,
+        6479.182,
+        68.15,
+        0.0,
+        -6.508,
+        0.0
+      ],
+      "location": [
+        -5312.059,
+        6479.182,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -6.508,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 39,
+      "name": "Street C_1",
+      "type": "place",
+      "note": "near House L",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5249.901,
+        4730.701,
+        68.15,
+        0.0,
+        -89.527,
+        0.0
+      ],
+      "location": [
+        -5249.901,
+        4730.701,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -89.527,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 40,
+      "name": "Street C_2",
+      "type": "place",
+      "note": "near Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5237.116,
+        3182.586,
+        68.15,
+        0.0,
+        -89.527,
+        0.0
+      ],
+      "location": [
+        -5237.116,
+        3182.586,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -89.527,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 41,
+      "name": "Crosswalk 10",
+      "type": "place",
+      "note": "the crosswalk beside Building B on street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5215.873,
+        610.269,
+        68.15,
+        0.0,
+        -5.758,
+        0.0
+      ],
+      "location": [
+        -5215.873,
+        610.269,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -5.758,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 42,
+      "name": "Crosswalk 11",
+      "type": "place",
+      "note": "the crosswalk beside House J on street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5198.887,
+        -1114.522,
+        68.15,
+        0.0,
+        3.963,
+        -0.0
+      ],
+      "location": [
+        -5198.887,
+        -1114.522,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        3.963,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 43,
+      "name": "Street C_3",
+      "type": "place",
+      "note": "near House J",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4809.626,
+        -2374.449,
+        68.15,
+        0.0,
+        -83.916,
+        0.0
+      ],
+      "location": [
+        -4809.626,
+        -2374.449,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -83.916,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 44,
+      "name": "Street C_4",
+      "type": "place",
+      "note": "near House K",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4575.678,
+        -4569.453,
+        68.15,
+        0.0,
+        -83.916,
+        0.0
+      ],
+      "location": [
+        -4575.678,
+        -4569.453,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -83.916,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 45,
+      "name": "Crosswalk 12",
+      "type": "place",
+      "note": "the crosswalk beside House K on street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4937.169,
+        -7021.328,
+        68.15,
+        0.0,
+        15.184,
+        -0.0
+      ],
+      "location": [
+        -4937.169,
+        -7021.328,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        15.184,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 46,
+      "name": "Crosswalk 13",
+      "type": "place",
+      "note": "the crosswalk beside House K on street D",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3788.385,
+        -7780.512,
+        68.152,
+        0.0,
+        69.239,
+        -0.0
+      ],
+      "location": [
+        -3788.385,
+        -7780.512,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        69.239,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 47,
+      "name": "intersection 1",
+      "type": "place",
+      "note": "the junction of street C and street D",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4689.017,
+        -7820.894,
+        68.152,
+        0.0,
+        43.437,
+        -0.0
+      ],
+      "location": [
+        -4689.017,
+        -7820.894,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        43.437,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 48,
+      "name": "Street D_1",
+      "type": "place",
+      "note": "near House K",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2888.708,
+        -7594.654,
+        68.152,
+        0.0,
+        7.163,
+        -0.0
+      ],
+      "location": [
+        -2888.708,
+        -7594.654,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        7.163,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 49,
+      "name": "Crosswalk 14",
+      "type": "place",
+      "note": "crosswalk beside House K at intersection 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -908.822,
+        -7345.847,
+        68.152,
+        0.0,
+        -75.856,
+        0.0
+      ],
+      "location": [
+        -908.822,
+        -7345.847,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        -75.856,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 50,
+      "name": "intersection 2",
+      "type": "place",
+      "note": "the junction of street A and street D",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5.7,
+        -8011.892,
+        68.152,
+        0.0,
+        132.066,
+        -0.0
+      ],
+      "location": [
+        5.7,
+        -8011.892,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        132.066,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 51,
+      "name": "Crosswalk 15",
+      "type": "place",
+      "note": "near House I at intersection 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1660.271,
+        -7940.286,
+        68.152,
+        0.0,
+        69.239,
+        -0.0
+      ],
+      "location": [
+        1660.271,
+        -7940.286,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        69.239,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 52,
+      "name": "Street D_2",
+      "type": "place",
+      "note": "near House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2772.458,
+        -7577.816,
+        68.152,
+        0.0,
+        7.163,
+        -0.0
+      ],
+      "location": [
+        2772.458,
+        -7577.816,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        7.163,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 53,
+      "name": "Crosswalk 16",
+      "type": "place",
+      "note": "the crosswalk beside House I on street D",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4562.964,
+        -7566.103,
+        68.152,
+        0.0,
+        -96.798,
+        0.0
+      ],
+      "location": [
+        4562.964,
+        -7566.103,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        -96.798,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 54,
+      "name": "intersection 3",
+      "type": "place",
+      "note": "the junction of street D and street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5469.255,
+        -7986.329,
+        68.152,
+        0.0,
+        132.066,
+        -0.0
+      ],
+      "location": [
+        5469.255,
+        -7986.329,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        132.066,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 55,
+      "name": "intersection 4",
+      "type": "place",
+      "note": "the junction of street E and street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5994.498,
+        -720.407,
+        68.152,
+        0.0,
+        -149.776,
+        0.0
+      ],
+      "location": [
+        5994.498,
+        -720.407,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        -149.776,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 56,
+      "name": "Crosswalk 17",
+      "type": "place",
+      "note": "the crosswalk beside House I on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4742.085,
+        -773.178,
+        68.152,
+        0.0,
+        116.734,
+        -0.0
+      ],
+      "location": [
+        4742.085,
+        -773.178,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        116.734,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 57,
+      "name": "Street E_1",
+      "type": "place",
+      "note": "near House C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3518.569,
+        -854.676,
+        68.152,
+        0.0,
+        169.09,
+        -0.0
+      ],
+      "location": [
+        3518.569,
+        -854.676,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        169.09,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 58,
+      "name": "Crosswalk 18",
+      "type": "place",
+      "note": "the crosswalk beside House I on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1810.659,
+        -790.057,
+        68.152,
+        0.0,
+        101.403,
+        -0.0
+      ],
+      "location": [
+        1810.659,
+        -790.057,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        101.403,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 59,
+      "name": "intersection 5",
+      "type": "place",
+      "note": "the junction of street E and street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        730.424,
+        -424.07,
+        68.152,
+        0.0,
+        142.537,
+        -0.0
+      ],
+      "location": [
+        730.424,
+        -424.07,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        142.537,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 60,
+      "name": "Crosswalk 19",
+      "type": "place",
+      "note": "crosswalk beside intersection 5 and House J",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -749.886,
+        -656.856,
+        68.152,
+        0.0,
+        80.46,
+        -0.0
+      ],
+      "location": [
+        -749.886,
+        -656.856,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        80.46,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 61,
+      "name": "Street E_2",
+      "type": "place",
+      "note": "near Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1849.817,
+        -741.905,
+        68.152,
+        0.0,
+        -175.579,
+        0.0
+      ],
+      "location": [
+        -1849.817,
+        -741.905,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        -175.579,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 62,
+      "name": "Crosswalk 20",
+      "type": "place",
+      "note": "the crosswalk beside House J on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3762.898,
+        -889.83,
+        68.152,
+        0.0,
+        90.932,
+        -0.0
+      ],
+      "location": [
+        -3762.898,
+        -889.83,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        90.932,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 63,
+      "name": "intersection 6",
+      "type": "place",
+      "note": "the junction of street E and street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4813.861,
+        -490.298,
+        68.152,
+        0.0,
+        43.437,
+        -0.0
+      ],
+      "location": [
+        -4813.861,
+        -490.298,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        43.437,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 64,
+      "name": "intersection 7",
+      "type": "place",
+      "note": "The intersection of street F and street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5224.271,
+        7236.464,
+        68.152,
+        0.0,
+        -33.972,
+        0.0
+      ],
+      "location": [
+        -5224.271,
+        7236.464,
+        68.152
+      ],
+      "rotation": [
+        0.0,
+        -33.972,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 65,
+      "name": "House N",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4808.844,
+        9721.5,
+        107.918,
+        0.0,
+        -39.321,
+        0.0
+      ],
+      "location": [
+        -4808.844,
+        9721.5,
+        107.918
+      ],
+      "rotation": [
+        0.0,
+        -39.321,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 66,
+      "name": "Crosswalk 21",
+      "type": "place",
+      "note": "The crosswalk beside House N on street F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3822.239,
+        7970.963,
+        68.15,
+        0.0,
+        -71.595,
+        0.0
+      ],
+      "location": [
+        -3822.239,
+        7970.963,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -71.595,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 67,
+      "name": "Street F_1",
+      "type": "place",
+      "note": "near House N",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2234.888,
+        8005.238,
+        68.15,
+        0.0,
+        -5.519,
+        0.0
+      ],
+      "location": [
+        -2234.888,
+        8005.238,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -5.519,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 68,
+      "name": "House O",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1694.091,
+        8888.432,
+        234.946,
+        0.0,
+        43.616,
+        -0.0
+      ],
+      "location": [
+        -1694.091,
+        8888.432,
+        234.946
+      ],
+      "rotation": [
+        0.0,
+        43.616,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 69,
+      "name": "Crosswalk 22",
+      "type": "place",
+      "note": "The crosswalk beside House O on street F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -975.107,
+        8090.462,
+        68.15,
+        0.0,
+        -65.206,
+        0.0
+      ],
+      "location": [
+        -975.107,
+        8090.462,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -65.206,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 70,
+      "name": "intersection 8",
+      "type": "place",
+      "note": "the junction of street F and street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        73.111,
+        7759.664,
+        68.15,
+        0.0,
+        -39.403,
+        0.0
+      ],
+      "location": [
+        73.111,
+        7759.664,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -39.403,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 71,
+      "name": "House P",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1048.508,
+        8513.028,
+        108.012,
+        0.0,
+        32.039,
+        -0.0
+      ],
+      "location": [
+        1048.508,
+        8513.028,
+        108.012
+      ],
+      "rotation": [
+        0.0,
+        32.039,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 72,
+      "name": "Crosswalk 23",
+      "type": "place",
+      "note": "The crosswalk beside House P on street F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1677.005,
+        8068.855,
+        68.024,
+        0.0,
+        -61.451,
+        0.0
+      ],
+      "location": [
+        1677.005,
+        8068.855,
+        68.024
+      ],
+      "rotation": [
+        0.0,
+        -61.451,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 73,
+      "name": "Street F_2",
+      "type": "place",
+      "note": "beside House P",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2793.455,
+        8027.941,
+        68.024,
+        0.0,
+        -4.235,
+        0.0
+      ],
+      "location": [
+        2793.455,
+        8027.941,
+        68.024
+      ],
+      "rotation": [
+        0.0,
+        -4.235,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 74,
+      "name": "House Q",
+      "type": "static_or_facade",
+      "note": "cannot be entered",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3773.494,
+        8933.613,
+        107.911,
+        0.0,
+        49.976,
+        -0.0
+      ],
+      "location": [
+        3773.494,
+        8933.613,
+        107.911
+      ],
+      "rotation": [
+        0.0,
+        49.976,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 75,
+      "name": "Crosswalk 24",
+      "type": "place",
+      "note": "The crosswalk beside House Q on street F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4472.52,
+        8102.528,
+        68.15,
+        0.0,
+        -77.533,
+        0.0
+      ],
+      "location": [
+        4472.52,
+        8102.528,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -77.533,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 76,
+      "name": "intersection 9",
+      "type": "place",
+      "note": "the junction of street F and street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        5980.136,
+        7768.829,
+        68.15,
+        0.0,
+        -129.889,
+        0.0
+      ],
+      "location": [
+        5980.136,
+        7768.829,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        -129.889,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 77,
+      "name": "NPC3",
+      "type": "npc_spawn",
+      "note": "near House E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7544.004,
+        6467.436,
+        108.115,
+        0.0,
+        173.988,
+        -0.0
+      ],
+      "location": [
+        7544.004,
+        6467.436,
+        108.115
+      ],
+      "rotation": [
+        0.0,
+        173.988,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 78,
+      "name": "NPC4",
+      "type": "npc_spawn",
+      "note": "near House F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7119.304,
+        2327.323,
+        108.138,
+        0.0,
+        -92.522,
+        0.0
+      ],
+      "location": [
+        7119.304,
+        2327.323,
+        108.138
+      ],
+      "rotation": [
+        0.0,
+        -92.522,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 79,
+      "name": "NPC5",
+      "type": "npc_spawn",
+      "note": "near House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4685.412,
+        -1340.93,
+        108.105,
+        0.0,
+        48.335,
+        -0.0
+      ],
+      "location": [
+        4685.412,
+        -1340.93,
+        108.105
+      ],
+      "rotation": [
+        0.0,
+        48.335,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 80,
+      "name": "NPC6",
+      "type": "npc_spawn",
+      "note": "in the middle of intersection 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        529.022,
+        -446.911,
+        68.206,
+        0.0,
+        95.08,
+        -0.0
+      ],
+      "location": [
+        529.022,
+        -446.911,
+        68.206
+      ],
+      "rotation": [
+        0.0,
+        95.08,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 81,
+      "name": "NPC7",
+      "type": "npc_spawn",
+      "note": "Near bench 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2228.899,
+        -1266.078,
+        108.082,
+        0.0,
+        106.301,
+        -0.0
+      ],
+      "location": [
+        -2228.899,
+        -1266.078,
+        108.082
+      ],
+      "rotation": [
+        0.0,
+        106.301,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 82,
+      "name": "House A inner corner point 3",
+      "type": "room_corner",
+      "note": "turning point 3 inside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1168.976,
+        5688.587,
+        110.641,
+        0.0,
+        -149.738,
+        0.0
+      ],
+      "location": [
+        -1168.976,
+        5688.587,
+        110.641
+      ],
+      "rotation": [
+        0.0,
+        -149.738,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 83,
+      "name": "House A inner corner point 4",
+      "type": "room_corner",
+      "note": "turning point 4 inside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2207.147,
+        5887.102,
+        111.785,
+        0.0,
+        -50.637,
+        0.0
+      ],
+      "location": [
+        -2207.147,
+        5887.102,
+        111.785
+      ],
+      "rotation": [
+        0.0,
+        -50.637,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 84,
+      "name": "trash 1",
+      "type": "object",
+      "note": "near House A door 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2178.753,
+        6165.616,
+        109.174,
+        0.0,
+        -119.696,
+        0.0
+      ],
+      "location": [
+        -2178.753,
+        6165.616,
+        109.174
+      ],
+      "rotation": [
+        0.0,
+        -119.696,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 85,
+      "name": "trash 2",
+      "type": "object",
+      "note": "near House A street F",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2834.376,
+        6166.875,
+        108.031,
+        0.0,
+        -161.581,
+        0.0
+      ],
+      "location": [
+        -2834.376,
+        6166.875,
+        108.031
+      ],
+      "rotation": [
+        0.0,
+        -161.581,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 86,
+      "name": "garbage 3",
+      "type": "object",
+      "note": "near House A street C",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3529.713,
+        3917.083,
+        108.15,
+        0.0,
+        -19.492,
+        0.0
+      ],
+      "location": [
+        -3529.713,
+        3917.083,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -19.492,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 87,
+      "name": "garbage 4",
+      "type": "object",
+      "note": "between House A and Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3056.387,
+        3888.661,
+        108.15,
+        0.0,
+        6.311,
+        -0.0
+      ],
+      "location": [
+        -3056.387,
+        3888.661,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        6.311,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 88,
+      "name": "garbage 5",
+      "type": "object",
+      "note": "between House A and Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2745.179,
+        3558.807,
+        108.11,
+        0.0,
+        21.642,
+        -0.0
+      ],
+      "location": [
+        -2745.179,
+        3558.807,
+        108.11
+      ],
+      "rotation": [
+        0.0,
+        21.642,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 89,
+      "name": "garbage 6",
+      "type": "object",
+      "note": "between House A and Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2482.895,
+        3942.127,
+        108.033,
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "location": [
+        -2482.895,
+        3942.127,
+        108.033
+      ],
+      "rotation": [
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 90,
+      "name": "garbage 7",
+      "type": "object",
+      "note": "between House A and Building B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1786.362,
+        3929.608,
+        108.15,
+        0.0,
+        0.7,
+        -0.0
+      ],
+      "location": [
+        -1786.362,
+        3929.608,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        0.7,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 91,
+      "name": "garbage 8",
+      "type": "object",
+      "note": "beside House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1076.389,
+        3812.054,
+        108.231,
+        0.0,
+        0.7,
+        -0.0
+      ],
+      "location": [
+        -1076.389,
+        3812.054,
+        108.231
+      ],
+      "rotation": [
+        0.0,
+        0.7,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 92,
+      "name": "garbage 9",
+      "type": "object",
+      "note": "in front of House A beside street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -349.283,
+        4364.806,
+        68.108,
+        0.0,
+        150.656,
+        -0.0
+      ],
+      "location": [
+        -349.283,
+        4364.806,
+        68.108
+      ],
+      "rotation": [
+        0.0,
+        150.656,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 93,
+      "name": "trash 10",
+      "type": "object",
+      "note": "in front of House A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -876.862,
+        4798.162,
+        113.109,
+        0.0,
+        140.185,
+        -0.0
+      ],
+      "location": [
+        -876.862,
+        4798.162,
+        113.109
+      ],
+      "rotation": [
+        0.0,
+        140.185,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 94,
+      "name": "trash 11",
+      "type": "object",
+      "note": "beside House A door 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -796.505,
+        5514.785,
+        112.965,
+        0.0,
+        150.656,
+        -0.0
+      ],
+      "location": [
+        -796.505,
+        5514.785,
+        112.965
+      ],
+      "rotation": [
+        0.0,
+        150.656,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 95,
+      "name": "trash 12",
+      "type": "object",
+      "note": "beside House D on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1907.043,
+        4177.228,
+        111.079,
+        0.0,
+        -30.713,
+        0.0
+      ],
+      "location": [
+        1907.043,
+        4177.228,
+        111.079
+      ],
+      "rotation": [
+        0.0,
+        -30.713,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 96,
+      "name": "trash 13",
+      "type": "object",
+      "note": "beside House C on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1998.846,
+        2961.972,
+        109.706,
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "location": [
+        1998.846,
+        2961.972,
+        109.706
+      ],
+      "rotation": [
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 97,
+      "name": "trash 14",
+      "type": "object",
+      "note": "Behind bench 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1965.211,
+        2264.326,
+        107.947,
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "location": [
+        1965.211,
+        2264.326,
+        107.947
+      ],
+      "rotation": [
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 98,
+      "name": "trash 15",
+      "type": "object",
+      "note": "behind bench 1 on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1918.958,
+        1599.342,
+        108.13,
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "location": [
+        1918.958,
+        1599.342,
+        108.13
+      ],
+      "rotation": [
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 99,
+      "name": "trash 16",
+      "type": "object",
+      "note": "beside House C on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2473.586,
+        898.812,
+        109.758,
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "location": [
+        2473.586,
+        898.812,
+        109.758
+      ],
+      "rotation": [
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 100,
+      "name": "trash 17",
+      "type": "object",
+      "note": "beside street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2689.57,
+        396.629,
+        73.194,
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "location": [
+        2689.57,
+        396.629,
+        73.194
+      ],
+      "rotation": [
+        0.0,
+        11.171,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 101,
+      "name": "trash 18",
+      "type": "object",
+      "note": "beside street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3855.987,
+        763.031,
+        107.964,
+        0.0,
+        16.032,
+        -0.0
+      ],
+      "location": [
+        3855.987,
+        763.031,
+        107.964
+      ],
+      "rotation": [
+        0.0,
+        16.032,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 102,
+      "name": "trash 19",
+      "type": "object",
+      "note": "beside House D on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4604.045,
+        4099.085,
+        108.15,
+        0.0,
+        99.801,
+        -0.0
+      ],
+      "location": [
+        4604.045,
+        4099.085,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        99.801,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 103,
+      "name": "trash 20",
+      "type": "object",
+      "note": "beside House D on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4663.504,
+        5241.386,
+        108.15,
+        0.0,
+        99.801,
+        -0.0
+      ],
+      "location": [
+        4663.504,
+        5241.386,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        99.801,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 104,
+      "name": "trash 21",
+      "type": "object",
+      "note": "beside House F on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7385.041,
+        1876.898,
+        108.062,
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "location": [
+        7385.041,
+        1876.898,
+        108.062
+      ],
+      "rotation": [
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 105,
+      "name": "trash 22",
+      "type": "object",
+      "note": "beside street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7426.03,
+        672.881,
+        108.387,
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "location": [
+        7426.03,
+        672.881,
+        108.387
+      ],
+      "rotation": [
+        0.0,
+        -87.929,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 106,
+      "name": "trash 23",
+      "type": "object",
+      "note": "beside House I",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4386.368,
+        -1777.271,
+        107.992,
+        0.0,
+        120.883,
+        -0.0
+      ],
+      "location": [
+        4386.368,
+        -1777.271,
+        107.992
+      ],
+      "rotation": [
+        0.0,
+        120.883,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 107,
+      "name": "trash 24",
+      "type": "object",
+      "note": "beside House I on street B",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4232.195,
+        -2156.236,
+        107.992,
+        0.0,
+        -114.214,
+        0.0
+      ],
+      "location": [
+        4232.195,
+        -2156.236,
+        107.992
+      ],
+      "rotation": [
+        0.0,
+        -114.214,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 108,
+      "name": "trash 25",
+      "type": "object",
+      "note": "beside House I on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3295.979,
+        -1612.429,
+        108.343,
+        0.0,
+        -172.052,
+        0.0
+      ],
+      "location": [
+        3295.979,
+        -1612.429,
+        108.343
+      ],
+      "rotation": [
+        0.0,
+        -172.052,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 109,
+      "name": "trash 26",
+      "type": "object",
+      "note": "beside House I on street E",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2601.452,
+        -1550.937,
+        108.15,
+        0.0,
+        177.477,
+        -0.0
+      ],
+      "location": [
+        2601.452,
+        -1550.937,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        177.477,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 110,
+      "name": "trash 27",
+      "type": "object",
+      "note": "beside House I on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2017.66,
+        -2769.093,
+        108.895,
+        0.0,
+        -83.423,
+        0.0
+      ],
+      "location": [
+        2017.66,
+        -2769.093,
+        108.895
+      ],
+      "rotation": [
+        0.0,
+        -83.423,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 111,
+      "name": "garbage 28",
+      "type": "object",
+      "note": "beside bench 2 on street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2011.039,
+        -4417.799,
+        108.15,
+        0.0,
+        -84.173,
+        0.0
+      ],
+      "location": [
+        2011.039,
+        -4417.799,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -84.173,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 112,
+      "name": "garbage 29",
+      "type": "object",
+      "note": "Diagonally behind bench 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1978.149,
+        -5572.218,
+        108.065,
+        0.0,
+        -84.173,
+        0.0
+      ],
+      "location": [
+        1978.149,
+        -5572.218,
+        108.065
+      ],
+      "rotation": [
+        0.0,
+        -84.173,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 113,
+      "name": "garbage 30",
+      "type": "object",
+      "note": "in front of House K beside street A",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -405.802,
+        -5686.921,
+        68.15,
+        0.0,
+        171.866,
+        -0.0
+      ],
+      "location": [
+        -405.802,
+        -5686.921,
+        68.15
+      ],
+      "rotation": [
+        0.0,
+        171.866,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 114,
+      "name": "House A corner point 1",
+      "type": "room_corner",
+      "note": "House A corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -995.451,
+        3936.561,
+        116.495,
+        0.0,
+        156.749,
+        -0.0
+      ],
+      "location": [
+        -995.451,
+        3936.561,
+        116.495
+      ],
+      "rotation": [
+        0.0,
+        156.749,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 115,
+      "name": "House A corner point 2",
+      "type": "room_corner",
+      "note": "House A corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -982.631,
+        5929.601,
+        108.15,
+        0.0,
+        115.615,
+        -0.0
+      ],
+      "location": [
+        -982.631,
+        5929.601,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        115.615,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 116,
+      "name": "House A corner point 3",
+      "type": "room_corner",
+      "note": "House A corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3447.652,
+        6015.765,
+        108.15,
+        0.0,
+        -125.093,
+        0.0
+      ],
+      "location": [
+        -3447.652,
+        6015.765,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -125.093,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 117,
+      "name": "House A corner point 4",
+      "type": "room_corner",
+      "note": "House A corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3503.419,
+        4011.559,
+        109.012,
+        0.0,
+        -52.545,
+        0.0
+      ],
+      "location": [
+        -3503.419,
+        4011.559,
+        109.012
+      ],
+      "rotation": [
+        0.0,
+        -52.545,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 118,
+      "name": "House B corner point 1",
+      "type": "room_corner",
+      "note": "House B corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3315.631,
+        3296.472,
+        108.15,
+        0.0,
+        -52.545,
+        0.0
+      ],
+      "location": [
+        -3315.631,
+        3296.472,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -52.545,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 119,
+      "name": "House B corner point 2",
+      "type": "room_corner",
+      "note": "House B corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1830.144,
+        3298.357,
+        108.15,
+        0.0,
+        -57.405,
+        0.0
+      ],
+      "location": [
+        -1830.144,
+        3298.357,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -57.405,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 120,
+      "name": "House B corner point 3",
+      "type": "room_corner",
+      "note": "House B corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1072.492,
+        3160.515,
+        108.15,
+        0.0,
+        -62.266,
+        0.0
+      ],
+      "location": [
+        -1072.492,
+        3160.515,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -62.266,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 121,
+      "name": "House B corner point 4",
+      "type": "room_corner",
+      "note": "House B corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -962.004,
+        977.557,
+        108.15,
+        0.0,
+        -160.616,
+        0.0
+      ],
+      "location": [
+        -962.004,
+        977.557,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -160.616,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 122,
+      "name": "House B corner point 5",
+      "type": "room_corner",
+      "note": "House B corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3281.803,
+        894.477,
+        108.15,
+        0.0,
+        101.033,
+        -0.0
+      ],
+      "location": [
+        -3281.803,
+        894.477,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        101.033,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 123,
+      "name": "House C corner point 1",
+      "type": "room_corner",
+      "note": "House C corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1987.03,
+        898.566,
+        108.15,
+        0.0,
+        7.543,
+        -0.0
+      ],
+      "location": [
+        1987.03,
+        898.566,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        7.543,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 124,
+      "name": "House C corner point 2",
+      "type": "room_corner",
+      "note": "House C corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4448.162,
+        890.767,
+        108.15,
+        0.0,
+        7.543,
+        -0.0
+      ],
+      "location": [
+        4448.162,
+        890.767,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        7.543,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 125,
+      "name": "House C corner point 3",
+      "type": "room_corner",
+      "note": "House C corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4531.55,
+        3416.699,
+        108.15,
+        0.0,
+        163.11,
+        -0.0
+      ],
+      "location": [
+        4531.55,
+        3416.699,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        163.11,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 126,
+      "name": "House C corner point 4",
+      "type": "room_corner",
+      "note": "House C corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2081.593,
+        3439.242,
+        108.15,
+        0.0,
+        -165.477,
+        0.0
+      ],
+      "location": [
+        2081.593,
+        3439.242,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -165.477,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 127,
+      "name": "House D corner point 1",
+      "type": "room_corner",
+      "note": "House D corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2051.978,
+        3674.685,
+        108.149,
+        0.0,
+        90.562,
+        -0.0
+      ],
+      "location": [
+        2051.978,
+        3674.685,
+        108.149
+      ],
+      "rotation": [
+        0.0,
+        90.562,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 128,
+      "name": "House D corner point 2",
+      "type": "room_corner",
+      "note": "House D corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1976.0,
+        6207.57,
+        109.022,
+        0.0,
+        12.404,
+        -0.0
+      ],
+      "location": [
+        1976.0,
+        6207.57,
+        109.022
+      ],
+      "rotation": [
+        0.0,
+        12.404,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 129,
+      "name": "House D corner point 3",
+      "type": "room_corner",
+      "note": "House D corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4510.482,
+        6226.436,
+        108.95,
+        0.0,
+        -80.336,
+        0.0
+      ],
+      "location": [
+        4510.482,
+        6226.436,
+        108.95
+      ],
+      "rotation": [
+        0.0,
+        -80.336,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 130,
+      "name": "House D corner point 4",
+      "type": "room_corner",
+      "note": "House D corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4550.311,
+        3733.924,
+        108.15,
+        0.0,
+        -163.355,
+        0.0
+      ],
+      "location": [
+        4550.311,
+        3733.924,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -163.355,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 131,
+      "name": "House E corner point 1",
+      "type": "room_corner",
+      "note": "House E corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7390.787,
+        3297.401,
+        108.097,
+        0.0,
+        -7.038,
+        0.0
+      ],
+      "location": [
+        7390.787,
+        3297.401,
+        108.097
+      ],
+      "rotation": [
+        0.0,
+        -7.038,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 132,
+      "name": "House E corner point 2",
+      "type": "room_corner",
+      "note": "House E corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7469.605,
+        4761.183,
+        108.15,
+        0.0,
+        80.542,
+        -0.0
+      ],
+      "location": [
+        7469.605,
+        4761.183,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        80.542,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 133,
+      "name": "House E corner point 3",
+      "type": "room_corner",
+      "note": "House E corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7608.083,
+        5494.852,
+        108.15,
+        0.0,
+        85.403,
+        -0.0
+      ],
+      "location": [
+        7608.083,
+        5494.852,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        85.403,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 134,
+      "name": "House E corner point 4",
+      "type": "room_corner",
+      "note": "House E corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9822.514,
+        5591.986,
+        108.15,
+        0.0,
+        -3.226,
+        0.0
+      ],
+      "location": [
+        9822.514,
+        5591.986,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -3.226,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 135,
+      "name": "House E corner point 5",
+      "type": "room_corner",
+      "note": "House E corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9873.462,
+        3270.328,
+        107.822,
+        0.0,
+        -91.455,
+        0.0
+      ],
+      "location": [
+        9873.462,
+        3270.328,
+        107.822
+      ],
+      "rotation": [
+        0.0,
+        -91.455,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 136,
+      "name": "House F corner point 1",
+      "type": "room_corner",
+      "note": "House F corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9972.375,
+        2264.591,
+        108.02,
+        0.0,
+        -86.595,
+        0.0
+      ],
+      "location": [
+        9972.375,
+        2264.591,
+        108.02
+      ],
+      "rotation": [
+        0.0,
+        -86.595,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 137,
+      "name": "House F corner point 2",
+      "type": "room_corner",
+      "note": "House F corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7459.101,
+        2319.968,
+        108.15,
+        0.0,
+        -76.124,
+        0.0
+      ],
+      "location": [
+        7459.101,
+        2319.968,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -76.124,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 138,
+      "name": "House F corner point 3",
+      "type": "room_corner",
+      "note": "House F corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7416.789,
+        -171.031,
+        108.15,
+        0.0,
+        -76.124,
+        0.0
+      ],
+      "location": [
+        7416.789,
+        -171.031,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -76.124,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 139,
+      "name": "House F corner point 4",
+      "type": "room_corner",
+      "note": "House F corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9928.44,
+        -243.55,
+        108.15,
+        0.0,
+        2.035,
+        -0.0
+      ],
+      "location": [
+        9928.44,
+        -243.55,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        2.035,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 140,
+      "name": "House G corner point 1",
+      "type": "room_corner",
+      "note": "House G corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9591.731,
+        -511.553,
+        108.15,
+        0.0,
+        -87.374,
+        0.0
+      ],
+      "location": [
+        9591.731,
+        -511.553,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -87.374,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 141,
+      "name": "House G corner point 2",
+      "type": "room_corner",
+      "note": "House G corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7494.825,
+        -542.712,
+        107.949,
+        0.0,
+        -132.508,
+        0.0
+      ],
+      "location": [
+        7494.825,
+        -542.712,
+        107.949
+      ],
+      "rotation": [
+        0.0,
+        -132.508,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 142,
+      "name": "House G corner point 3",
+      "type": "room_corner",
+      "note": "House G corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7264.585,
+        -1325.674,
+        108.15,
+        0.0,
+        -87.374,
+        0.0
+      ],
+      "location": [
+        7264.585,
+        -1325.674,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -87.374,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 143,
+      "name": "House G corner point 4",
+      "type": "room_corner",
+      "note": "House G corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7266.591,
+        -2904.674,
+        108.15,
+        0.0,
+        10.977,
+        -0.0
+      ],
+      "location": [
+        7266.591,
+        -2904.674,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        10.977,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 144,
+      "name": "House G corner point 5",
+      "type": "room_corner",
+      "note": "House G corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9637.369,
+        -2904.304,
+        108.15,
+        0.0,
+        10.977,
+        -0.0
+      ],
+      "location": [
+        9637.369,
+        -2904.304,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        10.977,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 145,
+      "name": "House H corner point 1",
+      "type": "room_corner",
+      "note": "House H corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7716.991,
+        -6307.742,
+        108.15,
+        0.0,
+        -149.152,
+        0.0
+      ],
+      "location": [
+        7716.991,
+        -6307.742,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -149.152,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 146,
+      "name": "House H corner point 2",
+      "type": "room_corner",
+      "note": "House H corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9830.821,
+        -6268.398,
+        108.15,
+        0.0,
+        -9.401,
+        0.0
+      ],
+      "location": [
+        9830.821,
+        -6268.398,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -9.401,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 147,
+      "name": "House H corner point 3",
+      "type": "room_corner",
+      "note": "House H corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        9873.409,
+        -8618.445,
+        108.15,
+        0.0,
+        -95.024,
+        0.0
+      ],
+      "location": [
+        9873.409,
+        -8618.445,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -95.024,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 148,
+      "name": "House H corner point 4",
+      "type": "room_corner",
+      "note": "House H corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7526.415,
+        -8657.089,
+        108.15,
+        0.0,
+        177.958,
+        -0.0
+      ],
+      "location": [
+        7526.415,
+        -8657.089,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        177.958,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 149,
+      "name": "House H corner point 5",
+      "type": "room_corner",
+      "note": "House H corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        7469.9,
+        -7078.908,
+        108.15,
+        0.0,
+        79.607,
+        -0.0
+      ],
+      "location": [
+        7469.9,
+        -7078.908,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        79.607,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 150,
+      "name": "House I corner point 1",
+      "type": "room_corner",
+      "note": "House I corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4580.081,
+        -6520.276,
+        108.15,
+        0.0,
+        94.939,
+        -0.0
+      ],
+      "location": [
+        4580.081,
+        -6520.276,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        94.939,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 151,
+      "name": "House I corner point 2",
+      "type": "room_corner",
+      "note": "House I corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4582.349,
+        -4080.856,
+        129.131,
+        0.0,
+        162.626,
+        -0.0
+      ],
+      "location": [
+        4582.349,
+        -4080.856,
+        129.131
+      ],
+      "rotation": [
+        0.0,
+        162.626,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 152,
+      "name": "House I corner point 3",
+      "type": "room_corner",
+      "note": "House I corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4092.942,
+        -4026.21,
+        136.324,
+        0.0,
+        73.997,
+        -0.0
+      ],
+      "location": [
+        4092.942,
+        -4026.21,
+        136.324
+      ],
+      "rotation": [
+        0.0,
+        73.997,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 153,
+      "name": "House I corner point 4",
+      "type": "room_corner",
+      "note": "House I corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        4109.182,
+        -1672.683,
+        113.632,
+        0.0,
+        152.155,
+        -0.0
+      ],
+      "location": [
+        4109.182,
+        -1672.683,
+        113.632
+      ],
+      "rotation": [
+        0.0,
+        152.155,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 154,
+      "name": "House I corner point 5",
+      "type": "room_corner",
+      "note": "House I corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2006.023,
+        -1643.661,
+        115.519,
+        0.0,
+        -10.394,
+        0.0
+      ],
+      "location": [
+        2006.023,
+        -1643.661,
+        115.519
+      ],
+      "rotation": [
+        0.0,
+        -10.394,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 155,
+      "name": "House I corner point 6",
+      "type": "room_corner",
+      "note": "House I corner point 6",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2010.828,
+        -6511.485,
+        108.15,
+        0.0,
+        -78.081,
+        0.0
+      ],
+      "location": [
+        2010.828,
+        -6511.485,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -78.081,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 156,
+      "name": "House J corner point 1",
+      "type": "room_corner",
+      "note": "House J corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1220.625,
+        -3795.02,
+        108.098,
+        0.0,
+        95.689,
+        -0.0
+      ],
+      "location": [
+        -1220.625,
+        -3795.02,
+        108.098
+      ],
+      "rotation": [
+        0.0,
+        95.689,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 157,
+      "name": "House J corner point 2",
+      "type": "room_corner",
+      "note": "House J corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1084.845,
+        -3086.558,
+        108.15,
+        0.0,
+        95.689,
+        -0.0
+      ],
+      "location": [
+        -1084.845,
+        -3086.558,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        95.689,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 158,
+      "name": "House J corner point 3",
+      "type": "room_corner",
+      "note": "House J corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1052.637,
+        -1541.113,
+        108.15,
+        0.0,
+        173.847,
+        -0.0
+      ],
+      "location": [
+        -1052.637,
+        -1541.113,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        173.847,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 159,
+      "name": "House J corner point 4",
+      "type": "room_corner",
+      "note": "House J corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3386.711,
+        -1464.121,
+        108.15,
+        0.0,
+        -175.682,
+        0.0
+      ],
+      "location": [
+        -3386.711,
+        -1464.121,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -175.682,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 160,
+      "name": "House J corner point 5",
+      "type": "room_corner",
+      "note": "House J corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3448.28,
+        -3802.5,
+        108.15,
+        0.0,
+        -87.802,
+        0.0
+      ],
+      "location": [
+        -3448.28,
+        -3802.5,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -87.802,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 161,
+      "name": "House K corner point 1",
+      "type": "room_corner",
+      "note": "House K corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3562.849,
+        -4060.752,
+        108.15,
+        0.0,
+        -116.128,
+        0.0
+      ],
+      "location": [
+        -3562.849,
+        -4060.752,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -116.128,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 162,
+      "name": "House K corner point 2",
+      "type": "room_corner",
+      "note": "House K corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3624.227,
+        -6557.548,
+        108.15,
+        0.0,
+        -79.854,
+        0.0
+      ],
+      "location": [
+        -3624.227,
+        -6557.548,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -79.854,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 163,
+      "name": "House K corner point 3",
+      "type": "room_corner",
+      "note": "House K corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1154.736,
+        -6650.351,
+        108.15,
+        0.0,
+        75.713,
+        -0.0
+      ],
+      "location": [
+        -1154.736,
+        -6650.351,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        75.713,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 164,
+      "name": "House K corner point 4",
+      "type": "room_corner",
+      "note": "House K corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1056.124,
+        -4089.144,
+        108.15,
+        0.0,
+        -159.384,
+        0.0
+      ],
+      "location": [
+        -1056.124,
+        -4089.144,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -159.384,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 165,
+      "name": "House L corner point 1",
+      "type": "room_corner",
+      "note": "House L corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6565.139,
+        3878.993,
+        108.15,
+        0.0,
+        1.311,
+        -0.0
+      ],
+      "location": [
+        -6565.139,
+        3878.993,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        1.311,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 166,
+      "name": "House L corner point 2",
+      "type": "room_corner",
+      "note": "House L corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -9002.635,
+        3879.254,
+        108.151,
+        0.0,
+        72.005,
+        -0.0
+      ],
+      "location": [
+        -9002.635,
+        3879.254,
+        108.151
+      ],
+      "rotation": [
+        0.0,
+        72.005,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 167,
+      "name": "House L corner point 3",
+      "type": "room_corner",
+      "note": "House L corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -9072.394,
+        6365.08,
+        108.15,
+        0.0,
+        18.444,
+        -0.0
+      ],
+      "location": [
+        -9072.394,
+        6365.08,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        18.444,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 168,
+      "name": "House L corner point 4",
+      "type": "room_corner",
+      "note": "House L corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -6544.346,
+        6400.757,
+        113.976,
+        0.0,
+        -2.498,
+        0.0
+      ],
+      "location": [
+        -6544.346,
+        6400.757,
+        113.976
+      ],
+      "rotation": [
+        0.0,
+        -2.498,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 169,
+      "name": "House M corner point 1",
+      "type": "room_corner",
+      "note": "House M corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5979.847,
+        8368.093,
+        108.15,
+        0.0,
+        178.871,
+        -0.0
+      ],
+      "location": [
+        -5979.847,
+        8368.093,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        178.871,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 170,
+      "name": "House M corner point 2",
+      "type": "room_corner",
+      "note": "House M corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -8347.444,
+        8367.054,
+        122.819,
+        0.0,
+        178.871,
+        -0.0
+      ],
+      "location": [
+        -8347.444,
+        8367.054,
+        122.819
+      ],
+      "rotation": [
+        0.0,
+        178.871,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 171,
+      "name": "House M corner point 3",
+      "type": "room_corner",
+      "note": "House M corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -8453.611,
+        10833.996,
+        108.15,
+        0.0,
+        88.788,
+        -0.0
+      ],
+      "location": [
+        -8453.611,
+        10833.996,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        88.788,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 172,
+      "name": "House M corner point 4",
+      "type": "room_corner",
+      "note": "House M corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -5953.215,
+        10917.712,
+        108.149,
+        0.0,
+        -46.586,
+        0.0
+      ],
+      "location": [
+        -5953.215,
+        10917.712,
+        108.149
+      ],
+      "rotation": [
+        0.0,
+        -46.586,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 173,
+      "name": "House N corner point 1",
+      "type": "room_corner",
+      "note": "House N corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4683.47,
+        11241.782,
+        108.15,
+        0.0,
+        21.101,
+        -0.0
+      ],
+      "location": [
+        -4683.47,
+        11241.782,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        21.101,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 174,
+      "name": "House N corner point 2",
+      "type": "room_corner",
+      "note": "House N corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -4651.044,
+        8814.602,
+        108.15,
+        0.0,
+        -33.11,
+        0.0
+      ],
+      "location": [
+        -4651.044,
+        8814.602,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -33.11,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 175,
+      "name": "House N corner point 3",
+      "type": "room_corner",
+      "note": "House N corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2164.979,
+        8747.883,
+        108.15,
+        0.0,
+        81.322,
+        -0.0
+      ],
+      "location": [
+        -2164.979,
+        8747.883,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        81.322,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 176,
+      "name": "House N corner point 4",
+      "type": "room_corner",
+      "note": "House N corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2106.962,
+        11265.935,
+        108.15,
+        0.0,
+        -81.227,
+        0.0
+      ],
+      "location": [
+        -2106.962,
+        11265.935,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -81.227,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 177,
+      "name": "House O corner point 1",
+      "type": "room_corner",
+      "note": "House O corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1884.57,
+        10995.371,
+        108.15,
+        0.0,
+        -49.814,
+        0.0
+      ],
+      "location": [
+        -1884.57,
+        10995.371,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -49.814,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 178,
+      "name": "House O corner point 2",
+      "type": "room_corner",
+      "note": "House O corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1879.377,
+        8844.438,
+        108.15,
+        0.0,
+        -70.756,
+        0.0
+      ],
+      "location": [
+        -1879.377,
+        8844.438,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -70.756,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 179,
+      "name": "House O corner point 3",
+      "type": "room_corner",
+      "note": "House O corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1154.358,
+        8634.845,
+        108.15,
+        0.0,
+        -18.401,
+        0.0
+      ],
+      "location": [
+        -1154.358,
+        8634.845,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -18.401,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 180,
+      "name": "House O corner point 4",
+      "type": "room_corner",
+      "note": "House O corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        337.156,
+        8601.656,
+        108.15,
+        0.0,
+        28.174,
+        -0.0
+      ],
+      "location": [
+        337.156,
+        8601.656,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        28.174,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 181,
+      "name": "House O corner point 5",
+      "type": "room_corner",
+      "note": "House O corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        397.081,
+        11005.523,
+        108.15,
+        0.0,
+        -13.308,
+        0.0
+      ],
+      "location": [
+        397.081,
+        11005.523,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -13.308,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 182,
+      "name": "House P corner point 1",
+      "type": "room_corner",
+      "note": "House P corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        459.437,
+        11133.51,
+        108.15,
+        0.0,
+        28.576,
+        -0.0
+      ],
+      "location": [
+        459.437,
+        11133.51,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        28.576,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 183,
+      "name": "House P corner point 2",
+      "type": "room_corner",
+      "note": "House P corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2938.587,
+        11170.808,
+        108.15,
+        0.0,
+        -39.111,
+        0.0
+      ],
+      "location": [
+        2938.587,
+        11170.808,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -39.111,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 184,
+      "name": "House P corner point 3",
+      "type": "room_corner",
+      "note": "House P corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        2980.901,
+        8652.908,
+        114.554,
+        0.0,
+        -90.716,
+        0.0
+      ],
+      "location": [
+        2980.901,
+        8652.908,
+        114.554
+      ],
+      "rotation": [
+        0.0,
+        -90.716,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 185,
+      "name": "House P corner point 4",
+      "type": "room_corner",
+      "note": "House P corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        562.222,
+        8606.241,
+        108.15,
+        0.0,
+        -179.346,
+        0.0
+      ],
+      "location": [
+        562.222,
+        8606.241,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -179.346,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 186,
+      "name": "House Q corner point 1",
+      "type": "room_corner",
+      "note": "House Q corner point 1",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3867.591,
+        8766.178,
+        110.782,
+        0.0,
+        29.327,
+        -0.0
+      ],
+      "location": [
+        3867.591,
+        8766.178,
+        110.782
+      ],
+      "rotation": [
+        0.0,
+        29.327,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 187,
+      "name": "House Q corner point 2",
+      "type": "room_corner",
+      "note": "House Q corner point 2",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        3862.165,
+        10799.795,
+        112.54,
+        0.0,
+        71.211,
+        -0.0
+      ],
+      "location": [
+        3862.165,
+        10799.795,
+        112.54
+      ],
+      "rotation": [
+        0.0,
+        71.211,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 188,
+      "name": "House Q corner point 3",
+      "type": "room_corner",
+      "note": "House Q corner point 3",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6278.831,
+        10821.169,
+        134.176,
+        0.0,
+        95.257,
+        -0.0
+      ],
+      "location": [
+        6278.831,
+        10821.169,
+        134.176
+      ],
+      "rotation": [
+        0.0,
+        95.257,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 189,
+      "name": "House Q corner point 4",
+      "type": "room_corner",
+      "note": "House Q corner point 4",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        6270.624,
+        11236.556,
+        113.755,
+        0.0,
+        82.182,
+        -0.0
+      ],
+      "location": [
+        6270.624,
+        11236.556,
+        113.755
+      ],
+      "rotation": [
+        0.0,
+        82.182,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 190,
+      "name": "House Q corner point 5",
+      "type": "room_corner",
+      "note": "House Q corner point 5",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        8752.854,
+        11299.841,
+        108.15,
+        0.0,
+        -0.836,
+        0.0
+      ],
+      "location": [
+        8752.854,
+        11299.841,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -0.836,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 191,
+      "name": "House Q corner point 6",
+      "type": "room_corner",
+      "note": "House Q corner point 6",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        8786.7,
+        8729.778,
+        108.15,
+        0.0,
+        -99.187,
+        0.0
+      ],
+      "location": [
+        8786.7,
+        8729.778,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        -99.187,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 192,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+      "location": [
+        -12072.394,
+        -11657.089,
+        108.15
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -12072.394,
+        -11657.089,
+        108.15,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

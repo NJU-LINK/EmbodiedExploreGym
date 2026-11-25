@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/records/records_035.json",
+  "description": "Comparative selection task in Museum.",
+  "task_settings": {
+    "setting_id": "146_museum_comparative_selection",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "collision_expected": false,
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ],
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "agent_goal": "compare display form and depicted subject across three candidate exhibits and report the bound two-stage selection",
+    "forbidden_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "146_museum_comparative_selection",
+      "setting_id": "146_museum_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_comparison",
+        "candidate_attribute_binding",
+        "rule_priority",
+        "multi_level_spatial_integration",
+        "evidence_bound_reporting"
+      ],
+      "language": "The museum must select 1 of 3 exhibits in different locations as the representative for a three-dimensional figure display. Candidate A is the main exhibit within the observation range of the 2nd-floor map point “Pillar 2_2,” on the side close to that pillar. Candidate B is the main exhibit within the observation range of the map point “Stairway Corner.” Candidate C is the main exhibit within the observation range of the 2nd-floor map point “Pillar 1_2,” between adjacent pillars. First, filter for candidates displayed as independent three-dimensional forms rather than attached to a wall; only among the candidates that pass this stage, select the exhibit whose subject is a person or human form. In the final answer, state the candidate designation and observation station, and explain one by one the display form and subject category of A, B, and C. List those retained at the first stage, the basis for the winner at the second stage, and the key exclusion fact for each of the 2 unselected candidates.",
+      "start": {
+        "point_name": "emergency exit 1"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Pillar 2_2",
+              "type": "object"
+            },
+            {
+              "name": "Stairway Corner",
+              "type": "place"
+            },
+            {
+              "name": "Pillar 1_2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Candidate A's display form and main object category"
+        },
+        {
+          "type": "observe",
+          "target": "Candidate B's display form and main object category"
+        },
+        {
+          "type": "observe",
+          "target": "Candidate C's display form and main object category"
+        },
+        {
+          "type": "report",
+          "target": "winner, two-stage comparison result, and exclusion facts for the two unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select Candidate B, the exhibit within the observation range of the map point “Stairway Corner.” A is an architectural-model-type decoration displayed as an independent three-dimensional object, and its subject is not a person; B is a sculpture of a person or human form displayed as an independent three-dimensional object; C is a painting of a woman attached to the wall. The first-stage filter for independent three-dimensional display retains A and B and excludes C. The second-stage comparison for a person or human form makes B prevail over A, so B is the final selection.",
+          "acceptable_answers": [
+            "Candidate B; A is a three-dimensional architectural model but not a person, B is a three-dimensional figure sculpture, and C is a wall-mounted painting of a woman; first retain A and B, then select B based on the human subject.",
+            "Select Candidate B at the Stairway Corner. At the first stage, A and B are independent three-dimensional exhibits, while C is a wall-mounted work; at the second stage, B has a human form while A does not."
+          ],
+          "required_facts": [
+            "The winner is Candidate B, the exhibit within the observation range of the map point “Stairway Corner.”",
+            "A is bound to an architectural-model-type decoration displayed as an independent three-dimensional object, and its subject is not a person.",
+            "B is bound to a sculpture of a person or human form displayed as an independent three-dimensional object.",
+            "C is bound to a painting of a woman attached to the wall.",
+            "After filtering by the primary rule, A and B are retained, while C is excluded because it is displayed on a wall.",
+            "The secondary rule selects B, the person or human form, from A and B, and explicitly excludes A because of its subject category."
+          ],
+          "forbidden_facts": [
+            "Candidate A is an exhibit of a person or human form.",
+            "Candidate C is displayed as an independent three-dimensional object.",
+            "The final selection is Candidate A or Candidate C."
+          ],
+          "rubric": "The response must simultaneously provide Candidate B as the winner; bind A, B, and C to their respective display forms and subject categories; state that the primary rule retains A and B and excludes C; state that the secondary rule selects B from A and B based on being a person or human form; and give the respective key exclusion reasons for A and C. Reporting only the winner, swapping any candidate attribute, omitting either comparison stage, or reversing the rule priority will all fail; synonymous rewording that does not change the facts is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

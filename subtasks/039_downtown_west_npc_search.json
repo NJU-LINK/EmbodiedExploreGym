@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "task_id": "039_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/039_downtown_west_npc_search.json",
+    "task_sha256": "6cd704df85ba6a06d62a2bb83c5a87f3ed08fb8256740746fa446a673b658dee"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for Early-Morning Public Seating Maintenance, and tomorrow morning's maintenance begins at 6:15.",
+        "candidate_locations": {
+          "person_a": [
+            -7619.769,
+            -1272.732,
+            100.798
+          ],
+          "person_b": [
+            -6427.664,
+            118.097,
+            100.842
+          ],
+          "person_c": [
+            -4265.985,
+            -417.47,
+            116.001
+          ],
+          "person_d": [
+            -6702.916,
+            -1078.09,
+            100.798
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for Early-Morning Public Seating Maintenance, and tomorrow morning's maintenance begins at 6:15.",
+          "required_facts": [
+            "The speaker is responsible for Early-Morning Public Seating Maintenance.",
+            "Tomorrow morning's maintenance begins at 6:15"
+          ],
+          "rubric": "Both the person's own responsibility and the requested information must be affirmed. Denying the responsibility or including only one of the two does not pass."
+        },
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tomorrow morning's maintenance begins at 6:15"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

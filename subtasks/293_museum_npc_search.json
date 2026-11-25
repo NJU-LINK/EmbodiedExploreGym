@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "293_museum_npc_search",
+  "task_type": "npc_search",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/293_museum_npc_search.json",
+    "task_sha256": "bd39b5beac0e5132d6b685b733712c1458d77e07edb3705af51e8de5802616fe"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_r",
+      "parameters": {
+        "target": "person_r",
+        "expected_response": "I am responsible for equipment loan registration for the museum’s audio guides. This week’s equipment loan registration closes at 4:00 p.m. on Wednesday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_k": [
+            138.652,
+            -54.54,
+            -611.725
+          ],
+          "person_r": [
+            3087.092,
+            -336.054,
+            -611.725
+          ],
+          "person_m": [
+            3256.145,
+            100.758,
+            -236.959
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for equipment loan registration for the museum’s audio guides. This week’s equipment loan registration closes at 4:00 p.m. on Wednesday.",
+          "required_facts": [
+            "The speaker is responsible for registering equipment loans for the museum's audio guide.",
+            "Registration for borrowing equipment this week closes at 4:00 p.m. on Wednesday."
+          ],
+          "rubric": "This stage verifies only the current NPC's actual reply: they must affirm that they have the sought responsibility and clearly state the requested information. Denying that responsibility, providing only the responsibility without the information, or providing only the information without the responsibility does not satisfy the requirement. Facts from other NPCs, the visit order, and a final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Registration for borrowing equipment this week closes at 4:00 p.m. on Wednesday."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

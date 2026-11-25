@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "031_downtown_west_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/031_downtown_west_instruction_revision.json",
+    "task_sha256": "863a7955e9fe3a7d2b28550c94dff705443f81b12956eff2fa20a23e38cb0dda"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "The tasks and locations for this round are as follows: register “Landscape Inspection” at “small bridge landscape feature”; register “Access Inspection” at “Pedestrian Street”; register “Streetside Patrol” at “streetside café”; register “Publicity Inspection” at “40th-anniversary performance poster.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “Landscape Inspection” and “Access Inspection,” and only after completing them contact the person responsible for the subsequent stage; the order within this stage is unrestricted. After completing them, go to the outdoor area at the corner of the streetside shops near the commercial street entrance, find the Male Figure Wearing a Light-Colored Long-Sleeved Shirt, a Dark Blue Vest, and Dark Trousers, and confirm the subsequent arrangements with him. This contact is mandatory and cannot take place early. “Publicity Inspection” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Streetside Patrol” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: small bridge landscape feature",
+      "parameters": {
+        "target": "small bridge landscape feature",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Landscape inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Pedestrian Street",
+      "parameters": {
+        "target": "Pedestrian Street",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Access inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "candidate_1_updater",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Streetside Patrol” is moved to “advertising board” and “mobile food cart”; registration is required at both locations, in either order. All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: advertising board",
+      "parameters": {
+        "target": "advertising board",
+        "phase": "after_first_update",
+        "business_obligation": "Street patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: mobile food cart",
+      "parameters": {
+        "target": "mobile food cart",
+        "phase": "after_first_update",
+        "business_obligation": "Street patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: 40th-anniversary performance poster",
+      "parameters": {
+        "target": "40th-anniversary performance poster",
+        "phase": "after_first_update",
+        "business_obligation": "Publicity display inspection",
+        "version": 2
+      }
+    }
+  ]
+}

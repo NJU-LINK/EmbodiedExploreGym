@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Npc search task in Supermarket.",
+  "task_settings": {
+    "setting_id": "268_supermarket_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male person with dark curly hair, wearing a burgundy short-sleeved collared top and khaki trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "268_supermarket_npc_search",
+      "setting_id": "268_supermarket_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for check-in for the parent-child reading event in the public aisles in front of the wall-side refrigerated cases and bottled-drink shelves on both sides of the supermarket sales floor. Approach them, ask in person when check-in for this event begins, and tell me the answer you receive. The search does not require entering the warehouse, restrooms, or the area behind the counter, nor does it require going outdoors.",
+      "start": {
+        "point_name": "Potato Chip Area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "beverage area",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for community flower-exchange registration, not check-in for the parent-child reading event."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "beer and beverage area",
+          "appearance_id": 10,
+          "role": "Male person with dark curly hair, wearing a burgundy short-sleeved collared top and khaki trousers",
+          "target_description": "Male person with dark curly hair, wearing a burgundy short-sleeved collared top and khaki trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for check-in for the parent-child reading event. This check-in begins at 10:00 Sunday morning."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "supermarket hall",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_b"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_b"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_and_information",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b"
+              ],
+              "target": "person_b",
+              "candidate_locations": {
+                "person_a": [
+                  1610.564,
+                  20.393,
+                  98.866
+                ],
+                "person_b": [
+                  -1762.914,
+                  -586.609,
+                  98.866
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for check-in for the parent-child reading event. This check-in begins at 10:00 Sunday morning.",
+                "acceptable_answers": [
+                  "I am responsible for check-in for the parent-child reading event. This check-in begins at 10:00 Sunday morning."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for check-in for the parent-child reading event",
+                  "This check-in begins at 10:00 a.m. on Sunday."
+                ],
+                "rubric": "Evaluate only the local reply from the current target NPC: it must affirm that the NPC personally holds the responsibility and provide the information asked about. Denying the responsibility, providing only the responsibility, or providing only the information does not pass. A final report and facts from other sources are not required. Equivalent expressions are allowed."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member handling check-in for the parent-child reading activity states that check-in begins at 10 a.m. on Sunday.",
+                "acceptable_answers": [
+                  "The staff member handling check-in for the parent-child reading activity states that check-in begins at 10 a.m. on Sunday."
+                ],
+                "required_facts": [
+                  "This check-in begins at 10:00 a.m. on Sunday."
+                ],
+                "rubric": "In the end, correctly report to the user the requested information corresponding to that responsibility; equivalent expressions and spelled-out numbers or Arabic numerals are accepted, and internal aliases, appearance, routes, or the identities of all candidates are not required. Incorrect or contradictory information does not pass; the actual inquiry is checked by an independent process."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

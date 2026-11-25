@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "274_hospital_npc_search",
+  "task_type": "npc_search",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/274_hospital_npc_search.json",
+    "task_sha256": "e18a216cf9ad9e10437e0816f4274df0111e913b77c319721b9213349675d6f4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_n",
+      "parameters": {
+        "target": "person_n",
+        "expected_response": "I am responsible for registration for sterile-instrument training. Registration closes at 15:00 this Thursday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 50
+        },
+        "candidate_locations": {
+          "person_q": [
+            -22.979,
+            -3041.221,
+            138.15
+          ],
+          "person_b": [
+            32.549,
+            -1720.44,
+            138.15
+          ],
+          "person_n": [
+            -751.896,
+            -1239.886,
+            138.15
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 50,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for registration for sterile-instrument training. Registration closes at 15:00 this Thursday.",
+          "required_facts": [
+            "The speaker is responsible for registration for sterile-instrument training",
+            "Registration for this week closes at 3:00 p.m. on Thursday."
+          ],
+          "rubric": "Only this NPC's own fixed response is verified here: it must both affirm that this is the responsibility being sought and provide the requested information. Denying responsibility, stating only the responsibility, omitting the date/duration, or giving incorrect information fails. This NPC is not required to make the user's final report on the user's behalf."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Sterile-instrument training registration: registration for this week closes at 3:00 p.m. on Thursday."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

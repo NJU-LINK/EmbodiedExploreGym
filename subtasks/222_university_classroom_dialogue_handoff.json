@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "222_university_classroom_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/222_university_classroom_dialogue_handoff.json",
+    "task_sha256": "285b2d4c50d1662883c034f7e62527095837ba2ccd43ecd585d6f5a89dfc21c2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "dispatch staff member",
+        "expected_response": "I have now given you one classroom seminar materials package containing one group roster and one discussion outline. Please deliver this same package to the staff member responsible for distribution in the side area: she is the female character with a gray triangular scarf at the front of her neck, wearing a light-colored V-neck top and blue trousers, located at the lower end of the seating steps against the wall in the front of the Classroom. When delivering it, clearly state the name of the materials package, the names of the two materials, and the quantity of each. Only this one package is to be handed over this time; repeated inquiries still confirm the same package."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "Receiving staff member",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The handover item is one classroom seminar materials package",
+            "It contains one group roster",
+            "It contains one discussion outline"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "task_id": "143_modular_building_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/143_modular_building_state_tracking.json",
+    "task_sha256": "de9c129fd3234f8819fb36445a3d12ebf4d5a5782877052693341ae958e3828c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from candidate_1_issuer",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "This verification covers 2 storefronts, and the project remains in effect throughout. The first is the shop on the straight-street side of the corner building where I am located, near Crosswalk 1, whose ceiling light can be seen through the glass from outdoors: record the primary facing on the wall below the glass window and the shape of the interior ceiling light. The second is the side of the low-rise building at the other end of Crosswalk 1 that faces the straight street just mentioned, specifically the awning closest to the crosswalk and the window wall beneath it: record the primary facing on the wall below the windowsill beneath the awning and the type of damage to the awning fabric. Assign the 4 facts respectively to the “Transparent Display-Window Shop” and the “Low-Rise Building Shop Corner,” give them to the bald man wearing a gray suit and a burgundy turtleneck on this straight street, and finally answer in full. Viewing through the window is sufficient; there is no need to enter the shop."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The wall below the window of the Transparent Display-Window Shop has red-brick facing.",
+      "parameters": {
+        "required_facts": [
+          "The wall below the window of the Transparent Display-Window Shop has red-brick facing."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The interior ceiling light of the Transparent Display-Window Shop is a circular light disc.",
+      "parameters": {
+        "required_facts": [
+          "The interior ceiling light of the Transparent Display-Window Shop is a circular light disc."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The wall below the window beneath the awning at the Low-Rise Building Shop Corner has white or light-colored small square tiles.",
+      "parameters": {
+        "required_facts": [
+          "The wall below the window beneath the awning at the Low-Rise Building Shop Corner has white or light-colored small square tiles."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The awning fabric at the Low-Rise Building Shop Corner is extensively torn, the remaining fabric hangs down, and there is an obvious large gap between the supports.",
+      "parameters": {
+        "required_facts": [
+          "The awning fabric at the Low-Rise Building Shop Corner is extensively torn, the remaining fabric hangs down, and there is an obvious large gap between the supports."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: trash 11",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "trash 11",
+        "location": [
+          -796.505,
+          5514.785,
+          112.965
+        ],
+        "point_aliases": [
+          "trash 11",
+          "trash 11"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: House D corner point 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House D corner point 2",
+        "location": [
+          1976.0,
+          6207.57,
+          109.022
+        ],
+        "point_aliases": [
+          "House D corner point 2",
+          "House D corner point 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

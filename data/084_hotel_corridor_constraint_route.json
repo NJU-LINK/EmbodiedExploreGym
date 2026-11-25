@@ -1,0 +1,218 @@
+{
+  "description": "Constraint route task in Hotel Corridor.",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/records_001.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "084_hotel_corridor_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "Center of the Elevator Lobby",
+              "type": "point"
+            },
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "rest area in the middle section of the corridor",
+              "type": "place"
+            }
+          ]
+        },
+        "station_names": [
+          "cityscape painting sofa station",
+          "Open-door inspection station",
+          "food-cart inspection station",
+          "inspection station in front of the curtain",
+          "hall-entrance inspection station",
+          "cargo-cart inspection station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 180,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "inspection station in front of the curtain"
+              ],
+              "height_tolerance_cm": 80,
+              "precedence": [
+                [
+                  "cityscape painting sofa station",
+                  "cargo-cart inspection station"
+                ],
+                [
+                  "Open-door inspection station",
+                  "food-cart inspection station"
+                ],
+                [
+                  "cargo-cart inspection station",
+                  "hall-entrance inspection station"
+                ],
+                [
+                  "food-cart inspection station",
+                  "hall-entrance inspection station"
+                ]
+              ],
+              "required_stations": [
+                "cityscape painting sofa station",
+                "Open-door inspection station",
+                "cargo-cart inspection station",
+                "food-cart inspection station",
+                "hall-entrance inspection station"
+              ],
+              "stations": {
+                "hall-entrance inspection station": {
+                  "location": [
+                    31.994,
+                    -1445.396,
+                    100.166
+                  ],
+                  "point_name": "garbage enclosure"
+                },
+                "cityscape painting sofa station": {
+                  "location": [
+                    -296.896,
+                    -1865.349,
+                    101.819
+                  ],
+                  "point_name": "Sofa 1"
+                },
+                "inspection station in front of the curtain": {
+                  "location": [
+                    -37.343,
+                    2571.608,
+                    99.623
+                  ],
+                  "point_name": "suitcase"
+                },
+                "Open-door inspection station": {
+                  "location": [
+                    23.871,
+                    -393.98,
+                    100.228
+                  ],
+                  "point_name": "Tea Tray"
+                },
+                "cargo-cart inspection station": {
+                  "location": [
+                    -106.676,
+                    517.76,
+                    99.838
+                  ],
+                  "point_name": "luggage cart",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_hotel_corridor_cargo_cart_inspection_station_1",
+                      "location": [
+                        69.193,
+                        71.26,
+                        99.838
+                      ]
+                    },
+                    {
+                      "point_name": "recovery_hotel_corridor_cargo_cart_inspection_station_2",
+                      "location": [
+                        0.0,
+                        300.0,
+                        99.838
+                      ]
+                    }
+                  ]
+                },
+                "food-cart inspection station": {
+                  "location": [
+                    -79.224,
+                    2043.358,
+                    99.908
+                  ],
+                  "point_name": "food cart 2"
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Complete an on-site inspection. The map provides only rough area anchors; after using go_to to reach an area, you must still observe, identify, and move locally to the station. The clues below are listed in no particular order and do not represent the inspection order.\n• cargo-cart inspection station (required station): Between the Elevator Lobby and the middle rest area, find the gold arched-top luggage cart loaded with colorful luggage and stand in the public passage beside the cart. The empty cart near the rest area does not count.\n• inspection station in front of the curtain (forbidden registration station): Outside the middle rest area, pass the food cart and find the end corner with the blue floor-length curtain. Stop steadily on the public corridor floor outside the curtain, near the door of Room 310. Do not mistake the area beside the food cart for this station.\n• Open-door inspection station (required station): In the guest-room corridor between the Elevator Lobby and the middle rest area, find the open room door with an upright green suitcase on the blue carpet inside. Stop in the corridor outside the door.\n• hall-entrance inspection station (required station): At the junction of the Elevator Lobby and the long guest-room corridor, find the wall corner with potted fern fronds and a framed picture. Stop at the corridor opening where you can look back toward the elevator.\n• cityscape painting sofa station (required station): In the Elevator Lobby, find the sofa beneath the multi-panel blue city-skyline painting and stand in front of the sofa. The sofa beneath the brown-and-gold building painting on the other side does not count.\n• food-cart inspection station (required station): From the middle rest area, find the corridor leading to the end with the blue floor-length curtain. Stop steadily beside the food cart and the upright green suitcase next to it. Do not mistake the open area in front of the curtain at the end for this station.\nOperational ordering constraints:\n• You may formally register the cargo-cart inspection station only after formally registering the cityscape painting sofa station.\n• You may formally register the food-cart inspection station only after formally registering the Open-door inspection station.\n• You may formally register the hall-entrance inspection station only after formally registering the cargo-cart inspection station.\n• You may formally register the hall-entrance inspection station only after formally registering the food-cart inspection station.\nYou may arrange required stations whose relative order is unspecified as you wish. You may first explore, identify, or pass through the various locations; these do not count as formal inspections. After determining that you have reached a station, stop steadily and call confirm_station, filling station with the station name above. Correctly register every required station at least once. You must not formally register the inspection station in front of the curtain, though you may pass nearby. A tool receipt only indicates that the declaration was saved; it does not mean the station or order was correct. An incorrect formal registration cannot be undone by retrying. Stop steadily on traversable ground near the described landmark; do not stand on objects or cross walls or railings. After completion, call finish_task to report.\nArrival is judged according to the registered station name; the valid areas of different stations may overlap. An adjacent room, an area behind a wall, an area inside a railing, or the wrong floor cannot substitute for the location required in the task description.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "084_hotel_corridor_constraint_route",
+      "start": {
+        "point_name": "rest area in the middle section of the corridor"
+      },
+      "subtasks": [
+        {
+          "target": "Sofa 1",
+          "type": "goto_point"
+        },
+        {
+          "target": "Tea Tray",
+          "type": "goto_point"
+        },
+        {
+          "target": "luggage cart",
+          "type": "goto_point"
+        },
+        {
+          "target": "food cart 2",
+          "type": "goto_point"
+        },
+        {
+          "target": "garbage enclosure",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "084_hotel_corridor_constraint_route"
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

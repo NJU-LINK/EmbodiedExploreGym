@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "task_id": "040_downtown_west_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/040_downtown_west_state_tracking.json",
+    "task_sha256": "34cd2c435779248896e8f3d0a180a80d5ee4d1791a18a3ec5830c1f14999dafd"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer",
+      "parameters": {
+        "target": "inspection_issuer",
+        "expected_response": "For this task, register the following items around the small bridge: the color scheme of the umbrella on the food cart beside the bridge; the color of the large umbrella beside the tables at the outdoor café seating on the same side, along with the color scheme and pattern of the awning over the shop window; and the large number inside the black circle at the center of the blue-background poster on the roofed square poster stand in front of the shop on the other side of the small bridge. Associate each item separately with the food cart, the large café-seating umbrella, the coffee shop awning, and the poster; do not mix them together. Only the street-facing exteriors need to be inspected. You may choose which open route to take and which item to inspect first. Give the records to the man wearing a white long-sleeved shirt and dark trousers beside the café seating near the bridge, and include all objects and facts in the final answer as well."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The umbrella canopy of the food cart beside the Bridge alternates between blue and yellow.",
+      "parameters": {
+        "required_facts": [
+          "The umbrella canopy of the food cart beside the Bridge alternates between blue and yellow."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The large umbrella beside the table in the café seating area next to the Bridge is dark blue/blue-violet and is entirely within a single blue color family.",
+      "parameters": {
+        "required_facts": [
+          "The large umbrella beside the table in the café seating area next to the Bridge is dark blue/blue-violet and is entirely within a single blue color family."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The awning over the window of the café beside the Bridge has alternating blue and white stripes.",
+      "parameters": {
+        "required_facts": [
+          "The awning over the window of the café beside the Bridge has alternating blue and white stripes."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The large number at the center of the specified poster on the square poster stand in front of the shop on the other side of the small bridge is 40.",
+      "parameters": {
+        "required_facts": [
+          "The large number at the center of the specified poster on the square poster stand in front of the shop on the other side of the small bridge is 40."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: npc1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "npc1",
+        "location": [
+          -6702.916,
+          -1078.09,
+          100.798
+        ],
+        "point_aliases": [
+          "npc1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: a coffee shop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "a coffee shop",
+        "location": [
+          -7619.769,
+          -1272.732,
+          100.798
+        ],
+        "point_aliases": [
+          "a coffee shop",
+          "a coffee shop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: 40th-anniversary performance poster",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "40th-anniversary performance poster",
+        "location": [
+          -5001.01,
+          422.634,
+          112.645
+        ],
+        "point_aliases": [
+          "40th-anniversary performance poster"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

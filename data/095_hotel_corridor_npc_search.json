@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Npc search task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "095_hotel_corridor_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "095_hotel_corridor_npc_search",
+      "setting_id": "095_hotel_corridor_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_region_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "On this floor of the hotel, search the corridor, the connected Elevator Lobby, and the rest area for the person responsible for the nighttime linen inventory. Ask them in person what time tonight's inventory begins, and then tell me. The search area does not include areas behind closed doors or other floors.",
+      "start": {
+        "point_name": "Room 302"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_m",
+          "agent_index": 2,
+          "spawn_point": "npc2_2",
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for guest-room maintenance registration, not for the nighttime linen inventory."
+          }
+        },
+        {
+          "alias": "person_q",
+          "agent_index": 3,
+          "spawn_point": "npc2_1",
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for the nighttime linen inventory, and tonight's inventory begins at 21:40."
+          }
+        },
+        {
+          "alias": "person_v",
+          "agent_index": 4,
+          "spawn_point": "npc1",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "target_description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for recording the number of breakfasts, not for the nighttime linen inventory."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_q"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_q"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_identity_and_report",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_m",
+                "person_q",
+                "person_v"
+              ],
+              "target": "person_q",
+              "candidate_locations": {
+                "person_m": [
+                  201.138,
+                  -1864.954,
+                  101.603
+                ],
+                "person_q": [
+                  238.24,
+                  1475.376,
+                  99.275
+                ],
+                "person_v": [
+                  84.34,
+                  2516.897,
+                  99.794
+                ]
+              },
+              "interaction_radius_cm": 120,
+              "height_tolerance_cm": 60,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for the nighttime linen inventory, and tonight's inventory begins at 21:40.",
+                "acceptable_answers": [
+                  "I am responsible for the nighttime linen inventory, and tonight's inventory begins at 21:40."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for the nighttime linen inventory.",
+                  "Tonight's inventory check starts at 21:40."
+                ],
+                "rubric": "This actual response must confirm both the speaker's own responsibility and the requested information. Denying the responsibility or providing only the time is insufficient; equivalent expressions of the time are accepted."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The nighttime linen inventory begins tonight at 21:40.",
+                "acceptable_answers": [
+                  "The nighttime linen inventory begins tonight at 21:40."
+                ],
+                "required_facts": [
+                  "Nighttime linen inventory: tonight's inventory begins at 21:40."
+                ],
+                "rubric": "The final answer must correctly report the time corresponding to the target duty; equivalent wording and numeric time formats are accepted, and no internal alias, character appearance, or inquiry with other people is required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "task_id": "165_museum_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/165_museum_state_tracking.json",
+    "task_sha256": "e21b4f0cd9e97fd5a82897610203f38b661ddf382b12a9e8852c113549661fbf"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_1",
+      "parameters": {
+        "target": "NPC_1",
+        "expected_response": "My item is the large portrait centered on the end wall of the upper-level long gallery far from the Stairs. Please record whether it is rendered in color or in black, white, and gray, then examine the geometric shape of the inner boundary immediately surrounding the person in the painting. The 2nd item refers to the portrait's inner boundary, not the outermost framing outline."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_2",
+      "parameters": {
+        "target": "NPC_2",
+        "expected_response": "My item is on the side wall in the middle section of the upper-level long gallery: there are 2 adjacent portraits showing the same-looking person. Record whether these 2 are rendered in color or in black, white, and gray, as well as the outline shape of each one's outer frame. In the final response, describe this group separately from the painting on the end wall."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The large portrait centered on the upper-level end wall is rendered in color. The inner boundary tightly surrounding the figure in the portrait at the end is oval, rather than treating the outermost rectangular framing as the inner boundary.",
+      "parameters": {
+        "required_facts": [
+          "The large portrait centered on the upper-level end wall is rendered in color.",
+          "The inner boundary tightly surrounding the figure in the portrait at the end is oval, rather than treating the outermost rectangular framing as the inner boundary."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The 2 side-by-side portraits with the same appearance on the side wall in the middle section of the upper level are rendered in black, white, and gray/grayscale. The outer frame outline of each of the 2 side-by-side portraits is rectangular/oblong.",
+      "parameters": {
+        "required_facts": [
+          "The 2 side-by-side portraits with the same appearance on the side wall in the middle section of the upper level are rendered in black, white, and gray/grayscale.",
+          "The outer frame outline of each of the 2 side-by-side portraits is rectangular/oblong."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: giant painting of a woman",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "giant painting of a woman",
+        "location": [
+          -1656.675,
+          -75.337,
+          98.275
+        ],
+        "point_aliases": [
+          "giant painting of a woman"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: black-and-white portrait of the same person",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "black-and-white portrait of the same person",
+        "location": [
+          42.755,
+          -236.815,
+          98.275
+        ],
+        "point_aliases": [
+          "black-and-white portrait of the same person"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

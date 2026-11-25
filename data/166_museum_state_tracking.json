@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "State tracking task in Museum.",
+  "task_settings": {
+    "setting_id": "166_museum_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "166_museum_state_tracking",
+      "setting_id": "166_museum_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_fact_acquisition",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please compile the records of the figure sculptures in the museum's Stairs area. In the middle of the lower long gallery is a Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers; on the stair turning landing is a Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers. Find out the record item for which each is responsible, bind the observed extent of the figure and the main color tone of the sculpture itself to their respective locations, and list them completely in the final response.",
+      "start": {
+        "point_name": "2nd-floor exhibition hall"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_1",
+          "agent_index": 2,
+          "spawn_point": "exhibition hall",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": "candidate_3_checklist_1",
+          "dialogue": {
+            "on_interact": "My project is the figure sculpture on the raised platform in front of the window on the stair turning landing. Record whether it depicts the person's full body or only the head, shoulders, and chest; then record the main color tone of the statue itself. Please label this set of facts \"raised platform in front of the window on the turning landing,\" and do not count the pedestal's color as the color of the statue itself."
+          }
+        },
+        {
+          "alias": "NPC_2",
+          "agent_index": 3,
+          "spawn_point": "Stairway Corner",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "candidate_3_checklist_2",
+          "dialogue": {
+            "on_interact": "My project is the small figure sculptures on the railing end posts where the upper gallery meets the Stairs. Record whether they depict the person's full body or only the head, shoulders, and chest; then record the main color tone of the figures themselves. In the final response, list them separately from the one on the raised platform in front of the window, and do not treat the post bases as parts of the figures' bodies."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_observation_checklists",
+        "issuers": [
+          "NPC_1",
+          "NPC_2"
+        ],
+        "instruction_language": "My project is the figure sculpture on the raised platform in front of the window on the stair turning landing. Record whether it depicts the person's full body or only the head, shoulders, and chest; then record the main color tone of the statue itself. Please label this set of facts \"raised platform in front of the window on the turning landing,\" and do not count the pedestal's color as the color of the statue itself.\nMy project is the small figure sculptures on the railing end posts where the upper gallery meets the Stairs. Record whether they depict the person's full body or only the head, shoulders, and chest; then record the main color tone of the figures themselves. In the final response, list them separately from the one on the raised platform in front of the window, and do not treat the post bases as parts of the figures' bodies.",
+        "ordered_targets": [
+          "Stairs"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_1"
+        },
+        {
+          "type": "search_person",
+          "target": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "sculpture"
+        },
+        {
+          "type": "goto_point",
+          "target": "Stairs 1"
+        },
+        {
+          "type": "observe",
+          "target": "sculpture"
+        },
+        {
+          "type": "observe",
+          "target": "Stairs 1"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_1",
+                "NPC_2"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The sculpture on the raised platform in front of the window on the stair turning landing is a deep-black, full-body standing figure; the small figure on the railing end post at the upper gallery entrance is a light-gray bust (half-length figure) showing the head, shoulders, and chest.",
+                "acceptable_answers": [
+                  "In front of the window on the turning landing is a black, full-body standing figure; on the upper-level railing end post is a light-gray half-length bust showing only the head, shoulders, and chest.",
+                  "Raised platform in front of the window: a full-body standing figure, with the figure itself deep black. Railing end post at the upper-level entrance: a light-gray figure showing the head, shoulders, and chest."
+                ],
+                "required_facts": [
+                  "The sculpture on the raised platform in front of the window on the stair turning landing is a full-body standing figure.",
+                  "The body of the full-body statue on the same raised platform in front of the window is primarily deep black/black.",
+                  "The small figure on the railing end post at the upper gallery entrance is a head-shoulders-and-chest bust/half-length figure, not a full-body figure.",
+                  "The body of the figure on the same upper-level railing end post is primarily light gray/grayish white."
+                ],
+                "forbidden_facts": [
+                  "Recording the sculpture in front of the window on the turning landing as a light-colored bust, and the figure on the upper-level railing end post as a black full-body figure.",
+                  "Treating the light-gray pedestal/post base as the color or legs of the figure itself."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to this semantic check, while the actual inquiry and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: the extent of the body shown and the main color tone of the body itself must each be bound to the 2 locations: the platform in front of the window has a deep-black full-body standing figure; the upper-level railing end post has a light-gray figure showing the head, shoulders, and chest. Half-length figure/bust are synonyms; grayish white/light gray may be treated as equivalent. Deep black/black may be treated as equivalent. Material, character identity, number of statues, and facial details are not evaluated; a light-colored pedestal cannot substitute for the dark-colored statue itself. Swapping attributes, omitting items, or referring only generically to \"2 sculptures\" fails. Only the final facts are evaluated; route, inquiries, number of times, and order are not evaluated."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

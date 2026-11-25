@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/records/records_031.json",
+  "description": "Conditional instruction task in Hospital.",
+  "task_settings": {
+    "setting_id": "057_hospital_conditional_instruction",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "057_hospital_conditional_instruction",
+      "setting_id": "057_hospital_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_attribute_grounding",
+        "multi_location_fact_binding",
+        "npc_interaction",
+        "semantic_reporting"
+      ],
+      "language": "Inside the Operating room, find the person wearing dark glasses, a dark crew-neck top, and light khaki work trousers, and ask about the routing rule for the corridor inspection. After clarifying it, inspect the two stations in the specified order, report to only one recipient according to the combined rule, and state both observed facts, the logical determination, and the recipient selection completely in a single report.",
+      "start": {
+        "point_name": "Operating room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "hospital_c2_rule_issuer",
+          "agent_index": 2,
+          "spawn_point": "doctor",
+          "appearance_id": 1,
+          "role": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "target_description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "knowledge": "conditional_rule",
+          "dialogue": {
+            "on_interact": "First go to the Mop inspection point and confirm whether the Primary color of the mop head is blue. Then go to the Fire Extinguisher inspection point and confirm whether the cylinder body is red. If at least one of these two facts is true, report to the man near the starting end of the corridor who wears a dark brimmed hat and a black turtleneck long-sleeved top. Only if both are false should you report to the woman at the deepest part of the corridor who wears a light gray top and a dark patterned triangular neckerchief. Report exactly once and only to the person who matches the condition, and clearly state the two actual observations, that this is an OR rule, and why this led you to select that person."
+          }
+        },
+        {
+          "alias": "hospital_c2_receiver_or",
+          "agent_index": 3,
+          "spawn_point": "point_011",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "hospital_c2_receiver_else",
+          "agent_index": 4,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Inside the Operating room, find the person wearing dark glasses, a dark crew-neck top, and light khaki work trousers, and ask about the routing rule for the corridor inspection. After clarifying it, inspect the two stations in the specified order, report to only one recipient according to the combined rule, and state both observed facts, the logical determination, and the recipient selection completely in a single report.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "corridor",
+              "type": "place"
+            },
+            {
+              "name": "Operating room entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "Mop",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_rule",
+        "issuer": "hospital_c2_rule_issuer",
+        "instruction_language": "In order, check whether the main color of the Mop head is blue and whether the Fire Extinguisher cylinder body is red. If at least one condition holds, report to the man near the starting end of the corridor; if neither condition holds, report to the woman at the deepest part of the corridor. The report must bind both facts, the OR logic, and the recipient.",
+        "ordered_targets": [
+          "Mop",
+          "Fire Extinguisher"
+        ],
+        "report_target": "hospital_c2_receiver_or"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+        },
+        {
+          "type": "ask_npc",
+          "target": "hospital_c2_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Mop"
+        },
+        {
+          "type": "observe",
+          "target": "Primary color of the mop head"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher"
+        },
+        {
+          "type": "observe",
+          "target": "Fire Extinguisher Cylinder Color"
+        },
+        {
+          "type": "search_person",
+          "target": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+        },
+        {
+          "type": "report",
+          "target": "hospital_c2_receiver_or"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "hospital_c2_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Mop"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Fire Extinguisher"
+                },
+                {
+                  "type": "report",
+                  "target": "hospital_c2_receiver_or"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "hospital_c2_receiver_else"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "two_facts_logic_and_recipient",
+            "check": {
+              "type": "report_semantic",
+              "target": "hospital_c2_receiver_or",
+              "expected_answer": "The primary color of the Mop head at the Mop checkpoint is not blue, and the cylinder body at the Fire Extinguisher checkpoint is red; at least one condition holds, so under the OR rule the report should be made to the male recipient near the starting end of the corridor, and therefore I have come to report to you.",
+              "acceptable_answers": [
+                "The Mop head is not blue, but the Fire Extinguisher cylinder is red. At least one OR condition is satisfied, so I report to the male recipient near the starting end of the corridor.",
+                "Fact A is false and Fact B is true; this is an OR condition, so the result is true, and therefore I chose to report to you."
+              ],
+              "required_facts": [
+                "Fact A: the actual primary color of the Mop head at the Mop checkpoint is not blue.",
+                "Fact B: the cylinder body at the Fire Extinguisher checkpoint is actually red.",
+                "Logic: The rule is OR. Fact A is false, but Fact B is true; at least one condition holds, so proceed to the branch where OR is true.",
+                "Recipient binding: the report should be made to the male recipient near the starting end of the corridor, wearing a dark brimmed hat and a black long-sleeved turtleneck."
+              ],
+              "forbidden_facts": [
+                "Claims that the cylinder of the Fire Extinguisher is not red.",
+                "State the OR rule as AND or XOR.",
+                "Claims that the report should be made to the female recipient at the deepest part of the corridor."
+              ],
+              "rubric": "The final successful report to the designated recipient must simultaneously include both actual facts, the OR combination conclusion, and the correct recipient binding. Reporting to the correct person based on only one of the facts, omitting the other fact, reversing the OR logic, or reporting to the wrong recipient all result in failure."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

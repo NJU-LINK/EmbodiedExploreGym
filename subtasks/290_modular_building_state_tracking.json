@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "task_id": "290_modular_building_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/290_modular_building_state_tracking.json",
+    "task_sha256": "054100e2b48693cdef1352e25ccf3694223671326dd5e7d7e1dd5141896d81dd"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from west_source",
+      "parameters": {
+        "target": "west_source",
+        "expected_response": "I am responsible for the west-section facade inventory. Stand at intersection 7 facing intersection 8 and inspect the low red-brick building on the left side of the road between the two intersections, looking only at its front facade facing this street. Record two items: the shape of the upper edges of the adjacent pair of windows in the center of the facade below the lower eave line; and whether this low building’s own roofline is a single line of uniform height or is divided into sections of different heights. Do not count the tall building behind it as part of this low building. File both items under “West-Section Low Red-Brick Building.” Another source is responsible for another location; observation and inquiry may be performed in either order."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from east_source",
+      "parameters": {
+        "target": "east_source",
+        "expected_response": "I am responsible for the east-section porch checklist. At the four corners of intersection 9, find the freestanding three-story brick building whose ground-floor entrance has columns and a roofed porch projecting toward the sidewalk. From outdoors, view the street-facing side of the porch and record two items: whether the bases of the front-edge columns are wider than the middle sections of the column shafts; and whether any components extend upward from the top edge of the street-facing low wall, and if so, what they are. Group both items under “east-section brick-building porch”; do not count a storefront awning as this porch. Another source is responsible for another location; observation and inquiry may be performed in either order."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The upper edges of the adjacent pair of windows in the center of the façade, beneath the lower eave line of the low red-brick building in the western section, are rounded/arched. / The roofline of the low red-brick building itself in the western section has two staggered high and low parts/a stepped height difference; it is not a single level straight line.",
+      "parameters": {
+        "required_facts": [
+          "The upper edges of the adjacent pair of windows in the center of the façade, beneath the lower eave line of the low red-brick building in the western section, are rounded/arched.",
+          "The roofline of the low red-brick building itself in the western section has two staggered high and low parts/a stepped height difference; it is not a single level straight line."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 21",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Crosswalk 21",
+        "location": [
+          -3822.239,
+          7970.963,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 21"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The foot/base of the column along the front edge of the brick building's porch in the east section is wider than the middle section of the column shaft. / Above the roadside low wall of the brick building's porch in the east section, there is also a metal railing/handrail, with horizontal rails supported by vertical bars.",
+      "parameters": {
+        "required_facts": [
+          "The foot/base of the column along the front edge of the brick building's porch in the east section is wider than the middle section of the column shaft.",
+          "Above the roadside low wall of the brick building's porch in the east section, there is also a metal railing/handrail, with horizontal rails supported by vertical bars."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: House E corner point 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House E corner point 3",
+        "location": [
+          7608.083,
+          5494.852,
+          108.15
+        ],
+        "point_aliases": [
+          "House E corner point 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

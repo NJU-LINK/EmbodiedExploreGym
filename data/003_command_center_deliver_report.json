@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Deliver report task in Command Center.",
+  "task_settings": {
+    "setting_id": "003_command_center_deliver_report",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots."
+    },
+    {
+      "appearance_id": 8,
+      "description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "003_command_center_deliver_report",
+      "setting_id": "003_command_center_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_fact_grounding",
+        "cross_region_navigation",
+        "npc_identification",
+        "directed_fact_reporting"
+      ],
+      "language": "Go to the raised platform beside the slanted window in the room with the gray-green console. Find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots. Ask her about the items to verify in the displayed image and the recipient, then fully report the facts you verify on site to the designated person.",
+      "start": {
+        "point_name": "Center of control room 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "corner",
+          "appearance_id": 3,
+          "role": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "target_description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "knowledge": "On-site verification items and receiving arrangements for this task.",
+          "dialogue": {
+            "on_interact": "For this task, check the large-screen display in the room with the gray-green console: stand on the side with the angled window, face the entire suspended row of large screens, locate the line chart on a blue background, and separately record the main visual content of the screen immediately to its left and the screen immediately to its right, preserving the left-right correspondence in the report. Before reporting, use the map to navigate to Building center 2 in the room with the wood-colored curved console, then go to the ground-level area of that room near the long row of drawer cabinets and report these two facts to the bald man wearing dark glasses, a gray suit jacket, a red inner top, and gray trousers. These requirements remain continuously valid; asking again only confirms the same inspection. The task ends once the complete report has been made."
+          }
+        },
+        {
+          "alias": "NPC_FACT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "Corner of control room 2",
+          "appearance_id": 8,
+          "role": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "target_description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "knowledge": "Record statements of on-site facts.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Go to the raised platform beside the slanted window in the room with the gray-green console. Find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots. Ask her about the items to verify in the displayed image and the recipient, then fully report the facts you verify on site to the designated person.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "door 2",
+              "type": "entrance",
+              "description": "Entrance where the gray-green console room connects to the open short corridor."
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "The entrance connecting the room with the wood-colored curved console to the same open short corridor."
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center",
+              "description": "The central common area of the room with the wood-colored curved console."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "observe",
+          "target": "one large row of display screens, four in total; foreground control console"
+        },
+        {
+          "type": "goto_point",
+          "target": "Building center 2"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_FACT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Building center 2"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_FACT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_FACT_RECEIVER",
+              "expected_answer": "In the gray-green console room, when facing the large screens, the left neighbor of the blue-background curve screen is an image of a rocket launch site/launch tower beneath an orange sky; its right neighbor is a diagram of celestial bodies and orbits on a black background.",
+              "acceptable_answers": [
+                "Immediately to the left of the blue curve graph is an image of a rocket launch tower in sunset colors, and immediately to its right is a planetary-orbit diagram on a black background.",
+                "When facing the large screen, the blue-background image has a rocket and launch facilities immediately to its left, and an image of a celestial body and orbiting trajectory immediately to its right."
+              ],
+              "required_facts": [
+                "In the room with the gray-green console, when facing the suspended large screen, the screen immediately to the left of the blue-background line graph displays a rocket/launch site or launch tower beneath an orange sky.",
+                "Immediately beside the same blue-background line graph, the screen on the right displays a celestial body/planet and a diagram of its surrounding orbit against a black background."
+              ],
+              "forbidden_facts": [
+                "The left neighbor of the blue-background curve screen is a black-background orbit diagram, and its right neighbor is the launch site.",
+                "The right neighbor of the blue-background curve screen is a satellite photograph."
+              ],
+              "rubric": "The same report must provide both image contents in full and accurately bind the left neighbor and right neighbor of the blue-background curved-line screen. Synonymous descriptions such as rocket/launch platform/launch site and planet/celestial-body orbit are allowed if they do not change the primary visual subject. Reversing left and right, merely saying that there are many screens, or describing the right neighbor as a satellite image or terrain image will fail. The name of the celestial body, the total number of screens, exact observation coordinates, and the readings of the numeric strips are not required."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Dialogue handoff task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "174_post_soviet_village_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 2,
+      "description": "A short-haired male person wearing a green top, gray-green cargo trousers, and black gloves"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "174_post_soviet_village_dialogue_handoff",
+      "setting_id": "174_post_soviet_village_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue_handoff",
+        "visual_npc_identification",
+        "spatial_grounding",
+        "transaction_state_tracking"
+      ],
+      "language": "Please help the residents deliver the verification materials to the recipient at the convenience store. In the wooden-fenced yard where you are located, go beside the standalone wooden toilet and find the Short-Haired Male Figure Wearing a Green Top, Gray-Green Cargo Trousers, and Black Gloves to collect the documents. These are virtual documents collected and delivered through dialogue. First collect them from the sender; he will explain the recipient and the document contents. After collecting them, deliver them in person to the designated recipient, stating the type and respective quantity of each document in 1 complete statement. When making the final delivery report to the recipient, you must call the report_to_npc tool and fully state the delivery contents required by this task in that call.",
+      "start": {
+        "point_name": "House B yard"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "spawn_point": "NPC B",
+          "agent_index": 2,
+          "appearance_id": 2,
+          "role": "A short-haired male person wearing a green top, gray-green cargo trousers, and black gloves",
+          "target_description": "A short-haired male person wearing a green top, gray-green cargo trousers, and black gloves",
+          "knowledge": "virtual_document_handoff_source",
+          "dialogue": {
+            "on_interact": "I am now giving you 1 verification-materials bag containing 2 credit-account verification forms and 1 incoming-goods list. Please deliver this same bag of documents to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store by the residential street that has a teal frame, jars of snacks displayed in the window, and strings of bagged snacks hanging from it. When delivering it, state every type of document in the bag and its quantity all at once. If you ask me again, it is still this same bag and the quantities do not increase; you may finish after delivery."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "spawn_point": "NPC C convenience store owner",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "virtual_document_handoff_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "task": "Please help the residents deliver the verification materials to the recipient at the convenience store. In the wooden-fenced yard where you are located, go beside the standalone wooden toilet and find the Short-Haired Male Figure Wearing a Green Top, Gray-Green Cargo Trousers, and Black Gloves to collect the documents. These are virtual documents collected and delivered through dialogue. First collect them from the sender; he will explain the recipient and the document contents. After collecting them, deliver them in person to the designated recipient, stating the type and respective quantity of each document in 1 complete statement.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "junction at the boundary between Road A and Road B",
+              "type": "place"
+            },
+            {
+              "name": "Road B_1",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "NPC_SOURCE",
+              "target": "NPC_RECEIVER",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "1 verification-materials bag containing 2 credit-account verification forms and 1 incoming-goods list",
+              "acceptable_answers": [
+                "1 verification-materials bag containing 2 credit-account verification forms and 1 incoming-goods list",
+                "1 verification-materials bag with 2 credit-account verification forms and 1 incoming-goods list inside"
+              ],
+              "required_facts": [
+                "The item being handed over is the same 1 verification-materials bag",
+                "The bag contains 2 credit-account verification forms",
+                "The bag contains 1 incoming-goods list"
+              ],
+              "rubric": "It must be the same bag of documents and the specified quantity of each item. At the collection stage, determine whether the sender's actual response has transferred the documents to the agent; at the delivery stage, determine whether 1 message from the agent to the current recipient clearly states that the agent is giving or has given that bag of documents to the recipient. Merely stating that the documents were received, that the agent has arrived, that the agent plans to deliver them, or that the task is complete is insufficient. Natural synonymous expressions that do not change the document types/quantities are accepted; verbatim repetition of the original text is not required, and facts are not combined across messages. The recipient's fixed confirmation does not prove that the delivery was correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

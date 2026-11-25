@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "task_id": "146_museum_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/146_museum_comparative_selection.json",
+    "task_sha256": "af924834d3bb48e2ebc02e65947b5edd1a5e7a04d9cf1c9c4ad0bece91e51651"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate A: a freestanding three-dimensional architectural model, not a human figure.",
+      "parameters": {
+        "criterion": "Candidate A: a freestanding three-dimensional architectural model, not a human figure.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate B: a freestanding three-dimensional human sculpture.",
+      "parameters": {
+        "criterion": "Candidate B: a freestanding three-dimensional human sculpture.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate C: a wall-mounted painting of a woman.",
+      "parameters": {
+        "criterion": "Candidate C: a wall-mounted painting of a woman.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is Candidate B, the exhibit within the observation range of the map point “Stairway Corner.”",
+          "After filtering by the primary rule, A and B are retained, while C is excluded because it is displayed on a wall.",
+          "The secondary rule selects B, the person or human form, from A and B, and explicitly excludes A because of its subject category."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

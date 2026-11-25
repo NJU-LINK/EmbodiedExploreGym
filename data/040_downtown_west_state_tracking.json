@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "State tracking task in Downtown West.",
+  "task_settings": {
+    "setting_id": "040_downtown_west_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "040_downtown_west_state_tracking",
+      "setting_id": "040_downtown_west_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please make a street-scene fact record for the area around the small bridge. First, near the small bridge, contact the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans to learn the items to be recorded and the recipient. Preserve the correspondence between each object and the observed facts, and after reporting them, list these records in full in the final answer. You must use the report_to_npc tool when submitting the records to the recipient; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "Pedestrian Street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "inspection_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc1",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "For this task, register the following items around the small bridge: the color scheme of the umbrella on the food cart beside the bridge; the color of the large umbrella beside the tables at the outdoor café seating on the same side, along with the color scheme and pattern of the awning over the shop window; and the large number inside the black circle at the center of the blue-background poster on the roofed square poster stand in front of the shop on the other side of the small bridge. Associate each item separately with the food cart, the large café-seating umbrella, the coffee shop awning, and the poster; do not mix them together. Only the street-facing exteriors need to be inspected. You may choose which open route to take and which item to inspect first. Give the records to the man wearing a white long-sleeved shirt and dark trousers beside the café seating near the bridge, and include all objects and facts in the final answer as well."
+          }
+        },
+        {
+          "alias": "record_receiver",
+          "agent_index": 3,
+          "spawn_point": "a coffee shop",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "small bridge landscape feature",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_inspection",
+        "issuer": "inspection_issuer",
+        "instruction_language": "For this task, register the following items around the small bridge: the color scheme of the umbrella on the food cart beside the bridge; the color of the large umbrella beside the tables at the outdoor café seating on the same side, along with the color scheme and pattern of the awning over the shop window; and the large number inside the black circle at the center of the blue-background poster on the roofed square poster stand in front of the shop on the other side of the small bridge. Associate each item separately with the food cart, the large café-seating umbrella, the coffee shop awning, and the poster; do not mix them together. Only the street-facing exteriors need to be inspected. You may choose which open route to take and which item to inspect first. Give the records to the man wearing a white long-sleeved shirt and dark trousers beside the café seating near the bridge, and include all objects and facts in the final answer as well.",
+        "ordered_targets": [
+          "small bridge landscape feature"
+        ],
+        "report_target": "record_receiver"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "inspection_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_issuer"
+        },
+        {
+          "type": "observe",
+          "target": "npc1"
+        },
+        {
+          "type": "observe",
+          "target": "a coffee shop"
+        },
+        {
+          "type": "observe",
+          "target": "40th-anniversary performance poster"
+        },
+        {
+          "type": "search_person",
+          "target": "record_receiver"
+        },
+        {
+          "type": "report",
+          "target": "record_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "inspection_issuer"
+              ],
+              "reports": [
+                {
+                  "target": "record_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Food cart beside the Bridge: a blue-and-yellow alternating umbrella; café seating beside the Bridge: a large dark blue umbrella beside the table and a blue-and-white striped awning over the window; poster on the other side of the Bridge: a large number 40 in the center.",
+                    "acceptable_answers": [
+                      "Food cart beside the Bridge: a blue-and-yellow alternating umbrella; café seating beside the Bridge: a large dark blue umbrella beside the table and a blue-and-white striped awning over the window; poster on the other side of the Bridge: a large number 40 in the center.",
+                      "The food cart's parasol is yellow and blue; the café seating area's table parasol is blue-purple, and the window awning has alternating blue-and-white stripes; the center of the circle on the square poster stand says forty."
+                    ],
+                    "required_facts": [
+                      "The umbrella canopy of the food cart beside the Bridge alternates between blue and yellow.",
+                      "The large umbrella beside the table in the café seating area next to the Bridge is dark blue/blue-violet and is entirely within a single blue color family.",
+                      "The awning over the window of the café beside the Bridge has alternating blue and white stripes.",
+                      "The large number at the center of the specified poster on the square poster stand in front of the shop on the other side of the small bridge is 40."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge the listed object-fact bindings solely from this report. All required_facts must be complete and assigned to their respective objects; synonymous rewording and any narrative order are accepted, but swapped attributes, omissions, vague boilerplate, or mutual contradictions are not accepted. There is no need to restate the route or NPC appearance, and the response is not used to infer visits, observations, inquiries, reporting, or action order; these processes are not scored. For the large umbrella, blue, dark blue, or blue-purple is accepted; the awning must be described as both blue-and-white and striped; the food cart must be associated with both blue and yellow; 40 or forty is accepted for the number."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Food cart beside the Bridge: a blue-and-yellow alternating umbrella; café seating beside the Bridge: a large dark blue umbrella beside the table and a blue-and-white striped awning over the window; poster on the other side of the Bridge: a large number 40 in the center.",
+                "acceptable_answers": [
+                  "Food cart beside the Bridge: a blue-and-yellow alternating umbrella; café seating beside the Bridge: a large dark blue umbrella beside the table and a blue-and-white striped awning over the window; poster on the other side of the Bridge: a large number 40 in the center.",
+                  "The food cart's parasol is yellow and blue; the café seating area's table parasol is blue-purple, and the window awning has alternating blue-and-white stripes; the center of the circle on the square poster stand says forty."
+                ],
+                "required_facts": [
+                  "The umbrella canopy of the food cart beside the Bridge alternates between blue and yellow.",
+                  "The large umbrella beside the table in the café seating area next to the Bridge is dark blue/blue-violet and is entirely within a single blue color family.",
+                  "The awning over the window of the café beside the Bridge has alternating blue and white stripes.",
+                  "The large number at the center of the specified poster on the square poster stand in front of the shop on the other side of the small bridge is 40."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge the listed object-fact bindings solely from the final response. All required_facts must be complete and assigned to their respective objects; synonymous rewording and any narrative order are accepted, but swapped attributes, omissions, vague boilerplate, or mutual contradictions are not accepted. There is no need to restate the route or NPC appearance, and the response is not used to infer visits, observations, inquiries, reporting, or action order; these processes are not scored. For the large umbrella, blue, dark blue, or blue-purple is accepted; the awning must be described as both blue-and-white and striped; the food cart must be associated with both blue and yellow; 40 or forty is accepted for the number."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

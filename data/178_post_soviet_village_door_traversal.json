@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Door traversal task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "178_post_soviet_village_door_traversal",
+    "allowed_start_point_types": [
+      "object"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female person wearing a dark low-neck top and olive-green trousers, with her hair pulled back"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "178_post_soviet_village_door_traversal",
+      "setting_id": "178_post_soviet_village_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_approach",
+        "door_tool_switching",
+        "npc_information_acquisition",
+        "ordered_region_return"
+      ],
+      "language": "Go to the nearby freestanding blue-green kiosk and enter it through the outward-open yellow door near the bench. Ask the woman inside, who is wearing a dark brown top and olive-green trousers, about the bread-order deadline and the limit per household. Then exit through the same door and tell me these 2 ordering rules.",
+      "start": {
+        "point_name": "Bench A"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "local_informant",
+          "agent_index": 2,
+          "spawn_point": "NPC C convenience store owner",
+          "appearance_id": 3,
+          "role": "A female person wearing a dark low-neck top and olive-green trousers, with her hair pulled back",
+          "target_description": "A female person wearing a dark low-neck top and olive-green trousers, with her hair pulled back",
+          "knowledge": {
+            "notice": "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household."
+          },
+          "dialogue": {
+            "on_interact": "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "inside the kiosk"
+        },
+        {
+          "type": "ask_npc",
+          "target": "local_informant"
+        },
+        {
+          "type": "goto_region",
+          "target": "snow-covered ground outside the kiosk"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_interact_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "door of the convenience store next to House C"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "door of the convenience store next to House C",
+                  "source_side": "inside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "local_informant",
+                  "semantic": {
+                    "expected_answer": "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household.",
+                    "acceptable_answers": [
+                      "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household."
+                    ],
+                    "required_facts": [
+                      "Orders close at 4:00 this afternoon",
+                      "Each household may order no more than 2 loaves of bread"
+                    ],
+                    "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                    "type": "answer_semantic"
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "door of the convenience store next to House C",
+                  "source_side": "outside"
+                }
+              ],
+              "final_goal": {
+                "expected_answer": "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household.",
+                "acceptable_answers": [
+                  "Bread orders close at 4:00 this afternoon, with a limit of 2 loaves per household."
+                ],
+                "required_facts": [
+                  "Orders close at 4:00 this afternoon",
+                  "Each household may order no more than 2 loaves of bread"
+                ],
+                "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                "type": "answer_semantic"
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

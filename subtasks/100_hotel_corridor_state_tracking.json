@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "task_id": "100_hotel_corridor_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/100_hotel_corridor_state_tracking.json",
+    "task_sha256": "7369e1cb4ed2f8b9ef0d48471ccb3cc98f00b69285c7438821f626ac970b9867"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_source_a",
+      "parameters": {
+        "target": "inspection_source_a",
+        "expected_response": "I am responsible for the two four-panel pictures above the sofas in the Elevator Lobby. Record the principal subject of the picture at the end near the open elevator, then record the principal subject of the picture at the other end of the Elevator Lobby; write the two ends separately and do not combine them into one entry. The colleague wearing a dark red turtleneck in Room 302 is responsible for the set inside that room."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_source_b",
+      "parameters": {
+        "target": "inspection_source_b",
+        "expected_response": "I am responsible for the two pictures in Room 302: one above the dining table by the window, and one on the section of wall beside the bed where the suitcase is placed. Bind the principal scene in each picture to its respective location, and include them in the final record together with the set in the Elevator Lobby."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: At the end of the Elevator Lobby near the open elevator, the main subject of the four-panel picture above the sofa is a glass pyramid.",
+      "parameters": {
+        "required_facts": [
+          "At the end of the Elevator Lobby near the open elevator, the main subject of the four-panel picture above the sofa is a glass pyramid."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The main subject of the four-panel picture above the sofa at the other end of the Elevator Lobby is a city skyline/city buildings and a prominent tall tower.",
+      "parameters": {
+        "required_facts": [
+          "The main subject of the four-panel picture above the sofa at the other end of the Elevator Lobby is a city skyline/city buildings and a prominent tall tower."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The main subject of the picture above the dining table by the window in Room 302 is a suspension bridge/hanging bridge.",
+      "parameters": {
+        "required_facts": [
+          "The main subject of the picture above the dining table by the window in Room 302 is a suspension bridge/hanging bridge."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: The picture on the wall above the suitcase beside the bed in Room 302 depicts a natural landscape with mountains, woods, and a lake.",
+      "parameters": {
+        "required_facts": [
+          "The picture on the wall above the suitcase beside the bed in Room 302 depicts a natural landscape with mountains, woods, and a lake."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Sofa 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Sofa 1",
+        "location": [
+          -296.896,
+          -1865.349,
+          101.819
+        ],
+        "point_aliases": [
+          "Sofa 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Sofa 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Sofa 2",
+        "location": [
+          275.888,
+          -1825.697,
+          101.819
+        ],
+        "point_aliases": [
+          "Sofa 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: 3 drinking cups",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "3 drinking cups",
+        "location": [
+          -887.755,
+          -497.123,
+          100.275
+        ],
+        "point_aliases": [
+          "3 drinking cups"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site04",
+      "unit_type": "C",
+      "title": "Visit inspection location: two suitcases",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "two suitcases",
+        "location": [
+          -802.399,
+          -513.167,
+          100.275
+        ],
+        "point_aliases": [
+          "two suitcases"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

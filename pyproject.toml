@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-explore-bench"
+version = "0.1.0"
+description = "EmbodiedExploreGym runtime and EmbodiedExploreBench evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["openai==2.45.0", "httpx==0.28.1"]
+
+[project.optional-dependencies]
+runtime = ["gym==0.10.9", "unrealcv==1.2.0", "numpy==2.2.6", "opencv-python==5.0.0.93", "pillow==12.3.0"]
+
+[project.scripts]
+eeb-run = "embodied_explore_bench.run:main"
+eeb-data = "embodied_explore_bench.data:main"
+eeb-check = "embodied_explore_bench.evaluation.check_dataset:main"
+eeb-evaluate = "embodied_explore_bench.evaluation.evaluate:main"
+eeb-aggregate = "embodied_explore_bench.evaluation.aggregate:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["embodied_explore_bench*", "gym_unrealcv*", "tools*", "sam3*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"embodied_explore_bench.evaluation" = ["*.json"]
+"gym_unrealcv" = ["envs/setting/Track/*.json", "LICENSE"]
+"tools.visualize" = ["scripts/*.sh"]

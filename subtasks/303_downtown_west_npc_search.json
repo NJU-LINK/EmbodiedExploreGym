@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "303_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/303_downtown_west_npc_search.json",
+    "task_sha256": "452583c6c37790cfb465cbda67a08dcf7d5c4b4e055b8f62bf8ce160b1c12119"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_a",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for temporary megaphone battery distribution. Tomorrow, each group may receive four temporary megaphone batteries.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            1865.369,
+            5828.001,
+            100.723
+          ],
+          "person_b": [
+            5202.658,
+            219.774,
+            100.798
+          ],
+          "person_c": [
+            9984.645,
+            -383.336,
+            100.798
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for temporary megaphone battery distribution. Tomorrow, each group may receive four temporary megaphone batteries.",
+          "required_facts": [
+            "The speaker is responsible for temporary megaphone battery distribution",
+            "Tomorrow, each group may collect four temporary megaphone batteries."
+          ],
+          "rubric": "This stage only confirms that the current NPC personally affirms being responsible for the target duty and provides the requested information; denying responsibility cannot count as affirmation. Facts about other people, the visit process, and the final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tomorrow, each group may collect four temporary megaphone batteries."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

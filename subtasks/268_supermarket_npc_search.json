@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "268_supermarket_npc_search",
+  "task_type": "npc_search",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/268_supermarket_npc_search.json",
+    "task_sha256": "a6439508fc5277d232254be0077cb3d31788f5d7b2aea51c0387d3d6736057b8"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_b",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for check-in for the parent-child reading event. This check-in begins at 10:00 Sunday morning.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            1610.564,
+            20.393,
+            98.866
+          ],
+          "person_b": [
+            -1762.914,
+            -586.609,
+            98.866
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for check-in for the parent-child reading event. This check-in begins at 10:00 Sunday morning.",
+          "required_facts": [
+            "The speaker is responsible for check-in for the parent-child reading event",
+            "This check-in begins at 10:00 a.m. on Sunday."
+          ],
+          "rubric": "Evaluate only the local reply from the current target NPC: it must affirm that the NPC personally holds the responsibility and provide the information asked about. Denying the responsibility, providing only the responsibility, or providing only the information does not pass. A final report and facts from other sources are not required. Equivalent expressions are allowed."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "This check-in begins at 10:00 a.m. on Sunday."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

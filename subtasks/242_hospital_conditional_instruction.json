@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "242_hospital_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/242_hospital_conditional_instruction.json",
+    "task_sha256": "d21f5ee1a9d415b14c5c32fdeef3e2313af31aa7d050daa8b85c0f2a638013d1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from hospital_cond_1_issuer",
+      "parameters": {
+        "target": "hospital_cond_1_issuer",
+        "expected_response": "Please first go to Hospital Bed-4 and then to Hospital Bed-3, and at each location check whether the hooked hanging rack immediately adjacent to that bed has a blue, flat, rectangular hanging object. Count only that bed's rack; do not count blue chairs or a hanging object on another bed farther away. If exactly one location has such a hanging object, report to the woman in the Operating room who is wearing a light gray top and a dark patterned triangular neckerchief. If both locations have one or neither location has one, report to the man deeper in the corridor who is wearing dark glasses and light khaki cargo pants. After obtaining the rule, you must visit both inspection points in the order stated above. Use report_to_npc and report only to the selected person, clearly stating the observation result for each bed and why the result constitutes exactly one location or does not constitute exactly one location."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The curved-hook stand beside Hospital Bed-4 has a blue, flat, rectangular hanging item.",
+      "parameters": {
+        "required_facts": [
+          "The curved-hook stand beside Hospital Bed-4 has a blue, flat, rectangular hanging item."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_cond_1_selected_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Hospital Bed-4",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-4",
+        "location": [
+          23.039,
+          -2260.744,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-4"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "hospital_cond_1_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The curved-hook stand beside Hospital Bed-3 does not have a blue flat hanging item; a hanging item by an adjacent bed or a blue chair must not be counted.",
+      "parameters": {
+        "required_facts": [
+          "The curved-hook stand beside Hospital Bed-3 does not have a blue flat hanging item; a hanging item by an adjacent bed or a blue chair must not be counted."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_cond_1_selected_receiver"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Hospital Bed-3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-3",
+        "location": [
+          19.21,
+          -2718.072,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "hospital_cond_1_issuer"
+      }
+    }
+  ]
+}

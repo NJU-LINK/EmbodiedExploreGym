@@ -1,0 +1,275 @@
+{
+  "description": "Constraint route task in Museum.",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/museum_region_r2.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "307_museum_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse region anchor; identify inspection stations on site.",
+              "name": "Lower Gallery Center",
+              "type": "room_center"
+            },
+            {
+              "description": "Coarse region anchor; identify inspection stations on site.",
+              "name": "Upper Gallery Railing Side",
+              "type": "room_center"
+            }
+          ]
+        },
+        "station_names": [
+          "Glass Structure Station",
+          "Lower Stair Station",
+          "Sunflower Station",
+          "Paired Portrait Station",
+          "Floor Object Station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 200,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "Paired Portrait Station"
+              ],
+              "height_tolerance_cm": 25,
+              "precedence": [
+                [
+                  "Glass Structure Station",
+                  "Sunflower Station"
+                ],
+                [
+                  "Floor Object Station",
+                  "Sunflower Station"
+                ],
+                [
+                  "Sunflower Station",
+                  "Lower Stair Station"
+                ]
+              ],
+              "required_stations": [
+                "Glass Structure Station",
+                "Floor Object Station",
+                "Sunflower Station",
+                "Lower Stair Station"
+              ],
+              "stations": {
+                "Lower Stair Station": {
+                  "location": [
+                    1133.197,
+                    -319.561,
+                    -611.725
+                  ],
+                  "point_name": "Fourteen Paintings Between Columns 3 and 2",
+                  "additional_positions": [
+                    {
+                      "point_name": "museum_stair_approach_witness_r2",
+                      "location": [
+                        1087.658,
+                        89.037,
+                        -611.725
+                      ]
+                    },
+                    {
+                      "point_name": "museum_stair_middle_witness_r2",
+                      "location": [
+                        1095.254,
+                        -105.682,
+                        -611.725
+                      ]
+                    }
+                  ],
+                  "arrival_bounds_xy": [
+                    960,
+                    -390,
+                    1200,
+                    150
+                  ]
+                },
+                "Paired Portrait Station": {
+                  "location": [
+                    42.755,
+                    -236.815,
+                    98.275
+                  ],
+                  "point_name": "Paired Monochrome Portraits",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_Paired Portrait Station_1",
+                      "location": [
+                        -159.166,
+                        -283.456,
+                        98.275
+                      ]
+                    }
+                  ]
+                },
+                "Floor Object Station": {
+                  "location": [
+                    867.493,
+                    -26.086,
+                    98.275
+                  ],
+                  "point_name": "Black Bag",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_Floor Object Station_1",
+                      "location": [
+                        1298.254,
+                        26.144,
+                        98.275
+                      ]
+                    },
+                    {
+                      "point_name": "recovery_museum_Floor Object Station_2",
+                      "location": [
+                        1090.0,
+                        0.0,
+                        98.275
+                      ]
+                    }
+                  ]
+                },
+                "Glass Structure Station": {
+                  "location": [
+                    -611.76,
+                    -23.516,
+                    98.275
+                  ],
+                  "point_name": "Two Chairs",
+                  "additional_positions": [
+                    {
+                      "point_name": "museum_glass_side_witness_r2",
+                      "location": [
+                        -471.281,
+                        -360.502,
+                        98.275
+                      ]
+                    },
+                    {
+                      "point_name": "museum_glass_front_witness_r2",
+                      "location": [
+                        -438.898,
+                        -76.542,
+                        98.275
+                      ]
+                    },
+                    {
+                      "point_name": "museum_glass_middle_sample_r2",
+                      "location": [
+                        -512.563,
+                        -247.376,
+                        98.275
+                      ]
+                    }
+                  ],
+                  "arrival_bounds_xy": [
+                    -650,
+                    -400,
+                    -420,
+                    120
+                  ]
+                },
+                "Sunflower Station": {
+                  "location": [
+                    -780.542,
+                    -204.962,
+                    -611.725
+                  ],
+                  "point_name": "Large Sunflower Painting",
+                  "additional_positions": [
+                    {
+                      "point_name": "recovery_museum_Sunflower Station_1",
+                      "location": [
+                        -561.515,
+                        -84.822,
+                        -611.725
+                      ]
+                    }
+                  ]
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Complete an on-site inspection. The map provides only coarse region anchors. After using go_to to reach an area, observe, identify stations, and move locally to them. The clues below are an unordered list, not an inspection sequence.\n• Paired Portrait Station (registration forbidden): In the upper gallery beneath the glass barrel-vault roof, find the two side-by-side monochrome portraits of women against dark backgrounds. Stand in front of them outside the artwork barrier. Similar paintings also occur downstairs; this station is upstairs.\n• Lower Stair Station (required station): At the stair end of the lower gallery, find the grouped round columns beside the painting wall near the foot of the stairs. Stop on the public gallery floor beside the columns, from which you can see the gold-sided stairs to the side and look back toward the sunflower painting at the far end. The public floor on either approach side of the column group is allowed; do not stand on the stairs, column base, or inside the artwork barrier.\n• Glass Structure Station (required station): At the end of the upper gallery with the large female portrait on the end wall, find the low triangular glass structure in the middle of the passage. Stand close to its end that faces the middle of the long gallery. The nearby public floor on either side of that end is allowed; column groups are nearby. Do not stand on the glass structure or inside the artwork barrier.\n• Sunflower Station (required station): In the lower gallery with the flat ceiling, find the vertically oriented sunflower painting above the bench on the end wall. Distinguish it from the horizontal sunflower painting on the side wall. Stop on the open floor in front of the bench.\n• Floor Object Station (required station): Toward the railing end of the upper gallery, find the black bag-like object on the floor beside a column group. Stop on the public passage beside the bag, outside the nearby artwork barrier.\nRegistration prerequisites:\n• You may formally register at \"Lower Stair Station\" only after formally registering at \"Sunflower Station\".\n• You may formally register at \"Sunflower Station\" only after formally registering at \"Glass Structure Station\".\n• You may formally register at \"Sunflower Station\" only after formally registering at \"Floor Object Station\".\nYou may choose the order where no precedence is specified. Exploring, identifying, or passing a station does not count as registration. When you judge that you have arrived, stop and call confirm_station with station set to its name above. Correctly register at every required station at least once. Do not register at the Paired Portrait Station, although you may pass nearby. The tool acknowledgment only means that the declaration was saved, not that the station or order is correct. An incorrect registration cannot be undone by retrying. Approach on traversable ground; do not stand on objects or cross walls or railings. Call finish_task when complete. Arrival is checked against the station name you register; valid regions of different stations may overlap. An adjacent room, a position behind a wall or inside an artwork barrier, or the wrong floor cannot substitute for the described location.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "307_museum_constraint_route",
+      "start": {
+        "point_name": "Lower Gallery Center"
+      },
+      "subtasks": [
+        {
+          "target": "Two Chairs",
+          "type": "goto_point"
+        },
+        {
+          "target": "Black Bag",
+          "type": "goto_point"
+        },
+        {
+          "target": "Large Sunflower Painting",
+          "type": "goto_point"
+        },
+        {
+          "target": "Fourteen Paintings Between Columns 3 and 2",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "307_museum_constraint_route"
+    }
+  ]
+}

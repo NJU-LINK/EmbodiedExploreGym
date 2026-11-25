@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "task_id": "257_hotel_corridor_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/257_hotel_corridor_state_tracking.json",
+    "task_sha256": "bbb293a349ed375dc413b17e0c90dea15099ce3cc34fbfdc999e3dfe60b4fc6d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from cart_scope_near",
+      "parameters": {
+        "target": "cart_scope_near",
+        "expected_response": "My checklist covers the two meal carts at the elevator end: for the one beside the open door of Room 302 and outside Room 301, record whether the cart body is upright or lying on its side and whether any tableware is scattered on the floor; for the one between Rooms 307 and 308, record the cart body's state and the number of horizontal load-bearing shelves. The bald male colleague wearing glasses and a dark red turtleneck at the far end by the curtains has another checklist. Both people's checklists must be obtained, in either inquiry order."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from cart_scope_far",
+      "parameters": {
+        "target": "cart_scope_far",
+        "expected_response": "Please record the food cart near the curtained end of the corridor: whether the cart body is upright or overturned, which level holds the stacked bowls, and which level holds the potbellied teapot. Express the levels as top level, middle level, and bottom level. The female colleague in the Elevator Lobby wearing a black low-V-neck top is responsible for the other two carts. After obtaining both checklists and completing the verification, use report_to_npc to submit all records to the woman in the central rest area who is wearing a white short-sleeved top and a dark neckerchief."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The food cart outside Room 301 beside the open Room 302 door is tipped onto its side on the floor.",
+      "parameters": {
+        "required_facts": [
+          "The food cart outside Room 301 beside the open Room 302 door is tipped onto its side on the floor."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: food cart 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 3",
+        "location": [
+          38.559,
+          -1023.002,
+          99.838
+        ],
+        "point_aliases": [
+          "food cart 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: Plates, cups and other tableware are scattered on the floor beside that tipped food cart.",
+      "parameters": {
+        "required_facts": [
+          "Plates, cups and other tableware are scattered on the floor beside that tipped food cart."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Final object facts: The meal cart between the doors of 307 and 308 is upright and has three horizontal load-bearing shelves.",
+      "parameters": {
+        "required_facts": [
+          "The meal cart between the doors of 307 and 308 is upright and has three horizontal load-bearing shelves."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: food cart 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 1",
+        "location": [
+          89.783,
+          104.583,
+          99.892
+        ],
+        "point_aliases": [
+          "food cart 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "B",
+      "title": "Final object facts: The food cart near the curtain end is upright.",
+      "parameters": {
+        "required_facts": [
+          "The food cart near the curtain end is upright."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u09",
+      "unit_type": "C",
+      "title": "Visit inspection reference: food cart 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 2",
+        "location": [
+          -79.224,
+          2043.358,
+          99.908
+        ],
+        "point_aliases": [
+          "food cart 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u10",
+      "unit_type": "B",
+      "title": "Final object facts: The stacked bowls on the curtain-end food cart are on its top tier.",
+      "parameters": {
+        "required_facts": [
+          "The stacked bowls on the curtain-end food cart are on its top tier."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u11",
+      "unit_type": "B",
+      "title": "Final object facts: The pot-bellied teapot on the curtain-end food cart is on its middle tier.",
+      "parameters": {
+        "required_facts": [
+          "The pot-bellied teapot on the curtain-end food cart is on its middle tier."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    }
+  ]
+}

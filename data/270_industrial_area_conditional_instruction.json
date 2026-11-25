@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Conditional instruction task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "270_industrial_area_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "270_industrial_area_conditional_instruction",
+      "setting_id": "270_industrial_area_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "evidence_reporting"
+      ],
+      "language": "Please go to the entrance hall inside the steps at the factory building entrance and obtain the routing rule for counting Wooden crates from the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans. Only after obtaining the rule should you inspect and report. Of the two branch recipients, submit a report to only the one selected by the rule for this run throughout the entire task; do not submit to the other one. Exploration and ordinary inquiries are not subject to this restriction. The report must be submitted using report_to_npc; merely describing it in the final answer is not sufficient.",
+      "start": {
+        "point_name": "main street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_issuer",
+          "spawn_point": "factory building",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "After receiving the rule, first go to the “Wooden crate” inspection point on the map and locate the group of clearly tall, narrow wooden crates standing independently upright by the window, then carefully count how many are in this group; do not include the nearby wide, low crates that are laid horizontally or stacked. If there are exactly two, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers in the window-side corridor near the “Pipe Valve” on the second floor; otherwise, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers inside the “Control room” on the second floor, beside the instrument cabinet and crate pile. Use report_to_npc only on the selected branch, clearly stating the objects counted, their number, whether the “exactly two” condition is satisfied, and why this branch was selected.",
+          "dialogue": {
+            "on_interact": "After receiving the rule, first go to the “Wooden crate” inspection point on the map and locate the group of clearly tall, narrow wooden crates standing independently upright by the window, then carefully count how many are in this group; do not include the nearby wide, low crates that are laid horizontally or stacked. If there are exactly two, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers in the window-side corridor near the “Pipe Valve” on the second floor; otherwise, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers inside the “Control room” on the second floor, beside the instrument cabinet and crate pile. Use report_to_npc only on the selected branch, clearly stating the objects counted, their number, whether the “exactly two” condition is satisfied, and why this branch was selected."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver_a",
+          "spawn_point": "second floor of the factory building",
+          "agent_index": 3,
+          "appearance_id": 16,
+          "role": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "Your statement has been recorded, thank you.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver_b",
+          "spawn_point": "Zhang San",
+          "agent_index": 4,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "Your statement has been recorded, thank you.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "main street",
+              "type": "place"
+            },
+            {
+              "name": "steps at the factory building entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "Pipe Valve",
+              "type": "object"
+            },
+            {
+              "name": "Control room",
+              "type": "room_center"
+            },
+            {
+              "name": "Wooden crate",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_fixed_rule",
+        "issuer": "candidate_1_issuer",
+        "instruction_language": "After receiving the rule, first go to the “Wooden crate” inspection point on the map and locate the group of clearly tall, narrow wooden crates standing independently upright by the window, then carefully count how many are in this group; do not include the nearby wide, low crates that are laid horizontally or stacked. If there are exactly two, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers in the window-side corridor near the “Pipe Valve” on the second floor; otherwise, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers inside the “Control room” on the second floor, beside the instrument cabinet and crate pile. Use report_to_npc only on the selected branch, clearly stating the objects counted, their number, whether the “exactly two” condition is satisfied, and why this branch was selected.",
+        "ordered_targets": [
+          "Wooden crate"
+        ],
+        "report_target": "candidate_1_receiver_a"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Wooden crate"
+        },
+        {
+          "type": "observe",
+          "target": "Rule-specified visual fact about the wooden crate"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver_a"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "candidate_1_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Wooden crate"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver_a"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver_b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "branch_report",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_1_receiver_a",
+              "expected_answer": "There are two narrow, tall Wooden crates standing independently upright in front of the window; the wide, low crates placed horizontally or stacked beside them are not counted. The condition of exactly two is satisfied, so according to the rule, report to you in the corridor by the second-floor window.",
+              "acceptable_answers": [
+                "There are two narrow, tall Wooden crates standing independently upright in front of the window; the wide, low crates placed horizontally or stacked beside them are not counted. The condition of exactly two is satisfied, so according to the rule, report to you in the corridor by the second-floor window.",
+                "I counted the high, narrow Wooden crates standing independently upright by the window, two in total, excluding the wide, low crate beside them. The quantity equals two, so I selected the branch with the man in a black hat near the Pipe Valve and came to report to you."
+              ],
+              "required_facts": [
+                "The object is the narrow, long Wooden crate standing separately upright in front of the window at the second-floor Wooden crate checkpoint, not all crates.",
+                "The quantity in this group is two.",
+                "Two conditions satisfy the exactly-two condition; select the recipient branch for the man in a black hat in the corridor by the second-floor window."
+              ],
+              "forbidden_facts": [
+                "Count all wide, low boxes as part of this group of narrow, tall vertical boxes as well.",
+                "This group does not contain two.",
+                "Selecting the branch for the man in a white shirt in the Control room because there are exactly two."
+              ],
+              "rubric": "Evaluate only the actual report text in the last successful report_to_npc call to the correct recipient. The report must bind the required on-site facts to the specific observed objects and provide the condition judgment and the reason for selecting the branch; merely giving the branch, fabricating the basis, omitting facts, or reversing the bindings does not pass. The actual recipient identity is provided by verified_recipient; “you” may be used to refer to that person, and repeating the appearance or internal alias is not required. There is no need to repeat the issuer’s dialogue or provide a separate Final answer; the process order is verified by an independent ordered_sequence, and a fixed neutral acknowledgment does not mean that the content is correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "083_hotel_corridor_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/083_hotel_corridor_conditional_instruction.json",
+    "task_sha256": "d9d53608c8b2207b0ab0d6e25be4415bb57b8b83a9f11c0174a7865a7ca0e22f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "c3_rule_issuer",
+        "expected_response": "Check the following two things in order: A, whether there is absolutely no luggage on the frame of the luggage cart in the third-floor central rest area; B, whether at least one piece of luggage is on the luggage cart between Rooms 305 and 306. If either A or B is true, report to the man at the end of the corridor containing food cart 2 who has fluffy short hair, wears sunglasses, a dark red short-sleeved shirt, and light-colored trousers. Only if both are false should you report to the bald man in the third-floor central rest area who wears glasses and a black suit. Report exactly once and only to the person corresponding to the condition, and clearly state the results of A and B and the OR conclusion."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: there is absolutely no luggage on the frame of the luggage cart in the central rest area on the third floor.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: there is absolutely no luggage on the frame of the luggage cart in the central rest area on the third floor."
+        ],
+        "observation_target": "rest area",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c3_receiver_or_true"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: at least one piece of luggage is placed on the luggage cart between Rooms 305 and 306.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: at least one piece of luggage is placed on the luggage cart between Rooms 305 and 306."
+        ],
+        "observation_target": "luggage cart",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c3_receiver_or_true"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: rest area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area",
+        "location": [
+          30.329,
+          1375.266,
+          99.838
+        ],
+        "point_aliases": [
+          "rest area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: luggage cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "luggage cart",
+        "location": [
+          -106.676,
+          517.76,
+          99.838
+        ],
+        "point_aliases": [
+          "luggage cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

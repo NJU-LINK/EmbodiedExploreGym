@@ -1,0 +1,448 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 3,
+      "location": [
+        -1359.037,
+        -9.259,
+        98.275
+      ],
+      "name": "Large Painting of Two Figures on Yellow",
+      "pose": [
+        -1359.037,
+        -9.259,
+        98.275,
+        0.0,
+        -64.668,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -64.668,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 5,
+      "location": [
+        -611.76,
+        -23.516,
+        98.275
+      ],
+      "name": "Two Chairs",
+      "pose": [
+        -611.76,
+        -23.516,
+        98.275,
+        0.0,
+        -28.656,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -28.656,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 6,
+      "location": [
+        42.755,
+        -236.815,
+        98.275
+      ],
+      "name": "Paired Monochrome Portraits",
+      "pose": [
+        42.755,
+        -236.815,
+        98.275,
+        0.0,
+        -81.424,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -81.424,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 14,
+      "location": [
+        -780.542,
+        -204.962,
+        -611.725
+      ],
+      "name": "Large Sunflower Painting",
+      "pose": [
+        -780.542,
+        -204.962,
+        -611.725,
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        163.609,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 20,
+      "location": [
+        138.652,
+        -54.54,
+        -611.725
+      ],
+      "name": "Lower Gallery Center",
+      "note": "Public coarse region anchor; it does not count as an inspection station.",
+      "pose": [
+        138.652,
+        -54.54,
+        -611.725,
+        0.0,
+        -4.816,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -4.816,
+        0.0
+      ],
+      "type": "room_center"
+    },
+    {
+      "id": 35,
+      "location": [
+        867.493,
+        -26.086,
+        98.275
+      ],
+      "name": "Black Bag",
+      "pose": [
+        867.493,
+        -26.086,
+        98.275,
+        0.0,
+        22.289,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        22.289,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 40,
+      "location": [
+        1984.143,
+        -56.139,
+        101.365
+      ],
+      "name": "Upper Gallery Railing Side",
+      "note": "Public coarse region anchor; it does not count as an inspection station.",
+      "pose": [
+        1984.143,
+        -56.139,
+        101.365,
+        0.0,
+        -151.456,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -151.456,
+        0.0
+      ],
+      "type": "room_center"
+    },
+    {
+      "id": 43,
+      "location": [
+        1133.197,
+        -319.561,
+        -611.725
+      ],
+      "name": "Fourteen Paintings Between Columns 3 and 2",
+      "pose": [
+        1133.197,
+        -319.561,
+        -611.725,
+        0.0,
+        127.52,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        127.52,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 45,
+      "location": [
+        -4786.62,
+        -3534.467,
+        -425.5615
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -4786.62,
+        -3534.467,
+        -425.5615,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    },
+    {
+      "id": 46,
+      "name": "recovery_museum_Two Figure Painting Station_1",
+      "type": "place",
+      "location": [
+        -1069.688,
+        -289.974,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -104.228,
+        0.0
+      ],
+      "pose": [
+        -1069.688,
+        -289.974,
+        98.275,
+        0.0,
+        -104.228,
+        0.0
+      ]
+    },
+    {
+      "id": 47,
+      "name": "recovery_museum_Paired Portrait Station_1",
+      "type": "place",
+      "location": [
+        -159.166,
+        -283.456,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        -52.934,
+        0.0
+      ],
+      "pose": [
+        -159.166,
+        -283.456,
+        98.275,
+        0.0,
+        -52.934,
+        0.0
+      ]
+    },
+    {
+      "id": 48,
+      "name": "recovery_museum_Floor Object Station_1",
+      "type": "place",
+      "location": [
+        1298.254,
+        26.144,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        160.465,
+        -0.0
+      ],
+      "pose": [
+        1298.254,
+        26.144,
+        98.275,
+        0.0,
+        160.465,
+        -0.0
+      ]
+    },
+    {
+      "id": 49,
+      "name": "recovery_museum_Floor Object Station_2",
+      "type": "place",
+      "location": [
+        1090.0,
+        0.0,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        1090.0,
+        0.0,
+        98.275,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 50,
+      "name": "recovery_museum_Sunflower Station_1",
+      "type": "place",
+      "location": [
+        -561.515,
+        -84.822,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -173.778,
+        0.0
+      ],
+      "pose": [
+        -561.515,
+        -84.822,
+        -611.725,
+        0.0,
+        -173.778,
+        0.0
+      ]
+    },
+    {
+      "id": 51,
+      "name": "museum_stair_approach_witness_r2",
+      "type": "place",
+      "location": [
+        1087.658,
+        89.037,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        -173.969,
+        0.0
+      ],
+      "pose": [
+        1087.658,
+        89.037,
+        -611.725,
+        0.0,
+        -173.969,
+        0.0
+      ]
+    },
+    {
+      "id": 52,
+      "name": "museum_stair_middle_witness_r2",
+      "type": "place",
+      "location": [
+        1095.254,
+        -105.682,
+        -611.725
+      ],
+      "rotation": [
+        0.0,
+        154.014,
+        -0.0
+      ],
+      "pose": [
+        1095.254,
+        -105.682,
+        -611.725,
+        0.0,
+        154.014,
+        -0.0
+      ]
+    },
+    {
+      "id": 53,
+      "name": "museum_glass_side_witness_r2",
+      "type": "place",
+      "location": [
+        -471.281,
+        -360.502,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        155.491,
+        -0.0
+      ],
+      "pose": [
+        -471.281,
+        -360.502,
+        98.275,
+        0.0,
+        155.491,
+        -0.0
+      ]
+    },
+    {
+      "id": 54,
+      "name": "museum_glass_front_witness_r2",
+      "type": "place",
+      "location": [
+        -438.898,
+        -76.542,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        150.731,
+        -0.0
+      ],
+      "pose": [
+        -438.898,
+        -76.542,
+        98.275,
+        0.0,
+        150.731,
+        -0.0
+      ]
+    },
+    {
+      "id": 55,
+      "name": "museum_glass_middle_sample_r2",
+      "type": "place",
+      "location": [
+        -512.563,
+        -247.376,
+        98.275
+      ],
+      "rotation": [
+        0.0,
+        1.992,
+        -0.0
+      ],
+      "pose": [
+        -512.563,
+        -247.376,
+        98.275,
+        0.0,
+        1.992,
+        -0.0
+      ]
+    }
+  ]
+}

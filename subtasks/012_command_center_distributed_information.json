@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "task_id": "012_command_center_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/012_command_center_distributed_information.json",
+    "task_sha256": "eedbd18dac9c1b60310d03b74ddf8b24e87e4bf19dbbc10a6e00aaecb52f8222"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from candidate_2_mapping_source",
+      "parameters": {
+        "target": "candidate_2_mapping_source",
+        "expected_response": "The station assignment table is as follows: desktop computer 1 is staffed by the Sky Team, desktop computer 2 is staffed by the Dawn Team, desktop computer 3 is staffed by the Distant Mountain Team, and the foreground workstation is staffed by the Cape Team."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from candidate_2_team_source",
+      "parameters": {
+        "target": "candidate_2_team_source",
+        "expected_response": "The team that must be contacted for this task is Far Mountain Team. I only know the team name and do not know which seat corresponds to Far Mountain Team."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "The only selection is Desktop computer 3.",
+            "The target-team fact comes from the second information source and identifies the Distant Mountain Team.",
+            "The team-to-seat mapping comes from the first information source.",
+            "Through the mapping, Yuanshan Team uniquely corresponds to Desktop Computer 3."
+          ],
+          "forbidden_facts": [
+            "Claims that the Distant Mountain Team corresponds to desktop computer 1, desktop computer 2, or the foreground workstation.",
+            "Claims that the target team is the Sky Team, Dawn Team, or Cape Team.",
+            "Claims that the second information source directly named desktop computer 3."
+          ],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

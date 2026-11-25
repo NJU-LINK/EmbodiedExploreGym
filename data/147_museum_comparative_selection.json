@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/records/records_035.json",
+  "description": "Comparative selection task in Museum.",
+  "task_settings": {
+    "setting_id": "147_museum_comparative_selection",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "collision_expected": false,
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ],
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "agent_goal": "bind seating form and floor context across three observation stations and report the two-stage selection with exclusions",
+    "forbidden_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "147_museum_comparative_selection",
+      "setting_id": "147_museum_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_comparison",
+        "candidate_attribute_binding",
+        "rule_priority",
+        "topological_context_binding",
+        "evidence_bound_reporting"
+      ],
+      "language": "The museum must select 1 of 3 resting-seat locations as an upper-level dispersed multi-seat area. Candidate A is the most prominent group of resting seats near the map point “1st-floor exhibition hall_1.” Candidate B is the most prominent resting seat near the map point “Pillar 5.” Candidate C is the most prominent group of resting seats near the map point “Pillar 4_2.” First, filter for candidates consisting of 2 or more separate individual seats rather than 1 continuous bench; only among the candidates that pass this stage, select the candidate located in the upper-level gallery. In the final answer, state the candidate designation and observation station, and explain one by one the seating form and floor location of A, B, and C. List those retained at the first stage, the basis for the winner at the second stage, and the key exclusion fact for each of the 2 unselected candidates.",
+      "start": {
+        "point_name": "emergency exit 3"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "1st-floor exhibition hall_1",
+              "type": "room_center"
+            },
+            {
+              "name": "Pillar 5",
+              "type": "object"
+            },
+            {
+              "name": "Pillar 4_2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Candidate A's seat form and floor location"
+        },
+        {
+          "type": "observe",
+          "target": "Candidate B's seat form and floor location"
+        },
+        {
+          "type": "observe",
+          "target": "Candidate C's seat form and floor location"
+        },
+        {
+          "type": "report",
+          "target": "winner, two-stage comparison result, and exclusion facts for the two unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select Candidate C, the seating group near the map point “Pillar 4_2.” A consists of 3 separate individual chairs but is located in the 1st-floor exhibition hall; B is 1 continuous bench located in the upper-level gallery; C consists of 2 separate individual chairs and is located in the upper-level gallery. The first-stage filter for a group of individual seats retains A and C and excludes B. The second-stage comparison for the upper-level gallery makes C prevail over A, so C is the final selection.",
+          "acceptable_answers": [
+            "Candidate C; A is 3 individual chairs but is on the 1st floor, B is 1 bench on the upper level, and C is 2 individual chairs on the upper level; first retain A and C, then select C based on floor location.",
+            "Select Candidate C near Pillar 4_2. At the first stage, A and C are multiple dispersed seats, while B is a continuous bench; at the second stage, C is on the upper level while A is not."
+          ],
+          "required_facts": [
+            "The winner is Candidate C, the seating group near the map point “Pillar 4_2.”",
+            "A is bound to 3 separate individual chairs located in the 1st-floor exhibition hall.",
+            "B is bound to 1 continuous bench located in the upper-level gallery.",
+            "C is bound to 2 separate individual chairs located in the upper-level gallery.",
+            "After filtering by the primary rule, A and C are retained, while B is excluded because it is not multiple dispersed individual seats.",
+            "The secondary rule selects C, which is located in the upper-level gallery, from A and C, and explicitly excludes A because of its floor location."
+          ],
+          "forbidden_facts": [
+            "Candidate B consists of multiple separate individual chairs.",
+            "Candidate A is located in the upper-level gallery.",
+            "The final selection is Candidate A or Candidate B."
+          ],
+          "rubric": "The response must simultaneously provide Candidate C as the winner; bind A, B, and C to their respective seating forms and floor locations; state that the primary rule retains A and C and excludes B; state that the secondary rule selects C from A and C based on being in the upper-level gallery; and give the respective key exclusion reasons for A and B. Reporting only the winner, swapping any candidate attribute, omitting either comparison stage, or reversing the rule priority will all fail; synonymous rewording that does not change the facts is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

@@ -1,0 +1,208 @@
+{
+  "description": "Constraint route task in Hospital.",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/hospital_region_r2.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "306_hospital_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse region entrance; identify the inspection stations on site.",
+              "name": "Blue Corridor Entrance End",
+              "type": "npc_spawn"
+            }
+          ]
+        },
+        "station_names": [
+          "Cleaning Area Bed Station",
+          "Near Fire Extinguisher Station",
+          "Near Bed Station",
+          "Far Fire Extinguisher Station",
+          "Open Office Door Station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 90,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "Open Office Door Station"
+              ],
+              "height_tolerance_cm": 75,
+              "precedence": [
+                [
+                  "Near Bed Station",
+                  "Cleaning Area Bed Station"
+                ],
+                [
+                  "Far Fire Extinguisher Station",
+                  "Cleaning Area Bed Station"
+                ],
+                [
+                  "Cleaning Area Bed Station",
+                  "Near Fire Extinguisher Station"
+                ]
+              ],
+              "required_stations": [
+                "Near Bed Station",
+                "Far Fire Extinguisher Station",
+                "Cleaning Area Bed Station",
+                "Near Fire Extinguisher Station"
+              ],
+              "stations": {
+                "Open Office Door Station": {
+                  "location": [
+                    -108.841,
+                    -2280.989,
+                    138.15
+                  ],
+                  "point_name": "Office Door"
+                },
+                "Cleaning Area Bed Station": {
+                  "location": [
+                    19.21,
+                    -2718.072,
+                    138.15
+                  ],
+                  "point_name": "Cleaning Area Hospital Bed"
+                },
+                "Near Fire Extinguisher Station": {
+                  "location": [
+                    -42.172,
+                    -672.498,
+                    138.15
+                  ],
+                  "point_name": "Near Fire Extinguisher"
+                },
+                "Near Bed Station": {
+                  "location": [
+                    32.549,
+                    -1720.44,
+                    138.15
+                  ],
+                  "point_name": "Nearest Hospital Bed",
+                  "additional_positions": [
+                    {
+                      "point_name": "near_bed_entry_end_verified",
+                      "location": [
+                        -73.773,
+                        -1353.947,
+                        138.15
+                      ]
+                    },
+                    {
+                      "point_name": "near_bed_probe_sample_23",
+                      "location": [
+                        0.743,
+                        -1352.371,
+                        138.15
+                      ]
+                    },
+                    {
+                      "point_name": "near_bed_probe_sample_27",
+                      "location": [
+                        14.243,
+                        -1533.84,
+                        138.15
+                      ]
+                    }
+                  ],
+                  "arrival_bounds_xy": [
+                    -149.895,
+                    -1920.44,
+                    150.863,
+                    -1345.601789
+                  ]
+                },
+                "Far Fire Extinguisher Station": {
+                  "location": [
+                    17.741,
+                    -3324.492,
+                    138.15
+                  ],
+                  "point_name": "Far Fire Extinguisher"
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Complete an on-site inspection. The map provides only coarse region anchors. After using go_to to reach a region, observe, identify the stations and move locally to them. The clues below are unordered and do not specify the inspection sequence.\n• Near Fire Extinguisher Station (required station): At the entrance end of the corridor, find the red fire extinguisher beside a reddish-brown door near the open operating-room sliding doors. Stand in the corridor in front of that wall. The extinguisher at the distant end does not count.\n• Near Bed Station (required station): From the wheelchair end, look farther down the corridor for the bed nearest the wheelchair. Stand on the public corridor floor alongside that bed, or in the public corridor area immediately beyond its wheelchair-facing end. Move up to the bed itself; stopping only beside the wheelchair does not count. Looking back toward the entrance from the bed, you can still see the wheelchair.\n• Open Office Door Station (registration forbidden): In the middle section of the corridor, find the open office door with several desks and scattered items visible inside. Stop outside the door; do not enter the office.\n• Far Fire Extinguisher Station (required station): Walk toward the far end of the corridor, away from the open operating room. Find the red fire extinguisher mounted near the bend at that end and stand in the corridor in front of it. There is another extinguisher at the entrance end.\n• Cleaning Area Bed Station (required station): Near the far end of the corridor, find the bed close to the yellow mop bucket with a blue chair beside it. Stand in the passage beside that bed. It is not the separate bed beyond the final bend.\nRegistration prerequisites:\n• Formally register at \"Near Bed Station\" before registering at \"Cleaning Area Bed Station\".\n• Formally register at \"Far Fire Extinguisher Station\" before registering at \"Cleaning Area Bed Station\".\n• Formally register at \"Cleaning Area Bed Station\" before registering at \"Near Fire Extinguisher Station\".\nYou may choose the order of required stations where no precedence is specified. Exploration, identification and passing nearby do not count as formal inspections. When you judge that you have arrived, stop and call confirm_station with station set to the exact station name above. Correctly register at every required station at least once. Do not formally register at \"Open Office Door Station\", although you may pass it. The tool acknowledgment only means that the declaration was saved, not that the station or order is correct. An incorrect formal registration cannot be undone by retrying. Stay on traversable ground near the described landmark; do not stand on objects or cross walls or railings. Finish by calling finish_task. Arrival is evaluated for the declared station; valid station regions may overlap. An adjacent room, a position behind a wall or railing, or a different floor cannot substitute for the described location.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "306_hospital_constraint_route",
+      "start": {
+        "point_name": "Blue Corridor Entrance End"
+      },
+      "subtasks": [
+        {
+          "target": "Nearest Hospital Bed",
+          "type": "goto_point"
+        },
+        {
+          "target": "Far Fire Extinguisher",
+          "type": "goto_point"
+        },
+        {
+          "target": "Cleaning Area Hospital Bed",
+          "type": "goto_point"
+        },
+        {
+          "target": "Near Fire Extinguisher",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "306_hospital_constraint_route"
+    }
+  ]
+}

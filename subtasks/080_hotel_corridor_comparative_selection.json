@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "080_hotel_corridor_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/080_hotel_corridor_comparative_selection.json",
+    "task_sha256": "70050fde8415d604f83ed10f6959c40cbe56697ddda6a01357ca95eaaf728288"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Beside the bed in Room 302: a suitcase; no wheeled luggage cart.",
+      "parameters": {
+        "criterion": "Beside the bed in Room 302: a suitcase; no wheeled luggage cart.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Between Rooms 305 and 306: a wheeled luggage cart and a suitcase.",
+      "parameters": {
+        "criterion": "Between Rooms 305 and 306: a wheeled luggage cart and a suitcase.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Central rest area: a wheeled luggage cart; no suitcase.",
+      "parameters": {
+        "criterion": "Central rest area: a wheeled luggage cart; no suitcase.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the luggage cart between Rooms 305 and 306.",
+          "The first-stage rule first filters by whether there is a wheeled luggage cart.",
+          "The luggage cart and the Empty Luggage Cart pass the first stage; the two suitcases location is eliminated because it has no wheeled luggage cart.",
+          "In the second stage, the deciding factor between the two candidates with carts is whether suitcases can be seen clearly.",
+          "The luggage cart between Rooms 305 and 306 has suitcases while the luggage cart in the central rest area is empty, so the former wins.",
+          "Although there is a suitcase beside the bed in Room 302, it cannot bypass the first-layer rule."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

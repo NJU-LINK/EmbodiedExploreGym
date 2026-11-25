@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Npc search task in Downtown West.",
+  "task_settings": {
+    "setting_id": "303_downtown_west_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 9,
+      "description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers"
+    },
+    {
+      "appearance_id": 14,
+      "description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "303_downtown_west_npc_search",
+      "setting_id": "303_downtown_west_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for temporary megaphone battery distribution on the shop-side sidewalk of this section of the outer road, on both sides of the side street leading to the street corner with the arched-door café, and in the pergola plaza and outdoor storefront passages on the other side of that corner, with the intersection beside the spread-wing bird sculpture as the boundary. Ask them in person how many batteries each group may collect tomorrow, then tell me the answer. Search outdoors only.",
+      "start": {
+        "point_name": "back of building5"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "back of building6",
+          "appearance_id": 9,
+          "role": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "target_description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for temporary megaphone battery distribution. Tomorrow, each group may receive four temporary megaphone batteries."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "mobile food cart",
+          "appearance_id": 14,
+          "role": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "target_description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for maintaining streetside tree pits, not for temporary megaphone battery distribution."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "npc5",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for cleaning plaza benches, not temporary megaphone battery distribution."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "temporary megaphone battery distribution"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_a"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_a",
+              "candidate_locations": {
+                "person_a": [
+                  1865.369,
+                  5828.001,
+                  100.723
+                ],
+                "person_b": [
+                  5202.658,
+                  219.774,
+                  100.798
+                ],
+                "person_c": [
+                  9984.645,
+                  -383.336,
+                  100.798
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 60,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for temporary megaphone battery distribution. Tomorrow, each group may receive four temporary megaphone batteries.",
+                "acceptable_answers": [
+                  "I am responsible for temporary megaphone battery distribution. Tomorrow, each group may receive four temporary megaphone batteries."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for temporary megaphone battery distribution",
+                  "Tomorrow, each group may collect four temporary megaphone batteries."
+                ],
+                "rubric": "This stage only confirms that the current NPC personally affirms being responsible for the target duty and provides the requested information; denying responsibility cannot count as affirmation. Facts about other people, the visit process, and the final report are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Tomorrow, each group may collect four temporary megaphone batteries.",
+                "acceptable_answers": [
+                  "Tomorrow, each group may collect four temporary megaphone batteries."
+                ],
+                "required_facts": [
+                  "Tomorrow, each group may collect four temporary megaphone batteries."
+                ],
+                "rubric": "Evaluate only the requested information reported to the user. Natural synonymous expressions and equivalent numbers are allowed; the internal alias, appearance, number of people, coordinates, and repetition of other characters’ dialogue are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

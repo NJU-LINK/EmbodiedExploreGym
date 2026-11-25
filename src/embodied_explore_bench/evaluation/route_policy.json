@@ -1,0 +1,17 @@
+{
+  "method": "record_coordinate_stop_and_observation_metadata",
+  "position": {
+    "horizontal_radius_cm": 200,
+    "height_tolerance_cm": 80,
+    "metric": "XY radius plus absolute Z difference"
+  },
+  "binding": "Recorded point coordinates; initial observation uses the synchronous actual starting pose before the first movement.",
+  "stop": "Requires a recorded settled pose; passing through or requesting a target is insufficient.",
+  "observation": "Where requested, the image must have been provided to the agent at that settled pose. Image content is not judged.",
+  "look_around": "Where observation_mode requests multiple views, at least two distinct yaw values must be provided at the same stop.",
+  "duplicate_stop": "Maximum matching assigns each continuous stop to at most one outward checkpoint, including overlapping regions.",
+  "order": "Actual chronology is checked separately from individual progress credit.",
+  "phase": "Outward evidence ends at the first successful interaction with the required NPC, or at normal termination if no interaction occurs.",
+  "missing_evidence": "Absent events in complete logs fail; missing logs or required metadata are unknown.",
+  "evaluator": "route_numeric.py"
+}

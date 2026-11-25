@@ -1,0 +1,358 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 8,
+      "location": [
+        -55.229,
+        6434.723,
+        68.337
+      ],
+      "name": "Crosswalk 1",
+      "pose": [
+        -55.229,
+        6434.723,
+        68.337,
+        0.0,
+        9.311,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        9.311,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 9,
+      "location": [
+        346.667,
+        5467.181,
+        68.337
+      ],
+      "name": "Street Section A",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        346.667,
+        5467.181,
+        68.337,
+        0.0,
+        -94.028,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -94.028,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 11,
+      "location": [
+        67.556,
+        2833.533,
+        68.167
+      ],
+      "name": "Street Section B",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        67.556,
+        2833.533,
+        68.167,
+        0.0,
+        -65.969,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -65.969,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 12,
+      "location": [
+        395.141,
+        776.486,
+        68.167
+      ],
+      "name": "Crosswalk 2",
+      "pose": [
+        395.141,
+        776.486,
+        68.167,
+        0.0,
+        -3.892,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -3.892,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 14,
+      "location": [
+        1769.632,
+        1978.477,
+        108.102
+      ],
+      "name": "bench 1",
+      "pose": [
+        1769.632,
+        1978.477,
+        108.102,
+        0.0,
+        164.402,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        164.402,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 29,
+      "location": [
+        786.942,
+        -1213.713,
+        68.245
+      ],
+      "name": "Crosswalk 7",
+      "pose": [
+        786.942,
+        -1213.713,
+        68.245,
+        0.0,
+        175.298,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        175.298,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 30,
+      "location": [
+        739.562,
+        -3601.965,
+        68.245
+      ],
+      "name": "Street Section C",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        739.562,
+        -3601.965,
+        68.245,
+        0.0,
+        -91.212,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -91.212,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 33,
+      "location": [
+        1532.218,
+        -4979.815,
+        107.824
+      ],
+      "name": "bench 2",
+      "pose": [
+        1532.218,
+        -4979.815,
+        107.824,
+        0.0,
+        -64.391,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -64.391,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 35,
+      "location": [
+        -1362.082,
+        -1039.034,
+        108.15
+      ],
+      "name": "bench 3",
+      "pose": [
+        -1362.082,
+        -1039.034,
+        108.15,
+        0.0,
+        -166.847,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -166.847,
+        0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 59,
+      "location": [
+        730.424,
+        -424.07,
+        68.152
+      ],
+      "name": "central intersection",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        730.424,
+        -424.07,
+        68.152,
+        0.0,
+        142.537,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        142.537,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 84,
+      "location": [
+        -2178.753,
+        6165.616,
+        109.174
+      ],
+      "name": "trash 1",
+      "pose": [
+        -2178.753,
+        6165.616,
+        109.174,
+        0.0,
+        -119.696,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -119.696,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 93,
+      "location": [
+        -876.862,
+        4798.162,
+        113.109
+      ],
+      "name": "trash 10",
+      "pose": [
+        -876.862,
+        4798.162,
+        113.109,
+        0.0,
+        140.185,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        140.185,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 96,
+      "location": [
+        1998.846,
+        2961.972,
+        109.706
+      ],
+      "name": "trash 13",
+      "pose": [
+        1998.846,
+        2961.972,
+        109.706,
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -77.458,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 192,
+      "location": [
+        -12072.394,
+        -11657.089,
+        108.15
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -12072.394,
+        -11657.089,
+        108.15,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    },
+    {
+      "id": 193,
+      "name": "recovery_modular_building_section_B_bench_station_1",
+      "type": "place",
+      "location": [
+        1490.403,
+        2190.413,
+        107.545
+      ],
+      "rotation": [
+        0.0,
+        -24.533,
+        0.0
+      ],
+      "pose": [
+        1490.403,
+        2190.413,
+        107.545,
+        0.0,
+        -24.533,
+        0.0
+      ]
+    }
+  ]
+}

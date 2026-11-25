@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "task_id": "079_hospital_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/079_hospital_state_tracking.json",
+    "task_sha256": "7490524b836356c7066473e5bb7471891f88e22f5df55a3b630ce219be7c383b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_SOURCE",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "For this task, record items at three locations along the corridor. First, locate the office with an open door where office cubicles can be seen from the doorway, and inspect it only from outside the door: record the background color of the large notice board inside, what is attached to the board, and the main color of the partitions separating the workstations. Next, inspect the corridor Hospital Bed immediately beside this office doorway, and record the respective colors of the hanging rectangular object and the cylindrical container on the bedside frame. Finally, at the corner at the other end of the corridor, inspect the Hospital Bed at the entrance to the side corridor and record the main color of its covering and whether the covering is flat or visibly wrinkled; this is not the Hospital Bed in the main corridor before the corner. The recipient is near the corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The background of the bulletin board in the office is dark gray or nearly black. Multiple light-colored sheets of paper or notes are posted on this bulletin board.",
+      "parameters": {
+        "required_facts": [
+          "The background of the bulletin board in the office is dark gray or nearly black.",
+          "Multiple light-colored sheets of paper or notes are posted on this bulletin board."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The partitions separating the workstations in the office are light gray or gray-white.",
+      "parameters": {
+        "required_facts": [
+          "The partitions separating the workstations in the office are light gray or gray-white."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: On the corridor Hospital Bed frame immediately beside the office doorway, the hanging rectangular object is blue.",
+      "parameters": {
+        "required_facts": [
+          "On the corridor Hospital Bed frame immediately beside the office doorway, the hanging rectangular object is blue."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The cylindrical container on the same bed frame is white or light gray-white.",
+      "parameters": {
+        "required_facts": [
+          "The cylindrical container on the same bed frame is white or light gray-white."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: The covering on the Hospital Bed at the branch-corridor entrance on the far corner side is light gray-white and has prominent wrinkles.",
+      "parameters": {
+        "required_facts": [
+          "The covering on the Hospital Bed at the branch-corridor entrance on the far corner side is light gray-white and has prominent wrinkles."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: office",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "office",
+        "location": [
+          -108.841,
+          -2280.989,
+          138.15
+        ],
+        "point_aliases": [
+          "office",
+          "office"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Hospital Bed-4",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-4",
+        "location": [
+          23.039,
+          -2260.744,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-4",
+          "Hospital Bed-4"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Hospital Bed-2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-2",
+        "location": [
+          17.741,
+          -3324.492,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "task_id": "128_modular_building_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/128_modular_building_deliver_report.json",
+    "task_sha256": "37c5c82f5885e4d800483942c6f5233ca3c0295ec0f4545fbe76daccb4e8cb67"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_field_coordinator",
+        "expected_response": "For this task, first go to Crosswalk 3 to register your visit. Observe the location of the dark red awning in the middle section of the low-rise storefront directly opposite this crossing; the rounded, tiled storefront corner is beside it. Separately state whether the awning fabric is intact or damaged, whether the display-window glass under the awning is intact or damaged, and describe the conditions you see. Put both facts in the same report and tell them to the bald man wearing glasses, a dark charcoal-gray suit, and a black turtleneck near the crosswalk on the other street, outside the tall building diagonally across the intersection whose upper portion is light yellow and whose base is red brick. Only the appearance needs to be recorded. Registrations and inspections already completed do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route checkpoint: Crosswalk 3",
+      "parameters": {
+        "target": "Crosswalk 3",
+        "task_landmark": "Crosswalk 3"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The fabric of the designated dark red awning is damaged and incomplete, with remnants visibly hanging down or missing.",
+      "parameters": {
+        "required_facts": [
+          "The fabric of the designated dark red awning is damaged and incomplete, with remnants visibly hanging down or missing."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_report_recipient"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The display-window glass beneath the same awning is damaged, with irregular gaps or cracks.",
+      "parameters": {
+        "required_facts": [
+          "The display-window glass beneath the same awning is damaged, with irregular gaps or cracks."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_report_recipient"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: House F",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House F",
+        "location": [
+          7268.101,
+          1369.087,
+          108.021
+        ],
+        "point_aliases": [
+          "House F",
+          "House F"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

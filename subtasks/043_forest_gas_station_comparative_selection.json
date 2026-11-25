@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "043_forest_gas_station_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/043_forest_gas_station_comparative_selection.json",
+    "task_sha256": "d212e23f4fa230232507fac3b64bb61d5dd1c5a0a796c4393425bb55cba7c74a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Cafe: closed frontage; a nearby freestanding trash bin.",
+      "parameters": {
+        "criterion": "Cafe: closed frontage; a nearby freestanding trash bin.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Auto Repair Workshop: closed frontage; no nearby freestanding trash bin.",
+      "parameters": {
+        "criterion": "Auto Repair Workshop: closed frontage; no nearby freestanding trash bin.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fuel dispenser B: no closed frontage of its own.",
+      "parameters": {
+        "criterion": "Fuel dispenser B: no closed frontage of its own.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is in front of Cafe.",
+          "The primary rule is to first compare whether there is an obvious closed building frontage.",
+          "The area in front of the Cafe and the area in front of the Auto Repair Workshop Door pass the primary rule; the area around fuel dispenser B does not pass.",
+          "The secondary rule is to compare whether there is a standalone freestanding garbage bin nearby.",
+          "The area in front of the Cafe satisfies the secondary rule, while the area in front of the Auto Repair Workshop Door does not.",
+          "Clearly provide the respective key exclusion reasons for the area in front of the Auto Repair Workshop Door and the area around fuel dispenser B"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

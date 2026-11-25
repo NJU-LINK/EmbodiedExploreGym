@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "190_supermarket_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/190_supermarket_comparative_selection.json",
+    "task_sha256": "d131b1158ceb945be88488a20f23d57769042c2a43dbcfba3ece34629237d7bf"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Fruit area: open, low display crates or counters.",
+      "parameters": {
+        "criterion": "Fruit area: open, low display crates or counters.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Beverage area: tall upright cabinets with transparent doors.",
+      "parameters": {
+        "criterion": "Beverage area: tall upright cabinets with transparent doors.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Beer and beverage area: open, tall shelving with multiple levels.",
+      "parameters": {
+        "criterion": "Beer and beverage area: open, tall shelving with multiple levels.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the beer and beverage area",
+          "The first tier retains the Fruit Area and beer and beverage area and excludes the beverage area; the second tier selects the beer and beverage area because of its tall, upright, multi-tier rack and excludes the Fruit Area"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

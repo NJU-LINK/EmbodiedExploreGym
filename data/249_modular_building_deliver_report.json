@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Deliver report task in Modular Building.",
+  "task_settings": {
+    "setting_id": "249_modular_building_deliver_report",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "249_modular_building_deliver_report",
+      "setting_id": "249_modular_building_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "local_navigation",
+        "npc_interaction",
+        "fact_binding",
+        "directed_fact_reporting"
+      ],
+      "language": "Please create an appearance record for a streetside building entrance, viewing it only from outdoors. The man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants at the nearby intersection can provide the inspection scope and recipient area. Use go_to when you reach a public registration point; after completing the registration, include the on-site facts in the same complete report, approach the designated recipient, and use report_to_npc to report in person. Giving only a Final answer to me cannot substitute for submission. If a correction is needed, resubmit a complete report; the last version successfully submitted to the designated person will be used.",
+      "start": {
+        "point_name": "Crosswalk 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c2_survey_contact",
+          "agent_index": 2,
+          "spawn_point": "intersection 8",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Provide the verification scope and receiving area.",
+          "dialogue": {
+            "on_interact": "First go to Crosswalk 22 to register. Observe the recessed entrance portico on the ground floor of the adjacent tall building, whose eaves project toward the sidewalk. Please report how the sidewalk connects to the doorway: level access, steps, or a ramp; then state the form of the supporting component at the front edge of the portico and whether its lower end and middle section have the same thickness. It is sufficient to view it clearly from outdoors; there is no need to enter the portico or pass through the door, read signs, or count anything. Continue along the street containing Crosswalk 22 in the direction away from the intersection where we are currently speaking. After passing this entrance, near the crosswalk at the next intersection there is a man wearing glasses, a burgundy short-sleeved polo shirt, and off-white long pants. After registering, use report_to_npc to submit to him a complete report containing the two structural facts. If you mistakenly report to someone else, you may subsequently submit it to the designated person; registration does not need to be repeated."
+          }
+        },
+        {
+          "alias": "c2_report_recipient",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 21",
+          "appearance_id": 10,
+          "role": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "knowledge": "Receive the report; neutral confirmation does not mean the facts are correct.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 22",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "c2_survey_contact"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c2_survey_contact"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 22"
+        },
+        {
+          "type": "observe",
+          "target": "House O"
+        },
+        {
+          "type": "search_person",
+          "target": "c2_report_recipient"
+        },
+        {
+          "type": "report",
+          "target": "c2_report_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "registered_visit_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Crosswalk 22"
+                },
+                {
+                  "type": "report",
+                  "target": "c2_report_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "recipient_last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "c2_report_recipient",
+              "expected_answer": "This recessed entrance rises from the sidewalk to the doorway by several steps; there are vertical columns along the front edge of the porch, and the foot or base of each column is wider than the column shaft.",
+              "acceptable_answers": [
+                "The entrance is higher than the sidewalk and must be reached via steps; there are columns in front of the projecting eave, with widened bases underneath.",
+                "The sidewalk and entrance are not level with each other; instead, several steps lead up to the entrance. Columns support the front of the porch, and the column bases are wider than the column shafts."
+              ],
+              "required_facts": [
+                "The specified recessed entrance connects the sidewalk to the higher doorway by steps.",
+                "There are vertical columns along the front edge of this entrance porch, and the column feet/bases are wider than the column shafts."
+              ],
+              "rubric": "Check only the two bindings in the current report concerning the specified entrance: steps ascending to the doorway, and columns at the front edge of the portico together with their widened column bases. Synonymous expressions such as stairs/a few steps, columns/pillars, and widened column bases/wide bases are accepted; quantity, material, color, doorplate, and entering the building are not required. Merely saying the entrance is elevated or has supports without mentioning the widened column bases is insufficient; claiming level access/a ramp, no columns, or no widened bases, or omitting either item, all result in failure. There is no requirement to restate the registration action or information about other NPCs."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

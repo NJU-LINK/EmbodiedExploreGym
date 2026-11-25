@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "State tracking task in Command Center.",
+  "task_settings": {
+    "setting_id": "020_command_center_state_tracking",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers."
+    },
+    {
+      "appearance_id": 15,
+      "description": "A bald man wearing a yellow-brown long-sleeved top and blue pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "020_command_center_state_tracking",
+      "setting_id": "020_command_center_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Create a record of the window-side raised platforms and freestanding long tables in the two rooms. The man in Control room 1 who has short hair and wears a red short-sleeved collared top and light-khaki trousers, and the bald man in Control room 2 who wears a tan long-sleeved top and blue trousers, each hold an observation checklist. Ask both of them about their checklist items, verify the referenced objects, and combine the results from both checklists into the final response. For each item, specify the room, the object or screen position, and the corresponding fact. You may choose the visiting order, and you do not need to return to anyone to submit a report. “Building center 2” on the map corresponds to Control room 2; the large slanted windows are visible in both rooms.",
+      "start": {
+        "point_name": "Control room corner"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_ROOM1_LIST",
+          "agent_index": 2,
+          "spawn_point": "corner",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "target_description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "knowledge": "My checklist is on the raised platform in front of the slanted windows in Control room 1. Examine the row of workstations directly facing the screen wall, and separately record the primary color of the work surfaces, whether the partition between them and the workstations below is see-through, and the shape of the paving on the passage floor by the windows. Save separate entries for the workstations, partition, and floor. The bald man in Control room 2 who is wearing a tan long-sleeved top and blue trousers is keeping another checklist.",
+          "dialogue": {
+            "on_interact": "My checklist is on the raised platform in front of the slanted windows in Control room 1. Examine the row of workstations directly facing the screen wall, and separately record the primary color of the work surfaces, whether the partition between them and the workstations below is see-through, and the shape of the paving on the passage floor by the windows. Save separate entries for the workstations, partition, and floor. The bald man in Control room 2 who is wearing a tan long-sleeved top and blue trousers is keeping another checklist."
+          }
+        },
+        {
+          "alias": "NPC_ROOM2_LIST",
+          "agent_index": 3,
+          "spawn_point": "Corner of control room 2",
+          "appearance_id": 15,
+          "role": "A bald man wearing a yellow-brown long-sleeved top and blue pants.",
+          "target_description": "A bald man wearing a yellow-brown long-sleeved top and blue pants.",
+          "knowledge": "My checklist is on the raised platform in front of the slanted windows in Control room 2. At the end near the short corridor connecting the two rooms, there is a freestanding long table; record the primary color of its tabletop and the shape of its edges. Then examine the long, narrow counter beneath the slanted windows and record the color and form of its supports. Combine these results with the other checklist in the final answer, clearly identifying the room and object.",
+          "dialogue": {
+            "on_interact": "My checklist is on the raised platform in front of the slanted windows in Control room 2. At the end near the short corridor connecting the two rooms, there is a freestanding long table; record the primary color of its tabletop and the shape of its edges. Then examine the long, narrow counter beneath the slanted windows and record the color and form of its supports. Combine these results with the other checklist in the final answer, clearly identifying the room and object."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Center of control room 1",
+              "type": "room_center"
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_inspection_lists",
+        "issuers": [
+          "NPC_ROOM1_LIST",
+          "NPC_ROOM2_LIST"
+        ],
+        "instruction_language": "My checklist is on the raised platform in front of the slanted windows in Control room 1. Examine the row of workstations directly facing the screen wall, and separately record the primary color of the work surfaces, whether the partition between them and the workstations below is see-through, and the shape of the paving on the passage floor by the windows. Save separate entries for the workstations, partition, and floor. The bald man in Control room 2 who is wearing a tan long-sleeved top and blue trousers is keeping another checklist.\nMy checklist is on the raised platform in front of the slanted windows in Control room 2. At the end near the short corridor connecting the two rooms, there is a freestanding long table; record the primary color of its tabletop and the shape of its edges. Then examine the long, narrow counter beneath the slanted windows and record the color and form of its supports. Combine these results with the other checklist in the final answer, clearly identifying the room and object.",
+        "ordered_targets": [
+          "Center of control room 1",
+          "Building center 2"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Center of control room 1"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_ROOM1_LIST"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_ROOM1_LIST"
+        },
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_ROOM2_LIST"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_ROOM2_LIST"
+        },
+        {
+          "type": "observe",
+          "target": "foreground workstation"
+        },
+        {
+          "type": "observe",
+          "target": "Corner 2 of control room 2"
+        },
+        {
+          "type": "observe",
+          "target": "Table"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_ROOM1_LIST",
+                "NPC_ROOM2_LIST"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The raised-platform workstations in front of the windows in Control room 1: the work surfaces are gray-blue or gray-green. The partition between the raised-platform workstations and the workstations below in Control room 1: see-through transparent panels with thin frames; not a completely opaque solid wall. The passage floor by the raised-platform windows in Control room 1: light gray or light-colored square tiles, with visible grid-like joints. The freestanding long table at the end of the raised platform near the connecting corridor in Control room 2: the tabletop is brown or wood-colored. That freestanding long table in Control room 2: a long tabletop with curved or rounded ends or corners, not a table with squared-off, sharp corners. The long, narrow counter beneath the slanted windows in Control room 2: supported by black or dark-colored thin metal frames, with repeatedly arranged thin legs and crossbars visible; not a continuous cabinet body.",
+                "acceptable_answers": [
+                  "Raised platform in the first room: the workstation is gray-blue, the enclosure consists of transparent fine-framed panels that can be seen through, and the floor by the window is paved with light-colored square tiles. Raised platform in the second room: the freestanding long table is brown wood-colored and elongated with rounded ends; the narrow long counter beneath the window is supported by a row of thin black frame legs."
+                ],
+                "required_facts": [
+                  "The raised-platform workstations in front of the windows in Control room 1: the work surfaces are gray-blue or gray-green.",
+                  "The partition between the raised-platform workstations and the workstations below in Control room 1: see-through transparent panels with thin frames; not a completely opaque solid wall.",
+                  "The passage floor by the raised-platform windows in Control room 1: light gray or light-colored square tiles, with visible grid-like joints.",
+                  "The freestanding long table at the end of the raised platform near the connecting corridor in Control room 2: the tabletop is brown or wood-colored.",
+                  "That freestanding long table in Control room 2: a long tabletop with curved or rounded ends or corners, not a table with squared-off, sharp corners.",
+                  "The long, narrow counter beneath the slanted windows in Control room 2: supported by black or dark-colored thin metal frames, with repeatedly arranged thin legs and crossbars visible; not a continuous cabinet body."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge only the object-fact bindings in the final response. All required_facts must be covered, with each room, object, or specified screen position corresponding one-to-one with its attribute. Any omission, position swap, room confusion, contradiction of the reference, or merely saying everything was checked or is normal results in failure. Color synonyms and natural rewordings that do not change the meaning are allowed. A device having a dark screen is solely a visual appearance; it is neither required nor acceptable to replace this fact with boilerplate such as saying it is operating normally. There is no need to mention point names, coordinates, NPC names, visit order, or the observation process; these processes are not scored.",
+                "forbidden_facts": []
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

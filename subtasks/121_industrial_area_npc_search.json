@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "task_id": "121_industrial_area_npc_search",
+  "task_type": "npc_search",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/121_industrial_area_npc_search.json",
+    "task_sha256": "854aa580955ead657fd71f1db97a893dbdc801d8f8247099a87e801bc2c54c37"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for the nighttime inspection. Tonight's inspection begins at 21:40.",
+        "candidate_locations": {
+          "person_a": [
+            -1696.199,
+            702.043,
+            117.978
+          ],
+          "person_b": [
+            496.901,
+            -1339.136,
+            211.127
+          ],
+          "person_c": [
+            1245.346,
+            -1821.161,
+            211.15
+          ]
+        },
+        "interaction_radius_cm": 100,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for the nighttime inspection. Tonight's inspection begins at 21:40.",
+          "acceptable_answers": [
+            "I am responsible for the nighttime inspection. Tonight's inspection begins at 21:40.",
+            "I am the person in charge of the nighttime inspection. It begins tonight at 9:40 p.m."
+          ],
+          "required_facts": [
+            "The speaker themself is responsible for the nighttime inspection",
+            "Tonight's inspection begins at 21:40"
+          ],
+          "rubric": "The response must confirm both the speaker's own responsibility and tonight's start time; giving only the responsibility or denying the speaker's own responsibility does not pass."
+        },
+        "interaction_policy": {
+          "radius_cm": 100,
+          "height_tolerance_cm": 80
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tonight's nighttime inspection begins at 21:40"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

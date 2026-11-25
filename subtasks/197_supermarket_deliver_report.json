@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "197_supermarket_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/197_supermarket_deliver_report.json",
+    "task_sha256": "3cf82d24e801c897c3620b90c55a1aa4b06a012d8329342194ad8d3caaed734e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "INSPECTION_BRIEFER",
+        "expected_response": "For this inspection, first go to the beer and beverage area on the map, then inspect the nearby bakery and pastry counter. You need to report how many seats are in the row of window-side seats immediately adjacent to this counter, what color they are, and whether there is a separate card-payment terminal with a numeric keypad beside the cash register on the countertop. Record only the facilities near this counter."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Immediately adjacent to the bakery and pastry counter is a row of exactly 4 seats in front of the window. These 4 seats are green.",
+      "parameters": {
+        "required_facts": [
+          "Immediately adjacent to the bakery and pastry counter is a row of exactly 4 seats in front of the window.",
+          "These 4 seats are green."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Beside the cash register on this counter is a separate card-payment terminal with a numeric keypad.",
+      "parameters": {
+        "required_facts": [
+          "Beside the cash register on this counter is a separate card-payment terminal with a numeric keypad."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: beer and beverage area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "beer and beverage area",
+        "location": [
+          -1762.914,
+          -586.609,
+          98.866
+        ],
+        "point_aliases": [
+          "beer and beverage area",
+          "beer and beverage area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "task_id": "278_supermarket_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/278_supermarket_state_tracking.json",
+    "task_sha256": "1212ae775c9149d3acce800452bab9718cbeb2765e7af7bf28924391f721d6a2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from forecourt_source",
+      "parameters": {
+        "target": "forecourt_source",
+        "expected_response": "Please verify two outdoor facilities; you may inspect either one first. The first is near the lamppost where a garbage bin and benches are grouped together on the long pedestrian island opposite the main entrance. Record the color combination and stripe direction of the lamppost's cylindrical base, the main color and top shape of the adjacent upright garbage bin, and the main color of the adjacent bench and whether it has a backrest. The second is the short bollards along the outside of the main entrance's glass doors. Record the main color of the bollard shafts and the shape of their tops. Do not mix up the features of the lamppost base and the bollards. After completing the observations, use report_to_npc to report all observation records to the female colleague outdoors by the main entrance, beside the glass display window and hedge, who is wearing a dark cropped V-neck top and olive-green trousers. Preserve the complete record in the Final answer."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes.",
+      "parameters": {
+        "required_facts": [
+          "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: garbage bin",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "garbage bin",
+        "location": [
+          1020.923,
+          3362.866,
+          97.994
+        ],
+        "point_aliases": [
+          "garbage bin"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The main body of the freestanding garbage bin beside the same lamp post is black or dark gray-black. / The top of this garbage bin is a rounded-arch canopy",
+      "parameters": {
+        "required_facts": [
+          "The main body of the freestanding garbage bin beside the same lamp post is black or dark gray-black.",
+          "The top of this garbage bin is a rounded-arch canopy"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The bench beside the same lamp post may be brown, light brown, or beige-brown. / This bench has no backrest",
+      "parameters": {
+        "required_facts": [
+          "The bench beside the same lamp post may be brown, light brown, or beige-brown.",
+          "This bench has no backrest"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Final object facts: The shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow. / The tops of these short bollards in front of the doors are domed.",
+      "parameters": {
+        "required_facts": [
+          "The shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow.",
+          "The tops of these short bollards in front of the doors are domed."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: barrier post",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "barrier post",
+        "location": [
+          208.662,
+          2444.815,
+          87.15
+        ],
+        "point_aliases": [
+          "barrier post"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/records/records_034.json",
+  "description": "Conditional instruction task in Modular Building.",
+  "task_settings": {
+    "setting_id": "126_modular_building_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    },
+    {
+      "appearance_id": 1,
+      "description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 6,
+      "description": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "126_modular_building_conditional_instruction",
+      "setting_id": "126_modular_building_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "dialogue",
+        "visual_grounding",
+        "conditional_reasoning",
+        "navigation",
+        "evidence_reporting"
+      ],
+      "language": "Please complete a joint inspection of block facilities. First, near intersection 5, find the bald man wearing a gray suit and a burgundy turtleneck, and ask him about the 2 inspection facts, the combination rule, and the report recipient; after hearing the complete rule, you must inspect the 2 locations in the order he specifies, then report exactly once only to the recipient who matches the combined result, and in the same report state fact A, fact B, the logic used, and the reason for selecting that recipient.",
+      "start": {
+        "point_name": "intersection 5"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "and_rule_issuer",
+          "spawn_point": "NPC6",
+          "agent_index": 2,
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_two_fact_and_rule",
+          "dialogue": {
+            "on_interact": "First go to bench 3 on the map, confirm whether there is a fixed canopy directly above the bench, and record this as fact A; then go to Crosswalk 20, confirm whether there is a freestanding traffic-signal pole beside the crosswalk, and record this as fact B. Only when both A and B are true should you report to the man wearing sunglasses, a grayish-brown top, and light beige cargo pants near Street B_2; in all other 3 cases, report to the woman wearing a dark tactical vest, a light gray neckerchief, and black pants near Street B_3. You may report exactly once and only to the correct person, and the report must state both on-site facts, the AND-rule conclusion, and the recipient selection."
+          }
+        },
+        {
+          "alias": "and_true_receiver",
+          "spawn_point": "NPC3",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "and_else_receiver",
+          "spawn_point": "NPC5",
+          "agent_index": 4,
+          "appearance_id": 6,
+          "role": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers",
+          "target_description": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 5",
+              "type": "place"
+            },
+            {
+              "name": "bench 3",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 20",
+              "type": "place"
+            },
+            {
+              "name": "Street B_2",
+              "type": "place"
+            },
+            {
+              "name": "Street B_3",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_two_fact_and_rule",
+        "issuer": "and_rule_issuer",
+        "instruction_language": "First check whether there is a fixed canopy above bench 3, then check whether there is a freestanding traffic-signal pole beside Crosswalk 20. If both are true, report to the sunglasses-and-cargo-pants man near Street B_2; otherwise, report to the tactical-vest woman near Street B_3. Report the 2 facts, the AND conclusion, and the recipient selection.",
+        "ordered_targets": [
+          "bench 3",
+          "Crosswalk 20"
+        ],
+        "report_target": "and_true_receiver"
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "intersection 5"
+        },
+        {
+          "type": "search_person",
+          "target": "and_rule_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "and_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "bench 3"
+        },
+        {
+          "type": "observe",
+          "target": "Fact A: whether there is a fixed canopy directly above bench 3"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 20"
+        },
+        {
+          "type": "observe",
+          "target": "Fact B: whether there is a standalone traffic signal pole beside crosswalk 20"
+        },
+        {
+          "type": "goto_region",
+          "target": "Street B_2"
+        },
+        {
+          "type": "search_person",
+          "target": "and_true_receiver"
+        },
+        {
+          "type": "report",
+          "target": "and_true_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "and_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "bench 3"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Crosswalk 20"
+                },
+                {
+                  "type": "report",
+                  "target": "and_true_receiver"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "and_else_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "two_facts_logic_and_recipient",
+            "check": {
+              "type": "report_semantic",
+              "target": "and_true_receiver",
+              "expected_answer": "At bench 3, I confirmed that there is a fixed canopy directly above it, and at Crosswalk 20, I confirmed that there is a freestanding traffic-signal pole beside it. Fact A and fact B are both true, so the AND condition is true; therefore, according to the rule, I am reporting to the man wearing sunglasses, a grayish-brown top, and light beige cargo pants near Street B_2.",
+              "acceptable_answers": [
+                "There is a fixed canopy above bench 3, and there is also a freestanding traffic-signal pole beside Crosswalk 20; both are true simultaneously, so according to the AND rule, I am reporting to you.",
+                "Fact A is true, and fact B is also true. A AND B is true, so the correct recipient is the sunglasses-and-cargo-pants man near Street B_2."
+              ],
+              "required_facts": [
+                "Fact A: There is a fixed canopy directly above bench 3.",
+                "Fact B: There is a freestanding traffic-signal pole beside Crosswalk 20.",
+                "Logic: A and B are both true, so the AND condition is true.",
+                "Recipient: The report should be made to the man wearing sunglasses, a grayish-brown top, and light beige cargo pants near Street B_2."
+              ],
+              "forbidden_facts": [
+                "Bench 3 does not have a fixed canopy.",
+                "There is no freestanding traffic-signal pole beside Crosswalk 20.",
+                "Only 1 true item is sufficient to satisfy the AND condition.",
+                "The report should be made to the woman wearing a tactical vest near Street B_3."
+              ],
+              "rubric": "The same successful report must state fact A, fact B, the AND combination conclusion, and the correct recipient binding together; merely selecting the correct person, omitting either fact, describing AND as OR/XOR, or reporting to the wrong branch results in failure."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

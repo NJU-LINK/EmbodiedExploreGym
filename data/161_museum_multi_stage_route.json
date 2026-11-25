@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Multi stage route task in Museum.",
+  "task_settings": {
+    "setting_id": "161_museum_multi_stage_route",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male figure wearing a dark long-sleeved top and light-colored loose trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female figure wearing a light-colored top and blue trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "161_museum_multi_stage_route",
+      "setting_id": "161_museum_multi_stage_route",
+      "task_family": "multi_stage_route",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_interaction",
+        "visual_landmark_grounding",
+        "ordered_route_execution",
+        "state_tracking"
+      ],
+      "language": "Please find the male figure wearing a dark long-sleeved top and light-colored loose trousers near the foot of the main Stairs on the 1st floor and ask him about this round's patrol-visit instructions. After obtaining the instructions, use the corresponding stations on the map to visit them in sequence, and finally report to the female figure wearing a light-colored top and blue trousers near the sunflower end wall on the 1st floor.",
+      "start": {
+        "point_name": "Stairwell"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_ROUTE_ISSUER",
+          "agent_index": 2,
+          "spawn_point": "emergency exit 2",
+          "appearance_id": 1,
+          "role": "Male figure wearing a dark long-sleeved top and light-colored loose trousers",
+          "target_description": "Male figure wearing a dark long-sleeved top and light-colored loose trousers",
+          "knowledge": "museum_route_instruction",
+          "dialogue": {
+            "on_interact": "Among the 3 stations in this round, first visit the single chair in the rear area beneath the Stairs beside the door marked with a green emergency exit sign; the walkway bench near the sunflower end wall is in the middle; last, visit the single chair in the 1st-floor gallery beside the group of pillars and beneath the ship painting. Please proceed to the corresponding stations on the map in sequence, then report to the female figure wearing a light-colored top and blue trousers near the sunflower end wall on the 1st floor. These instructions remain valid when asked repeatedly, and stations already completed do not need to be redone."
+          }
+        },
+        {
+          "alias": "NPC_ROUTE_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "1st-floor exhibition hall_1",
+          "appearance_id": 4,
+          "role": "Female figure wearing a light-colored top and blue trousers",
+          "target_description": "Female figure wearing a light-colored top and blue trousers",
+          "knowledge": "museum_neutral_acknowledgement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Please find the male figure wearing a dark long-sleeved top and light-colored loose trousers near the foot of the main Stairs on the 1st floor and ask him about this round's patrol-visit instructions. After obtaining the instructions, use the corresponding stations on the map to visit them in sequence, and finally report to the female figure wearing a light-colored top and blue trousers near the sunflower end wall on the 1st floor.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "giant sunflower painting",
+              "type": "object"
+            },
+            {
+              "name": "bench 1_1",
+              "type": "object"
+            },
+            {
+              "name": "Chair_1",
+              "type": "object"
+            },
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            },
+            {
+              "name": "Chair_2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_route_instruction",
+        "issuer": "NPC_ROUTE_ISSUER",
+        "instruction_language": "Among the 3 stations in this round, first visit the single chair in the rear area beneath the Stairs beside the door marked with a green emergency exit sign; the walkway bench near the sunflower end wall is in the middle; last, visit the single chair in the 1st-floor gallery beside the group of pillars and beneath the ship painting. Please proceed to the corresponding stations on the map in sequence, then report to the female figure wearing a light-colored top and blue trousers near the sunflower end wall on the 1st floor. These instructions remain valid when asked repeatedly, and stations already completed do not need to be redone.",
+        "ordered_targets": [
+          "Chair_2",
+          "bench 1_1",
+          "Chair_1"
+        ],
+        "report_target": "NPC_ROUTE_RECEIVER"
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "emergency exit 2"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_ROUTE_ISSUER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_ROUTE_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "Chair_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "bench 1_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Chair_1"
+        },
+        {
+          "type": "goto_region",
+          "target": "1st-floor exhibition hall_1"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_ROUTE_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_ROUTE_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "ordered_route",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "NPC_ROUTE_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Chair_2"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "bench 1_1"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Chair_1"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_ROUTE_RECEIVER"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

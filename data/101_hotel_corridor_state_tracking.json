@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "State tracking task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "101_hotel_corridor_state_tracking",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers."
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "101_hotel_corridor_state_tracking",
+      "setting_id": "101_hotel_corridor_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue",
+        "semantic_navigation"
+      ],
+      "language": "Compile a luggage record for the public areas on this floor. In the central rest area, there is a woman with short dark hair, wearing a black low-V-neck short-sleeved top and dark trousers. Near the curtained end of the main corridor, there is a bald man wearing glasses and a dark red turtleneck top. Each of the two explains the verification items for which they are respectively responsible. At the end, distinguish by area between luggage on carts, luggage on the ground beside carts, and independently placed luggage, and provide the quantity, color, and status information they require for each item.",
+      "start": {
+        "point_name": "npc2_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "inspection_source_a",
+          "agent_index": 2,
+          "spawn_point": "npc2_1",
+          "appearance_id": 3,
+          "role": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "target_description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "knowledge": "visual_inspection_scope",
+          "dialogue": {
+            "on_interact": "I am responsible for the two luggage carts with gold arched frames. The first is in front of the doors to guest rooms 305 and 306: separately record how many suitcases are on the cart and the color of each, as well as the quantity and colors of the suitcases placed separately on the floor beside the cart. The second is in the central rest area: record whether it has any suitcases and the color of its load platform. The colleague wearing a dark red turtleneck at the far end of the curtains is responsible for the final item."
+          }
+        },
+        {
+          "alias": "inspection_source_b",
+          "agent_index": 3,
+          "spawn_point": "npc1",
+          "appearance_id": 14,
+          "role": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "target_description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "knowledge": "visual_inspection_scope",
+          "dialogue": {
+            "on_interact": "I am responsible for the suitcase placed separately on the floor outside Room 311, next to the food cart. Record its quantity, color, whether it is upright or lying flat, and whether its telescoping handle is extended; list this item separately from the records for the two luggage carts."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "rest area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_inspection_scopes",
+        "issuers": [
+          "inspection_source_a",
+          "inspection_source_b"
+        ],
+        "instruction_language": "I am responsible for the two luggage carts with gold arched frames. The first is in front of the doors to guest rooms 305 and 306: separately record how many suitcases are on the cart and the color of each, as well as the quantity and colors of the suitcases placed separately on the floor beside the cart. The second is in the central rest area: record whether it has any suitcases and the color of its load platform. The colleague wearing a dark red turtleneck at the far end of the curtains is responsible for the final item.\nI am responsible for the suitcase placed separately on the floor outside Room 311, next to the food cart. Record its quantity, color, whether it is upright or lying flat, and whether its telescoping handle is extended; list this item separately from the records for the two luggage carts.",
+        "ordered_targets": [
+          "rest area"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers."
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_source_a"
+        },
+        {
+          "type": "search_person",
+          "target": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed."
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_source_b"
+        },
+        {
+          "type": "goto_point",
+          "target": "luggage cart"
+        },
+        {
+          "type": "goto_point",
+          "target": "food cart 1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Empty Luggage Cart"
+        },
+        {
+          "type": "goto_point",
+          "target": "suitcase"
+        },
+        {
+          "type": "observe",
+          "target": "luggage cart"
+        },
+        {
+          "type": "observe",
+          "target": "food cart 1"
+        },
+        {
+          "type": "observe",
+          "target": "Empty Luggage Cart"
+        },
+        {
+          "type": "observe",
+          "target": "suitcase"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "inspection_source_a",
+                "inspection_source_b"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "There are two suitcases on the gold luggage cart in front of Rooms 305/306, one green and one dark blue; there is also a red suitcase on the floor beside the cart. The gold luggage cart in the central rest area is empty, and its platform is red. Beside the food cart outside Room 311, there is only one separate olive-green wheeled suitcase, standing upright on the floor with its handle extended.",
+                "acceptable_answers": [
+                  "There are two suitcases on the gold luggage cart in front of Rooms 305/306, one green and one dark blue; there is also a red suitcase on the floor beside the cart. The gold luggage cart in the central rest area is empty, and its platform is red. Beside the food cart outside Room 311, there is only one separate olive-green wheeled suitcase, standing upright on the floor with its handle extended.",
+                  "At Rooms 305 and 306: there are two pieces on the cart, a green suitcase and a blue suitcase; there is one red suitcase on the floor. The gold cart in the rest area has no suitcases, and its load-bearing surface is red. The separate suitcase in front of Room 311 is a green suitcase, standing upright with its handle pulled up."
+                ],
+                "required_facts": [
+                  "There are two suitcases on the platform of the gold luggage cart in front of Rooms 305/306: one green/olive-green and one dark blue.",
+                  "A red suitcase stands upright independently on the floor beside the same luggage cart; the red suitcase is not on the cart.",
+                  "The gold luggage cart in the central rest area has no suitcases, and its load-bearing platform is red.",
+                  "One green/olive-green suitcase is placed separately on the floor beside the food cart outside Room 311; the suitcase is upright, with its handle extended."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge only whether all object-location-fact bindings in the Final answer are correct. Every required_facts entry must be explicitly covered; spelled-out numbers or Arabic numerals, natural synonymous rewording, and equivalent coarse-grained color terms are accepted. No fixed sentence pattern or answer order is required. Missing any necessary fact, swapping locations or object attributes, substituting a total for itemized values, vague boilerplate, or unresolved contradictions all result in failure. Extra details need not be provided, and no process evidence of actual visits, observations, inquiries, reporting recipients, or action order may be required; an NPC's fixed response is not a success signal."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

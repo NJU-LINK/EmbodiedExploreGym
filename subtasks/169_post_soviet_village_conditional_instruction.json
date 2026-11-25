@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "169_post_soviet_village_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/169_post_soviet_village_conditional_instruction.json",
+    "task_sha256": "893af9e8edf0642a86c336b7507928b73a62a4fc885dfadea592fc6899373c70"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "village_house_f_rule_issuer",
+        "expected_response": "First go to House F yard corner 1 and determine whether there is a gazebo with a complete roof in the yard; then go to the center of House F Room A and determine whether there is a large workbench or machinery in the room. If exactly 1 of the 2 conditions is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside House F Room B; if both conditions are true or both are false, report to the bald man wearing glasses, a burgundy turtleneck top, and gray trousers in the area around mailbox A. Report only once to the selected person, and clearly state the 2 facts, the XOR determination, and the recipient conclusion."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: There is a gazebo with a complete roof in the House F yard.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: There is a gazebo with a complete roof in the House F yard."
+        ],
+        "observation_target": "House F yard corner 1",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "village_house_f_xor_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: There is no large workbench or machinery inside House F Room A.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: There is no large workbench or machinery inside House F Room A."
+        ],
+        "observation_target": "center of House F Room A",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "village_house_f_xor_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: House F yard corner 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House F yard corner 1",
+        "location": [
+          -150395.684,
+          -119274.404,
+          4995.85
+        ],
+        "point_aliases": [
+          "House F yard corner 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: center of House F Room A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "center of House F Room A",
+        "location": [
+          -152624.592,
+          -120600.913,
+          5031.286
+        ],
+        "point_aliases": [
+          "center of House F Room A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

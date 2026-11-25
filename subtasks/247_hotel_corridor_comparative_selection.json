@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "task_id": "247_hotel_corridor_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/247_hotel_corridor_comparative_selection.json",
+    "task_sha256": "e14426957bddeeecf13f9f6401a3daa7a57ba083b535f20ecf98f3a3abe16ff8"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Final object facts: food cart 1 is upright and currently has 3 horizontal tiers of original storage trays",
+      "parameters": {
+        "required_facts": [
+          "food cart 1 is upright and currently has 3 horizontal tiers of original storage trays"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: food cart 2 is upright and currently has 3 horizontal tiers of original storage trays",
+      "parameters": {
+        "required_facts": [
+          "food cart 2 is upright and currently has 3 horizontal tiers of original storage trays"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: food cart 3 is lying on its side and currently has 0 horizontal tiers of original storage trays",
+      "parameters": {
+        "required_facts": [
+          "food cart 3 is lying on its side and currently has 0 horizontal tiers of original storage trays"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "D",
+      "title": "Choose the candidate(s) and explain the comparison",
+      "parameters": {
+        "required_facts": [
+          "The maximum is 3 levels; food cart 1 and food cart 2 are both selected, while food cart 3 is not selected."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "selection and decisive comparison only; other candidate attributes are independent B facts"
+      }
+    }
+  ]
+}

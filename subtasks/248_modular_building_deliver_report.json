@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "248_modular_building_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/248_modular_building_deliver_report.json",
+    "task_sha256": "37e2092842a28d758cf869757713faf282825c9069b9a02091b90b3de840a579"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from c1_survey_contact",
+      "parameters": {
+        "target": "c1_survey_contact",
+        "expected_response": "Please first register at Street E_2. Inspect the bench on the sidewalk along this section of street that is immediately beside the exterior wall of the red-brick building. Report two items: whether the backrest is a single solid panel or consists of spaced slats, and state the direction in which the slats run; and whether there is a canopy above the seat and, if so, describe how the canopy's front edge is supported. Record only the on-site structure; there is no need to determine the material or state of repair or to read any text. The recipient is at the other end of this section of street, away from the intersection where we are currently speaking, near the cross-street markings. He is a man wearing glasses, a burgundy short-sleeved polo shirt, and off-white trousers. After registering, use report_to_npc to submit the complete observation report to him. If you mistakenly report to someone else, you may subsequently submit it to the designated person; registration that has already been completed does not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The specified bench’s backrest consists of spaced vertical bars, not a single solid panel.",
+      "parameters": {
+        "required_facts": [
+          "The specified bench’s backrest consists of spaced vertical bars, not a single solid panel."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c1_report_recipient"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: bench 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 3",
+        "location": [
+          -1362.082,
+          -1039.034,
+          108.15
+        ],
+        "point_aliases": [
+          "bench 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: There is a canopy above the same bench, and the canopy's front edge is supported by columns/poles extending to the ground.",
+      "parameters": {
+        "required_facts": [
+          "There is a canopy above the same bench, and the canopy's front edge is supported by columns/poles extending to the ground."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c1_report_recipient"
+        }
+      }
+    }
+  ]
+}

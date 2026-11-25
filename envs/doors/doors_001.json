@@ -1,0 +1,904 @@
+{
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "corner",
+      "type": "npc_spawn",
+      "note": "Control room 1, corner, beside a window",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        878.795,
+        1629.434,
+        197.832,
+        0.0,
+        -132.713,
+        0.0
+      ],
+      "location": [
+        878.795,
+        1629.434,
+        197.832
+      ],
+      "rotation": [
+        0.0,
+        -132.713,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "door 1",
+      "type": "static_or_facade",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        928.83,
+        412.681,
+        98.15,
+        0.0,
+        11.272,
+        -0.0
+      ],
+      "location": [
+        928.83,
+        412.681,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        11.272,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "small step",
+      "type": "entrance",
+      "note": "Control room 1, small step, can be used to reach the platform along the edge of the Control room",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        937.844,
+        726.937,
+        98.15,
+        0.0,
+        96.04,
+        -0.0
+      ],
+      "location": [
+        937.844,
+        726.937,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        96.04,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "Filing cabinet_1",
+      "type": "object",
+      "note": "Control room 1, corner, with a group of filing cabinets placed against the wall",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        337.009,
+        -1029.664,
+        98.15,
+        0.0,
+        -76.635,
+        0.0
+      ],
+      "location": [
+        337.009,
+        -1029.664,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -76.635,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "person",
+      "type": "observation",
+      "note": "Control room 1, corner, with a person standing beside a group of filing cabinets",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        41.291,
+        -1211.525,
+        98.15,
+        0.0,
+        -174.625,
+        0.0
+      ],
+      "location": [
+        41.291,
+        -1211.525,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -174.625,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "Center of control room 1",
+      "type": "room_center",
+      "note": "Control room 1, central area, surrounded by filing cabinets and desks",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        14.832,
+        -78.218,
+        98.15,
+        0.0,
+        91.135,
+        -0.0
+      ],
+      "location": [
+        14.832,
+        -78.218,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        91.135,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "desktop computer 1",
+      "type": "object",
+      "note": "Control room 1, currently facing the desktop computer; the computer can be opened and operated",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -474.276,
+        165.243,
+        98.15,
+        0.0,
+        116.74,
+        -0.0
+      ],
+      "location": [
+        -474.276,
+        165.243,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        116.74,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "desktop computers 2 and 3",
+      "type": "object",
+      "note": "Control room 1, computer 2 is on the left and 3 is on the right; currently facing the screens of both computers",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -422.595,
+        138.232,
+        98.15,
+        0.0,
+        52.745,
+        -0.0
+      ],
+      "location": [
+        -422.595,
+        138.232,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        52.745,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Monitor 1",
+      "type": "object",
+      "note": "Control room 1, there is a monitor on the ceiling displaying a satellite image",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        206.984,
+        594.389,
+        98.15,
+        0.0,
+        -27.932,
+        0.0
+      ],
+      "location": [
+        206.984,
+        594.389,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -27.932,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "Filing cabinet_2",
+      "type": "object",
+      "note": "Control room 1, a row of filing cabinets against the wall near the door",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -824.573,
+        210.099,
+        98.15,
+        0.0,
+        -147.755,
+        0.0
+      ],
+      "location": [
+        -824.573,
+        210.099,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -147.755,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "door 2",
+      "type": "entrance",
+      "note": "door from Control room 2 to Control room 1, passable",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -967.142,
+        405.456,
+        98.15,
+        0.0,
+        -6.385,
+        0.0
+      ],
+      "location": [
+        -967.142,
+        405.456,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -6.385,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "door 3",
+      "type": "entrance",
+      "note": "door from Control room 1 to Control room 2, passable",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1750.34,
+        423.707,
+        98.15,
+        0.0,
+        178.665,
+        -0.0
+      ],
+      "location": [
+        -1750.34,
+        423.707,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        178.665,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "office area",
+      "type": "object",
+      "note": "Control room 2, office area, several chairs and several computers at the desks",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2012.989,
+        -93.675,
+        98.15,
+        0.0,
+        149.482,
+        -0.0
+      ],
+      "location": [
+        -2012.989,
+        -93.675,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        149.482,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "door 4",
+      "type": "static_or_facade",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1857.419,
+        -778.564,
+        98.15,
+        0.0,
+        2.459,
+        -0.0
+      ],
+      "location": [
+        -1857.419,
+        -778.564,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        2.459,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "office area 2",
+      "type": "object",
+      "note": "Control room 2, office area 2, near the wall, with a row of numerous filing cabinets behind the wall",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1899.959,
+        -1052.732,
+        98.15,
+        0.0,
+        -151.233,
+        0.0
+      ],
+      "location": [
+        -1899.959,
+        -1052.732,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -151.233,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "Corner of control room 2",
+      "type": "npc_spawn",
+      "note": "Beside the glass dome",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1862.184,
+        -1257.774,
+        98.15,
+        0.0,
+        139.775,
+        -0.0
+      ],
+      "location": [
+        -1862.184,
+        -1257.774,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        139.775,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "office area 3",
+      "type": "object",
+      "note": "Control room 2, office area 3, desks and several chairs and computers, near the wall, with filing cabinets still behind the wall",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2940.284,
+        -1172.912,
+        98.15,
+        0.0,
+        165.706,
+        -0.0
+      ],
+      "location": [
+        -2940.284,
+        -1172.912,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        165.706,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "large red LED digital tube display",
+      "type": "object",
+      "note": "Control room 2, against the wall, with the numbers 031 20 12 48 on the display",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3400.161,
+        -1199.576,
+        98.15,
+        0.0,
+        136.709,
+        -0.0
+      ],
+      "location": [
+        -3400.161,
+        -1199.576,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        136.709,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "door 5",
+      "type": "static_or_facade",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3737.678,
+        -842.236,
+        98.15,
+        0.0,
+        -177.297,
+        0.0
+      ],
+      "location": [
+        -3737.678,
+        -842.236,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -177.297,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "office area 4",
+      "type": "object",
+      "note": "Inside Control room 2, desks and several chairs and desktop computers",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3503.694,
+        -589.773,
+        98.15,
+        0.0,
+        36.904,
+        -0.0
+      ],
+      "location": [
+        -3503.694,
+        -589.773,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        36.904,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "Building center 2",
+      "type": "room_center",
+      "note": "in the center of Control room 2, near two office areas",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2974.517,
+        -540.357,
+        98.15,
+        0.0,
+        33.97,
+        -0.0
+      ],
+      "location": [
+        -2974.517,
+        -540.357,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        33.97,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "Corner 2 of control room 2",
+      "type": "room_corner",
+      "note": "Near the glass dome",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1932.143,
+        1629.847,
+        197.143,
+        0.0,
+        -99.364,
+        0.0
+      ],
+      "location": [
+        -1932.143,
+        1629.847,
+        197.143
+      ],
+      "rotation": [
+        0.0,
+        -99.364,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "Control room corner",
+      "type": "npc_spawn",
+      "note": "Beside the glass dome",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1932.143,
+        1629.847,
+        197.143,
+        0.0,
+        -156.559,
+        0.0
+      ],
+      "location": [
+        -1932.143,
+        1629.847,
+        197.143
+      ],
+      "rotation": [
+        0.0,
+        -156.559,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "fence",
+      "type": "object",
+      "note": "A waist-high fence separating different areas of the Control room and the path into the glass dome",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2168.775,
+        1629.408,
+        197.821,
+        0.0,
+        -110.039,
+        0.0
+      ],
+      "location": [
+        -2168.775,
+        1629.408,
+        197.821
+      ],
+      "rotation": [
+        0.0,
+        -110.039,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "Table",
+      "type": "object",
+      "note": "A row of long yellow tables immediately next to the glass dome.",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2168.775,
+        1629.408,
+        197.821,
+        0.0,
+        157.971,
+        -0.0
+      ],
+      "location": [
+        -2168.775,
+        1629.408,
+        197.821
+      ],
+      "rotation": [
+        0.0,
+        157.971,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "meeting venue",
+      "type": "object",
+      "note": "One orange Table with four chairs, separated from the other areas of Control room 2 by a waist-high fence around the outside.",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3286.298,
+        1610.522,
+        197.91,
+        0.0,
+        -125.746,
+        0.0
+      ],
+      "location": [
+        -3286.298,
+        1610.522,
+        197.91
+      ],
+      "rotation": [
+        0.0,
+        -125.746,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "one row of large display screens, five in total",
+      "type": "object",
+      "note": "Inside Control room 2, the displays from left to right show an overhead view of city lights at night, a rocket launch tower at sunset, a white-line trajectory diagram on a blue background, a planetary image, and a partial image of Earth",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -2823.328,
+        1057.792,
+        98.15,
+        0.0,
+        -96.749,
+        0.0
+      ],
+      "location": [
+        -2823.328,
+        1057.792,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -96.749,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "door 6",
+      "type": "static_or_facade",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -3742.649,
+        408.884,
+        98.15,
+        0.0,
+        170.495,
+        -0.0
+      ],
+      "location": [
+        -3742.649,
+        408.884,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        170.495,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "one large row of display screens, four in total",
+      "type": "object",
+      "note": "Inside Control room 1, the displays from left to right show an overhead view of city lights at night, a launch tower at sunset, a white-line trajectory diagram on a blue background, and a planetary image",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -323.636,
+        935.662,
+        98.15,
+        0.0,
+        -93.257,
+        0.0
+      ],
+      "location": [
+        -323.636,
+        935.662,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -93.257,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "foreground workstation",
+      "type": "object",
+      "note": "located in a corner of Control room 1, with a keyboard, mouse, and mouse pad visible on the work surface",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -803.609,
+        1450.652,
+        198.15,
+        0.0,
+        -50.748,
+        0.0
+      ],
+      "location": [
+        -803.609,
+        1450.652,
+        198.15
+      ],
+      "rotation": [
+        0.0,
+        -50.748,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+      "location": [
+        -6742.648999999999,
+        -4257.773999999999,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -6742.648999999999,
+        -4257.773999999999,
+        98.15,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

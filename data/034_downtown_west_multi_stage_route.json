@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Multi stage route task in Downtown West.",
+  "task_settings": {
+    "setting_id": "034_downtown_west_multi_stage_route",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "034_downtown_west_multi_stage_route",
+      "setting_id": "034_downtown_west_multi_stage_route",
+      "task_family": "multi_stage_route",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_interaction",
+        "visual_landmark_grounding",
+        "ordered_route_execution"
+      ],
+      "language": "First go near the outdoor coffee shop with the large blue-purple parasol and the blue-and-white striped shop canopy. Find the Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers and ask him about the patrol itinerary. After receiving the itinerary, visit the corresponding locations on the map one by one in the required order. Finally, go near the eagle statue and report that the visits are complete to the bald male figure wearing glasses, a dark suit, and a black turtleneck underneath. This patrol is limited to outdoor streets and plazas.",
+      "start": {
+        "point_name": "a coffee shop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc1",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "fixed_route_instruction",
+          "dialogue": {
+            "on_interact": "This inspection has three stops in a fixed order: first go to the small arched Bridge on the light-colored stone landscaping, then go to the cylindrical advertising board at the intersection that is wrapped with colorful posters, and finally go to the station containing the sculpture of a bird with spread wings. The map has corresponding candidate locations for all of them; visit each stop in turn. After completing these three stops, go near the eagle statue and report completion of the visits to the male figure who is bald, wears glasses, and is dressed in a dark suit with a black turtleneck underneath. This is the same continuously valid route; repeated inquiries merely restate it, and completed stops do not need to be repeated."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver",
+          "agent_index": 3,
+          "spawn_point": "npc5",
+          "appearance_id": 7,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "neutral_report_acknowledgement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "Pedestrian Street",
+              "type": "place"
+            },
+            {
+              "name": "streetside café",
+              "type": "place"
+            },
+            {
+              "name": "commercial street entrance",
+              "type": "place"
+            },
+            {
+              "name": "mobile food cart",
+              "type": "place"
+            },
+            {
+              "name": "advertising board",
+              "type": "point"
+            },
+            {
+              "name": "small bridge landscape feature",
+              "type": "place"
+            },
+            {
+              "name": "40th-anniversary performance poster",
+              "type": "object"
+            },
+            {
+              "name": "eagle statue",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_route",
+        "issuer": "candidate_1_issuer",
+        "report_target": "candidate_1_receiver",
+        "instruction_language": "This inspection has three stops in a fixed order: first go to the small arched Bridge on the light-colored stone landscaping, then go to the cylindrical advertising board at the intersection that is wrapped with colorful posters, and finally go to the station containing the sculpture of a bird with spread wings. The map has corresponding candidate locations for all of them; visit each stop in turn. After completing these three stops, go near the eagle statue and report completion of the visits to the male figure who is bald, wears glasses, and is dressed in a dark suit with a black turtleneck underneath. This is the same continuously valid route; repeated inquiries merely restate it, and completed stops do not need to be repeated.",
+        "ordered_targets": [
+          "small bridge landscape feature",
+          "advertising board",
+          "eagle statue"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_1_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "small bridge landscape feature"
+        },
+        {
+          "type": "goto_point",
+          "target": "advertising board"
+        },
+        {
+          "type": "goto_point",
+          "target": "eagle statue"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_1_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "route_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "candidate_1_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "small bridge landscape feature"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "advertising board"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "eagle statue"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

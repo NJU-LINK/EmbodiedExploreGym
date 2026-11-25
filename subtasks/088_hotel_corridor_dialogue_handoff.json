@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "088_hotel_corridor_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/088_hotel_corridor_dialogue_handoff.json",
+    "task_sha256": "2c8c0b6d4b15f6e4897e6505ea5a7549b902c4c62938d480d9180fed08b3baeb"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now giving you one guest-room handover document pouch containing one room-status sheet and one to-do list. Please deliver this same document pouch to the man in the sofa rest area in the middle section of the corridor who is wearing a black brimmed hat and a black long-sleeved turtleneck top. During delivery, state in one go that the pouch contains one of each of these two types of documents, and explicitly state that you are giving it to him. Repeated confirmation still refers to this same document pouch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is the same guest-room handover document pouch.",
+            "One room-status sheet inside the bag.",
+            "One to-do list inside the bag."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

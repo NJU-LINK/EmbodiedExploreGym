@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/records/records_033.json",
+  "description": "Comparative selection task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "104_industrial_area_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "104_industrial_area_comparative_selection",
+      "setting_id": "104_industrial_area_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "navigation",
+        "visual_observation",
+        "candidate_attribute_binding",
+        "lexicographic_rule_application",
+        "cross_location_comparison",
+        "semantic_reporting"
+      ],
+      "language": "Select 1 of 3 candidates for the factory-area logistics and storage facility catalog: the “loading and unloading vehicle,” “Oil Drum,” and “large vertical storage tank group” on the semantic map. At each location, look around from close range and record 2 attributes using the same criteria: first, whether the candidate subject is located in an outdoor hard-surface area where the open sky is directly visible; second, whether the candidate’s main load-bearing or storage body is prominently cylindrical, excluding wheels, thin pipes, and small attachments. When selecting, first retain candidates located in open outdoor hard-surface areas, and then, among the retained items, select the one whose main body is prominently cylindrical; if there is still a tie after the second layer, report the tie. The final answer must identify the winner, bind both attributes to each of the 3 candidates, state the items retained by the first layer and how the second layer decided the winner, and identify the key reason each unselected candidate was excluded.",
+      "start": {
+        "point_name": "storeroom"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "loading and unloading vehicle",
+              "type": "object",
+              "description": "Candidate logistics or storage facility observation point A"
+            },
+            {
+              "name": "Oil Drum",
+              "type": "object",
+              "description": "Candidate logistics or storage facility observation point B"
+            },
+            {
+              "name": "large vertical storage tank group",
+              "type": "object",
+              "description": "Candidate logistics or storage facility observation point C"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "loading and unloading vehicle"
+        },
+        {
+          "type": "observe",
+          "target": "surroundings of the loading and unloading vehicle and shape of its main load-bearing body"
+        },
+        {
+          "type": "goto_point",
+          "target": "Oil Drum"
+        },
+        {
+          "type": "observe",
+          "target": "Environment Containing the Oil Drum and Shape of the Main Storage Structure"
+        },
+        {
+          "type": "goto_point",
+          "target": "large vertical storage tank group"
+        },
+        {
+          "type": "observe",
+          "target": "environment of the large vertical storage tank group and the shape of its main storage vessels"
+        },
+        {
+          "type": "report",
+          "target": "winner, first-stage screening, second-stage tiebreaker, and key exclusion facts for the two losing candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the large vertical storage tank group. In the first layer, both the loading and unloading vehicle and the large vertical storage tank group are located in outdoor hard-surface areas where the open sky is directly visible, so both are retained; the Oil Drum is indoors or in a covered area, so it is excluded. In the second layer, the main storage body of the large vertical storage tank group is prominently cylindrical, whereas the main load-bearing body of the loading and unloading vehicle is not cylindrical, so select the large vertical storage tank group. Although the body of the Oil Drum is cylindrical, it did not pass the first layer.",
+          "acceptable_answers": [
+            "Select the large vertical storage tank group: the primary rule retains the outdoor loading and unloading vehicle and storage tank group, while the Oil Drum is eliminated because it is indoors or in a covered area; under the secondary rule, only the storage tank group has a prominently cylindrical main body, so the storage tank group wins.",
+            "The winner is the large vertical storage tank group. Loading and unloading vehicle = open outdoors, non-cylindrical main load-bearing body; Oil Drum = not in the open outdoors, cylindrical body; large vertical storage tank group = open outdoors, cylindrical body. First retain the loading and unloading vehicle and storage tank group based on environment, and then select the storage tank group based on shape."
+          ],
+          "required_facts": [
+            "The winner is the large vertical storage tank group",
+            "The loading and unloading vehicle is located in an open outdoor hard-surface area, and its main load-bearing body is not cylindrical",
+            "The Oil Drum is not located in the specified open outdoor area, but its main storage body is cylindrical",
+            "The large vertical storage tank group is located in an open outdoor hard-surface area, and its main storage body is cylindrical",
+            "The first layer retains the loading and unloading vehicle and the large vertical storage tank group and excludes the Oil Drum",
+            "The second layer selects the large vertical storage tank group based on its prominently cylindrical main body",
+            "The key exclusion reasons for the loading and unloading vehicle and the Oil Drum are each stated"
+          ],
+          "forbidden_facts": [
+            "Treat wheels, thin pipes, or small attachments as the candidate’s main cylindrical body",
+            "Swap the binding of the indoor/outdoor environments or main-body shapes among the 3 candidates",
+            "Select the loading and unloading vehicle or Oil Drum, or incorrectly report a tie"
+          ],
+          "rubric": "Evaluate only the final semantic answer. The answer must select the large vertical storage tank group and fully report the binding of environment and main-body shape for all 3 candidates, the first-layer filtering, the second-layer decision, and the 2 reasons for exclusion. Merely reporting the winner, omitting candidate attributes, swapping bindings, reversing the rule priority, or incorrectly reporting a tie all result in failure. Do not infer the actual visitation or observation process from the answer."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

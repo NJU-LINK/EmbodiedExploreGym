@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Deliver report task in Museum.",
+  "task_settings": {
+    "setting_id": "151_museum_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "151_museum_deliver_report",
+      "setting_id": "151_museum_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "semantic_map_alignment",
+        "npc_interaction",
+        "fact_reporting"
+      ],
+      "language": "Please perform a sculpture-display inspection for the museum staff member and report the on-site facts to the designated recipient. Near the starting point of the grand staircase on the 1st floor, the Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers will explain the inspection target, required destination, and recipient. Complete the inspection and in-person report according to his instructions.",
+      "start": {
+        "point_name": "exhibition hall"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_briefing",
+          "agent_index": 2,
+          "spawn_point": "emergency exit 2",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": {},
+          "dialogue": {
+            "on_interact": "For this round, first go to “Stairs” on the map. Inspect the sculpture on the pedestal beneath the window at the center of the main Stairway Corner, and record whether it is a full-body standing statue or a bust, whether the subject is light or dark, the shape of the base, and whether it has stepped layers. Tell these 4 items to the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers near the end wall of the 1st-floor long gallery far from the grand staircase. The requirements for this round remain valid throughout; parts already completed do not need to be repeated."
+          }
+        },
+        {
+          "alias": "candidate_3_recipient",
+          "agent_index": 3,
+          "spawn_point": "1st-floor exhibition hall_1",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": {},
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "exhibition hall",
+              "type": "room_center"
+            },
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_3_briefing"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_briefing"
+        },
+        {
+          "type": "goto_point",
+          "target": "Stairs"
+        },
+        {
+          "type": "observe",
+          "target": "sculpture"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_recipient"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Stairs"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_recipient",
+              "expected_answer": "Beneath the window at the main Stairway Corner is a dark full-body standing statue. Its base is a square or rectangular pedestal with multiple stepped layers.",
+              "acceptable_answers": [
+                "A dark full-body statue stands on the corner landing beneath the window, with a tiered square pedestal underneath.",
+                "At the center of the Stairway Corner is a dark standing statue, not a half-length bust; its rectangular base has several stepped tiers."
+              ],
+              "required_facts": [
+                "The target is the full-body standing statue beneath the window at the main Stairway Corner, not the half-length bust beside the upper-level railing.",
+                "The main body of the sculpture is dark or dark-colored.",
+                "The base is a square or rectangular pedestal, rather than a cylindrical base.",
+                "The base has a multi-tiered stepped structure."
+              ],
+              "rubric": "Judge only the complete message from the last successful report to the designated recipient. It must express all required_facts simultaneously and contain no contradictions. Synonymous paraphrases and natural omission of repeated object names are accepted. Merely saying that the task is complete, submitting only the Final answer, or mixing in attributes from another floor or another sculpture will all fail; do not concatenate multiple fragmentary reports. Do not add the painting's artist, text, material, exact color code, route traveled, or observation actions as semantic requirements. Confirmation by the fixed NPC does not mean the facts are correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

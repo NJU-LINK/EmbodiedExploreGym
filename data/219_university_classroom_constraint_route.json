@@ -1,0 +1,195 @@
+{
+  "description": "Constraint route task in University Classroom.",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/records_005.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "219_university_classroom_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "central aisle of the lecture hall",
+              "type": "room_center"
+            }
+          ]
+        },
+        "station_names": [
+          "lectern inspection station",
+          "front-row side-aisle station",
+          "back-row right-corner station",
+          "back-row left-corner station",
+          "Fire Exit Station",
+          "Exit Station Beside the Bin"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 200,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "lectern inspection station"
+              ],
+              "height_tolerance_cm": 80,
+              "precedence": [
+                [
+                  "Exit Station Beside the Bin",
+                  "front-row side-aisle station"
+                ],
+                [
+                  "Fire Exit Station",
+                  "back-row right-corner station"
+                ],
+                [
+                  "front-row side-aisle station",
+                  "back-row left-corner station"
+                ],
+                [
+                  "back-row right-corner station",
+                  "back-row left-corner station"
+                ]
+              ],
+              "required_stations": [
+                "Exit Station Beside the Bin",
+                "Fire Exit Station",
+                "front-row side-aisle station",
+                "back-row right-corner station",
+                "back-row left-corner station"
+              ],
+              "stations": {
+                "front-row side-aisle station": {
+                  "location": [
+                    1131.359,
+                    -180.962,
+                    148.168
+                  ],
+                  "point_name": "book"
+                },
+                "back-row right-corner station": {
+                  "location": [
+                    1666.439,
+                    1513.698,
+                    408.275
+                  ],
+                  "point_name": "Classroom corner"
+                },
+                "back-row left-corner station": {
+                  "location": [
+                    -1781.758,
+                    1734.101,
+                    408.275
+                  ],
+                  "point_name": "Classroom"
+                },
+                "Exit Station Beside the Bin": {
+                  "location": [
+                    -1195.565,
+                    -962.209,
+                    108.275
+                  ],
+                  "point_name": "garbage bin"
+                },
+                "Fire Exit Station": {
+                  "location": [
+                    828.088,
+                    -793.333,
+                    127.439
+                  ],
+                  "point_name": "Fire Extinguisher"
+                },
+                "lectern inspection station": {
+                  "location": [
+                    -711.225,
+                    -874.307,
+                    183.788
+                  ],
+                  "point_name": "lectern"
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Please complete an on-site inspection. The map provides only rough area anchors; after go_to reaches an area, you must still observe, identify the station, and move locally to it. The clues below are listed in no particular order and do not represent the inspection order.\n• back-row right-corner station (required station): While facing the lectern, locate the corner where the far-right end of the rear transverse aisle meets the stepped aisle along the wall, and stop in the passage outside the seats.\n• front-row side-aisle station (required station): While facing the lectern, go to the lowest end of the stepped aisle along the right wall, outside the first-row Table, and stop in the aisle beside the handrail; from here, the lectern steps can be viewed from the side, and there is no need to read the book on the Table.\n• back-row left-corner station (required station): While facing the lectern, locate the corner where the far-left end of the rear transverse aisle meets the stepped aisle along the wall, and stop in the passage outside the seats.\n• lectern inspection station (prohibited-registration station): Go up onto the platform, locate the lectern near the green blackboard, and stand on the side of the lectern nearest the blackboard; register only from the floor outside the tabletop.\n• Exit Station Beside the Bin (required station): At the end in front of the lectern, locate the emergency exit with a green-lidded garbage bin beside the door, and stand on the inside of the door; the other exit with a Fire Extinguisher beside it does not count.\n• Fire Exit Station (required station): At the end in front of the lectern, locate the emergency exit with a red Fire Extinguisher mounted beside it, and stop inside the Classroom beside the door.\nOperational ordering constraints:\n• The back-row right-corner station may be formally registered only after the Fire Exit Station has been formally registered.\n• The back-row left-corner station may be formally registered only after the back-row right-corner station has been formally registered.\n• The front-row side-aisle station may be formally registered only after the Exit Station Beside the Bin has been formally registered.\n• The back-row left-corner station may be formally registered only after the front-row side-aisle station has been formally registered.\nRequired stations whose relative order is not specified may be arranged freely. You may explore, identify, or pass by any location beforehand; these do not count as formal inspections. Once you determine that you have reached a station, come to a stable stop and call confirm_station, setting station to the station name above; every required station must be correctly registered at least once. You must not formally register the lectern inspection station, though you may pass nearby. A tool receipt only indicates that the declaration was saved; it does not mean the station or order was correct. An incorrect formal registration cannot be undone by retrying. Come to a stable stop on traversable ground near the described landmark; do not stand on objects or cross walls or railings. After completion, call finish_task to report.\nArrival is judged according to the registered station name; valid areas for different stations may overlap. Adjacent rooms, locations behind walls, areas inside railings, or the wrong floor cannot substitute for the location required by the prompt.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "219_university_classroom_constraint_route",
+      "start": {
+        "point_name": "central aisle of the lecture hall"
+      },
+      "subtasks": [
+        {
+          "target": "garbage bin",
+          "type": "goto_point"
+        },
+        {
+          "target": "Fire Extinguisher",
+          "type": "goto_point"
+        },
+        {
+          "target": "book",
+          "type": "goto_point"
+        },
+        {
+          "target": "Classroom corner",
+          "type": "goto_point"
+        },
+        {
+          "target": "Classroom",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "219_university_classroom_constraint_route"
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

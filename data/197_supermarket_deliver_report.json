@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Deliver report task in Supermarket.",
+  "task_settings": {
+    "setting_id": "197_supermarket_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "197_supermarket_deliver_report",
+      "setting_id": "197_supermarket_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_interaction",
+        "semantic_navigation",
+        "fact_to_object_binding",
+        "directed_reporting"
+      ],
+      "language": "Please conduct a facility inspection of the bakery area. The Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans in the central shelving aisle of the sales floor will explain the destination point and the items that need to be recorded. After completing it, go to the fruit display area and fully tell the observed facts to the bald male figure wearing a gray suit jacket and a burgundy turtleneck underneath.",
+      "start": {
+        "point_name": "rest area 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "npc5",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "For this inspection, first go to the beer and beverage area on the map, then inspect the nearby bakery and pastry counter. You need to report how many seats are in the row of window-side seats immediately adjacent to this counter, what color they are, and whether there is a separate card-payment terminal with a numeric keypad beside the cash register on the countertop. Record only the facilities near this counter."
+          }
+        },
+        {
+          "alias": "REPORT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc4",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fruit Area",
+              "type": "place"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place"
+            },
+            {
+              "name": "Laundry Supplies Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "goto_point",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "bakery"
+        },
+        {
+          "type": "search_person",
+          "target": "REPORT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "REPORT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "beer and beverage area"
+                },
+                {
+                  "type": "report",
+                  "target": "REPORT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "REPORT_RECEIVER",
+              "expected_answer": "The window-side row immediately adjacent to the bakery and pastry counter has 4 green seats; beside the cash register on the counter is a separate card-payment terminal with a numeric keypad.",
+              "acceptable_answers": [
+                "In front of the window beside the bakery counter are 4 green seats, and beside the cash register on the countertop is a separate POS card reader with a keypad.",
+                "That row of window-side seats is green and has 4 seats in total; a separate payment terminal with numeric keys is visible on the checkout counter."
+              ],
+              "required_facts": [
+                "Immediately adjacent to the bakery and pastry counter is a row of exactly 4 seats in front of the window.",
+                "These 4 seats are green.",
+                "Beside the cash register on this counter is a separate card-payment terminal with a numeric keypad."
+              ],
+              "rubric": "Judge only the full body text of the last report successfully sent to the actual REPORT_RECEIVER. All required_facts must be explicitly provided in that report and correctly bound to the corresponding objects or components in the area specified for this inspection; natural synonymous rewording is allowed. Missing any item, merely saying that the inspection has been completed/the task is complete, assigning an attribute to the wrong component, or contradicting the reference facts results in failure. Facts must not be supplied from the final answer, earlier reports, or an NPC’s fixed confirmation dialogue."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

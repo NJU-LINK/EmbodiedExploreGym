@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "249_modular_building_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/249_modular_building_deliver_report.json",
+    "task_sha256": "1be07f89584cceb86ade31fc50feb5444210342b77c2b03e6b56ce287b0fbdfa"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from c2_survey_contact",
+      "parameters": {
+        "target": "c2_survey_contact",
+        "expected_response": "First go to Crosswalk 22 to register. Observe the recessed entrance portico on the ground floor of the adjacent tall building, whose eaves project toward the sidewalk. Please report how the sidewalk connects to the doorway: level access, steps, or a ramp; then state the form of the supporting component at the front edge of the portico and whether its lower end and middle section have the same thickness. It is sufficient to view it clearly from outdoors; there is no need to enter the portico or pass through the door, read signs, or count anything. Continue along the street containing Crosswalk 22 in the direction away from the intersection where we are currently speaking. After passing this entrance, near the crosswalk at the next intersection there is a man wearing glasses, a burgundy short-sleeved polo shirt, and off-white long pants. After registering, use report_to_npc to submit to him a complete report containing the two structural facts. If you mistakenly report to someone else, you may subsequently submit it to the designated person; registration does not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The specified recessed entrance connects the sidewalk to the higher doorway by steps. / There are vertical columns along the front edge of this entrance porch, and the column feet/bases are wider than the column shafts.",
+      "parameters": {
+        "required_facts": [
+          "The specified recessed entrance connects the sidewalk to the higher doorway by steps.",
+          "There are vertical columns along the front edge of this entrance porch, and the column feet/bases are wider than the column shafts."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c2_report_recipient"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: House O",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House O",
+        "location": [
+          -1694.091,
+          8888.432,
+          234.946
+        ],
+        "point_aliases": [
+          "House O"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

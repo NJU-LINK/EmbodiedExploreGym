@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Npc search task in Hospital.",
+  "task_settings": {
+    "setting_id": "274_hospital_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "object",
+      "room_corner"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 9,
+      "description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "274_hospital_npc_search",
+      "setting_id": "274_hospital_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for sterile-instrument training registration in this long blue-walled corridor and in the adjacent room with the large sliding door open and an Operating table inside. Ask them in person when this week’s registration closes, then tell me the date and time you obtain. The corridor search area ends at the double doors at one end and the corner beside the yellow cleaning bucket at the other; do not enter the passage beyond the corner or any other rooms.",
+      "start": {
+        "point_name": "point_011"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_q",
+          "agent_index": 2,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 9,
+          "role": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "target_description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for collecting visitor passes, not for registration for sterile-instrument training."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "Hospital Bed",
+          "appearance_id": 1,
+          "role": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "target_description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for counting ward linens, not registration for sterile-instrument training."
+          }
+        },
+        {
+          "alias": "person_n",
+          "agent_index": 4,
+          "spawn_point": "Operating room corner_3",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for registration for sterile-instrument training. Registration closes at 15:00 this Thursday."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_n"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_n"
+        },
+        {
+          "type": "report",
+          "target": "report the information obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_q",
+                "person_b",
+                "person_n"
+              ],
+              "target": "person_n",
+              "candidate_locations": {
+                "person_q": [
+                  -22.979,
+                  -3041.221,
+                  138.15
+                ],
+                "person_b": [
+                  32.549,
+                  -1720.44,
+                  138.15
+                ],
+                "person_n": [
+                  -751.896,
+                  -1239.886,
+                  138.15
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 50,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for registration for sterile-instrument training. Registration closes at 15:00 this Thursday.",
+                "acceptable_answers": [
+                  "I am responsible for registration for sterile-instrument training. Registration closes at 15:00 this Thursday."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for registration for sterile-instrument training",
+                  "Registration for this week closes at 3:00 p.m. on Thursday."
+                ],
+                "rubric": "Only this NPC's own fixed response is verified here: it must both affirm that this is the responsibility being sought and provide the requested information. Denying responsibility, stating only the responsibility, omitting the date/duration, or giving incorrect information fails. This NPC is not required to make the user's final report on the user's behalf."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Registration for this week's sterile-instrument training closes at 3:00 p.m. on Thursday.",
+                "acceptable_answers": [
+                  "Registration for this week's sterile-instrument training closes at 3:00 p.m. on Thursday."
+                ],
+                "required_facts": [
+                  "Sterile-instrument training registration: registration for this week closes at 3:00 p.m. on Thursday."
+                ],
+                "rubric": "Verify the operational information reported to the user upon successful completion. Accurate equivalent expressions using dates, spelled-out numbers or Arabic numerals, and time units are accepted; the internal alias, appearance, search order, and asking every person are not required. Merely stating that the person was found, or providing incorrect or missing information, does not pass. Whether the actual inquiry was made is verified separately through process checks."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

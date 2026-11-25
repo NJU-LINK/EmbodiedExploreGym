@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Npc search task in Museum.",
+  "task_settings": {
+    "setting_id": "293_museum_npc_search",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "293_museum_npc_search",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "setting_id": "293_museum_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for loan registration of the museum’s audio-guide equipment in the long first-floor gallery, the public space behind the bottom of the Stairs, and the sculpture landing midway up the main Stairs. Ask them in person for the date and time of this week’s loan-registration deadline, then tell me the information you obtain. The search area ends at the midway landing; there is no need to enter the long second-floor gallery or the area behind the emergency-exit door.",
+      "start": {
+        "point_name": "1st-floor exhibition hall_1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_k",
+          "agent_index": 2,
+          "spawn_point": "exhibition hall",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for replenishing printed exhibition brochures, not for equipment loan registration for the museum’s audio guides."
+          }
+        },
+        {
+          "alias": "person_r",
+          "agent_index": 3,
+          "spawn_point": "Stairwell",
+          "appearance_id": 4,
+          "role": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers",
+          "target_description": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for equipment loan registration for the museum’s audio guides. This week’s equipment loan registration closes at 4:00 p.m. on Wednesday."
+          }
+        },
+        {
+          "alias": "person_m",
+          "agent_index": 4,
+          "spawn_point": "Stairway Corner",
+          "appearance_id": 13,
+          "role": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "target_description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for counting the number of people in group visits, not equipment-loan registration for the venue's recorded audio guide."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_r"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_r"
+        },
+        {
+          "type": "report",
+          "target": "report the information obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_k",
+                "person_r",
+                "person_m"
+              ],
+              "target": "person_r",
+              "candidate_locations": {
+                "person_k": [
+                  138.652,
+                  -54.54,
+                  -611.725
+                ],
+                "person_r": [
+                  3087.092,
+                  -336.054,
+                  -611.725
+                ],
+                "person_m": [
+                  3256.145,
+                  100.758,
+                  -236.959
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for equipment loan registration for the museum’s audio guides. This week’s equipment loan registration closes at 4:00 p.m. on Wednesday.",
+                "acceptable_answers": [
+                  "I am responsible for equipment loan registration for the museum’s audio guides. This week’s equipment loan registration closes at 4:00 p.m. on Wednesday."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for registering equipment loans for the museum's audio guide.",
+                  "Registration for borrowing equipment this week closes at 4:00 p.m. on Wednesday."
+                ],
+                "rubric": "This stage verifies only the current NPC's actual reply: they must affirm that they have the sought responsibility and clearly state the requested information. Denying that responsibility, providing only the responsibility without the information, or providing only the information without the responsibility does not satisfy the requirement. Facts from other NPCs, the visit order, and a final report are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for registering equipment loans for the museum's audio guide states: registration for equipment loans this week closes at 4:00 p.m. on Wednesday.",
+                "acceptable_answers": [
+                  "The staff member responsible for registering equipment loans for the museum's audio guide states: registration for equipment loans this week closes at 4:00 p.m. on Wednesday."
+                ],
+                "required_facts": [
+                  "Registration for borrowing equipment this week closes at 4:00 p.m. on Wednesday."
+                ],
+                "rubric": "This stage verifies only the final information report to the user. Natural synonymous expressions are allowed; internal aliases, character appearances, and route descriptions are not required. The information requested in the prompt must be provided in full; an incorrect date or time, or omission of one item of information, will not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

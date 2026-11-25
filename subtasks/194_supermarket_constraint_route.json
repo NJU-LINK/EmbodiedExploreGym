@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "task_id": "194_supermarket_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/194_supermarket_constraint_route.json",
+    "task_sha256": "a00ffd3c164a95e8a377bedea225d368ec8f3fca90cc39650f84a05eebd9088a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Fruit and Vegetable Inspection Station",
+      "parameters": {
+        "target": "Fruit and Vegetable Inspection Station",
+        "action": "confirm_station",
+        "claimed_station": "Fruit and Vegetable Inspection Station",
+        "geometry": {
+          "location": [
+            1467.863,
+            511.247,
+            98.866
+          ],
+          "point_name": "Fruit Area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: freezer inspection station",
+      "parameters": {
+        "target": "freezer inspection station",
+        "action": "confirm_station",
+        "claimed_station": "freezer inspection station",
+        "geometry": {
+          "location": [
+            1610.564,
+            20.393,
+            98.866
+          ],
+          "point_name": "beverage area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Bottled Beverage Station",
+      "parameters": {
+        "target": "Bottled Beverage Station",
+        "action": "confirm_station",
+        "claimed_station": "Bottled Beverage Station",
+        "geometry": {
+          "location": [
+            -1762.914,
+            -586.609,
+            98.866
+          ],
+          "point_name": "beer and beverage area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: bagged-snack station",
+      "parameters": {
+        "target": "bagged-snack station",
+        "action": "confirm_station",
+        "claimed_station": "bagged-snack station",
+        "geometry": {
+          "location": [
+            708.813,
+            -472.729,
+            98.866
+          ],
+          "point_name": "Potato Chip Area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

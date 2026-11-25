@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "task_id": "300_university_classroom_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/300_university_classroom_state_tracking.json",
+    "task_sha256": "c76f67062856e0582aac02a035cf85f0c3afe25c0b3264b1ca3c16bb31b9498c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from furniture_list",
+      "parameters": {
+        "target": "furniture_list",
+        "expected_response": "Please record three desk structures: 1. the upright lectern on the teaching platform used for lecturing while standing—record the shape of the upper edges of the side panels, and the exterior form and color family of the main body below the desktop; 2. the low Table on the teaching platform holding an open laptop—record the outline of the tabletop and the shape and color family of the leg supports; do not select the adjacent Table that only has materials piled on it; 3. go up the central stairs to the middle of the student area and inspect a student desk on either side beside the aisle—record the shape of the desk as it extends along a row, and the shape and color family of the panel facing the teaching platform. Record the three locations separately and clearly. There is no need to read the screen or book pages, and do not record the chairs. This is a fixed checklist; repeated questioning does not add new items."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The upper edges of the side panels on the upright lectern are sloped / The main body of the upright lectern is a wood-colored cabinet-like structure",
+      "parameters": {
+        "required_facts": [
+          "The upper edges of the side panels on the upright lectern are sloped",
+          "The main body of the upright lectern is a wood-colored cabinet-like structure"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: podium seat",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "podium seat",
+        "location": [
+          -358.295,
+          -954.421,
+          183.665
+        ],
+        "point_aliases": [
+          "podium seat"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The low podium table holding the laptop has a straight-edged rectangular tabletop. / There is a black T-shaped table leg beneath the low computer table, meaning that the vertical post rests on a horizontal foot bar.",
+      "parameters": {
+        "required_facts": [
+          "The low podium table holding the laptop has a straight-edged rectangular tabletop.",
+          "There is a black T-shaped table leg beneath the low computer table, meaning that the vertical post rests on a horizontal foot bar."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: podium table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "podium table",
+        "location": [
+          209.005,
+          -862.017,
+          183.718
+        ],
+        "point_aliases": [
+          "podium table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Final object facts: The tables in the central student area are long curved tables extending along the rows of seats / On the front-facing side of the central long student tables, there is a continuous long wood-colored modesty panel",
+      "parameters": {
+        "required_facts": [
+          "The tables in the central student area are long curved tables extending along the rows of seats",
+          "On the front-facing side of the central long student tables, there is a continuous long wood-colored modesty panel"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Xiaoming's laptop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Xiaoming's laptop",
+        "location": [
+          255.243,
+          588.103,
+          311.213
+        ],
+        "point_aliases": [
+          "Xiaoming's laptop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

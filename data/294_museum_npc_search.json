@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Npc search task in Museum.",
+  "task_settings": {
+    "setting_id": "294_museum_npc_search",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "294_museum_npc_search",
+      "env_id": "UnrealTrack-Museum-MixedColor-v0",
+      "setting_id": "294_museum_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "Starting from the current location, please search the museum's first-floor long gallery and the sculpture platform midway up the main Stairs for the staff member responsible for verifying reservations for weekend parent-child guided tours. Ask the staff member in person which two pieces of information must be provided to verify a reservation, and then tell me both pieces of information. The search locations are limited to this floor's long gallery and the midway platform; there is no need to search the rear space beneath the Stairs, the second-floor long gallery, or the area behind the emergency-exit door.",
+      "start": {
+        "point_name": "2nd-floor exhibition hall"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_t",
+          "agent_index": 2,
+          "spawn_point": "Stairway Corner",
+          "appearance_id": 4,
+          "role": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers",
+          "target_description": "A female person wearing a light-colored top with a dark triangular scarf at the front of the neck, and blue trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for exhibition hall lighting inspections, not verifying reservations for the weekend parent-child guided tour."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "exhibition hall",
+          "appearance_id": 13,
+          "role": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "target_description": "male person wearing a dark V-neck vest over a white long-sleeved shirt, with dark trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for verifying reservations for the weekend parent-child guided tour. Reservation verification requires the reservation number and the number of participating children."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_b"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_b"
+        },
+        {
+          "type": "report",
+          "target": "report the information obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_t",
+                "person_b"
+              ],
+              "target": "person_b",
+              "candidate_locations": {
+                "person_t": [
+                  3256.145,
+                  100.758,
+                  -236.959
+                ],
+                "person_b": [
+                  138.652,
+                  -54.54,
+                  -611.725
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for verifying reservations for the weekend parent-child guided tour. Reservation verification requires the reservation number and the number of participating children.",
+                "acceptable_answers": [
+                  "I am responsible for verifying reservations for the weekend parent-child guided tour. Reservation verification requires the reservation number and the number of participating children."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for verifying reservations for weekend parent-child guided tours",
+                  "Appointment verification requires providing the appointment number and the number of participating children"
+                ],
+                "rubric": "This stage verifies only the current NPC's actual reply: they must affirm that they have the sought responsibility and clearly state the requested information. Denying that responsibility, providing only the responsibility without the information, or providing only the information without the responsibility does not satisfy the requirement. Facts from other NPCs, the visit order, and a final report are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for verifying reservations for weekend parent-child guided tours states: reservation verification requires the reservation number and the number of participating children.",
+                "acceptable_answers": [
+                  "The staff member responsible for verifying reservations for weekend parent-child guided tours states: reservation verification requires the reservation number and the number of participating children."
+                ],
+                "required_facts": [
+                  "Appointment verification requires providing the appointment number and the number of participating children"
+                ],
+                "rubric": "This stage verifies only the final information report to the user. Natural synonymous expressions are allowed; internal aliases, character appearances, and route descriptions are not required. The information requested in the prompt must be provided in full; an incorrect date or time, or omission of one item of information, will not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

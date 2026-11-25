@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "243_hospital_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/243_hospital_conditional_instruction.json",
+    "task_sha256": "1330a21917c2590b9c3cbee99b0684b568594ff9fc95855d58ab7b08c2eb451a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from hospital_cond_2_issuer",
+      "parameters": {
+        "target": "hospital_cond_2_issuer",
+        "expected_response": "After receiving the rules, go to the Operating room entrance on the map and look through the open entrance to inspect two interior features: whether a drawer in the lower part of the tall cabinet with open shelves has been pulled out, and whether the surgical light disc suspended from the overhead support is circular. The light disc does not include the rectangular lighting panel fixed to the ceiling. After inspecting both, decide according to the two-level rule: if no drawer in the lower part of the cabinet is pulled out, report to the woman inside the Operating room who is wearing a light gray top and a dark patterned triangular neckerchief; if a drawer is pulled out, then assess the light disc—if it is circular, report to the man at the end of the corridor near the double doors who is wearing a dark brimmed hat and a black turtleneck top; if it is not circular, still report to the woman inside the Operating room. Use report_to_npc only on the selected person, stating the actual forms of the cabinet and light disc and which two judgments were made."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The lower part of the tall cabinet with open shelves has a pulled-out drawer.",
+      "parameters": {
+        "required_facts": [
+          "The lower part of the tall cabinet with open shelves has a pulled-out drawer."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_cond_2_selected_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Operating room entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Operating room entrance",
+        "location": [
+          -110.351,
+          -856.598,
+          138.15
+        ],
+        "point_aliases": [
+          "Operating room entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "hospital_cond_2_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The suspended surgical light disk is circular; a rectangular ceiling light panel cannot be substituted for the surgical light disk.",
+      "parameters": {
+        "required_facts": [
+          "The suspended surgical light disk is circular; a rectangular ceiling light panel cannot be substituted for the surgical light disk."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_cond_2_selected_receiver"
+        }
+      }
+    }
+  ]
+}

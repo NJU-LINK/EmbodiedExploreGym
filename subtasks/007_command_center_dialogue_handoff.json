@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "007_command_center_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/007_command_center_dialogue_handoff.json",
+    "task_sha256": "9cdb1df26d6af9238702f692d0fc1ef6355110a4f245193a2f224e23e183843b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you one equipment maintenance document package containing one maintenance checklist and one risk statement. Please deliver this package to the woman wearing a light-gray collared short-sleeved top, blue trousers, and black boots, in the central aisle of the gray-control-console hall. During delivery, state in one go the package name, the name and quantity of each of the two documents, and explicitly say that you are giving it to her. Repeated questions only confirm this same document package and do not increase the quantity; after complete delivery, you do not need to return or wait for any additional acknowledgment line."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The same equipment maintenance document package.",
+            "Contains one inspection and maintenance checklist.",
+            "Contains one risk statement."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

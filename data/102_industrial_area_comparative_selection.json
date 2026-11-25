@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/records/records_033.json",
+  "description": "Comparative selection task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "102_industrial_area_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "102_industrial_area_comparative_selection",
+      "setting_id": "102_industrial_area_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "navigation",
+        "visual_observation",
+        "candidate_attribute_binding",
+        "lexicographic_rule_application",
+        "cross_location_comparison",
+        "semantic_reporting"
+      ],
+      "language": "Select 1 of 3 candidate observation points for an inspection record inside the factory building: “Fire Extinguisher_1,” “Fire Extinguisher_2,” and “instrument” on the semantic map. At each location, look around from close range and record 2 attributes using the same criteria: first, whether the main surface directly behind the candidate subject is a fixed brick wall or a door panel/other surface; second, whether the candidate subject is clearly red. When selecting, first retain only the candidates with a fixed brick wall behind them, and then, among the retained candidates, select the one whose subject is clearly red; if there is still a tie after the second layer, report the tie. The final answer must identify the winner, bind both attributes to each of the 3 candidates, state which candidates were retained by the first layer and how the second layer decided the winner, and identify the key reason each unselected candidate was excluded.",
+      "start": {
+        "point_name": "second floor of the factory building"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fire Extinguisher_1",
+              "type": "object",
+              "description": "Candidate equipment observation point A"
+            },
+            {
+              "name": "Fire Extinguisher_2",
+              "type": "object",
+              "description": "Candidate equipment observation point B"
+            },
+            {
+              "name": "instrument",
+              "type": "object",
+              "description": "Candidate equipment observation point C"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_1"
+        },
+        {
+          "type": "observe",
+          "target": "Background Surface Category and Main Body Color of Fire Extinguisher_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_2"
+        },
+        {
+          "type": "observe",
+          "target": "Background Surface Category and Main Body Color of Fire Extinguisher_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "instrument"
+        },
+        {
+          "type": "observe",
+          "target": "instrument background surface category and main body color"
+        },
+        {
+          "type": "report",
+          "target": "winner, first-stage screening, second-stage tiebreaker, and key exclusion facts for the two losing candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select Fire Extinguisher_2. In the first layer, Fire Extinguisher_2 and the instrument have fixed brick walls behind them, so both are retained; Fire Extinguisher_1 has a door panel or a surface other than a fixed brick wall behind it, so it is excluded. In the second layer, the subject of Fire Extinguisher_2 is clearly red, whereas the subject of the instrument is not clearly red, so Fire Extinguisher_2 wins. Although Fire Extinguisher_1 has a red subject, it did not pass the first layer; although the instrument passed the first layer, it did not pass the second layer.",
+          "acceptable_answers": [
+            "Select Fire Extinguisher_2: the fixed-brick-wall layer retains Fire Extinguisher_2 and the instrument, while Fire Extinguisher_1 is eliminated because it does not have a fixed brick wall behind it; then, comparing subject color, Fire Extinguisher_2 is clearly red and the instrument is not, so Fire Extinguisher_2 is selected.",
+            "The winner is Fire Extinguisher_2. Fire Extinguisher_1 = non-fixed-brick-wall background, red subject; Fire Extinguisher_2 = fixed-brick-wall background, red subject; instrument = fixed-brick-wall background, subject not clearly red. First retain Fire Extinguisher_2 and the instrument based on the background, and then select Fire Extinguisher_2 based on color."
+          ],
+          "required_facts": [
+            "The winner is Fire Extinguisher_2",
+            "Fire Extinguisher_1 does not have a fixed brick wall behind it, and its subject is clearly red",
+            "Fire Extinguisher_2 has a fixed brick wall behind it, and its subject is clearly red",
+            "The instrument has a fixed brick wall behind it, and its subject is not clearly red",
+            "The first layer retains Fire Extinguisher_2 and the instrument and excludes Fire Extinguisher_1",
+            "In the second layer, Fire Extinguisher_2 is selected from the items retained by the first layer based on its clearly red subject",
+            "The key exclusion reasons for Fire Extinguisher_1 and the instrument are each stated"
+          ],
+          "forbidden_facts": [
+            "Swap the binding of the background surfaces or subject colors between any 2 candidates",
+            "Skip the first-layer background-surface rule and rely only on subject color",
+            "Select the instrument or Fire Extinguisher_1, or incorrectly report a tie"
+          ],
+          "rubric": "Evaluate only the final semantic answer. The answer must select Fire Extinguisher_2 and fully report the binding of background surface and subject color for all 3 candidates, the first-layer filtering result, the second-layer decision, and the 2 reasons for exclusion. Merely reporting the winner, omitting any candidate attribute, swapping attribute bindings, reversing the rule priority, or incorrectly reporting a tie all result in failure. Do not infer the actual visitation or observation process from the answer."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

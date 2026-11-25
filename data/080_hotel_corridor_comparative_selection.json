@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/records/records_032.json",
+  "description": "Comparative selection task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "080_hotel_corridor_comparative_selection",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "080_hotel_corridor_comparative_selection",
+      "setting_id": "080_hotel_corridor_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "semantic_map_navigation",
+        "cross_location_comparison",
+        "attribute_binding",
+        "rule_priority_reasoning",
+        "evidence_based_reporting"
+      ],
+      "language": "Please compare three luggage-handling locations: the “two suitcases” beside the bed in Room 302, the “luggage cart” between Rooms 305 and 306, and the “Empty Luggage Cart” in the central rest area on the third floor. At each location, record two facts using the same criteria: whether there is a wheeled luggage cart, and whether a suitcase can be clearly seen. First retain only candidates with a wheeled luggage cart, then, from those retained, select the candidate where a suitcase can be clearly seen. Finally, report the selected location and state, one by one, the two facts for all three candidates, the result of the first-stage filtering, and the reason for the second-stage decision.",
+      "start": {
+        "point_name": "Room 302"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "two suitcases",
+              "type": "object"
+            },
+            {
+              "name": "luggage cart",
+              "type": "object"
+            },
+            {
+              "name": "Empty Luggage Cart",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "visibility of the wheeled luggage cart and suitcase at the two-suitcase point"
+        },
+        {
+          "type": "observe",
+          "target": "visibility of the wheeled luggage cart and suitcase at the luggage-cart point"
+        },
+        {
+          "type": "observe",
+          "target": "Visibility of the Wheeled Luggage Cart and Suitcase at the Empty Luggage Cart Location"
+        },
+        {
+          "type": "report",
+          "target": "winner, two-stage comparison, and the key exclusion fact for each unselected candidate"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the luggage cart between Rooms 305 and 306. The first stage compares whether there is a wheeled luggage cart: the luggage-cart location and the Empty Luggage Cart location in the middle of the third floor pass, while the location beside the bed in Room 302 has only suitcases and no wheeled luggage cart, so it is excluded. The second stage compares whether a suitcase can be clearly seen: the luggage cart between Rooms 305 and 306 carries a suitcase, while the luggage cart in the central rest area is empty, so the former wins.",
+          "acceptable_answers": [
+            "Select the luggage cart between Rooms 305 and 306; there are suitcases beside the bed in Room 302 but no cart, while the other two locations have carts. The cart in the rest area is empty, and only the luggage cart between Rooms 305 and 306 also has a suitcase.",
+            "Finally, select the luggage cart location. First, based on whether there is a wheeled luggage cart, retain the luggage cart and the Empty Luggage Cart; then select the former because a suitcase is visible on it while the latter is empty. The two suitcases location is eliminated in the first layer."
+          ],
+          "required_facts": [
+            "The winner is the luggage cart between Rooms 305 and 306.",
+            "The first-stage rule first filters by whether there is a wheeled luggage cart.",
+            "The luggage cart and the Empty Luggage Cart pass the first stage; the two suitcases location is eliminated because it has no wheeled luggage cart.",
+            "In the second stage, the deciding factor between the two candidates with carts is whether suitcases can be seen clearly.",
+            "The luggage cart between Rooms 305 and 306 has suitcases while the luggage cart in the central rest area is empty, so the former wins.",
+            "Although there is a suitcase beside the bed in Room 302, it cannot bypass the first-layer rule."
+          ],
+          "forbidden_facts": [
+            "Select the two suitcases location or the Empty Luggage Cart.",
+            "Claims that there is a wheeled luggage cart beside the bed in Room 302.",
+            "Claims that the Empty Luggage Cart has a suitcase.",
+            "Reverse the priority of the two levels of rules."
+          ],
+          "rubric": "The answer must select the luggage cart between Rooms 305 and 306, correctly bind the presence of carts and the visibility of suitcases at all three locations, and explicitly state that the two locations with wheeled luggage carts are filtered first, after which suitcase visibility decides the result. It must state the key exclusion fact for each of the other two locations; merely reporting the winner, swapping attribute bindings, or reversing the rules will not pass. Synonymous wording that does not alter the facts is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

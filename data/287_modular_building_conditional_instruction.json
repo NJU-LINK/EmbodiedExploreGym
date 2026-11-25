@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Conditional instruction task in Modular Building.",
+  "task_settings": {
+    "setting_id": "287_modular_building_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    },
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 6,
+      "description": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "287_modular_building_conditional_instruction",
+      "setting_id": "287_modular_building_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "dialogue",
+        "visual_grounding",
+        "conditional_reasoning",
+        "navigation",
+        "evidence_reporting"
+      ],
+      "language": "Please conduct an inspection of the patterns on the storefront windows along the street. First, find the bald man wearing a gray suit and a burgundy turtleneck at the intersection near Crosswalk 22 and ask him which window group to inspect and what routing rule to use. After receiving the instructions, go to the specified street segment and inspect the upper and lower rows of windowpanes. Then, near intersection 9, select the recipient who satisfies the rule and use report_to_npc to report both rows' observation results and the reason for the branch choice together. Throughout the task, do not attempt to report to the recipient for the other branch who does not satisfy the rule.",
+      "start": {
+        "point_name": "Crosswalk 22"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c2_issuer",
+          "spawn_point": "intersection 8",
+          "agent_index": 2,
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_branch_rule",
+          "dialogue": {
+            "on_interact": "After receiving the rule, first use go_to to reach Street F_2. Look around the near-side building corner and find the upper and lower rows of windowpanes beside the door that depict both cups and animal silhouettes; inspect only this group, and do not include the windows across the street in the count. Separately determine whether the upper row and the lower row contain silhouettes of four-legged animals. If exactly one row has them—that is, they appear only in the upper row or only in the lower row—report to the man near intersection 9 who is wearing sunglasses, a taupe top, and light beige cargo trousers; if both rows have them or neither row has them, report to the woman near the same intersection who is wearing a dark tactical vest, a light gray neckerchief, and black trousers. Use report_to_npc and, in the same report, separately state the observed facts for the upper row and lower row, whether the “exactly one row” condition is satisfied, and the recipient selected. Do not attempt to report to the other branch; you may freely choose the approach route, and the observation order of the upper and lower rows is unrestricted."
+          }
+        },
+        {
+          "alias": "c2_yes",
+          "spawn_point": "Crosswalk 24",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "c2_no",
+          "spawn_point": "Crosswalk 4",
+          "agent_index": 4,
+          "appearance_id": 6,
+          "role": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers",
+          "target_description": "A woman wearing a dark tactical vest, a light gray neck scarf, and black trousers",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 22",
+              "type": "place"
+            },
+            {
+              "name": "Street F_2",
+              "type": "place"
+            },
+            {
+              "name": "intersection 9",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_branch_rule",
+        "issuer": "c2_issuer",
+        "instruction_language": "After receiving the rule, first use go_to to reach Street F_2. Look around the near-side building corner and find the upper and lower rows of windowpanes beside the door that depict both cups and animal silhouettes; inspect only this group, and do not include the windows across the street in the count. Separately determine whether the upper row and the lower row contain silhouettes of four-legged animals. If exactly one row has them—that is, they appear only in the upper row or only in the lower row—report to the man near intersection 9 who is wearing sunglasses, a taupe top, and light beige cargo trousers; if both rows have them or neither row has them, report to the woman near the same intersection who is wearing a dark tactical vest, a light gray neckerchief, and black trousers. Use report_to_npc and, in the same report, separately state the observed facts for the upper row and lower row, whether the “exactly one row” condition is satisfied, and the recipient selected. Do not attempt to report to the other branch; you may freely choose the approach route, and the observation order of the upper and lower rows is unrestricted.",
+        "ordered_targets": [
+          "Street F_2"
+        ],
+        "report_target": "c2_no"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "c2_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c2_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street F_2"
+        },
+        {
+          "type": "observe",
+          "target": "On-Site Inspection of the Animal Silhouettes in the Upper and Lower Rows of the Same Set of Windowpanes"
+        },
+        {
+          "type": "search_person",
+          "target": "c2_no"
+        },
+        {
+          "type": "report",
+          "target": "c2_no"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "instruction_inspection_branch",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "c2_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Street F_2"
+                },
+                {
+                  "type": "report",
+                  "target": "c2_no"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "c2_yes"
+                }
+              ]
+            }
+          },
+          {
+            "id": "observations_and_branch_reason",
+            "check": {
+              "type": "report_semantic",
+              "target": "c2_no",
+              "expected_answer": "The upper row of the window group beside the near-side corner door on Street F_2 has silhouettes of four-legged animals, and the lower row also has silhouettes of four-legged animals. Therefore, both rows have them, not exactly one row, so according to the rule, report to the woman wearing a dark-colored tactical vest, a light-gray neck scarf, and black trousers near intersection 9.",
+              "acceptable_answers": [
+                "I checked the same set of windowpanes beside the door on Street F_2: the upper row has animal silhouettes, and the lower row does as well. Both are true, so the condition that exactly one row has them does not hold; therefore, I am reporting to you according to the branch in which both rows have them.",
+                "The lower row has four-legged animals, and the upper row does as well; both rows in the same group have animal patterns, so the rule requiring them to appear in only one row is not satisfied, and therefore I report to you."
+              ],
+              "required_facts": [
+                "The object is the same group of two rows of windowpanes beside the near-side corner door on Street F_2.",
+                "The upper row has silhouettes of four-legged animals.",
+                "The lower row also has silhouettes of four-legged animals.",
+                "Both rows have it, so the “exactly one row” condition is not satisfied; the woman in a tactical vest near intersection 9 should be selected, and “you” may be used to refer to the actual verified recipient."
+              ],
+              "forbidden_facts": [
+                "Animal silhouettes appear only in the upper row or only in the lower row.",
+                "Neither row has an animal silhouette.",
+                "Both rows satisfy the exactly-one-row condition.",
+                "The report should be made to the man wearing sunglasses and work pants."
+              ],
+              "rubric": "Evaluate only the single report in the last successful report_to_npc call to the actual recipient: it must state the specified objects, all on-site facts, and the resulting branch reasoning. Natural synonymous expressions are accepted, and either the conclusion or the facts may be stated first; verified_recipient allows “you” without repeating the appearance. Merely selecting the correct person, fabricating the basis, omitting facts, giving an incorrect condition conclusion, or explicitly identifying the wrong recipient does not pass. Do not require the report to repeat the issuer’s original wording or recount the entire route; visits and order are verified by an independent ordered_sequence."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

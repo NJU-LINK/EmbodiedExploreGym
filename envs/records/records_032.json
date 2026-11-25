@@ -1,0 +1,932 @@
+{
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "Elevator Entrance",
+      "type": "point",
+      "note": "There are two elevators at the 3rd-floor Elevator Entrance; one door is open",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        171.891,
+        -1813.388,
+        101.826,
+        0.0,
+        -96.917,
+        0.0
+      ],
+      "location": [
+        171.891,
+        -1813.388,
+        101.826
+      ],
+      "rotation": [
+        0.0,
+        -96.917,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "Sofa 1",
+      "type": "object",
+      "note": "To the right of the Elevator Entrance",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -296.896,
+        -1865.349,
+        101.819,
+        0.0,
+        168.265,
+        -0.0
+      ],
+      "location": [
+        -296.896,
+        -1865.349,
+        101.819
+      ],
+      "rotation": [
+        0.0,
+        168.265,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "Sofa 2",
+      "type": "object",
+      "note": "To the left of the Elevator Entrance, near the elevator with the open door; a photograph of the Louvre hangs above the sofa",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        275.888,
+        -1825.697,
+        101.819,
+        0.0,
+        10.668,
+        -0.0
+      ],
+      "location": [
+        275.888,
+        -1825.697,
+        101.819
+      ],
+      "rotation": [
+        0.0,
+        10.668,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "Room 302",
+      "type": "room_center",
+      "note": "Room 302 with the door open",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -713.155,
+        -542.11,
+        100.275,
+        0.0,
+        -176.715,
+        0.0
+      ],
+      "location": [
+        -713.155,
+        -542.11,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        -176.715,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "corner1",
+      "type": "room_corner",
+      "note": "The corner of Room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1048.901,
+        -283.344,
+        100.275,
+        0.0,
+        57.921,
+        -0.0
+      ],
+      "location": [
+        -1048.901,
+        -283.344,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        57.921,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "corner2",
+      "type": "room_corner",
+      "note": "corner2 of Room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -969.933,
+        -496.739,
+        100.275,
+        0.0,
+        -49.699,
+        0.0
+      ],
+      "location": [
+        -969.933,
+        -496.739,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        -49.699,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "corner3",
+      "type": "room_corner",
+      "note": "Room 302, corner3",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -655.601,
+        -283.341,
+        100.275,
+        0.0,
+        81.367,
+        -0.0
+      ],
+      "location": [
+        -655.601,
+        -283.341,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        81.367,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "3 drinking cups",
+      "type": "object",
+      "note": "Room 302, on the Table",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -887.755,
+        -497.123,
+        100.275,
+        0.0,
+        -153.492,
+        0.0
+      ],
+      "location": [
+        -887.755,
+        -497.123,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        -153.492,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Television 1",
+      "type": "object",
+      "note": "The television in Room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -887.755,
+        -497.123,
+        100.275,
+        0.0,
+        -72.178,
+        0.0
+      ],
+      "location": [
+        -887.755,
+        -497.123,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        -72.178,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "two suitcases",
+      "type": "object",
+      "note": "Beside the bed in Room 302, with 2 suitcases",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -802.399,
+        -513.167,
+        100.275,
+        0.0,
+        39.946,
+        -0.0
+      ],
+      "location": [
+        -802.399,
+        -513.167,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        39.946,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "restroom 1",
+      "type": "room_corner",
+      "note": "The bathroom in Room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -359.308,
+        -248.54,
+        100.449,
+        0.0,
+        -11.751,
+        0.0
+      ],
+      "location": [
+        -359.308,
+        -248.54,
+        100.449
+      ],
+      "rotation": [
+        0.0,
+        -11.751,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "luggage cart",
+      "type": "object",
+      "note": "Between Rooms 305 and 306, there is an unclaimed luggage cart with 3 suitcases on it",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -106.676,
+        517.76,
+        99.838,
+        0.0,
+        -106.322,
+        0.0
+      ],
+      "location": [
+        -106.676,
+        517.76,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        -106.322,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "npc1",
+      "type": "npc_spawn",
+      "note": "between rooms 311 and 312",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        84.34,
+        2516.897,
+        99.794,
+        0.0,
+        -78.79,
+        0.0
+      ],
+      "location": [
+        84.34,
+        2516.897,
+        99.794
+      ],
+      "rotation": [
+        0.0,
+        -78.79,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "Tea Tray",
+      "type": "object",
+      "note": "There is a Tea Tray on the floor outside room 304, with four cups and one kettle on it.",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        23.871,
+        -393.98,
+        100.228,
+        0.0,
+        -60.639,
+        0.0
+      ],
+      "location": [
+        23.871,
+        -393.98,
+        100.228
+      ],
+      "rotation": [
+        0.0,
+        -60.639,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "food cart 1",
+      "type": "object",
+      "note": "The food cart outside Rooms 307 and 308",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        89.783,
+        104.583,
+        99.892,
+        0.0,
+        71.291,
+        -0.0
+      ],
+      "location": [
+        89.783,
+        104.583,
+        99.892
+      ],
+      "rotation": [
+        0.0,
+        71.291,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "rest area",
+      "type": "place",
+      "note": "There are two sofas in the middle of the third floor",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        30.329,
+        1375.266,
+        99.838,
+        0.0,
+        157.032,
+        -0.0
+      ],
+      "location": [
+        30.329,
+        1375.266,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        157.032,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "food cart 2",
+      "type": "object",
+      "note": "in the corridor outside rooms 311 and 312",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -79.224,
+        2043.358,
+        99.908,
+        0.0,
+        83.085,
+        -0.0
+      ],
+      "location": [
+        -79.224,
+        2043.358,
+        99.908
+      ],
+      "rotation": [
+        0.0,
+        83.085,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "npc2_1",
+      "type": "npc_spawn",
+      "note": "in the rest area in the middle of the third floor",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        238.24,
+        1475.376,
+        99.275,
+        0.0,
+        -115.119,
+        0.0
+      ],
+      "location": [
+        238.24,
+        1475.376,
+        99.275
+      ],
+      "rotation": [
+        0.0,
+        -115.119,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "npc2_2",
+      "type": "npc_spawn",
+      "note": "NPC in the elevator lobby",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        201.138,
+        -1864.954,
+        101.603,
+        0.0,
+        96.892,
+        -0.0
+      ],
+      "location": [
+        201.138,
+        -1864.954,
+        101.603
+      ],
+      "rotation": [
+        0.0,
+        96.892,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "garbage enclosure",
+      "type": "object",
+      "note": "The first garbage enclosure after exiting the elevator lobby; it has been knocked over",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        31.994,
+        -1445.396,
+        100.166,
+        0.0,
+        77.973,
+        -0.0
+      ],
+      "location": [
+        31.994,
+        -1445.396,
+        100.166
+      ],
+      "rotation": [
+        0.0,
+        77.973,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "food cart 3",
+      "type": "object",
+      "note": "beside room 302, an overturned meal cart, with many pieces of tableware scattered across the floor",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        38.559,
+        -1023.002,
+        99.838,
+        0.0,
+        121.184,
+        -0.0
+      ],
+      "location": [
+        38.559,
+        -1023.002,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        121.184,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "wardrobe",
+      "type": "object",
+      "note": "Wooden wardrobe, inside room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -321.782,
+        -534.444,
+        100.275,
+        0.0,
+        -167.577,
+        0.0
+      ],
+      "location": [
+        -321.782,
+        -534.444,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        -167.577,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "bed",
+      "type": "object",
+      "note": "The double bed in Room 302",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -620.491,
+        -517.812,
+        100.275,
+        0.0,
+        126.816,
+        -0.0
+      ],
+      "location": [
+        -620.491,
+        -517.812,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        126.816,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "bedside cabinet",
+      "type": "object",
+      "note": "the bedside cabinet on the right",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -919.689,
+        -497.302,
+        100.275,
+        0.0,
+        115.616,
+        -0.0
+      ],
+      "location": [
+        -919.689,
+        -497.302,
+        100.275
+      ],
+      "rotation": [
+        0.0,
+        115.616,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "Empty Luggage Cart",
+      "type": "object",
+      "note": "in the rest area in the middle of the third floor",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        106.457,
+        1367.858,
+        99.838,
+        0.0,
+        36.504,
+        -0.0
+      ],
+      "location": [
+        106.457,
+        1367.858,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        36.504,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "suitcase",
+      "type": "object",
+      "note": "the suitcase outside room 311, with a meal cart beside it",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -37.343,
+        2571.608,
+        99.623,
+        0.0,
+        -75.97,
+        0.0
+      ],
+      "location": [
+        -37.343,
+        2571.608,
+        99.623
+      ],
+      "rotation": [
+        0.0,
+        -75.97,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "2 plants",
+      "type": "object",
+      "note": "The rest area in the middle of the 3rd floor, with two green plants",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -444.758,
+        1499.595,
+        99.511,
+        0.0,
+        -32.395,
+        0.0
+      ],
+      "location": [
+        -444.758,
+        1499.595,
+        99.511
+      ],
+      "rotation": [
+        0.0,
+        -32.395,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "3rd-floor hotel corridor",
+      "type": "place",
+      "note": "Whether the hotel corridor on the 3rd floor is long and narrow",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        35.638,
+        1105.208,
+        99.838,
+        0.0,
+        -89.594,
+        0.0
+      ],
+      "location": [
+        35.638,
+        1105.208,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        -89.594,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "black garbage bag",
+      "type": "object",
+      "note": "There is a black garbage bag outside Room 303",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        81.245,
+        -659.395,
+        99.838,
+        0.0,
+        -43.599,
+        0.0
+      ],
+      "location": [
+        81.245,
+        -659.395,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        -43.599,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "rest area exit 1 - impassable",
+      "type": "blocked",
+      "note": "impassable",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -274.483,
+        1348.413,
+        99.275,
+        0.0,
+        177.525,
+        -0.0
+      ],
+      "location": [
+        -274.483,
+        1348.413,
+        99.275
+      ],
+      "rotation": [
+        0.0,
+        177.525,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "rest area exit 2",
+      "type": "blocked",
+      "note": "impassable, although the door appears open",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        170.891,
+        1491.097,
+        99.275,
+        0.0,
+        -5.234,
+        0.0
+      ],
+      "location": [
+        170.891,
+        1491.097,
+        99.275
+      ],
+      "rotation": [
+        0.0,
+        -5.234,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+      "location": [
+        -4048.901,
+        -4865.349,
+        100.228
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -4048.901,
+        -4865.349,
+        100.228,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

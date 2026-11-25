@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "187_post_soviet_village_npc_search",
+  "task_type": "npc_search",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/187_post_soviet_village_npc_search.json",
+    "task_sha256": "e9ef623fc6e62f8e14b67e386944b9c5a97514afb9c3b16a1b2ff084f053592a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_r",
+        "expected_response": "I am responsible for winter-supplies distribution registration. Tomorrow's registration start time is 2:00 p.m.",
+        "candidate_locations": {
+          "person_m": [
+            -153847.666,
+            -119200.826,
+            4937.892
+          ],
+          "person_r": [
+            -154453.31,
+            -112886.602,
+            4857.274
+          ],
+          "person_k": [
+            -154205.141,
+            -112112.839,
+            4895.332
+          ]
+        },
+        "interaction_radius_cm": 150,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for winter-supplies distribution registration. Tomorrow's registration start time is 2:00 p.m.",
+          "required_facts": [
+            "The speaker is responsible for winter-supplies distribution registration",
+            "Tomorrow's registration start time is 2:00 p.m."
+          ],
+          "rubric": "The actual response must confirm both the responsibility being sought and the complete time; denying that responsibility, mentioning only the time, or merely claiming to know the person responsible all fail."
+        },
+        "interaction_policy": {
+          "radius_cm": 150,
+          "height_tolerance_cm": 80
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Winter-supplies distribution registration: tomorrow's registration start time is 2:00 p.m."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

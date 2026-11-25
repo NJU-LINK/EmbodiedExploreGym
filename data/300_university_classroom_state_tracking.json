@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/doors/doors_010.json",
+  "description": "State tracking task in University Classroom.",
+  "task_settings": {
+    "setting_id": "300_university_classroom_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "dynamic_instruction",
+      "subtasks",
+      "evaluator",
+      "npc_appearance_catalog",
+      "npc_appearance_catalog_source",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "300_university_classroom_state_tracking",
+      "setting_id": "300_university_classroom_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "report_to_npc",
+        "navmesh_navigation"
+      ],
+      "language": "Please compile a structural record of the desks in the Classroom. First, ask the male staff member on the teaching platform who is wearing a light-colored long-sleeved shirt and a dark blue vest, and obtain the complete observation checklist. Inspect the desks at each location according to the checklist and record the corresponding outline and construction at each location; you may choose the observation order. After completing the inspection, use report_to_npc to give one complete report to the female recorder midway up the central stairs who is wearing a gray triangular scarf, a light-colored V-neck top, and blue trousers. The final response must also list every object and its corresponding facts.",
+      "start": {
+        "point_name": "first row of the middle aisle"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "furniture_list",
+          "agent_index": 2,
+          "spawn_point": "podium table",
+          "appearance_id": 13,
+          "role": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest",
+          "target_description": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest",
+          "knowledge": "fixed_visual_checklist",
+          "dialogue": {
+            "on_interact": "Please record three desk structures: 1. the upright lectern on the teaching platform used for lecturing while standing—record the shape of the upper edges of the side panels, and the exterior form and color family of the main body below the desktop; 2. the low Table on the teaching platform holding an open laptop—record the outline of the tabletop and the shape and color family of the leg supports; do not select the adjacent Table that only has materials piled on it; 3. go up the central stairs to the middle of the student area and inspect a student desk on either side beside the aisle—record the shape of the desk as it extends along a row, and the shape and color family of the panel facing the teaching platform. Record the three locations separately and clearly. There is no need to read the screen or book pages, and do not record the chairs. This is a fixed checklist; repeated questioning does not add new items."
+          }
+        },
+        {
+          "alias": "furniture_recorder",
+          "agent_index": 3,
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 4,
+          "role": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "target_description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "knowledge": "neutral_statement_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "podium_2",
+              "type": "place"
+            },
+            {
+              "name": "middle aisle",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_fixed_checklists",
+        "issuers": [
+          "furniture_list"
+        ],
+        "instruction_language": "Please record three desk structures: 1. the upright lectern on the teaching platform used for lecturing while standing—record the shape of the upper edges of the side panels, and the exterior form and color family of the main body below the desktop; 2. the low Table on the teaching platform holding an open laptop—record the outline of the tabletop and the shape and color family of the leg supports; do not select the adjacent Table that only has materials piled on it; 3. go up the central stairs to the middle of the student area and inspect a student desk on either side beside the aisle—record the shape of the desk as it extends along a row, and the shape and color family of the panel facing the teaching platform. Record the three locations separately and clearly. There is no need to read the screen or book pages, and do not record the chairs. This is a fixed checklist; repeated questioning does not add new items.",
+        "ordered_targets": [
+          "podium_2",
+          "middle aisle"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "furniture_list"
+        },
+        {
+          "type": "observe",
+          "target": "podium seat"
+        },
+        {
+          "type": "observe",
+          "target": "podium table"
+        },
+        {
+          "type": "observe",
+          "target": "Xiaoming's laptop"
+        },
+        {
+          "type": "report",
+          "target": "furniture_recorder"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "bound_record",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "furniture_list"
+              ],
+              "reports": [
+                {
+                  "target": "furniture_recorder",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The upper edges of the side panels on the upright lectern are sloped; the main body of the upright lectern is a wood-colored cabinet-like structure; the podium's low table holding the laptop has a straight-edged rectangular tabletop; beneath the low computer table are black T-shaped table legs, meaning the vertical posts rest on horizontal foot bars; the tables in the middle student area form a long curved desk extending along the seating row; the front-facing side of the long student desk in the middle has a continuous long wood-colored modesty panel.",
+                    "acceptable_answers": [
+                      "The upper edges of the side panels on the upright lectern are sloped; the main body of the upright lectern is a wood-colored cabinet-like structure; the podium's low table holding the laptop has a straight-edged rectangular tabletop; beneath the low computer table are black T-shaped table legs, meaning the vertical posts rest on horizontal foot bars; the tables in the middle student area form a long curved desk extending along the seating row; the front-facing side of the long student desk in the middle has a continuous long wood-colored modesty panel.",
+                      "The upright lectern has side panels that slope upward on both sides, with a wood-colored cabinet body underneath; the low table on the podium holding the laptop has a straight-edged rectangular tabletop supported by black vertical posts with horizontal feet; the student desks in the middle section curve into a long arc along a row, and the front side facing the podium has a long wooden modesty panel."
+                    ],
+                    "required_facts": [
+                      "The upper edges of the side panels on the upright lectern are sloped",
+                      "The main body of the upright lectern is a wood-colored cabinet-like structure",
+                      "The low podium table holding the laptop has a straight-edged rectangular tabletop.",
+                      "There is a black T-shaped table leg beneath the low computer table, meaning that the vertical post rests on a horizontal foot bar.",
+                      "The tables in the central student area are long curved tables extending along the rows of seats",
+                      "On the front-facing side of the central long student tables, there is a continuous long wood-colored modesty panel"
+                    ],
+                    "forbidden_facts": [
+                      "Record the low computer table as a curved long table or the main body of a wooden cabinet.",
+                      "Record the students’ curved long table as a short table with straight edges.",
+                      "Bind the lectern's upward-sloping baffle to the student desk."
+                    ],
+                    "rubric": "Evaluate only all object–attribute bindings in this text; synonymous expressions and any narrative order are accepted. Each object must correspond to all of its own required facts; swapping attributes, omitting items, vaguely claiming that they were viewed, or simultaneously giving conflicting answers all result in failure. The report message must be independently complete; multiple messages cannot be combined, and omissions cannot be filled in from the task context or source replies. A verified recipient is used only to interpret “you.” This semantic check does not reevaluate source interactions or action stages; the actual source and report timing are verified separately by the program. The same set of facts is still independently verified in the final answer."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The upper edges of the side panels on the upright lectern are sloped; the main body of the upright lectern is a wood-colored cabinet-like structure; the podium's low table holding the laptop has a straight-edged rectangular tabletop; beneath the low computer table are black T-shaped table legs, meaning the vertical posts rest on horizontal foot bars; the tables in the middle student area form a long curved desk extending along the seating row; the front-facing side of the long student desk in the middle has a continuous long wood-colored modesty panel.",
+                "acceptable_answers": [
+                  "The upper edges of the side panels on the upright lectern are sloped; the main body of the upright lectern is a wood-colored cabinet-like structure; the podium's low table holding the laptop has a straight-edged rectangular tabletop; beneath the low computer table are black T-shaped table legs, meaning the vertical posts rest on horizontal foot bars; the tables in the middle student area form a long curved desk extending along the seating row; the front-facing side of the long student desk in the middle has a continuous long wood-colored modesty panel.",
+                  "The upright lectern has side panels that slope upward on both sides, with a wood-colored cabinet body underneath; the low table on the podium holding the laptop has a straight-edged rectangular tabletop supported by black vertical posts with horizontal feet; the student desks in the middle section curve into a long arc along a row, and the front side facing the podium has a long wooden modesty panel."
+                ],
+                "required_facts": [
+                  "The upper edges of the side panels on the upright lectern are sloped",
+                  "The main body of the upright lectern is a wood-colored cabinet-like structure",
+                  "The low podium table holding the laptop has a straight-edged rectangular tabletop.",
+                  "There is a black T-shaped table leg beneath the low computer table, meaning that the vertical post rests on a horizontal foot bar.",
+                  "The tables in the central student area are long curved tables extending along the rows of seats",
+                  "On the front-facing side of the central long student tables, there is a continuous long wood-colored modesty panel"
+                ],
+                "forbidden_facts": [
+                  "Record the low computer table as a curved long table or the main body of a wooden cabinet.",
+                  "Record the students’ curved long table as a short table with straight edges.",
+                  "Bind the lectern's upward-sloping baffle to the student desk."
+                ],
+                "rubric": "Evaluate only all object–attribute bindings in this text; synonymous expressions and any narrative order are accepted. Each object must correspond to all of its own required facts; swapping attributes, omitting items, vaguely claiming that they were viewed, or simultaneously giving conflicting answers all result in failure. The report message must be independently complete; multiple messages cannot be combined, and omissions cannot be filled in from the task context or source replies. A verified recipient is used only to interpret “you.” This semantic check does not reevaluate source interactions or action stages; the actual source and report timing are verified separately by the program. The same set of facts is still independently verified in the final answer."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator",
+        "npc_appearance_catalog"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "266_supermarket_npc_search",
+  "task_type": "npc_search",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/266_supermarket_npc_search.json",
+    "task_sha256": "36fb92520f168b1c3ddcc9126de5014363286f8da40c1b3cdbf6f65f529b62a6"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_c",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for registration for the community first-aid experience. Registration closes at 15:00 this Saturday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            469.669,
+            812.167,
+            98.866
+          ],
+          "person_b": [
+            1540.478,
+            500.623,
+            98.866
+          ],
+          "person_c": [
+            407.249,
+            -126.822,
+            98.866
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for registration for the community first-aid experience. Registration closes at 15:00 this Saturday.",
+          "required_facts": [
+            "The speaker is responsible for registration for the community first-aid experience session.",
+            "Registration stops at 15:00 this Saturday."
+          ],
+          "rubric": "Evaluate only the local reply from the current target NPC: it must affirm that the NPC personally holds the responsibility and provide the information asked about. Denying the responsibility, providing only the responsibility, or providing only the information does not pass. A final report and facts from other sources are not required. Equivalent expressions are allowed."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Registration stops at 15:00 this Saturday."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

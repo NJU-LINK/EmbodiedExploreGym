@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Dialogue handoff task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "110_industrial_area_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "110_industrial_area_dialogue_handoff",
+      "setting_id": "110_industrial_area_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_navigation",
+        "npc_dialogue",
+        "item_identity_tracking",
+        "ordered_handoff"
+      ],
+      "language": "Go to the room containing a red horizontal tank and pump machinery on the first floor of the red-brick factory building and find the man wearing dark sunglasses, a dark crew-neck top, and beige work trousers. Collect 1 virtual equipment handover form from him, and then deliver it according to the recipient information he provides. When delivering it, clearly state the name and quantity of the material being delivered. When completing the final delivery report to the recipient, you must call the report_to_npc tool and fully state the delivery content required by this task in that call.",
+      "start": {
+        "point_name": "factory building"
+      },
+      "environment_setup": {
+        "num_agents": 4,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_sender",
+          "spawn_point": "industrial pump house",
+          "agent_index": 2,
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "knowledge": "handoff_source",
+          "dialogue": {
+            "on_interact": "This equipment handover form has now been handed to you, 1 copy in total. Deliver it to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift outdoors, so that the handover material can be brought back with the loading and unloading operation. When delivering it, clearly state that you are delivering 1 copy of the equipment handover form."
+          }
+        },
+        {
+          "alias": "candidate_2_receiver",
+          "spawn_point": "loading and unloading vehicle driver",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "main street",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_2_sender"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_sender"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_2_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "candidate_2_sender",
+              "target": "candidate_2_receiver",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "1 copy of the equipment handover form",
+              "acceptable_answers": [
+                "1 sheet of the equipment handover form",
+                "Equipment handover form, 1 copy"
+              ],
+              "required_facts": [
+                "The material is the equipment handover form",
+                "The quantity is 1 copy"
+              ],
+              "rubric": "Verify the identity and quantity of the same equipment handover form; synonymous expressions that do not change the facts are allowed. During the collection stage, the sender’s actual reply must explicitly state that this material has been handed to the Agent; during the delivery stage, there must be 1 complete message from the Agent to the specified recipient explicitly stating that this material is being or has been delivered. Merely mentioning the name, making a future promise, asking a question, or simply saying the task is complete is insufficient; the recipient’s fixed confirmation cannot substitute for delivery evidence."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

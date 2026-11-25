@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "task_id": "125_modular_building_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/125_modular_building_comparative_selection.json",
+    "task_sha256": "a1b8d60e94a6896c0f4c6da5671e7bdc45e26440e41a0aae09ca2aacad4ecfec"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_one_internal",
+        "expected_response": "I am Candidate No. 1. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_two_internal",
+        "expected_response": "I am Candidate No. 2. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_three_internal",
+        "expected_response": "I am Candidate No. 3. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate 1: a suit jacket and long sleeves.",
+      "parameters": {
+        "criterion": "Candidate 1: a suit jacket and long sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate 2: no suit jacket; short sleeves.",
+      "parameters": {
+        "criterion": "Candidate 2: no suit jacket; short sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate 3: no suit jacket; long sleeves.",
+      "parameters": {
+        "criterion": "Candidate 3: no suit jacket; long sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "Finally select Candidate No. 3",
+          "In the first stage, the primary rule is not wearing a suit jacket as an outer layer; Candidate No. 2 and Candidate No. 3 pass, while Candidate No. 1 does not",
+          "In the second stage, whether the outermost top has long sleeves decides the winner; Candidate No. 3 has long sleeves, while Candidate No. 2 has short sleeves",
+          "Candidate No. 1 is excluded for wearing a suit jacket as an outer layer, and Candidate No. 2 is excluded in the secondary comparison for having short sleeves"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

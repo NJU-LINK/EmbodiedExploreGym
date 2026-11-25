@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Deliver report task in Downtown West.",
+  "task_settings": {
+    "setting_id": "024_downtown_west_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "024_downtown_west_deliver_report",
+      "setting_id": "024_downtown_west_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "semantic_map_navigation",
+        "npc_interaction",
+        "cross_region_fact_reporting"
+      ],
+      "language": "Complete a record of the plaza facilities and deliver it to the designated recipient. First go to the \"commercial street entrance\" on the map. At the street entrance, find the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans, and ask her which facilities and attributes to record and to whom the report should be given. After checking the site, report all observations together in person.",
+      "start": {
+        "point_name": "streetside café"
+      },
+      "environment_setup": {
+        "num_agents": 4,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc2",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_survey_briefing",
+          "dialogue": {
+            "on_interact": "Record the plaza across from the street entrance, the advertising column near the street entrance, and the adjacent row of canopy frames: how the advertisements on the column body are divided and arranged, what structure the top of the canopy frame has, and what shape the bases of the canopy supports are. After completing this, go to the area marked \"a coffee shop\" on the map and, near the outdoor seating, find the Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers, then tell him all three facts about the advertising column and canopy frames together. This requirement remains fixed; asking again does not mean it needs to be redone."
+          }
+        },
+        {
+          "alias": "candidate_3_recipient",
+          "agent_index": 3,
+          "spawn_point": "npc1",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "neutral_report_receipt",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "commercial street entrance",
+              "type": "place"
+            },
+            {
+              "name": "mobile food cart",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "commercial street entrance"
+        },
+        {
+          "type": "search_person",
+          "target": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "observe",
+          "target": "advertising column across the street corner and plaza with rows of canopies"
+        },
+        {
+          "type": "goto_region",
+          "target": "cafe seating area beside the midsection small bridge"
+        },
+        {
+          "type": "search_person",
+          "target": "Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "commercial street entrance"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "reported_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_recipient",
+              "expected_answer": "The surface of the advertising column is wrapped with multiple separate rectangular posters arranged in rows; the top surfaces of the adjacent row of canopy frames have a slatted/gridded structure with gaps; the bottoms of the canopy-frame supports have block-shaped or square-column-shaped bases.",
+              "acceptable_answers": [
+                "Multiple separate rectangular posters are attached to the column body, the canopy roof is a grille with gaps, and there is a block-shaped base beneath the canopy column.",
+                "Rectangular posters are pasted around the column surface in rows, the canopy roof consists of open slats, and there are square block-shaped column bases beneath the canopy columns."
+              ],
+              "required_facts": [
+                "Multiple separate rectangular posters are wrapped around the advertising column in rows; they are not one continuous image.",
+                "The top surface of the canopy frame has a slatted/grille structure with gaps.",
+                "The lower sections of the canopy supports have block-shaped/square-column-shaped bases."
+              ],
+              "rubric": "The same final successful report must give all three items—the advertising column's arrangement of multiple rectangular posters, the canopy roof's openwork slats, and the canopy posts' block-shaped bases—and bind the latter two items to the canopy structure. Synonymous wording is allowed; the poster text, quantity, material, color values, number of canopy structures, and specific observation order are not required. Do not treat the round roadside flowerpot as a canopy-post base. Omitting an item, incorrect binding, a contradiction, or only stating completion all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

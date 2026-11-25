@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "182_post_soviet_village_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/182_post_soviet_village_multi_stage_route.json",
+    "task_sha256": "dd8ac39c44a67e3a6df7d69137582b9cfd77fda270185072238dfd8b26f647be"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "The 3 mandatory stops for this round are beside the street-facing exterior wall of House C, the green mailbox in front of the wooden house with an exposed wooden roof frame, and the green mailbox in front of the open garage. Leave the mailbox in front of the garage until last; House C must be visited before the other mailbox. After visiting all of them, report to the bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers in the stretch of road around the van parked outside the blue wooden house. This is the same visit arrangement; repeated confirmation will not add stops, and portions already completed in order do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: House C",
+      "parameters": {
+        "target": "House C"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: mailbox A",
+      "parameters": {
+        "target": "mailbox A"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: mailbox B",
+      "parameters": {
+        "target": "mailbox B"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_1_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

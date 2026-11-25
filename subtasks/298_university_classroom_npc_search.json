@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "298_university_classroom_npc_search",
+  "task_type": "npc_search",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/298_university_classroom_npc_search.json",
+    "task_sha256": "272b5ead089246ecf6555f968fb3841b62a82b8805967d5673833e62c521b950"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_q",
+      "parameters": {
+        "target": "person_q",
+        "expected_response": "I am responsible for seminar-group adjustment registration. When applying to change seminar groups, both the student ID number and the name of the group the applicant wishes to join must be submitted.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_q": [
+            209.005,
+            -862.017,
+            183.718
+          ],
+          "person_b": [
+            -160.936,
+            73.155,
+            167.389
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for seminar-group adjustment registration. When applying to change seminar groups, both the student ID number and the name of the group the applicant wishes to join must be submitted.",
+          "required_facts": [
+            "The speaker is responsible for registering seminar group adjustments.",
+            "When applying to change seminar groups, the student ID and the name of the group the applicant wishes to join must be submitted together."
+          ],
+          "rubric": "This stage verifies only the current NPC's fixed reply: affirming their own target responsibility and fully providing the information requested in the prompt. Denying responsibility, providing only the responsibility without the information, or providing only the information without the responsibility will not pass. Information from other NPCs, a final report, and route descriptions are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "When applying to change seminar groups, the student ID and the name of the group the applicant wishes to join must be submitted together."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

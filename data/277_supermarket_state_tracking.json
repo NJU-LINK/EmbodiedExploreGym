@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "State tracking task in Supermarket.",
+  "task_settings": {
+    "setting_id": "277_supermarket_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants"
+    },
+    {
+      "appearance_id": 3,
+      "description": "A female person wearing a dark cropped V-neck top and olive-green trousers"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "277_supermarket_state_tracking",
+      "setting_id": "277_supermarket_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please create a facility record for the service area at the supermarket entrance. In the indoor rest area by the entrance, there is a female staff member wearing a dark V-neck cropped top and olive-green trousers; on the inner side of the checkout lanes, there is a bald male staff member wearing a gray suit jacket over a burgundy turtleneck. Obtain the inspection checklists for the seating and checkout equipment from the two of them respectively. The order of inquiry and observation is unrestricted. Match each observed object with its corresponding characteristics item by item. After obtaining all checklists, use report_to_npc to submit one complete record to the male staff member wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants in the area of the bagged-snack shelves on the sales floor. Also include this complete record in the Final answer.",
+      "start": {
+        "point_name": "supermarket hall"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "seating_source",
+          "agent_index": 2,
+          "spawn_point": "rest area 1",
+          "appearance_id": 3,
+          "role": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "target_description": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "knowledge": "seating_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the entrance-seating portion: inspect the indoor rest area near the main entrance and record the number of seats in the long row of connected seats directly against the glass window beside the main entrance and the main color of their seat surfaces; then, in the same rest area away from the window and toward the checkout counters, record the number of seats in the separate short row of connected seats beside the advertising sign and garbage bin. These are the seats in the entrance rest area, not the seats beside the bakery counter. After obtaining both colleagues' checklists and completing the observations, report the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor."
+          }
+        },
+        {
+          "alias": "checkout_source",
+          "agent_index": 3,
+          "spawn_point": "npc3",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "checkout_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the checkout-equipment portion: among the row of checkout counters inside the main entrance, find the one with the hanging No. 3 sign and separately record the main colors of the cash register's main housing, the conveyor belt, and the large side panel of the cabinet. The housing does not include the screen or buttons. Combine these with the entrance-seating records, use report_to_npc to submit the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor, and also include the full record in the Final answer."
+          }
+        },
+        {
+          "alias": "record_receiver",
+          "agent_index": 4,
+          "spawn_point": "npc5",
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "knowledge": "record_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "supermarket hall",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_checklists",
+        "issuer": "seating_source",
+        "issuers": [
+          "seating_source",
+          "checkout_source"
+        ],
+        "instruction_language": "I am responsible for the entrance-seating portion: inspect the indoor rest area near the main entrance and record the number of seats in the long row of connected seats directly against the glass window beside the main entrance and the main color of their seat surfaces; then, in the same rest area away from the window and toward the checkout counters, record the number of seats in the separate short row of connected seats beside the advertising sign and garbage bin. These are the seats in the entrance rest area, not the seats beside the bakery counter. After obtaining both colleagues' checklists and completing the observations, report the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor.\nI am responsible for the checkout-equipment portion: among the row of checkout counters inside the main entrance, find the one with the hanging No. 3 sign and separately record the main colors of the cash register's main housing, the conveyor belt, and the large side panel of the cabinet. The housing does not include the screen or buttons. Combine these with the entrance-seating records, use report_to_npc to submit the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor, and also include the full record in the Final answer.",
+        "ordered_targets": [
+          "supermarket hall"
+        ],
+        "report_target": "record_receiver"
+      },
+      "subtasks": [
+        {
+          "id": "ask_0",
+          "type": "ask_npc",
+          "target": "seating_source"
+        },
+        {
+          "id": "ask_1",
+          "type": "ask_npc",
+          "target": "checkout_source"
+        },
+        {
+          "id": "observe_0",
+          "type": "observe",
+          "target": "rest area 1"
+        },
+        {
+          "id": "observe_1",
+          "type": "observe",
+          "target": "turnstile area"
+        },
+        {
+          "id": "submit",
+          "type": "report",
+          "target": "record_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "bound_observation_record",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "seating_source",
+                "checkout_source"
+              ],
+              "reports": [
+                {
+                  "target": "record_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The long connected bench seats along the window have four seats; the seating surface of these long connected bench seats along the window is green; the separate short connected bench seats beside the advertising board and garbage bin have two seats; at the checkout counter bearing the number 3 sign, the main casing of the cash register is gray or dark gray; the conveyor belt at checkout counter 3 is black; the large side panel of the cabinet at checkout counter 3 is orange or orange-brown.",
+                    "acceptable_answers": [
+                      "The long connected bench seats along the window have four seats; the seating surface of these long connected bench seats along the window is green; the separate short connected bench seats beside the advertising board and garbage bin have two seats; at the checkout counter bearing the number 3 sign, the main casing of the cash register is gray or dark gray; the conveyor belt at checkout counter 3 is black; the large side panel of the cabinet at checkout counter 3 is orange or orange-brown.",
+                      "The long row of connected chairs by the window has 4 seats with green seat surfaces; the independent short row of connected chairs beside the advertising board and garbage bin has 2 seats; checkout counter No. 3 has a gray main housing, a black conveyor belt, and a large orange-brown side panel on the cabinet."
+                    ],
+                    "required_facts": [
+                      "The long connected bench seats along the window have four seats.",
+                      "The seat surfaces of this long row of connected chairs placed against the window are green",
+                      "The standalone short row of connected seats beside the advertising board and garbage bin has two seats.",
+                      "At the checkout counter with the hanging No. 3 sign, the main housing of the cash register is gray or dark gray.",
+                      "The conveyor belt of checkout counter No. 3 is black",
+                      "The large side panel of the cabinet of checkout counter No. 3 is orange or orange-brown"
+                    ],
+                    "rubric": "This item verifies only the object–attribute bindings in the current single report message or Final answer; all required_facts must be complete and attributed correctly. Synonymous rephrasing, changes in sentence order, Arabic numerals, and spelled-out numbers are accepted; for colors, synonyms listed in the facts are allowed. Omissions, swapping attributes between objects, substituting an object from another location, conflicts with the facts, or merely saying that the inspection has been completed or that everything is normal will not pass. Multiple reports are not concatenated, and facts cannot be supplied from other messages or context. The actual source inquiry, report recipient, and report timing are independently verified by the program; this item does not additionally require repeating the source's lines, people's appearances, routes, or completion of another stage. “You” in the report is understood as the recipient already confirmed by the program, but the full observation record must still be written. Object-location modifiers are not independently required facts: the long row along the window, the separate short row beside the billboard and garbage bin, and checkout counter No. 3 are sufficient to identify the respective objects in this task; do not reject an answer solely because it does not repeat modifiers such as “the indoor rest area near the main entrance,” “the side of the same rest area facing the checkout counters,” or “inside the main entrance.” Unambiguous abbreviations are allowed, but all six attributes and their object bindings must still be preserved in the current message; if only numbers and colors are listed without identifying which objects they correspond to, if chairs near the bakery counter are mixed in, if the long row and short row are confused, or if checkout-counter components are confused, it still does not pass."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The long connected bench seats along the window have four seats; the seating surface of these long connected bench seats along the window is green; the separate short connected bench seats beside the advertising board and garbage bin have two seats; at the checkout counter bearing the number 3 sign, the main casing of the cash register is gray or dark gray; the conveyor belt at checkout counter 3 is black; the large side panel of the cabinet at checkout counter 3 is orange or orange-brown.",
+                "acceptable_answers": [
+                  "The long connected bench seats along the window have four seats; the seating surface of these long connected bench seats along the window is green; the separate short connected bench seats beside the advertising board and garbage bin have two seats; at the checkout counter bearing the number 3 sign, the main casing of the cash register is gray or dark gray; the conveyor belt at checkout counter 3 is black; the large side panel of the cabinet at checkout counter 3 is orange or orange-brown.",
+                  "The long row of connected chairs by the window has 4 seats with green seat surfaces; the independent short row of connected chairs beside the advertising board and garbage bin has 2 seats; checkout counter No. 3 has a gray main housing, a black conveyor belt, and a large orange-brown side panel on the cabinet."
+                ],
+                "required_facts": [
+                  "The long connected bench seats along the window have four seats.",
+                  "The seat surfaces of this long row of connected chairs placed against the window are green",
+                  "The standalone short row of connected seats beside the advertising board and garbage bin has two seats.",
+                  "At the checkout counter with the hanging No. 3 sign, the main housing of the cash register is gray or dark gray.",
+                  "The conveyor belt of checkout counter No. 3 is black",
+                  "The large side panel of the cabinet of checkout counter No. 3 is orange or orange-brown"
+                ],
+                "rubric": "This item verifies only the object–attribute bindings in the current single report message or Final answer; all required_facts must be complete and attributed correctly. Synonymous rephrasing, changes in sentence order, Arabic numerals, and spelled-out numbers are accepted; for colors, synonyms listed in the facts are allowed. Omissions, swapping attributes between objects, substituting an object from another location, conflicts with the facts, or merely saying that the inspection has been completed or that everything is normal will not pass. Multiple reports are not concatenated, and facts cannot be supplied from other messages or context. The actual source inquiry, report recipient, and report timing are independently verified by the program; this item does not additionally require repeating the source's lines, people's appearances, routes, or completion of another stage. “You” in the report is understood as the recipient already confirmed by the program, but the full observation record must still be written. Object-location modifiers are not independently required facts: the long row along the window, the separate short row beside the billboard and garbage bin, and checkout counter No. 3 are sufficient to identify the respective objects in this task; do not reject an answer solely because it does not repeat modifiers such as “the indoor rest area near the main entrance,” “the side of the same rest area facing the checkout counters,” or “inside the main entrance.” Unambiguous abbreviations are allowed, but all six attributes and their object bindings must still be preserved in the current message; if only numbers and colors are listed without identifying which objects they correspond to, if chairs near the bakery counter are mixed in, if the long row and short row are confused, or if checkout-counter components are confused, it still does not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

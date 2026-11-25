@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "task_id": "188_post_soviet_village_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/188_post_soviet_village_state_tracking.json",
+    "task_sha256": "f7b6b04d3ca60a138c47b84e2c25101fd64e7aadba34050c4e19f7221617fb80"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from record sender",
+      "parameters": {
+        "target": "record sender",
+        "expected_response": "The subjects to be recorded this time are the streetside kiosk next to the log residence, with a bench outside its door, and the log-built shop across the street with a large-letter sign. For each, record: the color and open-or-closed state of the kiosk's door panel, and the shape of the metal bars on its window; the color and material of the log-built shop's entrance door, and the shape of the covering directly above the entrance. Observing the street-facing exteriors is sufficient; there is no need to enter. You may arrange the order of the 2 places yourself. After explaining the records to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck beside the freestanding small wooden house across the junction, also list the records separately for these 2 places in the final answer. Repeated inquiries still yield this same recording checklist."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The kiosk next to the log residence: the door panel is yellow and open outward.",
+      "parameters": {
+        "required_facts": [
+          "The kiosk next to the log residence: the door panel is yellow and open outward."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The kiosk's window has metal bars that spread out radially or in a fan shape.",
+      "parameters": {
+        "required_facts": [
+          "The kiosk's window has metal bars that spread out radially or in a fan shape."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The log-built shop across the street with a large-letter sign: the entrance has a brown wooden door.",
+      "parameters": {
+        "required_facts": [
+          "The log-built shop across the street with a large-letter sign: the entrance has a brown wooden door."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Directly above the entrance of the log-built shop is a small sloping rain canopy/small sloping roof.",
+      "parameters": {
+        "required_facts": [
+          "Directly above the entrance of the log-built shop is a small sloping rain canopy/small sloping roof."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: junction at the boundary between Road A and Road B",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "junction at the boundary between Road A and Road B",
+        "location": [
+          -154205.141,
+          -112112.839,
+          4895.332
+        ],
+        "point_aliases": [
+          "junction at the boundary between Road A and Road B",
+          "junction at the boundary between Road A and Road B",
+          "junction at the boundary between Road A and Road B",
+          "junction at the boundary between Road A and Road B"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

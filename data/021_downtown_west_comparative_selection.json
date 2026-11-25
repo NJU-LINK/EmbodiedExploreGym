@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/records/records_029.json",
+  "description": "Comparative selection task in Downtown West.",
+  "task_settings": {
+    "setting_id": "021_downtown_west_comparative_selection",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "021_downtown_west_comparative_selection",
+      "setting_id": "021_downtown_west_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_attribute_binding",
+        "cross_location_comparison",
+        "hierarchical_rule_application",
+        "evidence_reporting"
+      ],
+      "language": "Please compare three outdoor dining stop locations: “a coffee shop” on the semantic map is called the bridge-side seating area, “streetside café” is called the street-corner seating area, and “mobile food cart” is called the food-cart stop area. Observe only the fixed arrangements within the same nearby range around the main subject at each location; do not count distant neighboring shops, public benches, or wall-mounted window awnings. First retain candidates with a freestanding parasol supported by its own pole; then, from those candidates, select the one with red seating. The final answer must provide a unique selection and state, one by one, whether each location has a freestanding parasol with its own pole, whether it has red seating, and at which stage it was retained or excluded. If the second stage is still tied, report all tied candidates.",
+      "start": {
+        "point_name": "Pedestrian Street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "task_language": "Please compare three outdoor dining stop locations: “a coffee shop” on the semantic map is called the bridge-side seating area, “streetside café” is called the street-corner seating area, and “mobile food cart” is called the food-cart stop area. Observe only the fixed arrangements within the same nearby range around the main subject at each location; do not count distant neighboring shops, public benches, or wall-mounted window awnings. First retain candidates with a freestanding parasol supported by its own pole; then, from those candidates, select the one with red seating. The final answer must provide a unique selection and state, one by one, whether each location has a freestanding parasol with its own pole, whether it has red seating, and at which stage it was retained or excluded. If the second stage is still tied, report all tied candidates.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Pedestrian Street",
+              "type": "place"
+            },
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "streetside café",
+              "type": "place"
+            },
+            {
+              "name": "mobile food cart",
+              "type": "place"
+            },
+            {
+              "name": "small bridge landscape feature",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "id": "inspect_bridge_seating",
+          "type": "goto_point",
+          "target": "a coffee shop"
+        },
+        {
+          "id": "observe_bridge_attributes",
+          "type": "observe",
+          "target": "Freestanding Patio Umbrella and Seat Color in the Seating Area by the Bridge"
+        },
+        {
+          "id": "inspect_cart_stop",
+          "type": "goto_point",
+          "target": "mobile food cart"
+        },
+        {
+          "id": "observe_cart_attributes",
+          "type": "observe",
+          "target": "standalone patio umbrella and seat colors in the food-cart parking area"
+        },
+        {
+          "id": "inspect_corner_seating",
+          "type": "goto_point",
+          "target": "streetside café"
+        },
+        {
+          "id": "observe_corner_attributes",
+          "type": "observe",
+          "target": "standalone patio umbrella and seat colors in the street-corner seating area"
+        },
+        {
+          "id": "report_hierarchical_choice",
+          "type": "report",
+          "target": "Final answer"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the street-corner seating area, the streetside café. In the first stage, the bridge-side seating area and the street-corner seating area both have a freestanding parasol supported by its own pole, while the food-cart stop area does not, so the food-cart stop area is excluded first. In the second stage, the street-corner seating area has red seating while the bridge-side seating area does not, so the street-corner seating area is the unique winner. Although the food-cart stop area has red seating, it cannot bypass the first-stage condition requiring a freestanding parasol.",
+          "acceptable_answers": [
+            "Choose the streetside café. a coffee shop and the streetside café have independent freestanding parasols, while the mobile food cart does not; of the first two, only the streetside café has red chairs, so it wins. Even if the food cart has red chairs, it is eliminated at the first level.",
+            "The street-corner seating area wins: the bridge-side area has a freestanding umbrella but no red chairs, the street-corner area has a freestanding umbrella and red chairs, and the food cart has no freestanding umbrella but does have red chairs. First retain the bridge-side and street-corner areas based on the freestanding umbrella, then select the street-corner area based on the red chairs."
+          ],
+          "required_facts": [
+            "The only selection is the street-corner seating area, namely the streetside café.",
+            "The seating area beside the Bridge has a standalone freestanding sun umbrella but no red seats; it passes the first layer and is excluded at the second layer.",
+            "The street-corner seating area has a freestanding patio umbrella and red seats, so it passes both stages of the rules.",
+            "The food-cart stopping area has no independent freestanding parasol but does have red seats, so it is eliminated at the first level.",
+            "The primary rule precedes the secondary rule; the red seats of the food cart cannot be used to bypass the first-layer condition."
+          ],
+          "forbidden_facts": [
+            "Select the bridge-side seating area.",
+            "Select the food-cart stop area.",
+            "Count a wall-attached window awning or the built-in canopy of a food cart as a freestanding floor-standing parasol",
+            "Swap the parasol or seating attributes of any two candidates.",
+            "Provides only the winner without reporting the two levels of comparison or the exclusion facts for the unselected candidates."
+          ],
+          "rubric": "Evaluate only the candidate-to-attribute bindings, rule priority, and selection conclusion in the Final answer; do not infer the actual visitation or observation process. The answer must cover all three candidates: first state that filtering by independent freestanding parasols retains the bridge-side and street-corner candidates and excludes the food cart, then state that red seats make the street-corner candidate defeat the bridge-side candidate, while also noting that the food cart's red chair cannot bypass the first level. Unambiguous synonymous rewording is allowed; omitting a candidate, swapping attributes, reversing the priority, reporting only the winner, or incorrectly reporting a tie all fail."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "State tracking task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "054_forest_gas_station_state_tracking",
+    "allowed_start_point_types": [
+      "entrance",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "entrance",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female person wearing a white top, a dark scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "054_forest_gas_station_state_tracking",
+      "setting_id": "054_forest_gas_station_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory"
+      ],
+      "language": "Compile records of garbage and discarded items at two front-of-house locations. Ask the woman outside the Cafe who is wearing a white top, a dark scarf, and blue jeans, and the man near the front-of-house entrance who is wearing a burgundy short-sleeved collared top, light beige trousers, and glasses, about the locations and record items for which each is responsible. After observing them separately, conclude the task by clearly listing the objects and their features by location.",
+      "start": {
+        "point_name": "Auto Repair Workshop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "FACILITY_CLERK",
+          "agent_index": 2,
+          "spawn_point": "Cafe",
+          "appearance_id": 4,
+          "role": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "target_description": "A female person wearing a white top, a dark scarf, and blue jeans",
+          "knowledge": "Provide an independent portion of the current fixed checklist; do not provide the answers to the pending observations; do not validate the results.",
+          "dialogue": {
+            "on_interact": "On the building side, inspect the trash container beside the exterior wall between the Cafe and auto-repair storefronts: note its main color, overall shape, and surface texture, and also note what discarded item is immediately next to it. You only need to inspect outdoors; do not move any objects. After recording it once, it can be combined with the other person's fuel-island item and submitted."
+          }
+        },
+        {
+          "alias": "FORECOURT_CLERK",
+          "agent_index": 3,
+          "spawn_point": "Entrance A",
+          "appearance_id": 10,
+          "role": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved collared top, and light beige trousers",
+          "knowledge": "Provide an independent portion of the current fixed checklist; do not provide the answers to the pending observations; do not validate the results.",
+          "dialogue": {
+            "on_interact": "On the fuel-island side, look at the piece of garbage on the ground outside the end away from Cafe and near the auto-repair side, and record what form of container it is and its main color; do not confuse it with the container by the building wall. Use Cafe and the auto-repair storefront as references for the location; approaching along the ground outside the island is sufficient. Items already recorded do not need to be redone."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Auto Repair Workshop",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_fixed_checklist",
+        "issuers": [
+          "FACILITY_CLERK",
+          "FORECOURT_CLERK"
+        ],
+        "instruction_language": "On the building side, inspect the trash container beside the exterior wall between the Cafe and auto-repair storefronts: note its main color, overall shape, and surface texture, and also note what discarded item is immediately next to it. You only need to inspect outdoors; do not move any objects. After recording it once, it can be combined with the other person's fuel-island item and submitted.\nOn the fuel-island side, inspect the piece of trash on the ground outside the end nearer the auto-repair storefront and farther from the Cafe. Note what form of container it is and its main color; do not confuse it with the container beside the building wall. Use the Cafe and auto-repair storefronts as references for the location, and approach it along the ground outside the island. Items already recorded do not need to be redone.",
+        "ordered_targets": [
+          "Auto Repair Workshop"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "FACILITY_CLERK"
+        },
+        {
+          "type": "ask_npc",
+          "target": "FORECOURT_CLERK"
+        },
+        {
+          "type": "observe",
+          "target": "garbage bin"
+        },
+        {
+          "type": "observe",
+          "target": "fuel dispenser B"
+        },
+        {
+          "type": "observe",
+          "target": "fuel dispenser A"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "FACILITY_CLERK",
+                "FORECOURT_CLERK"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Beside the exterior wall between the Cafe and the Auto Repair Workshop is a gray cylindrical garbage bin with vertical raised ribs on its body, immediately next to an old tire; the black garbage bag is instead on the ground beyond the end of the fueling island that is near the Auto Repair Workshop and far from the Cafe.",
+                "acceptable_answers": [
+                  "Beside the exterior wall between the Cafe and the Auto Repair Workshop is a gray cylindrical garbage bin with vertical raised ribs on its body, immediately next to an old tire; the black garbage bag is instead on the ground beyond the end of the fueling island that is near the Auto Repair Workshop and far from the Cafe.",
+                  "The container by the wall is a gray metallic cylindrical garbage bin with vertical stripes, with an old tire beside it; the garbage container outside the auto-repair-side end of the fuel island is a black soft bag."
+                ],
+                "required_facts": [
+                  "The garbage container beside the exterior wall between the Cafe and the Auto Repair Workshop is gray/metallic gray.",
+                  "The container beside the exterior wall is a cylindrical bin.",
+                  "The surface of the bin beside the exterior wall has vertical stripes/raised ribs.",
+                  "The discarded object immediately beside the bin by the exterior wall is an old tire; its quantity and color are not required.",
+                  "Outside the auto-repair-side end of the fuel island away from Cafe, the object on the ground is a black soft garbage bag."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the complete object-position-fact bindings in the final response. All required_facts must be explicitly stated; synonyms, changes in word order, and abbreviations that do not change attribution are allowed. Omission of any necessary fact, swapping object or position attributes, conflict with the reference, or merely saying the check is complete, everything is normal, or everything is about the same results in failure. For blue-cyan, cyan, cyan-blue, or cyan light tending toward blue is accepted; for orange-brown, rust orange or orange-brown is accepted. Irrelevant but nonconflicting descriptions do not affect the result. Inquiries, visits, observation actions, order, returning, and any environmental changes over time are not verified. For the tire, only correct category identification is required; quantity and color are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

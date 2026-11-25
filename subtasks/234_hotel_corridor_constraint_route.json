@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "task_id": "234_hotel_corridor_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/234_hotel_corridor_constraint_route.json",
+    "task_sha256": "b7a464963968c5c2d9cf2e76585ea2288745ecd229a223015e025eb0d388e079"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Register station: overturned-cart clearance station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "overturned-cart clearance station",
+        "claimed_station": "overturned-cart clearance station",
+        "geometry": {
+          "point_name": "food cart 3",
+          "location": [
+            38.559,
+            -1023.002,
+            99.838
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Register station: inspection station beside the bags",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "inspection station beside the bags",
+        "claimed_station": "inspection station beside the bags",
+        "geometry": {
+          "point_name": "black garbage bag",
+          "location": [
+            81.245,
+            -659.395,
+            99.838
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Register station: Empty-Cart Verification Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Empty-Cart Verification Station",
+        "claimed_station": "Empty-Cart Verification Station",
+        "geometry": {
+          "point_name": "Empty Luggage Cart",
+          "location": [
+            106.457,
+            1367.858,
+            99.838
+          ],
+          "additional_positions": [
+            {
+              "point_name": "rest area",
+              "location": [
+                30.329,
+                1375.266,
+                99.838
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Register station: verification station at the end of the curtain",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "verification station at the end of the curtain",
+        "claimed_station": "verification station at the end of the curtain",
+        "geometry": {
+          "point_name": "suitcase",
+          "location": [
+            -37.343,
+            2571.608,
+            99.623
+          ],
+          "additional_positions": [
+            {
+              "point_name": "npc1",
+              "location": [
+                84.34,
+                2516.897,
+                99.794
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    }
+  ]
+}

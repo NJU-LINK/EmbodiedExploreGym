@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/records/records_036.json",
+  "description": "Comparative selection task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "167_post_soviet_village_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "ue_navmesh_allowed": true,
+    "collision_expected": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "agent_goal": "Observe all candidates, bind attributes at the same scale, and make a selection according to the primary rule and the secondary rule.",
+    "forbidden_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "167_post_soviet_village_comparative_selection",
+      "setting_id": "167_post_soviet_village_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_memory",
+        "candidate_attribute_binding",
+        "rule_priority_reasoning",
+        "evidence_grounded_reporting"
+      ],
+      "language": "Please compare 3 outdoor sites: House B yard, the House C drying station at the map point \"Clothes drying rack,\" and House F yard entrance. At each site, check 2 large structures: whether a courtyard entrance defined jointly by a clear yard-gate opening and continuous fences on both sides can be seen; and whether a complete Clothes drying rack frame can be seen within the same site area. First retain the sites with the courtyard-entrance structure described above; if there are multiple sites, then select the site where a complete Clothes drying rack frame can also be seen. The final answer must list the 2 attributes for each of the 3 sites, state which sites remain under the primary rule and how the secondary rule breaks the tie, and provide the unique selection and the key exclusion reason for each of the 2 unselected sites.",
+      "start": {
+        "point_name": "Road B_3"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "House B yard",
+              "type": "place"
+            },
+            {
+              "name": "Clothes drying rack",
+              "type": "object"
+            },
+            {
+              "name": "House F yard entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "Clothes drying rack B",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "House B yard",
+          "description": "Record whether the combined yard-gate-and-fence structure and the complete Clothes drying rack frame are visible."
+        },
+        {
+          "type": "observe",
+          "target": "Clothes drying rack",
+          "description": "Record whether the House C drying station's yard-gate-and-fence structure and complete Clothes drying rack frame are visible."
+        },
+        {
+          "type": "observe",
+          "target": "House F yard entrance",
+          "description": "Together with Clothes drying rack B, record whether the yard-gate-and-fence structure and complete Clothes drying rack frame are visible."
+        },
+        {
+          "type": "report",
+          "target": "Final answer",
+          "description": "Report all candidate attributes, the 2-level comparison, the exclusion facts, and the final selection."
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the House F yard entrance site. Under the primary rule, both the House B yard site and the House F yard entrance site have a visible courtyard entrance defined jointly by a clear yard-gate opening and continuous fences on both sides, so they proceed to the secondary comparison; although a complete Clothes drying rack frame can be seen at the House C drying station, this complete courtyard-entrance structure cannot be seen there, so it is excluded first. Under the secondary rule, a complete Clothes drying rack frame can be seen at the House F site but not at the House B site; therefore, the House F site wins.",
+          "acceptable_answers": [
+            "Select House F yard entrance; B and F both have a clear yard-gate opening and continuous fences, while the C drying station does not and is excluded; a complete Clothes drying rack can also be seen at F but not at B, so the secondary comparison selects F."
+          ],
+          "required_facts": [
+            "The final selection is the House F yard entrance site",
+            "The House B yard site has a clear yard-gate opening and continuous fences on both sides, but a complete Clothes drying rack frame cannot be seen",
+            "The House C drying station does not have a complete courtyard-entrance structure, but a complete Clothes drying rack frame can be seen",
+            "The House F yard entrance site has both a complete courtyard-entrance structure and a visible complete Clothes drying rack frame",
+            "The primary rule retains the House B and House F sites and excludes the House C drying station",
+            "The secondary rule selects House F and excludes House B because of the complete Clothes drying rack frame"
+          ],
+          "forbidden_facts": [
+            "The final selection is the House B yard site or the House C drying station",
+            "Selecting House C solely because it has a Clothes drying rack",
+            "Swapping the yard-gate/Clothes drying rack attributes of House B, House C, or House F"
+          ],
+          "rubric": "The unique winner, the House F yard entrance site, must be given; the yard-gate-and-fence structure and complete Clothes drying rack structure for all 3 sites must be bound correctly; it must be made clear that the primary rule retains B and F and excludes C, and then selects F based on the Clothes drying rack attribute. Reporting only the winner, omitting the key exclusion fact for either unselected site, swapping attribute bindings, or reversing the rules all fail."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

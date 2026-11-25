@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "129_modular_building_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/129_modular_building_dialogue_handoff.json",
+    "task_sha256": "6d0a18b38374dd7116e9416fde4bb45a24a50cf1f9f99e4f99daba53dda0a28f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "candidate_1_source",
+        "expected_response": "I am now giving you 1 copy of the block lighting repair request list with a blue cover. This is the 1 piece of virtual material to be transferred in this task; repeated confirmation still refers to this handoff and does not mean collecting another copy. The recipient is the bald man wearing glasses, a dark charcoal-gray suit, and a black turtleneck near a crosswalk around intersection 8. When delivering it, clearly tell him that you are giving the material to him, and clearly state the name of the list, its cover color, and the number of copies."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "candidate_1_recipient",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is the block lighting repair request list",
+            "Blue cover",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

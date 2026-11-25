@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "task_id": "179_post_soviet_village_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/179_post_soviet_village_door_traversal.json",
+    "task_sha256": "13d15e6c9be5b447fd1ba4fb31a0202b7043edf739fe138a2ae412126fa559dd"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: Blue Board Antechamber to log room",
+      "parameters": {
+        "target": "House F Room A door",
+        "action": "cross_door",
+        "door_pair": "House F Room A door",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "semantic_transition": {
+          "from_region": "Blue Board Antechamber",
+          "to_region": "log room"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from the person inside",
+      "parameters": {
+        "target": "local_informant",
+        "expected_response": "Fuel registration is this Saturday, with a maximum of 3 bags registered per household."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: log room to Blue Board Antechamber",
+      "parameters": {
+        "target": "House F Room A door",
+        "action": "cross_door",
+        "door_pair": "House F Room A door",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "semantic_transition": {
+          "from_region": "log room",
+          "to_region": "Blue Board Antechamber"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "After exiting, relay all the acquired information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Fuel registration is this Saturday",
+            "Each household may register a maximum of 3 bags"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

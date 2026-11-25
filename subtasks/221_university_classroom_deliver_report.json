@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "221_university_classroom_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/221_university_classroom_deliver_report.json",
+    "task_sha256": "2f30ca4c8165f9b5a17f3b77e75bbd051637bff12d926cb1db4d87a495cc83a7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "INSPECTION_BRIEFER",
+        "expected_response": "This record starts from “seating steps” on the map. Look at the wall-side end of the row of long tables closest to the podium beside these steps along the wall, and note whether the notebook there is open or stacked closed, as well as the color of the cap on the plastic bottle beside it. Report these two items together to the man with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest, located midway along the central stepped aisle in the seating area."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The specified booklets at the wall-side end of the first row of tables are closed and stacked.",
+      "parameters": {
+        "required_facts": [
+          "The specified booklets at the wall-side end of the first row of tables are closed and stacked."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECIPIENT"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The cap of the plastic bottle beside the booklets at the same end of the table is blue.",
+      "parameters": {
+        "required_facts": [
+          "The cap of the plastic bottle beside the booklets at the same end of the table is blue."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECIPIENT"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: seating steps",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "seating steps",
+        "location": [
+          1104.734,
+          -320.505,
+          120.59
+        ],
+        "point_aliases": [
+          "seating steps",
+          "seating steps"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

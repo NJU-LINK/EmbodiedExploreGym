@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "272_industrial_area_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/272_industrial_area_conditional_instruction.json",
+    "task_sha256": "1a39c89d62b94dda274b0a8cdc45e80ac193a5fdfcf7ee6743831cf5ecf16022"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from candidate_3_issuer",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "After receiving the rule, first go to “Fire Extinguisher_1” on the map, and then to “Fire Extinguisher_2.” Determine separately whether the fire extinguisher at each point is mounted on a door leaf or on a fixed wall surface. If the mounting surfaces at the two locations are the same, report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift near the outdoor arched-roof storage shed; if the two locations differ, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers in the entrance hall inside the steps at the factory building entrance. Use report_to_npc only on the selected branch, explaining one by one where No. 1 and No. 2 are mounted, whether the two are the same or different, and why this recipient was selected; do not merely say that both fire extinguishers were seen."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: Fire Extinguisher_1 is mounted on the door leaf.",
+      "parameters": {
+        "required_facts": [
+          "Fire Extinguisher_1 is mounted on the door leaf."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver_a"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Fire Extinguisher_1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher_1",
+        "location": [
+          -55.031,
+          -1531.145,
+          561.15
+        ],
+        "point_aliases": [
+          "Fire Extinguisher_1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "candidate_3_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: Fire Extinguisher_2 is mounted on the fixed wall, not on a door leaf.",
+      "parameters": {
+        "required_facts": [
+          "Fire Extinguisher_2 is mounted on the fixed wall, not on a door leaf."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver_a"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Fire Extinguisher_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher_2",
+        "location": [
+          -506.751,
+          -2252.328,
+          561.289
+        ],
+        "point_aliases": [
+          "Fire Extinguisher_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "candidate_3_issuer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Npc search task in Modular Building.",
+  "task_settings": {
+    "setting_id": "255_modular_building_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "255_modular_building_npc_search",
+      "setting_id": "255_modular_building_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for public reading-event reservations within 35 meters of intersection 8 as shown on the map, covering the outdoor roads, crosswalks, and roadside sidewalk areas. Ask them in person which registration number is being used for this reservation, and tell me the answer. There is no need to enter any buildings.",
+      "start": {
+        "point_name": "intersection 8"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "Street A_1",
+          "appearance_id": 1,
+          "role": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for registering road-cleaning shifts, not for handling reservations for public reading activities."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "Street F_2",
+          "appearance_id": 4,
+          "role": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "target_description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for public-lighting inspections and do not handle reservations for public reading events."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "Crosswalk 22",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for reservations for public reading events. This reservation uses the registration identifier Reading No. 27."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 8",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_c"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_c"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_and_information",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_c",
+              "candidate_locations": {
+                "person_a": [
+                  346.667,
+                  5467.181,
+                  68.337
+                ],
+                "person_b": [
+                  2793.455,
+                  8027.941,
+                  68.024
+                ],
+                "person_c": [
+                  -975.107,
+                  8090.462,
+                  68.15
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for reservations for public reading events. This reservation uses the registration identifier Reading No. 27.",
+                "acceptable_answers": [
+                  "I am responsible for reservations for public reading events. This reservation uses the registration identifier Reading No. 27."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for reservations for public reading events",
+                  "The registration number for this appointment is Reading No. 27."
+                ],
+                "rubric": "Only this NPC's fixed reply on this occasion is checked: it must both affirm that the NPC personally performs the sought role and provide the requested information. Denying the role, giving only the identity without the information, or giving only the information without the identity does not satisfy the requirement; the NPC is not required to provide other people's identities or the final report. Equivalent wording is allowed."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "This reservation for the public reading activity uses registration number Reading 27.",
+                "acceptable_answers": [
+                  "This reservation for the public reading activity uses registration number Reading 27."
+                ],
+                "required_facts": [
+                  "The registration number for this appointment is Reading No. 27."
+                ],
+                "rubric": "Verify whether the final answer correctly reports the information asked for in the task. Equivalent wording and spelled-out numbers or Arabic numerals are allowed; internal aliases, appearance, and location are not required. Contradictory answers do not pass. Whether the actual target was asked is verified independently through process checks."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

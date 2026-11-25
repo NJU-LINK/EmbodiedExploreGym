@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "task_id": "124_modular_building_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/124_modular_building_comparative_selection.json",
+    "task_sha256": "7ceedb6e9cb7af7eac674497596882f3c8b295c37f5e35994d4953cf2b78345d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_alpha_internal",
+        "expected_response": "I am Candidate A. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_beta_internal",
+        "expected_response": "I am Candidate B. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Talk to the candidate to confirm their stated identifier",
+      "parameters": {
+        "target": "candidate_gamma_internal",
+        "expected_response": "I am Candidate C. Please compare us according to the task rules based on the appearance you personally observe."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate A: eyewear and long sleeves.",
+      "parameters": {
+        "criterion": "Candidate A: eyewear and long sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate B: no eyewear; long sleeves.",
+      "parameters": {
+        "criterion": "Candidate B: no eyewear; long sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate C: eyewear and short sleeves.",
+      "parameters": {
+        "criterion": "Candidate C: eyewear and short sleeves.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "Finally select Candidate A",
+          "In the first stage, the primary rule is wearing glasses or sunglasses; Candidate A and Candidate C pass, while Candidate B does not",
+          "In the second stage, whether the outermost top has long sleeves decides the winner; Candidate A has long sleeves, while Candidate C has short sleeves",
+          "Candidate B is excluded for not having glasses or sunglasses, and Candidate C is excluded in the secondary comparison for having short sleeves"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

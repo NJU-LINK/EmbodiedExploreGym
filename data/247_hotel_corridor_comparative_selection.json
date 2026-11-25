@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Comparative selection task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "247_hotel_corridor_comparative_selection",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "247_hotel_corridor_comparative_selection",
+      "setting_id": "247_hotel_corridor_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_comparison",
+        "attribute_binding",
+        "numeric_comparison",
+        "tie_handling"
+      ],
+      "language": "Please compare food cart 1, food cart 2, and food cart 3 on the map, and select the food cart currently having the greatest number of horizontal storage-tray levels for organizing tableware. Count only the cart frame's original storage-tray levels that currently remain horizontal. The cart's side panels, handles, plates and small trays scattered on the floor do not count, and do not assume that an overturned cart can be set upright. If the greatest number of levels is tied, all tied food carts must be retained. In the final response, state the selected food cart or carts and give the number of levels and the upright or overturned state of each of the three carts, explaining the comparison and any tie.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "food cart 1",
+              "type": "object"
+            },
+            {
+              "name": "food cart 2",
+              "type": "object"
+            },
+            {
+              "name": "food cart 3",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "food cart 1"
+        },
+        {
+          "type": "observe",
+          "target": "food cart 2"
+        },
+        {
+          "type": "observe",
+          "target": "food cart 3"
+        },
+        {
+          "type": "report",
+          "target": "Final answer containing all candidate facts, the comparison, and the complete selection set"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select food cart 1 and food cart 2; they are tied for the maximum. food cart 1 is upright and has 3 tiers of original storage trays that remain horizontal; food cart 2 is also upright and has 3 tiers. food cart 3 is lying on its side, so its original trays have turned vertical, and it currently has 0 horizontal storage-tray tiers; tableware scattered on the ground does not count. Comparing 3, 3, and 0, the maximum is 3, and all tied items, food cart 1 and food cart 2, must be retained.",
+          "acceptable_answers": [
+            "Select food cart 1 and food cart 2; they are tied for the maximum. food cart 1 is upright and has 3 tiers of original storage trays that remain horizontal; food cart 2 is also upright and has 3 tiers. food cart 3 is lying on its side, so its original trays have turned vertical, and it currently has 0 horizontal storage-tray tiers; tableware scattered on the ground does not count. Comparing 3, 3, and 0, the maximum is 3, and all tied items, food cart 1 and food cart 2, must be retained.",
+            "food cart 3 is lying on its side, with 0 horizontal tiers; food cart 2 is upright with 3, and food cart 1 is also upright with 3. Therefore, select food cart 2 and food cart 1, which are tied for the maximum; do not count the plates on the ground as cart tiers."
+          ],
+          "required_facts": [
+            "food cart 1 is upright and currently has 3 horizontal tiers of original storage trays",
+            "food cart 2 is upright and currently has 3 horizontal tiers of original storage trays",
+            "food cart 3 is lying on its side and currently has 0 horizontal tiers of original storage trays",
+            "The maximum is 3 levels; food cart 1 and food cart 2 are both selected, while food cart 3 is not selected.",
+            "Side panels, handles, and tableware scattered on the floor do not count as storage tray levels"
+          ],
+          "forbidden_facts": [
+            "Select only food cart 1 or only food cart 2, without retaining both parallel options.",
+            "Count food cart 3 as still having 3 levels of horizontal trays",
+            "Assume the dining cart is set upright before comparing"
+          ],
+          "rubric": "The Final answer must correctly bind each of the three carts' status and current number of horizontal tray levels as follows: No. 1 upright 3, No. 2 upright 3, and No. 3 tipped on its side 0, and must select No. 1 and No. 2 as all candidates tied for the maximum. Merely reporting the correct set while omitting the candidate facts, swapping which cart is tipped on its side, failing to select all tied candidates, or treating trays on the ground as cart levels will not pass. The candidate descriptions may be in any order, and synonymous expressions are accepted. Repairing, setting upright, touching objects, or reporting to an NPC is not required."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

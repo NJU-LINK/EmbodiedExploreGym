@@ -1,0 +1,264 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 1,
+      "location": [
+        171.891,
+        -1813.388,
+        101.826
+      ],
+      "name": "Center of the Elevator Lobby",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        171.891,
+        -1813.388,
+        101.826,
+        0.0,
+        -96.917,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -96.917,
+        0.0
+      ],
+      "type": "point"
+    },
+    {
+      "id": 2,
+      "location": [
+        -296.896,
+        -1865.349,
+        101.819
+      ],
+      "name": "Sofa 1",
+      "pose": [
+        -296.896,
+        -1865.349,
+        101.819,
+        0.0,
+        168.265,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        168.265,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 12,
+      "location": [
+        -106.676,
+        517.76,
+        99.838
+      ],
+      "name": "luggage cart",
+      "pose": [
+        -106.676,
+        517.76,
+        99.838,
+        0.0,
+        -106.322,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -106.322,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 14,
+      "location": [
+        23.871,
+        -393.98,
+        100.228
+      ],
+      "name": "Tea Tray",
+      "pose": [
+        23.871,
+        -393.98,
+        100.228,
+        0.0,
+        -60.639,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -60.639,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 16,
+      "location": [
+        30.329,
+        1375.266,
+        99.838
+      ],
+      "name": "rest area in the middle section of the corridor",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        30.329,
+        1375.266,
+        99.838,
+        0.0,
+        157.032,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        157.032,
+        -0.0
+      ],
+      "type": "place"
+    },
+    {
+      "id": 17,
+      "location": [
+        -79.224,
+        2043.358,
+        99.908
+      ],
+      "name": "food cart 2",
+      "pose": [
+        -79.224,
+        2043.358,
+        99.908,
+        0.0,
+        83.085,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        83.085,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 20,
+      "location": [
+        31.994,
+        -1445.396,
+        100.166
+      ],
+      "name": "garbage enclosure",
+      "pose": [
+        31.994,
+        -1445.396,
+        100.166,
+        0.0,
+        77.973,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        77.973,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 26,
+      "location": [
+        -37.343,
+        2571.608,
+        99.623
+      ],
+      "name": "suitcase",
+      "pose": [
+        -37.343,
+        2571.608,
+        99.623,
+        0.0,
+        -75.97,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -75.97,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 32,
+      "location": [
+        -4048.901,
+        -4865.349,
+        100.228
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -4048.901,
+        -4865.349,
+        100.228,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    },
+    {
+      "id": 33,
+      "name": "recovery_hotel_corridor_cargo_cart_inspection_station_1",
+      "type": "place",
+      "location": [
+        69.193,
+        71.26,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        140.772,
+        -0.0
+      ],
+      "pose": [
+        69.193,
+        71.26,
+        99.838,
+        0.0,
+        140.772,
+        -0.0
+      ]
+    },
+    {
+      "id": 34,
+      "name": "recovery_hotel_corridor_cargo_cart_inspection_station_2",
+      "type": "place",
+      "location": [
+        0.0,
+        300.0,
+        99.838
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "pose": [
+        0.0,
+        300.0,
+        99.838,
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ]
+}

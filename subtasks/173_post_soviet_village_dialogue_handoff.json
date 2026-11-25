@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "173_post_soviet_village_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/173_post_soviet_village_dialogue_handoff.json",
+    "task_sha256": "a7fddad484bc65f147af750c8be30c04bd78cddacfc7006a96ef84659b28fb53"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you 1 application-materials bag containing 3 fuel subsidy application forms and 1 household roster. Please deliver this same bag of documents to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck beside the standalone wooden toilet in the yard of the wooden house enclosed by a teal wooden fence near the T-intersection. When delivering it, state every type of document in the bag and its quantity all at once. If you ask me again, it is still this same bag and the quantities do not increase; you may finish after delivery."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item being handed over is the same 1 application-materials bag",
+            "The bag contains 3 fuel subsidy application forms",
+            "The bag contains 1 household roster"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

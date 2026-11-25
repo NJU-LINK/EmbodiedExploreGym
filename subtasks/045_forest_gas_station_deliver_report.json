@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "task_id": "045_forest_gas_station_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/045_forest_gas_station_deliver_report.json",
+    "task_sha256": "82503823c3a22c1c9bf3d7193456e324673d74da26e9a07d0a5fb0594c1727e9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_1_source",
+        "expected_response": "The registration point for this task is fuel dispenser A on the map; use the map to go to that point before reporting. Check the illuminated letters in the exterior window of the coffee shop: determine whether they are arranged horizontally or vertically and what shape the outer frame around each letter is; then inspect the direction of the pattern on the body of the garbage bin beside the same exterior wall. Report these three facts together to the person outside the metal door of the auto-repair area who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. The entire inspection area is outside the building. These are the fixed requirements for this task, and completed portions do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route checkpoint: fuel dispenser A",
+      "parameters": {
+        "target": "fuel dispenser A",
+        "task_landmark": "fuel dispenser A"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The illuminated letters outside the window are arranged vertically/in a vertical column. Each letter is surrounded by a circular outline/circular border.",
+      "parameters": {
+        "required_facts": [
+          "The illuminated letters outside the window are arranged vertically/in a vertical column.",
+          "Each letter is surrounded by a circular outline/circular border."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The body of the garbage bin by the wall has vertical ribs/vertical stripes.",
+      "parameters": {
+        "required_facts": [
+          "The body of the garbage bin by the wall has vertical ribs/vertical stripes."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Cafe",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Cafe",
+        "location": [
+          -28778.887,
+          -47633.178,
+          3691.475
+        ],
+        "point_aliases": [
+          "Cafe"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: garbage bin",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "garbage bin",
+        "location": [
+          -29129.3,
+          -47608.445,
+          3694.7
+        ],
+        "point_aliases": [
+          "garbage bin"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

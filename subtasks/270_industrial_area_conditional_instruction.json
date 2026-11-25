@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "270_industrial_area_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/270_industrial_area_conditional_instruction.json",
+    "task_sha256": "97360f4527f302ed836e52eda22f1cb62daa0ffae3520cf321f47888fad279f9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from candidate_1_issuer",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "After receiving the rule, first go to the “Wooden crate” inspection point on the map and locate the group of clearly tall, narrow wooden crates standing independently upright by the window, then carefully count how many are in this group; do not include the nearby wide, low crates that are laid horizontally or stacked. If there are exactly two, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers in the window-side corridor near the “Pipe Valve” on the second floor; otherwise, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers inside the “Control room” on the second floor, beside the instrument cabinet and crate pile. Use report_to_npc only on the selected branch, clearly stating the objects counted, their number, whether the “exactly two” condition is satisfied, and why this branch was selected."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The object is the narrow, long Wooden crate standing separately upright in front of the window at the second-floor Wooden crate checkpoint, not all crates. / The quantity in this group is two.",
+      "parameters": {
+        "required_facts": [
+          "The object is the narrow, long Wooden crate standing separately upright in front of the window at the second-floor Wooden crate checkpoint, not all crates.",
+          "The quantity in this group is two."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_1_receiver_a"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Wooden crate",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Wooden crate",
+        "location": [
+          1293.315,
+          -2407.502,
+          561.15
+        ],
+        "point_aliases": [
+          "Wooden crate"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "candidate_1_issuer"
+      }
+    }
+  ]
+}

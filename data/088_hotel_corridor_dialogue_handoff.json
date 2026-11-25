@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Dialogue handoff task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "088_hotel_corridor_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a black brimmed hat and glasses, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "088_hotel_corridor_dialogue_handoff",
+      "setting_id": "088_hotel_corridor_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_navigation",
+        "npc_dialogue",
+        "dialogue_item_handoff"
+      ],
+      "language": "Go inside Room 302 and find the short-haired woman wearing a white half-sleeved top, blue jeans, and a patterned neck scarf. Receive the guest-room handover materials from her, then complete delivery to the recipient she identifies. This is a conversational handover: receipt is confirmed by the sender's response. After arriving, tell the recipient once and clearly which materials pouch you are delivering, as well as the documents inside it and their quantities. When making the final delivery report to the recipient, you must call the report_to_npc tool and fully state, within that call, the delivery contents required by this task.",
+      "start": {
+        "point_name": "npc2_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "handoff_sender",
+          "spawn_point": "Room 302",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "Guest-room document sender",
+          "dialogue": {
+            "on_interact": "I am now giving you one guest-room handover document pouch containing one room-status sheet and one to-do list. Please deliver this same document pouch to the man in the sofa rest area in the middle section of the corridor who is wearing a black brimmed hat and a black long-sleeved turtleneck top. During delivery, state in one go that the pouch contains one of each of these two types of documents, and explicitly state that you are giving it to him. Repeated confirmation still refers to this same document pouch."
+          }
+        },
+        {
+          "alias": "handoff_receiver",
+          "spawn_point": "npc2_1",
+          "agent_index": 3,
+          "appearance_id": 16,
+          "role": "man wearing a black brimmed hat and glasses, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "man wearing a black brimmed hat and glasses, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "Guest-room document recipient",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "ask_npc",
+          "target": "handoff_sender"
+        },
+        {
+          "type": "search_person",
+          "target": "handoff_receiver"
+        },
+        {
+          "type": "report",
+          "target": "handoff_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "handoff_sender",
+              "target": "handoff_receiver",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "One guest-room handoff document bag containing one room-status sheet and one to-do list.",
+              "acceptable_answers": [
+                "One bag of guest-room handoff materials containing one room-status sheet and one to-do item list."
+              ],
+              "required_facts": [
+                "The item is the same guest-room handover document pouch.",
+                "One room-status sheet inside the bag.",
+                "One to-do list inside the bag."
+              ],
+              "rubric": "Verify the same document pouch and one sheet of each of the two types of documents. Synonyms and natural quantity expressions are allowed. Delivery must actually be made explicit; preparing to deliver, having arrived, merely mentioning the items, or a fixed response from the recipient must not count as delivery. Physical grasping, acknowledgment of receipt, or additional route actions are not required."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

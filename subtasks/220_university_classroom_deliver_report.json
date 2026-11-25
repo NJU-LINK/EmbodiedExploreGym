@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "task_id": "220_university_classroom_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/220_university_classroom_deliver_report.json",
+    "task_sha256": "18f7d599393f21dc472f7990fe0db0a8b2389ce6cf3f1251e0626d16313872cf"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "INSPECTION_BRIEFER",
+        "expected_response": "This record starts from “podium table” on the map. Observe the rectangular eraser attached to the end of the whiteboard near the blackboard and the rack that holds the pens, and note the eraser's color and whether the eraser is above or below the pen rack. Report these two items together to the man with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest, at the lower end of the seating steps along the wall."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The rectangular board eraser at the end of the whiteboard near the blackboard is blue. This board eraser is located below the rack that holds the pens.",
+      "parameters": {
+        "required_facts": [
+          "The rectangular board eraser at the end of the whiteboard near the blackboard is blue.",
+          "This board eraser is located below the rack that holds the pens."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "REPORT_RECIPIENT"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: podium table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "podium table",
+        "location": [
+          209.005,
+          -862.017,
+          183.718
+        ],
+        "point_aliases": [
+          "podium table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

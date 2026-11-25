@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "283_industrial_area_npc_search",
+  "task_type": "npc_search",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/283_industrial_area_npc_search.json",
+    "task_sha256": "0c67673646346fb456096c84bbac99c5d909636a5b54e5c748306d57f3c74ba9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_a",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for scheduling equipment training. The next equipment training session starts at 15:30.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            -317.516,
+            -1886.405,
+            561.15
+          ],
+          "person_b": [
+            -1696.199,
+            702.043,
+            117.978
+          ],
+          "person_c": [
+            496.901,
+            -1339.136,
+            211.127
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for scheduling equipment training. The next equipment training session starts at 15:30.",
+          "required_facts": [
+            "The speaker personally handles equipment-training scheduling",
+            "The next equipment-training session starts at 15:30"
+          ],
+          "rubric": "Only whether this NPC's local fixed reply on this occasion both confirms the NPC's own role and provides the requested time is checked; facts about other people, the visitation process, the final report, and reasoning are not required. Denying the role, providing only the role, or providing only the time all fail."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The next equipment-training session starts at 15:30"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

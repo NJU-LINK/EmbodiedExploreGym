@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "task_id": "054_forest_gas_station_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/054_forest_gas_station_state_tracking.json",
+    "task_sha256": "39d44a598b97ab0017ac0fff3a422283d3f2d0d9ea3606be464c38f399479b55"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from FACILITY_CLERK",
+      "parameters": {
+        "target": "FACILITY_CLERK",
+        "expected_response": "On the building side, inspect the trash container beside the exterior wall between the Cafe and auto-repair storefronts: note its main color, overall shape, and surface texture, and also note what discarded item is immediately next to it. You only need to inspect outdoors; do not move any objects. After recording it once, it can be combined with the other person's fuel-island item and submitted."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from FORECOURT_CLERK",
+      "parameters": {
+        "target": "FORECOURT_CLERK",
+        "expected_response": "On the fuel-island side, look at the piece of garbage on the ground outside the end away from Cafe and near the auto-repair side, and record what form of container it is and its main color; do not confuse it with the container by the building wall. Use Cafe and the auto-repair storefront as references for the location; approaching along the ground outside the island is sufficient. Items already recorded do not need to be redone."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The garbage container beside the exterior wall between the Cafe and the Auto Repair Workshop is gray/metallic gray. The container beside the exterior wall is a cylindrical bin. The surface of the bin beside the exterior wall has vertical stripes/raised ribs.",
+      "parameters": {
+        "required_facts": [
+          "The garbage container beside the exterior wall between the Cafe and the Auto Repair Workshop is gray/metallic gray.",
+          "The container beside the exterior wall is a cylindrical bin.",
+          "The surface of the bin beside the exterior wall has vertical stripes/raised ribs."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The discarded object immediately beside the bin by the exterior wall is an old tire; its quantity and color are not required.",
+      "parameters": {
+        "required_facts": [
+          "The discarded object immediately beside the bin by the exterior wall is an old tire; its quantity and color are not required."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Outside the auto-repair-side end of the fuel island away from Cafe, the object on the ground is a black soft garbage bag.",
+      "parameters": {
+        "required_facts": [
+          "Outside the auto-repair-side end of the fuel island away from Cafe, the object on the ground is a black soft garbage bag."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: garbage bin",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "garbage bin",
+        "location": [
+          -29129.3,
+          -47608.445,
+          3694.7
+        ],
+        "point_aliases": [
+          "garbage bin",
+          "garbage bin"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: fuel dispenser B",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "fuel dispenser B",
+        "location": [
+          -29397.729,
+          -47199.612,
+          3690.284
+        ],
+        "point_aliases": [
+          "fuel dispenser B"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

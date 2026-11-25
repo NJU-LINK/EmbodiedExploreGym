@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "task_id": "195_supermarket_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/195_supermarket_constraint_route.json",
+    "task_sha256": "a5f668535d42b8f7a9b5cbb17e791c015cbab27a2d0e691e7abcdadf9e5c7f68"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: freezer inspection station",
+      "parameters": {
+        "target": "freezer inspection station",
+        "action": "confirm_station",
+        "claimed_station": "freezer inspection station",
+        "geometry": {
+          "location": [
+            1610.564,
+            20.393,
+            98.866
+          ],
+          "point_name": "beverage area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Bakery Inspection Station",
+      "parameters": {
+        "target": "Bakery Inspection Station",
+        "action": "confirm_station",
+        "claimed_station": "Bakery Inspection Station",
+        "geometry": {
+          "location": [
+            -1500.556,
+            -1082.742,
+            98.866
+          ],
+          "point_name": "bakery"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: bagged-snack station",
+      "parameters": {
+        "target": "bagged-snack station",
+        "action": "confirm_station",
+        "claimed_station": "bagged-snack station",
+        "geometry": {
+          "location": [
+            708.813,
+            -472.729,
+            98.866
+          ],
+          "point_name": "Potato Chip Area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Cleaning Supplies Station",
+      "parameters": {
+        "target": "Cleaning Supplies Station",
+        "action": "confirm_station",
+        "claimed_station": "Cleaning Supplies Station",
+        "geometry": {
+          "location": [
+            -363.558,
+            411.187,
+            98.866
+          ],
+          "point_name": "Laundry Supplies Area"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/doors/doors_010.json",
+  "description": "State tracking task in University Classroom.",
+  "task_settings": {
+    "setting_id": "227_university_classroom_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "dynamic_instruction",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields",
+      "npc_appearance_catalog",
+      "npc_appearance_catalog_source"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "227_university_classroom_state_tracking",
+      "setting_id": "227_university_classroom_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "navmesh_navigation"
+      ],
+      "language": "Please compile a seating record for this tiered Classroom, distinguishing seats by their positions of use. The male registrar wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo pants near the front of the central steps, and the female registrar on the lectern with a gray triangular scarf at the front of her neck, wearing a light-colored V-neck top and blue trousers, each hold part of the inspection items. After learning both checklists, observe the specified seats and ultimately match each type of position accurately with its corresponding appearance characteristics.",
+      "start": {
+        "point_name": "seating steps"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_source_a",
+          "agent_index": 2,
+          "spawn_point": "second row of the middle aisle",
+          "appearance_id": 1,
+          "role": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "target_description": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "knowledge": "fixed_visual_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for student seating. Follow the central steps toward the rear of the Classroom and select one student chair beside the aisle, on either side. Record the color of the front of the backrest that touches the back when seated, and the color of the armrests; this asks about the front of the cushion, not the rear-facing outer shell. In the final response, label it “student chair beside the rear central aisle.” These are the fixed recording items for this task; already recorded content may be retained, and asking again will not add any items."
+          }
+        },
+        {
+          "alias": "candidate_3_source_b",
+          "agent_index": 3,
+          "spawn_point": "podium table",
+          "appearance_id": 4,
+          "role": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "target_description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "knowledge": "fixed_visual_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the two workstations on the podium: first, the seat beside the wood-colored upright lectern that is used by the lecturer; second, the seat beside the low table immediately next to the lectern that has a laptop on it. For each, record the main color of the seat surface and the shape or structure of its bottom support, and answer separately for these two workstations. These are the fixed record items for this task; information already recorded may be retained, and asking again will not add any items."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "podium_2",
+              "type": "place"
+            },
+            {
+              "name": "middle aisle",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_fixed_checklists",
+        "issuers": [
+          "candidate_3_source_a",
+          "candidate_3_source_b"
+        ],
+        "instruction_language": "I am responsible for student seating. Follow the central steps toward the rear of the Classroom and select one student chair beside the aisle, on either side. Record the color of the front of the backrest that touches the back when seated, and the color of the armrests; this asks about the front of the cushion, not the rear-facing outer shell. In the final response, label it “student chair beside the rear central aisle.” These are the fixed recording items for this task; already recorded content may be retained, and asking again will not add any items.\nI am responsible for the two workstations on the teaching platform: one is the seat used by the lecturer beside the wood-colored standing lectern; the other is the seat beside the low table immediately adjacent to the lectern, where a laptop is placed. For each, record the main color of the chair surface and the shape or structure of the bottom support, and answer separately for the two workstations. These are the fixed recording items for this task; already recorded content may be retained, and asking again will not add any items.",
+        "ordered_targets": [
+          "podium_2",
+          "middle aisle"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_source_a"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_source_b"
+        },
+        {
+          "type": "observe",
+          "target": "Dazhuang's schoolbag"
+        },
+        {
+          "type": "observe",
+          "target": "Teacher's Seat 2"
+        },
+        {
+          "type": "observe",
+          "target": "podium seat"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "candidate_3_source_a",
+                "candidate_3_source_b"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Student chair beside the central aisle at the rear: the padding on the backrest's contact surface is blue, and the armrests are black; chair beside the wood-colored upright lectern: the seat surface is dark gray, with a single-column circular base; chair beside the low computer table at the podium: the seat surface is blue, with separate thin metal chair legs underneath.",
+                "acceptable_answers": [
+                  "Student chair beside the central aisle at the rear: the padding on the backrest's contact surface is blue, and the armrests are black; chair beside the wood-colored upright lectern: the seat surface is dark gray, with a single-column circular base; chair beside the low computer table at the podium: the seat surface is blue, with separate thin metal chair legs underneath.",
+                  "For the chair near the central steps in the rear section of the student area, the front of the backrest is blue and the armrests are black; the lectern chair has a gray-black padded surface, with its column resting on a disc-shaped base; the chair beside the podium laptop table has a blue padded surface and is supported by multiple thin metal legs."
+                ],
+                "required_facts": [
+                  "The front contact surface of the backrest on the student seat beside the central aisle at the rear is blue padding.",
+                  "The armrests of the student seat described above are black.",
+                  "The main seat surface of the chair beside the wood-colored upright lectern is dark gray.",
+                  "The chair beside the lectern is supported by a single vertical post connected to a circular base.",
+                  "The main seat surface of the chair beside the low computer table on the podium is blue.",
+                  "The seat beside the low computer table is supported by separate thin metal chair legs rather than a single column with a round base."
+                ],
+                "forbidden_facts": [
+                  "Treat the wood-colored outer shell on the rear-facing side of the student chair’s backrest as the contact surface being asked about.",
+                  "Describe the lectern chair as a blue chair with multiple thin metal legs, or describe the blue chair beside the computer table as dark gray with a single pedestal and circular base."
+                ],
+                "rubric": "The following rules apply only to semantic verification of this text; statements such as “do not check the process” restrict only the semantic check for this text, while the actual inquiry and the report required by the task are verified independently by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: check all of the following object–fact bindings solely on the basis of the final response, accepting synonymous expressions and natural near-synonyms for colors; each object must be explicitly matched to all of its required attributes. Swapping attributes between different locations, omissions, vague statements that everything was seen/everything was normal, or listing multiple conflicting guesses all result in failure. The facts may be stated in any order; do not check the actual order of inquiries, observations, visits, reports, or actions, and do not infer these actions from the answer."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

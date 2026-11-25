@@ -1,0 +1,286 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 3,
+      "location": [
+        41.96,
+        -1379.056,
+        138.15
+      ],
+      "name": "wheelchair",
+      "pose": [
+        41.96,
+        -1379.056,
+        138.15,
+        0.0,
+        81.354,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        81.354,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 11,
+      "location": [
+        150.863,
+        -448.621,
+        138.15
+      ],
+      "name": "Blue Corridor Entrance End",
+      "note": "Public coarse region anchor; it does not count as any inspection station.",
+      "pose": [
+        150.863,
+        -448.621,
+        138.15,
+        0.0,
+        51.456,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        51.456,
+        -0.0
+      ],
+      "type": "npc_spawn"
+    },
+    {
+      "id": 12,
+      "location": [
+        32.549,
+        -1720.44,
+        138.15
+      ],
+      "name": "Nearest Hospital Bed",
+      "pose": [
+        32.549,
+        -1720.44,
+        138.15,
+        0.0,
+        162.689,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        162.689,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 13,
+      "location": [
+        -108.841,
+        -2280.989,
+        138.15
+      ],
+      "name": "Office Door",
+      "pose": [
+        -108.841,
+        -2280.989,
+        138.15,
+        0.0,
+        151.57,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        151.57,
+        -0.0
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": 15,
+      "location": [
+        17.741,
+        -3324.492,
+        138.15
+      ],
+      "name": "Far Fire Extinguisher",
+      "pose": [
+        17.741,
+        -3324.492,
+        138.15,
+        0.0,
+        -144.306,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -144.306,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 18,
+      "location": [
+        19.21,
+        -2718.072,
+        138.15
+      ],
+      "name": "Cleaning Area Hospital Bed",
+      "pose": [
+        19.21,
+        -2718.072,
+        138.15,
+        0.0,
+        139.711,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        139.711,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 20,
+      "location": [
+        -42.172,
+        -672.498,
+        138.15
+      ],
+      "name": "Near Fire Extinguisher",
+      "pose": [
+        -42.172,
+        -672.498,
+        138.15,
+        0.0,
+        134.175,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        134.175,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 21,
+      "location": [
+        -3751.8959999999997,
+        -6324.492,
+        138.15
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -3751.8959999999997,
+        -6324.492,
+        138.15,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    },
+    {
+      "id": 22,
+      "name": "recovery_hospital_wheelchair_1",
+      "type": "place",
+      "location": [
+        141.858,
+        -1047.69,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -77.188,
+        0.0
+      ],
+      "pose": [
+        141.858,
+        -1047.69,
+        138.15,
+        0.0,
+        -77.188,
+        0.0
+      ]
+    },
+    {
+      "id": 23,
+      "name": "near_bed_entry_end_verified",
+      "type": "place",
+      "location": [
+        -73.773,
+        -1353.947,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        84.657,
+        -0.0
+      ],
+      "pose": [
+        -73.773,
+        -1353.947,
+        138.15,
+        0.0,
+        84.657,
+        -0.0
+      ]
+    },
+    {
+      "id": 24,
+      "name": "near_bed_probe_sample_23",
+      "type": "place",
+      "location": [
+        0.743,
+        -1352.371,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -87.12,
+        0.0
+      ],
+      "pose": [
+        0.743,
+        -1352.371,
+        138.15,
+        0.0,
+        -87.12,
+        0.0
+      ]
+    },
+    {
+      "id": 25,
+      "name": "near_bed_probe_sample_27",
+      "type": "place",
+      "location": [
+        14.243,
+        -1533.84,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -85.087,
+        0.0
+      ],
+      "pose": [
+        14.243,
+        -1533.84,
+        138.15,
+        0.0,
+        -85.087,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Deliver report task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "171_post_soviet_village_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit and a burgundy turtleneck inner top"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "171_post_soviet_village_deliver_report",
+      "setting_id": "171_post_soviet_village_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_dialogue",
+        "person_discrimination",
+        "navigation",
+        "fact_reporting"
+      ],
+      "language": "Please find the Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers near the wooden house in the village with exposed roof framing and boarded-up window openings, ask him about the contents and delivery location for this road-site registration, and report the observations to the designated person.",
+      "start": {
+        "point_name": "Road B_2"
+      },
+      "environment_setup": {
+        "num_agents": 4,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "fixed_agent_start": true,
+        "fixed_npc_spawn": true
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_issuer",
+          "agent_index": 2,
+          "spawn_point": "NPC D mail carrier",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "knowledge": "fixed_inspection_brief",
+          "dialogue": {
+            "on_interact": "This registration covers the van by the roadside outside the blue wooden house and the facade of the adjacent wooden house: report the vehicle body's main color, whether there is snow on the roof, and how many windows are on the road-facing gable of the blue wooden house. Before reporting, pass through the Road B_2 section on the map, follow the road toward the woodland outside the village, pass the area around the cylindrical roadside tower, and find the Bald Male Figure Wearing a Gray Suit with a Burgundy Turtleneck Underneath on the woodland road continuing uphill. Tell him all 3 facts together. The registration items remain unchanged."
+          }
+        },
+        {
+          "alias": "candidate_3_receiver",
+          "agent_index": 3,
+          "spawn_point": "Road B_3",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit and a burgundy turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Road B_2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "observe",
+          "target": "Car A"
+        },
+        {
+          "type": "goto_point",
+          "target": "Road B_2"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Road B_2"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_receiver",
+              "expected_answer": "The main body color of the roadside van outside the blue wooden house is olive green or military green, and there is white snow on its roof; the road-facing gable of the adjacent blue wooden house has 3 windows.",
+              "acceptable_answers": [
+                "The van outside the blue house is mainly green, with snow accumulated on its roof; the side of the blue house facing the road has 3 windows."
+              ],
+              "required_facts": [
+                "The main body color of the roadside van is olive green or military green",
+                "There is white snow on the roof of this roadside van",
+                "The street-facing gable of the adjacent blue wooden house has a total of 3 windows"
+              ],
+              "forbidden_facts": [
+                "The roadside van is white or red",
+                "There is no snow on the roof of the target van",
+                "The street-facing gable of the blue wooden house has only 2 windows"
+              ],
+              "rubric": "The final report to the recipient must simultaneously include that the roadside van's main color is green/olive green/military green, that there is snow on its roof, and that the street-facing gable of the adjacent blue wooden house has 3 windows, with the objects bound correctly. The light-colored garage vehicle cannot substitute for the green roadside vehicle. There is no need to distinguish the color of rust spots, count the wheels, or infer the vehicle's operating condition."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

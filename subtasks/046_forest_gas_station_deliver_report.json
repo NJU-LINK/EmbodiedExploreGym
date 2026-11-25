@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "task_id": "046_forest_gas_station_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/046_forest_gas_station_deliver_report.json",
+    "task_sha256": "05ce8b1ae7f09b52a31dc28b20bd7ae2162511fb1551c2821e81f5db3dfbf4c1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_source",
+        "expected_response": "The registration point for this task is fuel dispenser B on the map; use the map to go to that point before reporting. Inspect the storefronts in the auto-repair area: determine whether the wide metal door is open or closed, identify the direction of the main stripes on its door panels, and note the conspicuous marking on the upper part of the narrower storefront beside it. Report these three facts together to the person outside the coffee shop who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. Only inspect the storefronts visible from outside the doors. These are the fixed requirements for this task, and completed portions do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route checkpoint: fuel dispenser B",
+      "parameters": {
+        "target": "fuel dispenser B",
+        "task_landmark": "fuel dispenser B"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The wide metal door of the auto repair area is closed. The surface of the wide metal door mainly has vertical corrugations.",
+      "parameters": {
+        "required_facts": [
+          "The wide metal door of the auto repair area is closed.",
+          "The surface of the wide metal door mainly has vertical corrugations."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The upper part of the adjacent narrower storefront has black/dark graffiti.",
+      "parameters": {
+        "required_facts": [
+          "The upper part of the adjacent narrower storefront has black/dark graffiti."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Auto Repair Workshop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Auto Repair Workshop",
+        "location": [
+          -29690.641,
+          -47573.463,
+          3709.203
+        ],
+        "point_aliases": [
+          "Auto Repair Workshop",
+          "Auto Repair Workshop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

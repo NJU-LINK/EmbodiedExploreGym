@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "task_id": "237_post_soviet_village_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/237_post_soviet_village_door_traversal.json",
+    "task_sha256": "174d41e0c029c2ea65438645dcea15d4e6b4fd4084b73c0d0f0f4daa2cd71901"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross House F Room A door from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "House F Room A door",
+        "door_pair": "House F Room A door",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 0,
+        "door_configuration": "../envs/doors/doors_009.json"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from porch_coordinator",
+      "parameters": {
+        "target": "porch_coordinator",
+        "expected_response": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend.",
+        "semantic": {
+          "type": "answer_semantic",
+          "expected_answer": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend.",
+          "required_facts": [
+            "The stove inspection is at 2 p.m. this Friday.",
+            "One adult from each household must attend."
+          ],
+          "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross House F Room A door from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "House F Room A door",
+        "door_pair": "House F Room A door",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 2,
+        "door_configuration": "../envs/doors/doors_009.json"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The stove inspection is at 2 p.m. this Friday.",
+            "One adult from each household must attend."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

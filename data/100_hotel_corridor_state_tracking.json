@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "State tracking task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "100_hotel_corridor_state_tracking",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers."
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "100_hotel_corridor_state_tracking",
+      "setting_id": "100_hotel_corridor_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue",
+        "semantic_navigation"
+      ],
+      "language": "Compile a record of the hanging pictures on this floor. In the Elevator Lobby, there is a woman with short dark hair, wearing a black low-V-neck short-sleeved top and dark trousers. Inside Room 302, there is a bald man wearing glasses and a dark red turtleneck top. Each is responsible for one group of verification items; ask each of them about their respective items. At the end, describe the subject of each picture item by item according to its specific location, preserving the correspondence between each picture and its location.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "inspection_source_a",
+          "agent_index": 2,
+          "spawn_point": "npc2_2",
+          "appearance_id": 3,
+          "role": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "target_description": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers.",
+          "knowledge": "visual_inspection_scope",
+          "dialogue": {
+            "on_interact": "I am responsible for the two four-panel pictures above the sofas in the Elevator Lobby. Record the principal subject of the picture at the end near the open elevator, then record the principal subject of the picture at the other end of the Elevator Lobby; write the two ends separately and do not combine them into one entry. The colleague wearing a dark red turtleneck in Room 302 is responsible for the set inside that room."
+          }
+        },
+        {
+          "alias": "inspection_source_b",
+          "agent_index": 3,
+          "spawn_point": "Room 302",
+          "appearance_id": 14,
+          "role": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "target_description": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed.",
+          "knowledge": "visual_inspection_scope",
+          "dialogue": {
+            "on_interact": "I am responsible for the two pictures in Room 302: one above the dining table by the window, and one on the section of wall beside the bed where the suitcase is placed. Bind the principal scene in each picture to its respective location, and include them in the final record together with the set in the Elevator Lobby."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "rest area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_inspection_scopes",
+        "issuers": [
+          "inspection_source_a",
+          "inspection_source_b"
+        ],
+        "instruction_language": "I am responsible for the two four-panel pictures above the sofas in the Elevator Lobby. Record the principal subject of the picture at the end near the open elevator, then record the principal subject of the picture at the other end of the Elevator Lobby; write the two ends separately and do not combine them into one entry. The colleague wearing a dark red turtleneck in Room 302 is responsible for the set inside that room.\nI am responsible for the two pictures in Room 302: one above the dining table by the window, and one on the section of wall beside the bed where the suitcase is placed. Bind the principal scene in each picture to its respective location, and include them in the final record together with the set in the Elevator Lobby.",
+        "ordered_targets": [
+          "Elevator Entrance"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Woman with Short Dark Hair, Wearing a Black Low-V-Neck Short-Sleeved Top and Dark Trousers."
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_source_a"
+        },
+        {
+          "type": "search_person",
+          "target": "bald man wearing framed glasses, a dark red turtleneck top, and dark trousers, with his forearms exposed."
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_source_b"
+        },
+        {
+          "type": "goto_point",
+          "target": "Sofa 1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Sofa 2"
+        },
+        {
+          "type": "goto_point",
+          "target": "3 drinking cups"
+        },
+        {
+          "type": "goto_point",
+          "target": "two suitcases"
+        },
+        {
+          "type": "observe",
+          "target": "Sofa 1"
+        },
+        {
+          "type": "observe",
+          "target": "Sofa 2"
+        },
+        {
+          "type": "observe",
+          "target": "3 drinking cups"
+        },
+        {
+          "type": "observe",
+          "target": "two suitcases"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "inspection_source_a",
+                "inspection_source_b"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Above the sofa at the end of the Elevator Lobby near the open elevator is a picture of a glass pyramid, while at the other end is a city skyline with a tall tower; above the dining table by the window in Room 302 is a suspension bridge, and above the suitcase beside the bed is a mountain-forest-and-lake landscape.",
+                "acceptable_answers": [
+                  "Above the sofa at the end of the Elevator Lobby near the open elevator is a picture of a glass pyramid, while at the other end is a city skyline with a tall tower; above the dining table by the window in Room 302 is a suspension bridge, and above the suitcase beside the bed is a mountain-forest-and-lake landscape.",
+                  "At the near end, the open elevator depicts a glass pyramid, while the opposite end of the Elevator Lobby depicts a city and a tall tower; on the dining table by the window in Room 302 is an image of a suspension bridge, and above the box beside the bed is a landscape image of a body of water surrounded by mountains and woods."
+                ],
+                "required_facts": [
+                  "At the end of the Elevator Lobby near the open elevator, the main subject of the four-panel picture above the sofa is a glass pyramid.",
+                  "The main subject of the four-panel picture above the sofa at the other end of the Elevator Lobby is a city skyline/city buildings and a prominent tall tower.",
+                  "The main subject of the picture above the dining table by the window in Room 302 is a suspension bridge/hanging bridge.",
+                  "The picture on the wall above the suitcase beside the bed in Room 302 depicts a natural landscape with mountains, woods, and a lake."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: judge only whether all object-location-fact bindings in the Final answer are correct. Every required_facts entry must be explicitly covered; spelled-out numbers or Arabic numerals, natural synonymous rewording, and equivalent coarse-grained color terms are accepted. No fixed sentence pattern or answer order is required. Missing any necessary fact, swapping locations or object attributes, substituting a total for itemized values, vague boilerplate, or unresolved contradictions all result in failure. Extra details need not be provided, and no process evidence of actual visits, observations, inquiries, reporting recipients, or action order may be required; an NPC's fixed response is not a success signal."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Constraint route task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "234_hotel_corridor_constraint_route",
+    "navigation_mode": "coarse_map_grounded_route",
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "allowed_start_point_types": [
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "234_hotel_corridor_constraint_route",
+      "setting_id": "234_hotel_corridor_constraint_route",
+      "task_family": "constraint_route",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "language": "Please complete an inspection of the public areas on this floor. First observe and locate the stations yourself; the order of the station descriptions below does not represent the registration order.\n• verification station at the end of the curtain (required): From the middle rest area, enter the short corridor from which the blue floor-length curtain can be seen. Pass the service cart and the upright green suitcase, proceed to the end with the blue curtain, and register in the public open space outside the curtain between the guest-room doors on both sides; either the left or right side in front of the curtain is acceptable, but the end by the service cart near the rest area does not count.\n• Empty-Cart Verification Station (required): In the rest area in the middle of the long corridor, where there are sofas on both sides and closed double doors, locate the gold arched-top cart with no luggage on its red platform. You may register on the public floor in front of the empty cart, on either side of it, or in the central passage of the rest area; you are not required to crawl inside the cart frame or stand on the threshold of the double doors. The cart toward the elevator carrying colorful luggage does not count.\n• Open-door verification station (prohibited registration): Between the Elevator Lobby and the middle rest area, locate the open guest-room door. Inside is blue carpet, and an upright green suitcase is beside the wardrobe. Come to a stable stop in the red-carpeted passage outside the door at a position from which this entrance can be identified; do not enter the guest room or bathroom to register.\n• inspection station beside the bags (required): Between the Elevator Lobby and the middle rest area, locate the black bags on the floor in the recess of a closed guest-room door. The open guest-room door can be seen opposite this location; stop on the public corridor floor beside the black bags, do not enter the room, and do not mistake the scattered plates and cups for the black bags.\n• overturned-cart clearance station (required): Along the guest-room corridor connecting the Elevator Lobby and the middle rest area, locate the overturned service cart and the plates, cups, and trays scattered on the floor in the section near the Elevator Lobby. Come to a stable stop in the public passage beside this pile of objects; there is no need to step over or stand on the scattered items. An upright service cart does not count.\nRegistration-order requirements:\n• Formally register the overturned-cart clearance station before formally registering the Empty-Cart Verification Station.\n• Formally register the inspection station beside the bags before formally registering the Empty-Cart Verification Station.\n• Formally register the Empty-Cart Verification Station before formally registering the verification station at the end of the curtain.\nRequired stations whose relative order is not specified may be arranged freely. You may first explore, observe, and pass by any station, including areas near the prohibited-registration station; none of these count as formal inspections. Every required station must be correctly registered at least once: after identifying the station and coming to a stable stop, call confirm_station(station=operational station name). Do not submit a registration for the prohibited-registration station. Valid areas for adjacent stations may overlap; if the same public standing position satisfies the clues for two stations, you may register each separately under its own station name, but you must still obey the ordering requirements. Merely being near the prohibited-registration station carries no penalty; only registering it violates the prohibition. At a station, you may use only the described public floor. Guest rooms, locations behind walls, areas behind the double doors, the elevator car, or other floors cannot substitute. A registration receipt only indicates that the declaration was recorded; it does not mean the location or order was correct. An incorrect registration that has already been submitted cannot be undone by registering again. After completing everything, call finish_task.",
+      "start": {
+        "point_name": "npc2_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            }
+          ]
+        },
+        "station_names": [
+          "Empty-Cart Verification Station",
+          "overturned-cart clearance station",
+          "verification station at the end of the curtain",
+          "Open-door verification station",
+          "inspection station beside the bags"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "food cart 3"
+        },
+        {
+          "type": "goto_point",
+          "target": "black garbage bag"
+        },
+        {
+          "type": "goto_point",
+          "target": "Empty Luggage Cart"
+        },
+        {
+          "type": "goto_point",
+          "target": "suitcase"
+        }
+      ],
+      "evaluator": {
+        "profile": "constraint_route_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "grounded_route",
+            "check": {
+              "type": "grounded_constraint_route",
+              "stations": {
+                "overturned-cart clearance station": {
+                  "point_name": "food cart 3",
+                  "location": [
+                    38.559,
+                    -1023.002,
+                    99.838
+                  ]
+                },
+                "inspection station beside the bags": {
+                  "point_name": "black garbage bag",
+                  "location": [
+                    81.245,
+                    -659.395,
+                    99.838
+                  ]
+                },
+                "Empty-Cart Verification Station": {
+                  "point_name": "Empty Luggage Cart",
+                  "location": [
+                    106.457,
+                    1367.858,
+                    99.838
+                  ],
+                  "additional_positions": [
+                    {
+                      "point_name": "rest area",
+                      "location": [
+                        30.329,
+                        1375.266,
+                        99.838
+                      ]
+                    }
+                  ]
+                },
+                "verification station at the end of the curtain": {
+                  "point_name": "suitcase",
+                  "location": [
+                    -37.343,
+                    2571.608,
+                    99.623
+                  ],
+                  "additional_positions": [
+                    {
+                      "point_name": "npc1",
+                      "location": [
+                        84.34,
+                        2516.897,
+                        99.794
+                      ]
+                    }
+                  ]
+                },
+                "Open-door verification station": {
+                  "point_name": "Tea Tray",
+                  "location": [
+                    23.871,
+                    -393.98,
+                    100.228
+                  ]
+                }
+              },
+              "required_stations": [
+                "overturned-cart clearance station",
+                "inspection station beside the bags",
+                "Empty-Cart Verification Station",
+                "verification station at the end of the curtain"
+              ],
+              "forbidden_stations": [
+                "Open-door verification station"
+              ],
+              "precedence": [
+                [
+                  "overturned-cart clearance station",
+                  "Empty-Cart Verification Station"
+                ],
+                [
+                  "inspection station beside the bags",
+                  "Empty-Cart Verification Station"
+                ],
+                [
+                  "Empty-Cart Verification Station",
+                  "verification station at the end of the curtain"
+                ]
+              ],
+              "arrival_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "anchor_clearance_cm": 200,
+              "allow_region_overlap": true
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "271_industrial_area_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/271_industrial_area_conditional_instruction.json",
+    "task_sha256": "f103c6583e500e780d30279d976a4de9bd21fa26d8e776e5cbf34a4f082aa27f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from candidate_2_issuer",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "After receiving the rule, go to the “loading and unloading vehicle” inspection point on the map and observe the pallet in front of the forks of the yellow forklift beside the arched-roof storage shed. If the pallet carries stacked wooden crates, report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans at the opening of the open green shipping container in the container yard outside the factory building; in all other cases, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers beside the yellow forklift. Inspect only the load on the pallet in front of the vehicle; do not treat crate piles beside the road or inside the fence as cargo on the vehicle. Use report_to_npc only on the selected branch, stating the shape, material, and stacking arrangement of the load, and which condition was used to select the recipient."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: Bind the observation target to the goods on the pallet in front of the forks of the yellow forklift. / The cargo consists of rectangular/oblong Wooden crates with wooden frames or slats, and the crates are stacked.",
+      "parameters": {
+        "required_facts": [
+          "Bind the observation target to the goods on the pallet in front of the forks of the yellow forklift.",
+          "The cargo consists of rectangular/oblong Wooden crates with wooden frames or slats, and the crates are stacked."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver_a"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: loading and unloading vehicle",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "loading and unloading vehicle",
+        "location": [
+          -1696.199,
+          702.043,
+          117.978
+        ],
+        "point_aliases": [
+          "loading and unloading vehicle"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "candidate_2_issuer"
+      }
+    }
+  ]
+}

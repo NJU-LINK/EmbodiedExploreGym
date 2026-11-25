@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "168_post_soviet_village_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/168_post_soviet_village_conditional_instruction.json",
+    "task_sha256": "355a9685a7c79a0007251b648ec725f69c3325380ac7f2353e1451f96938a4cb"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "village_mail_rule_issuer",
+        "expected_response": "First go to the convenience store door and determine whether there are 2 benches near the outside of the door that are separated from each other; then go to the frozen lake and determine whether there is a solitary tree in the central area of the lake surface, separated from the trees on the shore. If at least 1 condition is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store; only if both conditions are false should you report to the man in the frozen lake area wearing dark sunglasses, a grayish-brown top, and light beige cargo pants. Report only once to the selected person, and state the 2 facts, that this is an OR rule, and the recipient conclusion."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: There are 2 benches near the outside of the convenience store door that are separated from each other.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: There are 2 benches near the outside of the convenience store door that are separated from each other."
+        ],
+        "observation_target": "convenience store door",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "village_shop_or_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: There is a solitary tree in the central area of the frozen lake, separated from the trees on the shore.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: There is a solitary tree in the central area of the frozen lake, separated from the trees on the shore."
+        ],
+        "observation_target": "frozen lake",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "village_shop_or_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: convenience store door",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "convenience store door",
+        "location": [
+          -155270.012,
+          -115453.044,
+          4888.996
+        ],
+        "point_aliases": [
+          "convenience store door"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: frozen lake",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "frozen lake",
+        "location": [
+          -156337.075,
+          -115913.744,
+          4806.298
+        ],
+        "point_aliases": [
+          "frozen lake"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

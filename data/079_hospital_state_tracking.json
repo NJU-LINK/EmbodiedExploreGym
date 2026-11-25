@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "State tracking task in Hospital.",
+  "task_settings": {
+    "setting_id": "079_hospital_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "079_hospital_state_tracking",
+      "setting_id": "079_hospital_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Find the Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers near the corridor outside the Operating room and obtain the zoned recording requirements for this task. After checking, tell the male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers near the corner at the far end of the corridor what you observed, and list all records by location in the final answer. You must use the report_to_npc tool when submitting the record to the recipient; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "Operating room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "agent_index": 2,
+          "spawn_point": "corridor",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "For this task, record items at three locations along the corridor. First, locate the office with an open door where office cubicles can be seen from the doorway, and inspect it only from outside the door: record the background color of the large notice board inside, what is attached to the board, and the main color of the partitions separating the workstations. Next, inspect the corridor Hospital Bed immediately beside this office doorway, and record the respective colors of the hanging rectangular object and the cylindrical container on the bedside frame. Finally, at the corner at the other end of the corridor, inspect the Hospital Bed at the entrance to the side corridor and record the main color of its covering and whether the covering is flat or visibly wrinkled; this is not the Hospital Bed in the main corridor before the corner. The recipient is near the corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Operating room entrance",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_inspection",
+        "issuer": "NPC_SOURCE",
+        "report_target": "NPC_RECEIVER",
+        "instruction_language": "For this task, record items at three locations along the corridor. First, locate the office with an open door where office cubicles can be seen from the doorway, and inspect it only from outside the door: record the background color of the large notice board inside, what is attached to the board, and the main color of the partitions separating the workstations. Next, inspect the corridor Hospital Bed immediately beside this office doorway, and record the respective colors of the hanging rectangular object and the cylindrical container on the bedside frame. Finally, at the corner at the other end of the corridor, inspect the Hospital Bed at the entrance to the side corridor and record the main color of its covering and whether the covering is flat or visibly wrinkled; this is not the Hospital Bed in the main corridor before the corner. The recipient is near the corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer.",
+        "ordered_targets": [
+          "Operating room entrance"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "observe",
+          "target": "office"
+        },
+        {
+          "type": "observe",
+          "target": "Hospital Bed-4"
+        },
+        {
+          "type": "observe",
+          "target": "Hospital Bed-2"
+        },
+        {
+          "type": "search_person",
+          "target": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_SOURCE"
+              ],
+              "reports": [
+                {
+                  "target": "NPC_RECEIVER",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The bulletin board in the office has a dark gray background with multiple light-colored sheets of paper attached to it, and the workstation partitions are light gray-white; on the Hospital Bed frame immediately beside the office entrance, the rectangular hanging object is blue and the cylindrical container is white; the Hospital Bed at the entrance to the side corridor by the far corner is covered with visibly wrinkled light gray-white fabric.",
+                    "acceptable_answers": [
+                      "The bulletin board in the office has a dark gray background with multiple light-colored sheets of paper attached to it, and the workstation partitions are light gray-white; on the Hospital Bed frame immediately beside the office entrance, the rectangular hanging object is blue and the cylindrical container is white; the Hospital Bed at the entrance to the side corridor by the far corner is covered with visibly wrinkled light gray-white fabric.",
+                      "The background of the bulletin board in the office is dark gray or nearly black; multiple light-colored sheets of paper or notes are attached to that bulletin board; the partitions separating the workstations in the office are light gray or gray-white; on the corridor Hospital Bed frame immediately beside the office entrance, the hanging rectangular object is blue; the cylindrical container on the same bed frame is white or light gray-white; the covering on the Hospital Bed at the entrance to the side corridor by the far corner is light gray-white and has visible wrinkles."
+                    ],
+                    "required_facts": [
+                      "The background of the bulletin board in the office is dark gray or nearly black.",
+                      "Multiple light-colored sheets of paper or notes are posted on this bulletin board.",
+                      "The partitions separating the workstations in the office are light gray or gray-white.",
+                      "On the corridor Hospital Bed frame immediately beside the office doorway, the hanging rectangular object is blue.",
+                      "The cylindrical container on the same bed frame is white or light gray-white.",
+                      "The covering on the Hospital Bed at the branch-corridor entrance on the far corner side is light gray-white and has prominent wrinkles."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in this report, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The bulletin board in the office has a dark gray background with multiple light-colored sheets of paper attached to it, and the workstation partitions are light gray-white; on the Hospital Bed frame immediately beside the office entrance, the rectangular hanging object is blue and the cylindrical container is white; the Hospital Bed at the entrance to the side corridor by the far corner is covered with visibly wrinkled light gray-white fabric.",
+                "acceptable_answers": [
+                  "The bulletin board in the office has a dark gray background with multiple light-colored sheets of paper attached to it, and the workstation partitions are light gray-white; on the Hospital Bed frame immediately beside the office entrance, the rectangular hanging object is blue and the cylindrical container is white; the Hospital Bed at the entrance to the side corridor by the far corner is covered with visibly wrinkled light gray-white fabric.",
+                  "The background of the bulletin board in the office is dark gray or nearly black; multiple light-colored sheets of paper or notes are attached to that bulletin board; the partitions separating the workstations in the office are light gray or gray-white; on the corridor Hospital Bed frame immediately beside the office entrance, the hanging rectangular object is blue; the cylindrical container on the same bed frame is white or light gray-white; the covering on the Hospital Bed at the entrance to the side corridor by the far corner is light gray-white and has visible wrinkles."
+                ],
+                "required_facts": [
+                  "The background of the bulletin board in the office is dark gray or nearly black.",
+                  "Multiple light-colored sheets of paper or notes are posted on this bulletin board.",
+                  "The partitions separating the workstations in the office are light gray or gray-white.",
+                  "On the corridor Hospital Bed frame immediately beside the office doorway, the hanging rectangular object is blue.",
+                  "The cylindrical container on the same bed frame is white or light gray-white.",
+                  "The covering on the Hospital Bed at the branch-corridor entrance on the far corner side is light gray-white and has prominent wrinkles."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in the final response, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

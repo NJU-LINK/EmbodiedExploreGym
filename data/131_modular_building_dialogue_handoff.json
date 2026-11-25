@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Dialogue handoff task in Modular Building.",
+  "task_settings": {
+    "setting_id": "131_modular_building_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ],
+    "agent_visible_information": "Only this task's explicit semantic_map and language are visible; the complete contents of npc_setup and source_record, as well as the evaluator, are not part of the agent input."
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "131_modular_building_dialogue_handoff",
+      "setting_id": "131_modular_building_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue_handoff",
+        "visual_person_identification",
+        "semantic_map_alignment",
+        "transaction_state_tracking"
+      ],
+      "language": "Please complete a virtual-material handoff for the road service team. The sender is standing on the road in the double-yellow-line street section between Street C_1 and Crosswalk 10, and is the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans. First collect the material from her and ask who it should be given to, then find the designated recipient and state which material you are giving him, including the material's name, cover color, and quantity. When completing the final delivery report to the recipient, you must call the report_to_npc tool and fully state the delivery contents required by this task in that call.",
+      "start": {
+        "point_name": "Crosswalk 9"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_source",
+          "agent_index": 2,
+          "spawn_point": "Street C_2",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "handoff_source",
+          "dialogue": {
+            "on_interact": "I am now giving you 1 copy of the road occupancy register with an orange cover. This is the 1 piece of virtual material to be transferred in this task; repeated confirmation still refers to this handoff and does not mean collecting another copy. The recipient is the bald man wearing glasses, a dark charcoal-gray suit, and a black turtleneck, waiting on the road at the open intersection beside Crosswalk 10. When delivering it, clearly tell him that you are giving the register to him, and clearly state the register's name, cover color, and number of copies."
+          }
+        },
+        {
+          "alias": "candidate_3_recipient",
+          "agent_index": 3,
+          "spawn_point": "intersection 6",
+          "appearance_id": 7,
+          "role": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck",
+          "target_description": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck",
+          "knowledge": "handoff_recipient",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Street C_1",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 10",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Street C_1"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_source"
+        },
+        {
+          "type": "goto_region",
+          "target": "Crosswalk 10"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_recipient"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_recipient"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "candidate_3_source",
+              "target": "candidate_3_recipient",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "1 copy of the road occupancy register with an orange cover",
+              "acceptable_answers": [
+                "1 copy of the road occupancy register with an orange cover"
+              ],
+              "required_facts": [
+                "The item is the road occupancy register",
+                "Orange cover",
+                "The quantity is 1 copy"
+              ],
+              "rubric": "Verify the name, required attributes, and quantity of the same virtual handoff item; for a document bag, the name and number of copies of the materials inside the bag must also be preserved. Natural synonymous expressions that do not change these facts are allowed. A single message must independently and completely state all required_facts for this task; multiple fragmentary messages cannot be combined. Merely mentioning the item, saying it has been collected, saying it will be delivered in the future, or repeating an observation does not constitute an actual delivery statement to the recipient; action semantics are added separately by the 2-stage handoff checks."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

@@ -1,0 +1,194 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 2,
+      "location": [
+        -711.225,
+        -874.307,
+        183.788
+      ],
+      "name": "lectern",
+      "pose": [
+        -711.225,
+        -874.307,
+        183.788,
+        0.0,
+        -3.856,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -3.856,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 6,
+      "location": [
+        -1195.565,
+        -962.209,
+        108.275
+      ],
+      "name": "garbage bin",
+      "pose": [
+        -1195.565,
+        -962.209,
+        108.275,
+        0.0,
+        -176.937,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -176.937,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 9,
+      "location": [
+        828.088,
+        -793.333,
+        127.439
+      ],
+      "name": "Fire Extinguisher",
+      "pose": [
+        828.088,
+        -793.333,
+        127.439,
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 13,
+      "location": [
+        1131.359,
+        -180.962,
+        148.168
+      ],
+      "name": "book",
+      "pose": [
+        1131.359,
+        -180.962,
+        148.168,
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 19,
+      "location": [
+        -1781.758,
+        1734.101,
+        408.275
+      ],
+      "name": "Classroom",
+      "pose": [
+        -1781.758,
+        1734.101,
+        408.275,
+        0.0,
+        -176.242,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -176.242,
+        0.0
+      ],
+      "type": "room_corner"
+    },
+    {
+      "id": 20,
+      "location": [
+        1666.439,
+        1513.698,
+        408.275
+      ],
+      "name": "Classroom corner",
+      "pose": [
+        1666.439,
+        1513.698,
+        408.275,
+        0.0,
+        -14.135,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -14.135,
+        0.0
+      ],
+      "type": "room_corner"
+    },
+    {
+      "id": 21,
+      "location": [
+        -251.461,
+        607.178,
+        276.607
+      ],
+      "name": "central aisle of the lecture hall",
+      "note": "Public coarse-region anchor point; it cannot replace any inspection station.",
+      "pose": [
+        -251.461,
+        607.178,
+        276.607,
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "type": "room_center"
+    },
+    {
+      "id": 35,
+      "location": [
+        -4781.758,
+        -3962.209,
+        183.718
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -4781.758,
+        -3962.209,
+        183.718,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    }
+  ]
+}

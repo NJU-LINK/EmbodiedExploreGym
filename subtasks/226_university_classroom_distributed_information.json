@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "task_id": "226_university_classroom_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/226_university_classroom_distributed_information.json",
+    "task_sha256": "31b61d49790fb9a15a62107048c4c8d3de4ddcb5244b38ceaccf69a296eb3dce"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from roster_coordinator",
+      "parameters": {
+        "target": "roster_coordinator",
+        "expected_response": "I am responsible only for the group roster: the Maple Group and Fir Group are demonstration groups, while the Pine Group and Bamboo Group are recording groups."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from station_coordinator",
+      "parameters": {
+        "target": "station_coordinator",
+        "expected_response": "I am responsible only for the station rules: demonstration groups use Information Desks A and B respectively, in the order in which they appear on that category's roster; recording groups use Information Desks C and D respectively, in the order in which they appear on that category's roster."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "The final target is Information Desk B.",
+            "The roster source states that the Fir Group belongs to the demonstration category and gives its order.",
+            "The rule source states that demonstration-type items correspond in order to A and B",
+            "Clearly explain how the two sources are cross-referenced to reach the conclusion."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

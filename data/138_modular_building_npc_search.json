@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Npc search task in Modular Building.",
+  "task_settings": {
+    "setting_id": "138_modular_building_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "138_modular_building_npc_search",
+      "setting_id": "138_modular_building_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Within 25 meters around intersection 6 shown on the map, search the outdoors road and crosswalk areas for the staff member responsible for nighttime inspection, ask them in person what time the gathering is tonight, and tell me the time. There is no need to enter a building.",
+      "start": {
+        "point_name": "Crosswalk 10"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "Crosswalk 11",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime cleaning, not nighttime inspection."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 20",
+          "appearance_id": 4,
+          "role": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "target_description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for landscaping maintenance, not nighttime inspection."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "Street C_3",
+          "appearance_id": 1,
+          "role": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for nighttime inspection. The gathering is at 19:40 tonight."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 6",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_c"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_c"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_and_information",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_c",
+              "candidate_locations": {
+                "person_a": [
+                  -5198.887,
+                  -1114.522,
+                  68.15
+                ],
+                "person_b": [
+                  -3762.898,
+                  -889.83,
+                  68.152
+                ],
+                "person_c": [
+                  -4809.626,
+                  -2374.449,
+                  68.15
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for nighttime inspection. The gathering is at 19:40 tonight.",
+                "acceptable_answers": [
+                  "I am responsible for nighttime inspection. The gathering is at 19:40 tonight."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for nighttime inspection",
+                  "Tonight's gathering time is 19:40"
+                ],
+                "rubric": "The actual NPC response must clearly state both the speaker's own responsibility and tonight's gathering time. Giving only the time or denying the target responsibility does not pass; equivalent numeric forms of the time are allowed."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for nighttime inspection said that the gathering is at 19:40 tonight.",
+                "acceptable_answers": [
+                  "The staff member responsible for nighttime inspection said that the gathering is at 19:40 tonight."
+                ],
+                "required_facts": [
+                  "Tonight's gathering time for nighttime inspection is 19:40"
+                ],
+                "rubric": "The final report must correctly state the meeting time obtained through inquiry. Equivalent expressions in 24-hour format, spelled-out numbers, or Arabic numerals are allowed. Internal aliases, appearance descriptions, and locations are not required. Contradictory times are not accepted."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

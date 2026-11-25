@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "154_museum_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/154_museum_dialogue_handoff.json",
+    "task_sha256": "b5149a5b8ccf7f069104157e4918dbea8a6944db18f98d7da1ffd2a2611c22c1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now giving you 1 gallery lighting-duty schedule. This is a dialogue-simulated document handoff. Please deliver these materials to the Female Figure Wearing a Light-Colored Top, a Dark Triangular Scarf at the Front of Her Neck, and Blue Trousers in the area behind the grand staircase on the 1st floor where black boxes are stacked at the bottom of the stairs. During delivery, state the material name and quantity clearly in a single utterance, and explicitly say that you are giving her the original materials; if the materials include a page count, also state the page count clearly. Asking again only confirms these same materials and will not increase the quantity."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is a gallery lighting-duty schedule.",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

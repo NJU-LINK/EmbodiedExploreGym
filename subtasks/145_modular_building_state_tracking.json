@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "task_id": "145_modular_building_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/145_modular_building_state_tracking.json",
+    "task_sha256": "9d83f17a8f525a93e6794971cb30cb81430914167356b110c14ba31ae03fbec9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from candidate_3_issuer",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "This project records two canopies and remains valid throughout. On the straight street leading from intersection 2 toward continuous storefronts on both sides, find the bench on the section of sidewalk close to the intersection: record the color of the canopy above the bench and how it is supported on the street-facing side. Then inspect the shop awning across the street facing the bench: record its color, the shape of its front edge, and the color of its edging. Write the former under “Bench Canopy” and the latter under “Shop Awning Across the Street,” deliver them to the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans around intersection 2, and finally give a complete answer."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The Bench Canopy is green or grayish green. The street-facing side of the Bench Canopy is supported by vertical posts extending down to the sidewalk.",
+      "parameters": {
+        "required_facts": [
+          "The Bench Canopy is green or grayish green.",
+          "The street-facing side of the Bench Canopy is supported by vertical posts extending down to the sidewalk."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The shop awning across the street facing the bench is blue or bluish purple. The front edge of the Shop Awning Across the Street forms wavy or scalloped curves and has white or light-colored edging.",
+      "parameters": {
+        "required_facts": [
+          "The shop awning across the street facing the bench is blue or bluish purple.",
+          "The front edge of the Shop Awning Across the Street forms wavy or scalloped curves and has white or light-colored edging."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: bench 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 2",
+        "location": [
+          1532.218,
+          -4979.815,
+          107.824
+        ],
+        "point_aliases": [
+          "bench 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: garbage 30",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "garbage 30",
+        "location": [
+          -405.802,
+          -5686.921,
+          68.15
+        ],
+        "point_aliases": [
+          "garbage 30"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

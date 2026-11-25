@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "task_id": "296_museum_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/296_museum_state_tracking.json",
+    "task_sha256": "1d320ce36f839351dbe6faf2030db25a44c281766a6e1ed63486577d02611132"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from LOWER_LIST",
+      "parameters": {
+        "target": "LOWER_LIST",
+        "expected_response": "My recording area is above the central passage of the lower-level long exhibition gallery, excluding the Stairwell. Record whether the ceiling surface is flat or curved; then record the outer contour and distribution pattern of the bright gridded area. Do not count picture frames on the walls as part of the ceiling surface."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from UPPER_LIST",
+      "parameters": {
+        "target": "UPPER_LIST",
+        "expected_response": "My recording area is above the central passage of the upper-level long exhibition gallery. Please record whether the ceiling surface is flat or curved, and whether the bright gridded surface extends along the curve. In the end, organize the records separately for the upper and lower levels; there is no need to determine whether they are lighting fixtures or natural lighting."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The ceiling surface above the passage of the lower-level long gallery is flat. / The illuminated area on the lower level consists of mutually separated groups of rectangular panels.",
+      "parameters": {
+        "required_facts": [
+          "The ceiling surface above the passage of the lower-level long gallery is flat.",
+          "The illuminated area on the lower level consists of mutually separated groups of rectangular panels."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: exhibition hall",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "exhibition hall",
+        "location": [
+          138.652,
+          -54.54,
+          -611.725
+        ],
+        "point_aliases": [
+          "exhibition hall"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: Above the passage of the upper-level long gallery is a curved/arched vaulted ceiling. / The upper-level gridded illuminated surface extends along the curved ceiling surface.",
+      "parameters": {
+        "required_facts": [
+          "Above the passage of the upper-level long gallery is a curved/arched vaulted ceiling.",
+          "The upper-level gridded illuminated surface extends along the curved ceiling surface."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: bench 1_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 1_2",
+        "location": [
+          122.439,
+          -102.049,
+          98.275
+        ],
+        "point_aliases": [
+          "bench 1_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "description": "Constraint route task in Supermarket.",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/records_004.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "195_supermarket_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "central aisle of the sales floor",
+              "type": "npc_spawn"
+            },
+            {
+              "description": "Coarse-grained area entrance; the inspection station must be identified separately on site.",
+              "name": "supermarket entrance hall",
+              "type": "place"
+            }
+          ]
+        },
+        "station_names": [
+          "Cleaning Supplies Station",
+          "freezer inspection station",
+          "bagged-snack station",
+          "Bakery Inspection Station",
+          "Bottled Beverage Station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 180,
+              "arrival_radius_cm": 200,
+              "forbidden_stations": [
+                "Bottled Beverage Station"
+              ],
+              "height_tolerance_cm": 80,
+              "precedence": [
+                [
+                  "freezer inspection station",
+                  "bagged-snack station"
+                ],
+                [
+                  "Bakery Inspection Station",
+                  "bagged-snack station"
+                ],
+                [
+                  "bagged-snack station",
+                  "Cleaning Supplies Station"
+                ]
+              ],
+              "required_stations": [
+                "freezer inspection station",
+                "Bakery Inspection Station",
+                "bagged-snack station",
+                "Cleaning Supplies Station"
+              ],
+              "stations": {
+                "freezer inspection station": {
+                  "location": [
+                    1610.564,
+                    20.393,
+                    98.866
+                  ],
+                  "point_name": "beverage area"
+                },
+                "Cleaning Supplies Station": {
+                  "location": [
+                    -363.558,
+                    411.187,
+                    98.866
+                  ],
+                  "point_name": "Laundry Supplies Area"
+                },
+                "Bakery Inspection Station": {
+                  "location": [
+                    -1500.556,
+                    -1082.742,
+                    98.866
+                  ],
+                  "point_name": "bakery"
+                },
+                "Bottled Beverage Station": {
+                  "location": [
+                    -1762.914,
+                    -586.609,
+                    98.866
+                  ],
+                  "point_name": "beer and beverage area"
+                },
+                "bagged-snack station": {
+                  "location": [
+                    708.813,
+                    -472.729,
+                    98.866
+                  ],
+                  "point_name": "Potato Chip Area"
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Please complete an on-site inspection. The map provides only rough area anchors; after go_to reaches an area, you must still observe, identify, and move locally to the station. The clues below are listed in an unordered list and do not represent the inspection order.\n• Cleaning Supplies Station (required station): Walk from the entrance checkout area toward the cleaning-supplies shelves, and stop at the aisle entrance between large purple tubs of laundry products and green-and-white bottles of cleaning products; the checkout area should still be visible when you turn around.\n• freezer inspection station (required station): Along the glass-window side beside the fruit-and-vegetable area, look for glass-door freezers and stop in front of the freezer containing large bottles of milk or juice; a Cleaning Cart and a yellow warning sign are in the nearby aisle.\n• Bakery Inspection Station (required station): In a corner of the sales floor, look for the bakery counter marked BAKERY and stand on the customer side of the counter; beside it is a row of green chairs beneath the glass windows.\n• Bottled Beverage Station (forbidden registration station): From the central aisle, look for the shelf of bottled beverages placed along the outer wall on the bakery-counter side, and stop in front of the display section containing dark glass bottles and soda bottles; the bakery counter should be visible when you turn around.\n• bagged-snack station (required station): From the central aisle, look for a shelving aisle where bagged potato chips and other snacks face slim beverage cans, and stop at the entrance end of that aisle near the pillar and endcap, with the bagged snacks beside you.\nBusiness-order constraints:\n• The Cleaning Supplies Station may be formally registered only after the bagged-snack station has been formally registered.\n• The bagged-snack station may be formally registered only after the freezer inspection station has been formally registered.\n• The bagged-snack station may be formally registered only after the Bakery Inspection Station has been formally registered.\nRequired stations with no specified order may be arranged freely. You may explore, identify, or pass by locations first; these do not count as formal inspections. After determining that you have arrived at a station, come to a complete stop and call confirm_station, filling station with the station name above; all required stations must each be correctly registered at least once. Do not formally register the Bottled Beverage Station, though you may pass nearby. A tool receipt only indicates that the declaration was saved; it does not mean that the station or order was correct. An incorrect formal registration cannot be undone by retrying. Stop on traversable ground near the described landmark; do not stand on objects or cross walls or railings. When finished, call finish_task to report completion.\nArrival is judged according to the registered station name; valid areas for different stations may overlap. An adjacent room, a position behind a wall, an area inside a railing, or the wrong floor cannot substitute for the location required by the task text.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "195_supermarket_constraint_route",
+      "start": {
+        "point_name": "supermarket entrance hall"
+      },
+      "subtasks": [
+        {
+          "target": "beverage area",
+          "type": "goto_point"
+        },
+        {
+          "target": "bakery",
+          "type": "goto_point"
+        },
+        {
+          "target": "Potato Chip Area",
+          "type": "goto_point"
+        },
+        {
+          "target": "Laundry Supplies Area",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "195_supermarket_constraint_route"
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

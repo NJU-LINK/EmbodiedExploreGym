@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "task_id": "127_modular_building_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/127_modular_building_constraint_route.json",
+    "task_sha256": "32588b2ed208f8faa8b5e83ebce559df6cb9316782b303cd1119caf06584ba39"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Section B bench station",
+      "parameters": {
+        "target": "Section B bench station",
+        "action": "confirm_station",
+        "claimed_station": "Section B bench station",
+        "geometry": {
+          "location": [
+            1769.632,
+            1978.477,
+            108.102
+          ],
+          "point_name": "bench 1",
+          "additional_positions": [
+            {
+              "point_name": "recovery_modular_building_section_B_bench_station_1",
+              "location": [
+                1490.403,
+                2190.413,
+                107.545
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Section C bench station",
+      "parameters": {
+        "target": "Section C bench station",
+        "action": "confirm_station",
+        "claimed_station": "Section C bench station",
+        "geometry": {
+          "location": [
+            1532.218,
+            -4979.815,
+            107.824
+          ],
+          "point_name": "bench 2"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: junction bench station",
+      "parameters": {
+        "target": "junction bench station",
+        "action": "confirm_station",
+        "claimed_station": "junction bench station",
+        "geometry": {
+          "location": [
+            -1362.082,
+            -1039.034,
+            108.15
+          ],
+          "point_name": "bench 3"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: cracked display-window station",
+      "parameters": {
+        "target": "cracked display-window station",
+        "action": "confirm_station",
+        "claimed_station": "cracked display-window station",
+        "geometry": {
+          "location": [
+            -876.862,
+            4798.162,
+            113.109
+          ],
+          "point_name": "trash 10"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Door traversal task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "235_post_soviet_village_door_traversal",
+    "allowed_start_point_types": [
+      "point"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "235_post_soviet_village_door_traversal",
+      "setting_id": "235_post_soviet_village_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_approach",
+        "door_tool_switching",
+        "npc_information_acquisition",
+        "ordered_region_return"
+      ],
+      "language": "You are Inside the wooden house yard. Approach the wide gray plank yard gate set in the light blue-green fence and immediately adjacent to the outer wall of this wooden house, then pass through it to the street. Find the woman nearby outside the gate who is wearing a white top and blue jeans with a gray scarf around the front of her neck, and ask her for the start time of snow removal and the location to be cleared first. After obtaining the details, pass back through the same yard gate into the yard, then tell me these two arrangements.",
+      "start": {
+        "point_name": "House B"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "street_coordinator",
+          "agent_index": 2,
+          "spawn_point": "Road B_1",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": {
+            "notice": "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance."
+          },
+          "dialogue": {
+            "on_interact": "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "street"
+        },
+        {
+          "type": "ask_npc",
+          "target": "street_coordinator"
+        },
+        {
+          "type": "goto_region",
+          "target": "Inside the wooden house yard"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_region_activity_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "House B courtyard gate"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "House B courtyard gate",
+                  "source_side": "outside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "street_coordinator",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance.",
+                    "acceptable_answers": [
+                      "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance."
+                    ],
+                    "required_facts": [
+                      "Snow removal will begin tomorrow at 10:00 a.m.",
+                      "First clear the passage beside the Water Tower at the village entrance"
+                    ],
+                    "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "House B courtyard gate",
+                  "source_side": "inside"
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance.",
+                "acceptable_answers": [
+                  "Snow removal will begin tomorrow at 10:00 a.m., starting with the passage beside the Water Tower at the village entrance."
+                ],
+                "required_facts": [
+                  "Snow removal will begin tomorrow at 10:00 a.m.",
+                  "First clear the passage beside the Water Tower at the village entrance"
+                ],
+                "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

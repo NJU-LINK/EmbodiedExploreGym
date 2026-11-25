@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "217_university_classroom_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/217_university_classroom_conditional_instruction.json",
+    "task_sha256": "b77d355b144a5448aedf2e44d1356ea5df1da6a80c159e092ace8b62c543ae5e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "NPC_FRONT_RULE_ISSUER",
+        "expected_response": "Please first go to “Classroom corner 1” on the semantic map and confirm whether there is a freestanding garbage bin nearby; then go to “seating steps” and confirm whether a Fire Extinguisher can be seen near the front-right area of the Classroom. If at least one of the two statements is true (OR), report to the registrar wearing a dark top in the middle aisle. Only if both statements are false should you report to the registrar wearing a blue top in the rear aisle. You may select only one branch, and the report must clearly state both facts and the OR conclusion."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: There is a freestanding garbage bin near Classroom corner 1",
+      "parameters": {
+        "required_facts": [
+          "Fact A: There is a freestanding garbage bin near Classroom corner 1"
+        ],
+        "observation_target": "Classroom corner 1",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_MID_ROW_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: A Fire Extinguisher is visible near the seating steps",
+      "parameters": {
+        "required_facts": [
+          "Fact B: A Fire Extinguisher is visible near the seating steps"
+        ],
+        "observation_target": "seating steps",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_MID_ROW_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Classroom corner 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Classroom corner 1",
+        "location": [
+          -1320.882,
+          -916.011,
+          108.275
+        ],
+        "point_aliases": [
+          "Classroom corner 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: seating steps",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "seating steps",
+        "location": [
+          1104.734,
+          -320.505,
+          120.59
+        ],
+        "point_aliases": [
+          "seating steps"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

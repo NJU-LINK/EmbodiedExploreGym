@@ -1,0 +1,211 @@
+{
+  "description": "Constraint route task in Command Center.",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "npc_appearance_catalog": [],
+  "schema_version": "1.0",
+  "source_record": "../envs/records/command_center_region_r2.json",
+  "task_settings": {
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn",
+      "entrance"
+    ],
+    "controlled_agent": 0,
+    "ego_agent_index": 1,
+    "navigation_mode": "coarse_map_grounded_route",
+    "setting_id": "304_command_center_constraint_route"
+  },
+  "tasks": [
+    {
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "description": "Coarse region anchor; identify the inspection stations on site.",
+              "name": "Brown Control Hall Center",
+              "type": "room_center"
+            },
+            {
+              "description": "Coarse region anchor; identify the inspection stations on site.",
+              "name": "Gray Control Hall Center",
+              "type": "room_center"
+            }
+          ]
+        },
+        "station_names": [
+          "Brown Hall Window Check Station",
+          "Gray Hall Display Check Station",
+          "Raised Platform Station",
+          "Archive Check Station",
+          "Brown Hall Archive End Station"
+        ]
+      },
+      "difficulty": "hard",
+      "environment_setup": {
+        "controlled_agent": 0,
+        "dummy_agent_point": "controlled_dummy_corner",
+        "ego_agent_index": 1,
+        "num_agents": 2
+      },
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "check": {
+              "anchor_clearance_cm": 180,
+              "arrival_radius_cm": 2000,
+              "forbidden_stations": [
+                "Gray Hall Display Check Station"
+              ],
+              "height_tolerance_cm": 25,
+              "precedence": [
+                [
+                  "Archive Check Station",
+                  "Brown Hall Window Check Station"
+                ],
+                [
+                  "Brown Hall Archive End Station",
+                  "Brown Hall Window Check Station"
+                ],
+                [
+                  "Brown Hall Window Check Station",
+                  "Raised Platform Station"
+                ]
+              ],
+              "required_stations": [
+                "Archive Check Station",
+                "Brown Hall Archive End Station",
+                "Brown Hall Window Check Station",
+                "Raised Platform Station"
+              ],
+              "stations": {
+                "Raised Platform Station": {
+                  "location": [
+                    -803.609,
+                    1450.652,
+                    198.15
+                  ],
+                  "point_name": "Foreground Control Console",
+                  "arrival_bounds_xy": [
+                    -950,
+                    1250,
+                    950,
+                    1750
+                  ]
+                },
+                "Archive Check Station": {
+                  "location": [
+                    -824.573,
+                    210.099,
+                    98.15
+                  ],
+                  "point_name": "Filing Cabinets 2",
+                  "arrival_bounds_xy": [
+                    -890,
+                    -120,
+                    -650,
+                    375
+                  ]
+                },
+                "Brown Hall Archive End Station": {
+                  "location": [
+                    -3400.161,
+                    -1199.576,
+                    98.15
+                  ],
+                  "point_name": "Large Red LED Numeric Display",
+                  "arrival_bounds_xy": [
+                    -3750,
+                    -1230,
+                    -3300,
+                    -1000
+                  ]
+                },
+                "Brown Hall Window Check Station": {
+                  "location": [
+                    -2823.328,
+                    1057.792,
+                    98.15
+                  ],
+                  "point_name": "Row of Large Displays (Five Panels)",
+                  "arrival_bounds_xy": [
+                    -3100,
+                    850,
+                    -2600,
+                    1200
+                  ]
+                },
+                "Gray Hall Display Check Station": {
+                  "location": [
+                    -323.636,
+                    935.662,
+                    98.15
+                  ],
+                  "point_name": "Long Row of Displays (Four Panels)",
+                  "arrival_bounds_xy": [
+                    -500,
+                    800,
+                    150,
+                    1100
+                  ]
+                }
+              },
+              "type": "grounded_constraint_route",
+              "allow_region_overlap": true
+            },
+            "id": "grounded_route"
+          }
+        ],
+        "final_goal": {},
+        "profile": "constraint_route_v2"
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ],
+      "language": "Complete an on-site inspection. The map provides only coarse region anchors. After using go_to to reach a region, observe, identify the stations, and move locally to them. The clues below are an unordered list, not an inspection sequence.\n• Raised Platform Station (required station): In the gray control hall, find the raised platform along the slanted glass windows. Go up onto the platform and stand between the windows and the back of the foreground control console, looking across the console into the hall.\n• Brown Hall Archive End Station (required station): In the hall with brown curved control consoles, find the end of the wall of light-colored drawer cabinets farthest from the connection between the two halls. Stand between the drawer cabinets and the curved control consoles, where the elevated red numeric display strip is visible.\n• Archive Check Station (required station): In the gray control hall, find the light-colored drawer filing cabinets near the window-side steps and the open dark-colored door. Stand in front of the drawers.\n• Brown Hall Window Check Station (required station): At the slanted-window end of the hall with brown curved control consoles, go to the central aisle behind the console closest to the windows, facing the elevated displays inside the hall.\n• Gray Hall Display Check Station (registration forbidden): On the ground level near the slanted glass windows in the gray control hall, go to the central passage behind the front row of gray control consoles, facing the elevated row of displays inside the hall.\nRegistration prerequisites:\n• You may formally register at \"Raised Platform Station\" only after formally registering at \"Brown Hall Window Check Station\".\n• You may formally register at \"Brown Hall Window Check Station\" only after formally registering at \"Brown Hall Archive End Station\".\n• You may formally register at \"Brown Hall Window Check Station\" only after formally registering at \"Archive Check Station\".\nYou may choose the order of required stations where no precedence is specified. You may explore, identify stations, or pass through them first; those actions do not count as formal inspections. When you judge that you have arrived, stop moving and call confirm_station with station set to the station name above. Correctly register at every required station at least once. Do not formally register at \"Gray Hall Display Check Station\", although you may pass nearby. The tool acknowledgment only means that your declaration was saved; it does not confirm that the station or order is correct. An incorrect formal registration cannot be undone by retrying. Approach the described landmark on traversable ground and stop; do not stand on objects or cross walls or railings. When finished, call finish_task to report completion.",
+      "npc_count": 0,
+      "npc_setup": [],
+      "required_capabilities": [
+        "constraint_reasoning",
+        "visual_grounding",
+        "local_navigation",
+        "spatial_memory"
+      ],
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "scene_count": 1,
+      "setting_id": "304_command_center_constraint_route",
+      "start": {
+        "point_name": "Gray Control Hall Center"
+      },
+      "subtasks": [
+        {
+          "target": "Filing Cabinets 2",
+          "type": "goto_point"
+        },
+        {
+          "target": "Large Red LED Numeric Display",
+          "type": "goto_point"
+        },
+        {
+          "target": "Row of Large Displays (Five Panels)",
+          "type": "goto_point"
+        },
+        {
+          "target": "Foreground Control Console",
+          "type": "goto_point"
+        }
+      ],
+      "task_family": "constraint_route",
+      "task_id": "304_command_center_constraint_route"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "126_modular_building_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/126_modular_building_conditional_instruction.json",
+    "task_sha256": "7533d655407310f216defb303dca8ab32fdea8d6e6fc28abd5a836537c65b20e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "and_rule_issuer",
+        "expected_response": "First go to bench 3 on the map, confirm whether there is a fixed canopy directly above the bench, and record this as fact A; then go to Crosswalk 20, confirm whether there is a freestanding traffic-signal pole beside the crosswalk, and record this as fact B. Only when both A and B are true should you report to the man wearing sunglasses, a grayish-brown top, and light beige cargo pants near Street B_2; in all other 3 cases, report to the woman wearing a dark tactical vest, a light gray neckerchief, and black pants near Street B_3. You may report exactly once and only to the correct person, and the report must state both on-site facts, the AND-rule conclusion, and the recipient selection."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: There is a fixed canopy directly above bench 3.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: There is a fixed canopy directly above bench 3."
+        ],
+        "observation_target": "bench 3",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "and_true_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: There is a freestanding traffic-signal pole beside Crosswalk 20.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: There is a freestanding traffic-signal pole beside Crosswalk 20."
+        ],
+        "observation_target": "Crosswalk 20",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "and_true_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: bench 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 3",
+        "location": [
+          -1362.082,
+          -1039.034,
+          108.15
+        ],
+        "point_aliases": [
+          "bench 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Crosswalk 20",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Crosswalk 20",
+        "location": [
+          -3762.898,
+          -889.83,
+          68.152
+        ],
+        "point_aliases": [
+          "Crosswalk 20"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

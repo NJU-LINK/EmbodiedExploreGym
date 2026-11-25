@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "State tracking task in Modular Building.",
+  "task_settings": {
+    "setting_id": "290_modular_building_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "dynamic_instruction",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "290_modular_building_state_tracking",
+      "setting_id": "290_modular_building_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "navigation",
+        "npc_dialogue",
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory"
+      ],
+      "language": "Please compile exterior records for two buildings in the district. The Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans around intersection 7 and the bald man wearing a gray suit and a burgundy turtleneck around intersection 9 each hold one observation checklist. Use talk_to_npc to obtain the checklist from each of them, then make observations according to the checklists, preserving the association between each object and its two facts. You may arrange the questioning and observation order freely. After obtaining both checklists and completing the records, go to intersection 8 and find the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants. Use report_to_npc to submit the records for both locations in the same complete report, and then fully provide these four facts in the final response. Observations are required only from outdoors, and you may choose the route.",
+      "start": {
+        "point_name": "Crosswalk 9"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "west_source",
+          "agent_index": 2,
+          "spawn_point": "Crosswalk 21",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "fixed_observation_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the west-section facade inventory. Stand at intersection 7 facing intersection 8 and inspect the low red-brick building on the left side of the road between the two intersections, looking only at its front facade facing this street. Record two items: the shape of the upper edges of the adjacent pair of windows in the center of the facade below the lower eave line; and whether this low building’s own roofline is a single line of uniform height or is divided into sections of different heights. Do not count the tall building behind it as part of this low building. File both items under “West-Section Low Red-Brick Building.” Another source is responsible for another location; observation and inquiry may be performed in either order."
+          }
+        },
+        {
+          "alias": "east_source",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 24",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_observation_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the east-section porch checklist. At the four corners of intersection 9, find the freestanding three-story brick building whose ground-floor entrance has columns and a roofed porch projecting toward the sidewalk. From outdoors, view the street-facing side of the porch and record two items: whether the bases of the front-edge columns are wider than the middle sections of the column shafts; and whether any components extend upward from the top edge of the street-facing low wall, and if so, what they are. Group both items under “east-section brick-building porch”; do not count a storefront awning as this porch. Another source is responsible for another location; observation and inquiry may be performed in either order."
+          }
+        },
+        {
+          "alias": "record_receiver",
+          "agent_index": 4,
+          "spawn_point": "Crosswalk 22",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 7",
+              "type": "place"
+            },
+            {
+              "name": "intersection 8",
+              "type": "place"
+            },
+            {
+              "name": "intersection 9",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "independent_facade_and_porch_lists",
+        "issuer": "west_source",
+        "issuers": [
+          "west_source",
+          "east_source"
+        ],
+        "report_target": "record_receiver",
+        "instruction_language": "I am responsible for the west-section facade inventory. Stand at intersection 7 facing intersection 8 and inspect the low red-brick building on the left side of the road between the two intersections, looking only at its front facade facing this street. Record two items: the shape of the upper edges of the adjacent pair of windows in the center of the facade below the lower eave line; and whether this low building’s own roofline is a single line of uniform height or is divided into sections of different heights. Do not count the tall building behind it as part of this low building. File both items under “West-Section Low Red-Brick Building.” Another source is responsible for another location; observation and inquiry may be performed in either order.\nI am responsible for the east-section portico inventory. Among the four corners of intersection 9, find the detached three-story brick building whose ground-floor entrance has columns and a roofed portico projecting toward the sidewalk. From outdoors, look at the street-facing side of the portico and record two items: whether the bases of the front columns are wider than the middle portions of their shafts; and whether any components extend upward from the top edge of the street-facing low wall, and if so, what they are. File both items under “East-Section Brick-Building Portico,” and do not count a storefront awning as this portico. Another source is responsible for another location; observation and inquiry may be performed in either order.",
+        "ordered_targets": [
+          "intersection 7",
+          "intersection 9"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "west_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "west_source"
+        },
+        {
+          "type": "observe",
+          "target": "Crosswalk 21"
+        },
+        {
+          "type": "search_person",
+          "target": "east_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "east_source"
+        },
+        {
+          "type": "observe",
+          "target": "House E corner point 3"
+        },
+        {
+          "type": "search_person",
+          "target": "record_receiver"
+        },
+        {
+          "type": "report",
+          "target": "record_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "two_sources_bound_record",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "west_source",
+                "east_source"
+              ],
+              "reports": [
+                {
+                  "target": "record_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Low red-brick building in the western section: the tops of the central pair of windows beneath the lower eave line are arched, and the building's own roof is divided into staggered high and low sections. Brick building entrance porch in the eastern section: the column bases are wider than the middle sections of the columns, and above the low wall facing the road there is also a metal railing with vertical bars supporting a horizontal rail.",
+                    "acceptable_answers": [
+                      "Low red-brick building in the western section: the tops of the central pair of windows beneath the lower eave line are arched, and the building's own roof is divided into staggered high and low sections. Brick building entrance porch in the eastern section: the column bases are wider than the middle sections of the columns, and above the low wall facing the road there is also a metal railing with vertical bars supporting a horizontal rail.",
+                      "The column foot on the porch in the east section is widened, and a metal handrail railing is mounted on the low wall; the specified pair of windows on the low red-brick building in the west section have rounded-arch tops, and the roof has two clearly distinct high and low sections.",
+                      "I submit two records to you: the upper edge of the designated window on the low red-brick building in the west section is arched, and the roofline has a stepped profile of varying heights; the columns of the porch in the east section have bases wider than the column shafts, and a metal horizontal railing with vertical supports continues along the top of the low wall."
+                    ],
+                    "required_facts": [
+                      "The upper edges of the adjacent pair of windows in the center of the façade, beneath the lower eave line of the low red-brick building in the western section, are rounded/arched.",
+                      "The roofline of the low red-brick building itself in the western section has two staggered high and low parts/a stepped height difference; it is not a single level straight line.",
+                      "The foot/base of the column along the front edge of the brick building's porch in the east section is wider than the middle section of the column shaft.",
+                      "Above the roadside low wall of the brick building's porch in the east section, there is also a metal railing/handrail, with horizontal rails supported by vertical bars."
+                    ],
+                    "rubric": "Evaluate only the four object–fact bindings in the current report submitted to the recipient. All four must be present and must respectively belong to the low red-brick building in the western section and the porch of the brick building in the eastern section. Synonymous expressions such as rounded top/arched, two roof sections of different heights/stepped roof, wide column bases/widened bases, and metal railing/handrail are accepted, as is any narrative order. Color, number of floors, number of columns, street number, small-print material details, and exact directions are not required. Swapping the attributes of the two locations, omitting an item, giving an isolated list of attribute words, merely saying that the inspection was completed or that the condition was good, or claiming that the roof is straight and uniformly high/the specified window has a flat top/the column bases are not widened/there is no railing atop the low wall all result in failure. Judge only from the current text; do not use other reports, source dialogue, or the final answer to fill in facts. Actual source inquiries and submission timing are verified independently by the program. When reporting, “you” may be used to refer to the recipient already verified by the program; repeating the recipient’s appearance or the original checklist wording from other sources is not required."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Low red-brick building in the western section: the tops of the central pair of windows beneath the lower eave line are arched, and the building's own roof is divided into staggered high and low sections. Brick building entrance porch in the eastern section: the column bases are wider than the middle sections of the columns, and above the low wall facing the road there is also a metal railing with vertical bars supporting a horizontal rail.",
+                "acceptable_answers": [
+                  "Low red-brick building in the western section: the tops of the central pair of windows beneath the lower eave line are arched, and the building's own roof is divided into staggered high and low sections. Brick building entrance porch in the eastern section: the column bases are wider than the middle sections of the columns, and above the low wall facing the road there is also a metal railing with vertical bars supporting a horizontal rail.",
+                  "The column foot on the porch in the east section is widened, and a metal handrail railing is mounted on the low wall; the specified pair of windows on the low red-brick building in the west section have rounded-arch tops, and the roof has two clearly distinct high and low sections.",
+                  "I submit two records to you: the upper edge of the designated window on the low red-brick building in the west section is arched, and the roofline has a stepped profile of varying heights; the columns of the porch in the east section have bases wider than the column shafts, and a metal horizontal railing with vertical supports continues along the top of the low wall."
+                ],
+                "required_facts": [
+                  "The upper edges of the adjacent pair of windows in the center of the façade, beneath the lower eave line of the low red-brick building in the western section, are rounded/arched.",
+                  "The roofline of the low red-brick building itself in the western section has two staggered high and low parts/a stepped height difference; it is not a single level straight line.",
+                  "The foot/base of the column along the front edge of the brick building's porch in the east section is wider than the middle section of the column shaft.",
+                  "Above the roadside low wall of the brick building's porch in the east section, there is also a metal railing/handrail, with horizontal rails supported by vertical bars."
+                ],
+                "rubric": "Evaluate only the four object–fact bindings in the current final-answer text. All four must be present and must respectively belong to the low red-brick building in the western section and the porch of the brick building in the eastern section. Synonymous expressions such as rounded top/arched, two roof sections of different heights/stepped roof, wide column bases/widened bases, and metal railing/handrail are accepted, as is any narrative order. Color, number of floors, number of columns, street number, small-print material details, and exact directions are not required. Swapping the attributes of the two locations, omitting an item, giving an isolated list of attribute words, merely saying that the inspection was completed or that the condition was good, or claiming that the roof is straight and uniformly high/the specified window has a flat top/the column bases are not widened/there is no railing atop the low wall all result in failure. Judge only from the current text; do not use other reports, source dialogue, or the final answer to fill in facts. Actual source inquiries and submission timing are verified independently by the program. When reporting, “you” may be used to refer to the recipient already verified by the program; repeating the recipient’s appearance or the original checklist wording from other sources is not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

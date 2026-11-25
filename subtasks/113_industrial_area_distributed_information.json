@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "113_industrial_area_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/113_industrial_area_distributed_information.json",
+    "task_sha256": "bc3b59ba707bcc20f1d767481e495b5998cbb3e17ee085c4bfd3761fc717ded1"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "The complete objective table for the 6 candidate plans: the Coordination Plan requires Assurance Approval and Liaison Approval; the Linkage Plan requires Handover Approval and Assurance Approval; the Balance Plan requires Assurance Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Collaboration Approval; the Consolidation Plan requires Liaison Approval and Collaboration Approval; the Continuation Plan requires Publication Approval and Collaboration Approval. Both approvals listed for each plan must be satisfied, and there are no additional objectives."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "All these approvals must be derived for this operation; no approvals are already in effect. Complete prerequisite rules: Handover Approval requires both Site Registration and Time-Slot Registration to be satisfied; Assurance Approval requires both Personnel Registration and Materials Registration to be satisfied; Reception Approval requires both Materials Registration and Handover Approval to be satisfied; Liaison Approval requires both Liaison Registration and Reception Approval to be satisfied; Publication Approval requires both Personnel Registration and Reception Approval to be satisfied; Collaboration Approval requires both Site Registration and Liaison Registration to be satisfied. Here, “requires” denotes a prerequisite relationship that must be satisfied and may not be inferred in reverse; the 6 registrations are base materials and have no earlier prerequisites."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The only valid base registrations for this operation are Site Registration, Time-Slot Registration, and Liaison Registration; all other base registrations are missing. The complete set of permitted substitution rules is: missing Personnel Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot; missing Materials Registration may be proven using a valid Liaison Registration, consuming 1 substitution slot; missing Authorization Registration may be proven using a valid Time-Slot Registration, consuming 1 substitution slot. The total substitution-slot quota is 1; it may not be exceeded, and no other substitutions are allowed. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as substitution proof. Valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately against the quota."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "Select the Consolidation Plan",
+            "The correct expansion is the required basic registrations: Site Registration, Materials Registration, Time-Slot Registration, and Liaison Registration.",
+            "Missing registration and corresponding substitution: substitute Liaison Registration for Materials Registration",
+            "Total substitution slots: 1; limit: 1"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

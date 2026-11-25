@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "task_id": "085_hotel_corridor_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/085_hotel_corridor_deliver_report.json",
+    "task_sha256": "3d2a1be67d53fd426064fb287763bbda1b9908f75163d75a2d3b14b38a52f4d3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "This inspection must distinguish between two gold elevated luggage carts: the cart in the corridor on the side of rooms 305 and 306, and the cart in the rest area. During the inspection, use the map location to navigate to the rest area. Separately record whether there is a suitcase on the base platform of each cart, and check whether there is a suitcase on the floor beside the cart on the side of rooms 305 and 306; if there is, record the color of the suitcase on the floor. Fully report the three observations according to their respective locations to the bald man at the end area of the corridor near the blue-gray curtains who is wearing framed glasses, a black suit jacket, and a dark turtleneck underneath."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: There are suitcases on the bottom platform of the tall gold luggage cart in the corridor on the Rooms 305 and 306 side.",
+      "parameters": {
+        "required_facts": [
+          "There are suitcases on the bottom platform of the tall gold luggage cart in the corridor on the Rooms 305 and 306 side."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: There is a red suitcase on the floor beside that luggage cart on the Rooms 305 and 306 side; the red suitcase is on the floor beside the cart.",
+      "parameters": {
+        "required_facts": [
+          "There is a red suitcase on the floor beside that luggage cart on the Rooms 305 and 306 side; the red suitcase is on the floor beside the cart."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: There is no suitcase on the base platform of the gold high-frame luggage cart in the rest area.",
+      "parameters": {
+        "required_facts": [
+          "There is no suitcase on the base platform of the gold high-frame luggage cart in the rest area."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: rest area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area",
+        "location": [
+          30.329,
+          1375.266,
+          99.838
+        ],
+        "point_aliases": [
+          "rest area",
+          "rest area",
+          "rest area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

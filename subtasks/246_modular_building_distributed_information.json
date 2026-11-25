@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "task_id": "246_modular_building_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/246_modular_building_distributed_information.json",
+    "task_sha256": "9940607f4daeea1005bc9a9496e6b54f317e15744aeea9f98c1f1d89fc47920e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from weight_source",
+      "parameters": {
+        "target": "weight_source",
+        "expected_response": "Weight registration: poster=1; leaflet=2; model=3; Picture Album=4; Display Board=5; base=6. All units are kilograms. The load limit of each box=8 kilograms; exactly 8 is also allowed."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from provenance_source",
+      "parameters": {
+        "target": "provenance_source",
+        "expected_response": "Source registration: poster=Printing Group; leaflet=Printing Group; model=Design Group; Picture Album=Design Group; Display Board=Exhibition Setup Group; base=Exhibition Setup Group. The two batches in each box must come from different groups; the same group may appear repeatedly across the three boxes."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from packing_source",
+      "parameters": {
+        "target": "packing_source",
+        "expected_response": "Compatibility requirement: the posters and bases cannot be placed in the same box; their order does not affect this restriction. There are no other compatibility restrictions."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Submit the complete jointly feasible plan with its required justification",
+      "parameters": {
+        "required_facts": [
+          "The three batch pairs are poster + Picture Album, leaflet + base, and model + Display Board; the order of both the boxes and the contents listed within each box is unrestricted",
+          "The weights of the boxes are 5, 8, and 8 kilograms respectively; their sources are respectively the Printing Group + Design Group, the Printing Group + Exhibition Setup Group, and the Design Group + Exhibition Setup Group.",
+          "Use every batch exactly once. Each box must meet its load limit and contain two batches from different source groups. The poster and base batches must be in different boxes."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "one coupled schedule/assignment/packing plan, including its costs and justification; no extra point per rule or row"
+      }
+    }
+  ]
+}

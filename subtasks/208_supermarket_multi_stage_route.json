@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "208_supermarket_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/208_supermarket_multi_stage_route.json",
+    "task_sha256": "a8a96a0d6348570f5fc7b4bb6d61d2a1ca3bf9742987dc181d3e6fc76d7336a2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "ROUTE_ISSUER",
+        "expected_response": "This time, visit only three stations: the beer and beverage area where the bakery counter can be seen from beside the bottle rack; the beverage area in the glass-door refrigerated cases along the window on the side near the wooden fruit platform; and the Laundry Supplies Area containing large handled bottles and purple bottles. The Cleaning Supplies Station is between the two beverage stations, and the beverage station near the bakery counter comes before the beverage station near the Fruit Area. Visit each once in this order, then go Near the Wooden Fruit Platform and give one report to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans. This round's arrangement is fixed; repeated verification does not revoke stations that have already been completed."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: beer and beverage area",
+      "parameters": {
+        "target": "beer and beverage area"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Laundry Supplies Area",
+      "parameters": {
+        "target": "Laundry Supplies Area"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: beverage area",
+      "parameters": {
+        "target": "beverage area"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

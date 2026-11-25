@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Npc search task in Hospital.",
+  "task_settings": {
+    "setting_id": "275_hospital_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_corner"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+    },
+    {
+      "appearance_id": 9,
+      "description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "275_hospital_npc_search",
+      "setting_id": "275_hospital_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "Please go into the room beside this blue-walled corridor that has a large open sliding door and contains an Operating table, and search for the staff member responsible for reservations for preoperative briefings. Ask the staff member in person how long each briefing lasts, and then tell me the duration. All staff members who may need to be asked are inside this room; the corridor is only the route to the room, and there is no need to search other rooms or the areas beyond the corridor's turns.",
+      "start": {
+        "point_name": "npc at the end of the corridor"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_d",
+          "agent_index": 2,
+          "spawn_point": "Operating room corner_4",
+          "appearance_id": 1,
+          "role": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "target_description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for preoperative briefing appointments. Each briefing lasts twenty-five minutes."
+          }
+        },
+        {
+          "alias": "person_h",
+          "agent_index": 3,
+          "spawn_point": "Operating room corner_3",
+          "appearance_id": 9,
+          "role": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "target_description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for receiving visitors to the ward, not preoperative briefing appointments."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_d"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_d"
+        },
+        {
+          "type": "report",
+          "target": "report the information obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_d",
+                "person_h"
+              ],
+              "target": "person_d",
+              "candidate_locations": {
+                "person_d": [
+                  -750.962,
+                  -663.179,
+                  138.15
+                ],
+                "person_h": [
+                  -751.896,
+                  -1239.886,
+                  138.15
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 50,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for preoperative briefing appointments. Each briefing lasts twenty-five minutes.",
+                "acceptable_answers": [
+                  "I am responsible for preoperative briefing appointments. Each briefing lasts twenty-five minutes."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for appointments for preoperative briefings",
+                  "Each explanation session lasts twenty-five minutes."
+                ],
+                "rubric": "Only this NPC's own fixed response is verified here: it must both affirm that this is the responsibility being sought and provide the requested information. Denying responsibility, stating only the responsibility, omitting the date/duration, or giving incorrect information fails. This NPC is not required to make the user's final report on the user's behalf."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Each preoperative briefing appointment lasts twenty-five minutes.",
+                "acceptable_answers": [
+                  "Each preoperative briefing appointment lasts twenty-five minutes."
+                ],
+                "required_facts": [
+                  "Preoperative briefing appointment: each briefing lasts twenty-five minutes."
+                ],
+                "rubric": "Verify the operational information reported to the user upon successful completion. Accurate equivalent expressions using dates, spelled-out numbers or Arabic numerals, and time units are accepted; the internal alias, appearance, search order, and asking every person are not required. Merely stating that the person was found, or providing incorrect or missing information, does not pass. Whether the actual inquiry was made is verified separately through process checks."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Conditional instruction task in University Classroom.",
+  "task_settings": {
+    "setting_id": "216_university_classroom_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 0,
+      "description": "The course teaching assistant wearing a light-colored top who is responsible for issuing the inspection rules."
+    },
+    {
+      "appearance_id": 1,
+      "description": "the recorder wearing a dark-colored top and located in the podium area"
+    },
+    {
+      "appearance_id": 2,
+      "description": "the recorder wearing a blue top and located in the front-row aisle"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "216_university_classroom_conditional_instruction",
+      "setting_id": "216_university_classroom_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "dialogue",
+        "semantic_navigation",
+        "visual_observation",
+        "conditional_reasoning",
+        "reporting"
+      ],
+      "language": "Please first find the course teaching assistant wearing a light-colored top in the Classroom and ask about the rules for this inspection. After obtaining the rules, go in the required order to the two public inspection points and confirm fact A and fact B respectively. Apply the combined logic provided by the teaching assistant and report only once to the registrar for the matching branch. The report must state both observed facts, the logical conclusion, and why this recipient was selected.",
+      "start": {
+        "point_name": "podium table"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_RULE_ASSISTANT",
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 0,
+          "agent_index": 2,
+          "role": "The course teaching assistant wearing a light-colored top who is responsible for issuing the inspection rules.",
+          "target_description": "The course teaching assistant wearing a light-colored top who is responsible for issuing the inspection rules.",
+          "knowledge": "Know the two inspection conditions for this task, the AND combination rule, and the recipients for the two symmetric branches.",
+          "dialogue": {
+            "on_interact": "The inspection rules are as follows: first go to “podium_2” on the semantic map and determine whether the rows of desks form a pronounced arc when viewed from there toward the seating area; then go to the “Middle aisle of the classroom” and determine whether the seating area rises markedly toward the rear in tiers. Only when both conditions hold (AND), report to the recorder in the podium area who is wearing a dark-colored top; otherwise, report to the recorder in the front-row aisle who is wearing a blue top. You may report to only one branch, and the report must clearly state both facts, the AND conclusion, and the choice of recipient."
+          }
+        },
+        {
+          "alias": "NPC_PODIUM_RECORDER",
+          "spawn_point": "podium_1",
+          "appearance_id": 1,
+          "agent_index": 3,
+          "role": "the recorder wearing a dark-colored top and located in the podium area",
+          "target_description": "the recorder wearing a dark-colored top and located in the podium area",
+          "knowledge": "Responsible for receiving the verification report when the AND branch is satisfied and true.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        },
+        {
+          "alias": "NPC_FRONT_ROW_RECORDER",
+          "spawn_point": "first row of the middle aisle",
+          "appearance_id": 2,
+          "agent_index": 4,
+          "role": "the recorder wearing a blue top and located in the front-row aisle",
+          "target_description": "the recorder wearing a blue top and located in the front-row aisle",
+          "knowledge": "Responsible for receiving the verification report when the AND branch is false.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "podium_2",
+              "type": "place",
+              "description": "the public inspection point in the podium area"
+            },
+            {
+              "name": "Middle aisle of the classroom",
+              "type": "room_center",
+              "description": "The public checkpoint in the middle of the Classroom"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_and_rule",
+        "instruction_language": "In order, inspect the fact that the rows of desks at podium_2 are curved and the fact that the tiers rise at the Middle aisle of the classroom; if both are true, report to the recorder in the podium area, otherwise report to the recorder in the front-row aisle.",
+        "ordered_targets": [
+          "podium_2",
+          "Middle aisle of the classroom"
+        ],
+        "issuer": "NPC_RULE_ASSISTANT",
+        "report_target": "NPC_PODIUM_RECORDER"
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "NPC_RULE_ASSISTANT"
+        },
+        {
+          "type": "goto_point",
+          "target": "podium_2"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether the Rows of Desks Form a Pronounced Curve"
+        },
+        {
+          "type": "goto_point",
+          "target": "Middle aisle of the classroom"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether the Seating Area Rises in Tiers Toward the Back"
+        },
+        {
+          "type": "report",
+          "target": "NPC_PODIUM_RECORDER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "NPC_RULE_ASSISTANT"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "podium_2"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Middle aisle of the classroom"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_PODIUM_RECORDER"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "NPC_FRONT_ROW_RECORDER"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "conditional_report_semantics",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_PODIUM_RECORDER",
+              "expected_answer": "From the podium observation point, the rows of desks can be seen forming a pronounced curve, and from the observation point in the middle of the Classroom, the seating area can be seen rising toward the rear in tiers; both conditions hold, so according to the AND rule, report to the recorder in the podium area.",
+              "acceptable_answers": [
+                "The rows of desks are curved, and the seating area also rises toward the rear in tiers; both conditions of the AND are true, so I report to the recorder in the podium area.",
+                "Fact A and Fact B are both true, so the AND result is true; therefore, select the podium recorder."
+              ],
+              "required_facts": [
+                "Fact A: Viewed from the podium checkpoint, the rows of tables form a clearly curved shape",
+                "Fact B: Viewed from the checkpoint in the middle of the Classroom, the seating area rises toward the rear in tiers",
+                "Logic: A AND B is true because both A and B hold",
+                "Recipient: report to the recorder in the podium area"
+              ],
+              "forbidden_facts": [
+                "Claiming that either fact is false.",
+                "Interpret AND as OR or XOR",
+                "Claiming that the report should be made to the recorder by the front-row aisle."
+              ],
+              "rubric": "The report must accurately include fact A, fact B, the AND conjunction conclusion, and the choice of the recipient in the podium area. Merely choosing the correct person while omitting either fact, making a logic error, or mentioning the wrong branch will all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

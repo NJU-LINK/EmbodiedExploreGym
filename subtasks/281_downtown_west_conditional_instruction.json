@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "281_downtown_west_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/281_downtown_west_conditional_instruction.json",
+    "task_sha256": "ecda74a7a15aa7b57619859a1ace0f46d6e9c497d8bc07c76249bc3bceab555e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from DW_C3_ISSUER",
+      "parameters": {
+        "target": "DW_C3_ISSUER",
+        "expected_response": "After receiving this, use go_to to reach the “advertising board” on the map and inspect the shape of the side of the main body to which the posters are attached. Do not assess the top cover above it, and do not treat the rectangular border of an individual poster as the outline of the main body. If the main body as a whole is cylindrical and its side curves around the cylinder, report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers, beside the food cart in the pedestrian area with an elevated canopy between the “advertising board” and the “eagle statue”; otherwise, report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath, in the pedestrian area outside the flower bed near the “eagle statue.” Use report_to_npc to clearly state the shape of the main body, the side structure supporting the judgment, and which branch was therefore selected. Report only to the one person corresponding to the condition."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The object to inspect is the main poster-covered body at the map point “advertising board,” not the top cover or any particular rectangular poster. / The main body is cylindrical/tube-shaped overall, with the side curving around the circumference of the column.",
+      "parameters": {
+        "required_facts": [
+          "The object to inspect is the main poster-covered body at the map point “advertising board,” not the top cover or any particular rectangular poster.",
+          "The main body is cylindrical/tube-shaped overall, with the side curving around the circumference of the column."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "DW_C3_B"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: advertising board",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "advertising board",
+        "location": [
+          1273.514,
+          -751.21,
+          100.798
+        ],
+        "point_aliases": [
+          "advertising board"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "DW_C3_ISSUER"
+      }
+    }
+  ]
+}

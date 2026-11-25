@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "157_museum_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/157_museum_instruction_revision.json",
+    "task_sha256": "3a1a6e7b60a50bf7204ef87d3e6cf45b1c39ba1d2d7f3652204d7affb67a61f2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_issuer",
+        "expected_response": "The matters and locations for this round are as follows: register “Rest Facility Inspection” at “bench 1_1”; register “Exhibition Hall Patrol” at “giant sunflower painting”; register “Passage Inspection” at “Pillar 3_1.” For each matter, you only need to visit and register at the location according to the map; no object interaction is required, and passing by does not count. After obtaining the instructions, first complete “Rest Facility Inspection,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Then find the short-haired male staff member wearing a dark blue short-sleeved collared top and dark trousers near the foot of the central Stairs on the 1st floor, and ask him about the subsequent instructions for this round. “Passage Inspection” is scheduled for the stage after verification and must be registered after hearing the subsequent instructions for the first time; visiting in advance is not a violation, but cannot count toward this stage. “Exhibition Hall Patrol” may be handled at any time after obtaining the instructions; if there is a subsequent adjustment, follow the adjustment. If a matter is moved to a different location, the original location must no longer be registered from the first receipt of the adjustment onward, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If a matter is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged matters and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: bench 1_1",
+      "parameters": {
+        "target": "bench 1_1",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Rest-facility inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_issuer",
+        "expected_response": "This round's adjustment takes effect upon first receipt of this notice: “Exhibition Hall Patrol” is moved to “Chair_2.” All other instructions remain unchanged; hearing the notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Chair_2",
+      "parameters": {
+        "target": "Chair_2",
+        "phase": "after_first_update",
+        "business_obligation": "Exhibition-hall patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Pillar 3_1",
+      "parameters": {
+        "target": "Pillar 3_1",
+        "phase": "after_first_update",
+        "business_obligation": "Passage inspection",
+        "version": 2
+      }
+    }
+  ]
+}

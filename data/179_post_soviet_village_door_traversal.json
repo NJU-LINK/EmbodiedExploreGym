@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Door traversal task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "179_post_soviet_village_door_traversal",
+    "allowed_start_point_types": [
+      "entrance"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "179_post_soviet_village_door_traversal",
+      "setting_id": "179_post_soviet_village_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_approach",
+        "door_tool_switching",
+        "npc_information_acquisition",
+        "ordered_region_return"
+      ],
+      "language": "Proceed through the Blue Wooden Board Antechamber toward the closed dark wooden door at the end, and pass through it into the room with log walls. Ask the bald man in the room, who is wearing glasses and a dark suit, about the fuel registration day and the registration limit per household. After confirming them, pass back through the same door to the Blue Wooden Board Antechamber, then tell me the registration day and limit.",
+      "start": {
+        "point_name": "House F small storage room entrance"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "local_informant",
+          "agent_index": 2,
+          "spawn_point": "center of House F Room A",
+          "appearance_id": 7,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": {
+            "notice": "Fuel registration is this Saturday, with a maximum of 3 bags registered per household."
+          },
+          "dialogue": {
+            "on_interact": "Fuel registration is this Saturday, with a maximum of 3 bags registered per household."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "log room"
+        },
+        {
+          "type": "ask_npc",
+          "target": "local_informant"
+        },
+        {
+          "type": "goto_region",
+          "target": "Blue Board Antechamber"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_interact_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "House F Room A door"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "House F Room A door",
+                  "source_side": "inside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "local_informant",
+                  "semantic": {
+                    "expected_answer": "Fuel registration is this Saturday, with a maximum of 3 bags registered per household.",
+                    "acceptable_answers": [
+                      "Fuel registration is this Saturday, with a maximum of 3 bags registered per household."
+                    ],
+                    "required_facts": [
+                      "Fuel registration is this Saturday",
+                      "Each household may register a maximum of 3 bags"
+                    ],
+                    "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                    "type": "answer_semantic"
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "House F Room A door",
+                  "source_side": "outside"
+                }
+              ],
+              "final_goal": {
+                "expected_answer": "Fuel registration is this Saturday, with a maximum of 3 bags registered per household.",
+                "acceptable_answers": [
+                  "Fuel registration is this Saturday, with a maximum of 3 bags registered per household."
+                ],
+                "required_facts": [
+                  "Fuel registration is this Saturday",
+                  "Each household may register a maximum of 3 bags"
+                ],
+                "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                "type": "answer_semantic"
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

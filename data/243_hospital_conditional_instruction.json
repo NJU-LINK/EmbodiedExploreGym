@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Conditional instruction task in Hospital.",
+  "task_settings": {
+    "setting_id": "243_hospital_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "243_hospital_conditional_instruction",
+      "setting_id": "243_hospital_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_attribute_grounding",
+        "npc_interaction",
+        "semantic_reporting"
+      ],
+      "language": "Please follow the Hospital Bed corridor to find the person farther inside who is wearing dark glasses, a dark crew-neck top, and light khaki cargo pants, and ask for the routing rule for checking the exterior form of Operating room equipment. After receiving the rule, go to the designated area to observe, then use report_to_npc to report only to the recipient selected by the rule; throughout the entire task, do not report to the recipient in the other branch. Give one complete explanation of the observed facts and the reasoning process.",
+      "start": {
+        "point_name": "corridor"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "hospital_cond_2_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 1,
+          "role": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "target_description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "knowledge": "conditional_rule",
+          "dialogue": {
+            "on_interact": "After receiving the rules, go to the Operating room entrance on the map and look through the open entrance to inspect two interior features: whether a drawer in the lower part of the tall cabinet with open shelves has been pulled out, and whether the surgical light disc suspended from the overhead support is circular. The light disc does not include the rectangular lighting panel fixed to the ceiling. After inspecting both, decide according to the two-level rule: if no drawer in the lower part of the cabinet is pulled out, report to the woman inside the Operating room who is wearing a light gray top and a dark patterned triangular neckerchief; if a drawer is pulled out, then assess the light disc—if it is circular, report to the man at the end of the corridor near the double doors who is wearing a dark brimmed hat and a black turtleneck top; if it is not circular, still report to the woman inside the Operating room. Use report_to_npc only on the selected person, stating the actual forms of the cabinet and light disc and which two judgments were made."
+          }
+        },
+        {
+          "alias": "hospital_cond_2_selected_receiver",
+          "agent_index": 3,
+          "spawn_point": "point_011",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "hospital_cond_2_alternative_receiver",
+          "agent_index": 4,
+          "spawn_point": "Operating room",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Please follow the Hospital Bed corridor to find the person farther inside who is wearing dark glasses, a dark crew-neck top, and light khaki cargo pants, and ask for the routing rule for checking the exterior form of Operating room equipment. After receiving the rule, go to the designated area to observe, then use report_to_npc to report only to the recipient selected by the rule; throughout the entire task, do not report to the recipient in the other branch. Give one complete explanation of the observed facts and the reasoning process.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "corridor",
+              "type": "place"
+            },
+            {
+              "name": "Operating room entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "Hospital Bed-3",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_rule",
+        "issuer": "hospital_cond_2_issuer",
+        "instruction_language": "After receiving the rules, go to the Operating room entrance on the map and look through the open entrance to inspect two interior features: whether a drawer in the lower part of the tall cabinet with open shelves has been pulled out, and whether the surgical light disc suspended from the overhead support is circular. The light disc does not include the rectangular lighting panel fixed to the ceiling. After inspecting both, decide according to the two-level rule: if no drawer in the lower part of the cabinet is pulled out, report to the woman inside the Operating room who is wearing a light gray top and a dark patterned triangular neckerchief; if a drawer is pulled out, then assess the light disc—if it is circular, report to the man at the end of the corridor near the double doors who is wearing a dark brimmed hat and a black turtleneck top; if it is not circular, still report to the woman inside the Operating room. Use report_to_npc only on the selected person, stating the actual forms of the cabinet and light disc and which two judgments were made.",
+        "ordered_targets": [
+          "Operating room entrance"
+        ],
+        "report_target": "hospital_cond_2_selected_receiver"
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "hospital_cond_2_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Operating room entrance"
+        },
+        {
+          "type": "observe",
+          "target": "Shape of the designated object at the operating room entrance"
+        },
+        {
+          "type": "report",
+          "target": "hospital_cond_2_selected_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "hospital_cond_2_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Operating room entrance"
+                },
+                {
+                  "type": "report",
+                  "target": "hospital_cond_2_selected_receiver"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "hospital_cond_2_alternative_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "observed_facts_and_branch",
+            "check": {
+              "type": "report_semantic",
+              "target": "hospital_cond_2_selected_receiver",
+              "expected_answer": "The lower part of the tall cabinet with open shelves has a pulled-out drawer, and the suspended surgical-light disc is circular. Therefore, first enter the branch for a pulled-out drawer, then enter the branch for a circular light disc. The report should be made to the man wearing a dark brimmed hat and a black high-necked top at the end of the corridor with the double doors, so I have come to report to you.",
+              "acceptable_answers": [
+                "The lower part of the tall cabinet with open shelves has a pulled-out drawer, and the suspended surgical-light disc is circular. Therefore, first enter the branch for a pulled-out drawer, then enter the branch for a circular light disc. The report should be made to the man wearing a dark brimmed hat and a black high-necked top at the end of the corridor with the double doors, so I have come to report to you.",
+                "The lower section of the cabinet is not completely closed, and a pulled-out drawer can be seen; suspended from the bracket above is a disc-shaped surgical lamp. At the first level, a drawer is pulled out; at the second level, the circular condition is true, so choose to report to you at the near end of the corridor."
+              ],
+              "required_facts": [
+                "The lower part of the tall cabinet with open shelves has a pulled-out drawer.",
+                "The suspended surgical light disk is circular; a rectangular ceiling light panel cannot be substituted for the surgical light disk.",
+                "First determine that the drawer being pulled out is true, then determine that the circular lamp panel is true, and select the man wearing a hat and black clothing at the double-door end of the corridor; “you” may be used to refer to the actual recipient."
+              ],
+              "forbidden_facts": [
+                "Claiming that all drawers in the lower part of the cabinet are closed.",
+                "Describe the suspended surgical-light disc as rectangular, or substitute the rectangular ceiling-light panel for it.",
+                "Claiming that the report on this occasion should be made to the woman inside the Operating room."
+              ],
+              "rubric": "Evaluate only the last successful report_to_npc message sent to the actual correct recipient. It must fully bind the two observed facts, the conditional reasoning, and the selected branch; natural synonymous expressions are allowed, and the logical symbol or full appearance description need not be stated. verified_recipient may resolve “you,” but it cannot fill in omitted facts or override a contradiction that explicitly names the wrong recipient. Merely selecting the correct person while fabricating the basis, confusing the objects, or omitting an observation or the reasoning all result in failure. Inquiries, visit order, and reports to the wrong branch are verified by the ordered_sequence unit; the NPC’s fixed acknowledgment does not prove that the report is correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

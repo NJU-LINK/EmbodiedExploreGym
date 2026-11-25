@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "055_hospital_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/055_hospital_comparative_selection.json",
+    "task_sha256": "b5300282c125763a550b275fc5b3d1c40d3f5beb4ec3d5d66d430e634a423da8"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Fire Extinguisher: a red cylindrical fire extinguisher and a long-handled cleaning tool.",
+      "parameters": {
+        "criterion": "Fire Extinguisher: a red cylindrical fire extinguisher and a long-handled cleaning tool.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Mop: no fire extinguisher; a long-handled cleaning tool.",
+      "parameters": {
+        "criterion": "Mop: no fire extinguisher; a long-handled cleaning tool.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fire Extinguisher-2: a fire extinguisher; no long-handled cleaning tool.",
+      "parameters": {
+        "criterion": "Fire Extinguisher-2: a fire extinguisher; no long-handled cleaning tool.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The primary rule first filters out Fire Extinguisher and Fire Extinguisher-2, and the secondary rule then uniquely selects the Fire Extinguisher station.",
+          "The Mop station is excluded at the first stage because no red cylindrical fire extinguisher is visible. The Fire Extinguisher-2 station is excluded at the second stage because no long-handled cleaning tool is visible."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

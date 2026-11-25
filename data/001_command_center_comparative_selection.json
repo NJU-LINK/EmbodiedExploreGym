@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/records/records_015.json",
+  "description": "Comparative selection task in Command Center.",
+  "task_settings": {
+    "setting_id": "001_command_center_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "001_command_center_comparative_selection",
+      "setting_id": "001_command_center_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "navigation",
+        "cross_location_fact_binding",
+        "lexicographic_comparison",
+        "semantic_reporting"
+      ],
+      "language": "Please compare three large work areas: the row of long tables beside the glass dome in Control Room 2, the conference table inside the fence in Control Room 2, and the foreground workstation in the corner of Control Room 1. First retain candidates that have at least one full-size seat clearly positioned close to and facing the work surface; if multiple candidates remain, select from them the candidate whose large-area work surface is a clearly warm color, either yellow or orange. If the second stage is still tied, list every tied candidate. Do not use keyboard lettering, small text on screens, or the colors of small objects as evidence. The final answer must identify the selected area, report one by one whether each of the three candidates satisfies each of the two conditions, state which candidates were retained at the first stage and how the second stage decided the result, and give the key reason why each unselected candidate was excluded.",
+      "start": {
+        "point_name": "Corner of control room 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Center of control room 1",
+              "type": "room_center",
+              "description": "The central area of Control room 1"
+            },
+            {
+              "name": "door 2",
+              "type": "entrance",
+              "description": "The end of the passage between the two control rooms near Control Room 1."
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "The end of the passage between the two control rooms near Control Room 2."
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center",
+              "description": "The central area of Control room 2"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "observe",
+          "target": "Long Table Beside the Glass Dome and Conference Table Inside the Railing"
+        },
+        {
+          "type": "goto_region",
+          "target": "Center of control room 1"
+        },
+        {
+          "type": "observe",
+          "target": "Foreground console in the corner of control room 1"
+        },
+        {
+          "type": "report",
+          "target": "three-candidate attribute table, two-level comparison process, winner, and reasons for excluding unselected options"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the conference table inside the fence in Control Room 2. The long table beside the glass dome does not have a full-size seat clearly positioned close to and facing the work surface, but its work surface is a clearly warm color; the conference table inside the fence has a full-size seat positioned close to and facing the work surface, and its work surface is also a clearly warm color; the foreground workstation in Control Room 1 has a full-size seat positioned close to and facing the work surface, but its large-area work surface is not a clearly warm color. The first stage retains the conference table and the foreground workstation and excludes the long table beside the glass dome; the second stage selects the conference table based on its warm-colored work surface and excludes the foreground workstation.",
+          "acceptable_answers": [
+            "Select the conference table inside the fence in Control Room 2. Although the long table is warm-colored, it does not have a full-size seat positioned close to and facing the work surface as defined, so it is eliminated at the first stage; the conference table and the foreground workstation in Control Room 1 both have qualifying seats, but at the second stage only the large-area work surface of the conference table is yellow or orange, so the conference table wins and the foreground workstation is eliminated at the second stage."
+          ],
+          "required_facts": [
+            "The winner is the conference table inside the fence in Control Room 2.",
+            "The attribute binding for the long table beside the glass dome is qualifying seating = no, obvious warm-colored tabletop = yes.",
+            "The attribute bindings for the meeting Table inside the fence are qualified seats = yes and clearly warm-colored tabletop = yes.",
+            "The attribute binding for the foreground workstation in Control room 1 is suitable chair=yes, clearly warm-colored work surface=no",
+            "The first stage retains the meeting table and the foreground workstation; the second stage eliminates the foreground workstation and selects the meeting table. The long table is eliminated in the first stage."
+          ],
+          "forbidden_facts": [
+            "Use keyboard text, small on-screen text, or the colors of small objects to determine the answer.",
+            "Swap the seat or countertop color attributes of any two candidates.",
+            "Reports only the winner without reporting the two levels of comparison or the exclusion facts for the two unselected candidates."
+          ],
+          "rubric": "You must fully provide the bindings between the three candidates and their seating and large-area tabletop colors, the two survivors of the first level, the second-level tiebreaker, the sole winner, and the exclusion levels of the two unselected options. Merely guessing the conference table, omitting a candidate, using small text or small objects, swapping attributes, or reversing the rules will fail."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

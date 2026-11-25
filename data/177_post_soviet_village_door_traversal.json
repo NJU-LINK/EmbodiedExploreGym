@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Door traversal task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "177_post_soviet_village_door_traversal",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "177_post_soviet_village_door_traversal",
+      "setting_id": "177_post_soviet_village_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_approach",
+        "door_tool_switching",
+        "npc_information_acquisition",
+        "ordered_region_return"
+      ],
+      "language": "Enter the wooden-house yard beside you that is enclosed by a tall light blue-green fence: approach the yard gate made of wide gray wooden boards immediately adjacent to the wooden house and pass through it. In the yard, find the bald man wearing glasses and a dark suit, and ask him about the time and place for the snow-clearing assembly. After confirming them, return to the street through the same yard gate, then tell me these 2 arrangements.",
+      "start": {
+        "point_name": "Road B_1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "local_informant",
+          "agent_index": 2,
+          "spawn_point": "House B yard",
+          "appearance_id": 7,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": {
+            "notice": "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance."
+          },
+          "dialogue": {
+            "on_interact": "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Wooden house courtyard"
+        },
+        {
+          "type": "ask_npc",
+          "target": "local_informant"
+        },
+        {
+          "type": "goto_region",
+          "target": "street"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_interact_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "House B courtyard gate"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "House B courtyard gate",
+                  "source_side": "inside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "local_informant",
+                  "semantic": {
+                    "expected_answer": "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance.",
+                    "acceptable_answers": [
+                      "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance."
+                    ],
+                    "required_facts": [
+                      "Assemble at 9:00 tomorrow morning",
+                      "Assemble beside the Water Tower at the village entrance"
+                    ],
+                    "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                    "type": "answer_semantic"
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "House B courtyard gate",
+                  "source_side": "outside"
+                }
+              ],
+              "final_goal": {
+                "expected_answer": "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance.",
+                "acceptable_answers": [
+                  "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance."
+                ],
+                "required_facts": [
+                  "Assemble at 9:00 tomorrow morning",
+                  "Assemble beside the Water Tower at the village entrance"
+                ],
+                "rubric": "All listed facts must be fully expressed; synonymous rewording is allowed. Omissions or contradictions fail. Do not infer the process of passing through the door or making the inquiry from a self-reported claim of task completion.",
+                "type": "answer_semantic"
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

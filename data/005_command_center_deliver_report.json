@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Deliver report task in Command Center.",
+  "task_settings": {
+    "setting_id": "005_command_center_deliver_report",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots."
+    },
+    {
+      "appearance_id": 8,
+      "description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "005_command_center_deliver_report",
+      "setting_id": "005_command_center_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_fact_grounding",
+        "cross_region_navigation",
+        "npc_identification",
+        "directed_fact_reporting"
+      ],
+      "language": "Go to the workstations on the ground level of the room with gray-green control consoles. Find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots to learn the on-site verification requirements, and then report the observed facts to the person she designates. On the map, door 2 and door 3 mark the two ends of the open short corridor between the two Control rooms.",
+      "start": {
+        "point_name": "Corner of control room 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "Center of control room 1",
+          "appearance_id": 3,
+          "role": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "target_description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "knowledge": "On-site verification items and receiving arrangements for this task.",
+          "dialogue": {
+            "on_interact": "Check the facilities on the side of the gray-green console room near the entrance to the open short corridor: determine the color of the row of drawer cabinets beside the entrance and whether any drawer has been pulled open. Then inspect the standalone desktop computer located above the console near the front of the cabinet and determine which side of the screen the vertical tower is on when directly facing the monitor screen. Report the cabinet color, drawer status, and left-right computer arrangement together. Before reporting, use the map to navigate to “door 2” in this room, then bring these three facts to the bald man wearing dark glasses, a gray suit jacket, a red inner layer, and gray trousers, who is in the floor passage at the center of the room with the wood-colored curved console. Repeated requests for confirmation still refer to this same check; you may finish after giving the complete report."
+          }
+        },
+        {
+          "alias": "NPC_FACT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "Building center 2",
+          "appearance_id": 8,
+          "role": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "target_description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "knowledge": "Record statements of on-site facts.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Go to the workstations on the ground level of the room with gray-green control consoles. Find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots to learn the on-site verification requirements, and then report the observed facts to the person she designates. On the map, door 2 and door 3 mark the two ends of the open short corridor between the two Control rooms.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "door 2",
+              "type": "entrance",
+              "description": "Entrance where the gray-green console room connects to the open short corridor."
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "The entrance connecting the room with the wood-colored curved console to the same open short corridor."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "observe",
+          "target": "Filing cabinet_2; desktop computer 1; desktop computers 2 and 3"
+        },
+        {
+          "type": "goto_point",
+          "target": "door 2"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_FACT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "door 2"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_FACT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_FACT_RECEIVER",
+              "expected_answer": "The drawer cabinet beside the connecting-corridor entrance in the gray-green console room is light gray/grayish white, and one drawer has been pulled open; for the standalone desktop computer above a nearby console, the computer case is on the right when facing the monitor screen.",
+              "acceptable_answers": [
+                "The cabinet at the connecting-corridor entrance is light gray, with some drawers open; when facing the screen of the nearby standalone computer, the computer case is on the right-hand side.",
+                "The gray-white cabinet beside the entrance has an open drawer, and the upright computer tower near the desktop computer is positioned to the right of the monitor when facing the screen."
+              ],
+              "required_facts": [
+                "The drawer cabinet beside the entrance to the open short corridor in the gray-green console room is light gray/grayish white.",
+                "In the same row of drawer cabinets, at least one drawer is open; they are not all closed.",
+                "The standalone desktop computer above the console near the front of the cabinet has its vertical tower on the right side of the monitor when facing the front of the monitor."
+              ],
+              "forbidden_facts": [
+                "All drawers are closed",
+                "When facing the front of the monitor, the computer case is on the left."
+              ],
+              "rubric": "The same report must include all three facts: the queried drawer cabinet is light gray/gray-white, at least some drawers are open, and the upright computer case is on the right when facing the screen. White-gray/light gray synonyms are allowed, and the number of drawers, the case color, and the number of computers are not required. The gray-green control-equipment cabinet must not be treated as the drawer cabinet; merely saying that the machine is operating normally or has been checked is insufficient; and left and right from a viewpoint behind the monitor must not be used in the answer. A clearly opposite cabinet color, all drawers being closed, or the case being on the left all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

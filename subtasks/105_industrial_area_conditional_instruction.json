@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "105_industrial_area_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/105_industrial_area_conditional_instruction.json",
+    "task_sha256": "6a42b72b1a3117360e97e2c230152450d4b297507adad1d4b8f8a7bcdcbc928e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "NPC_RULE_C2",
+        "expected_response": "First go to the Control room on the map and check whether a group of instruments can be seen inside; then go to the center of the 3rd-floor room on the map and check whether a Wooden crate can be seen in the room. As long as at least 1 of the 2 facts is true, report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers on the second floor of the factory building; only when neither fact is true should you report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers near the 3rd-floor room. Report only once to the 1 person corresponding to the condition, and clearly state both facts, that this is an “at least 1 is true” rule, and why this recipient was selected."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: A group of instruments can be seen in the Control room.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: A group of instruments can be seen in the Control room."
+        ],
+        "observation_target": "Control room",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_OR_C2"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: A Wooden crate can be seen in the 3rd-floor room.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: A Wooden crate can be seen in the 3rd-floor room."
+        ],
+        "observation_target": "center of the 3rd-floor room",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_OR_C2"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Control room",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Control room",
+        "location": [
+          -370.332,
+          -2108.545,
+          561.15
+        ],
+        "point_aliases": [
+          "Control room"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: center of the 3rd-floor room",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "center of the 3rd-floor room",
+        "location": [
+          1239.106,
+          -2057.329,
+          911.15
+        ],
+        "point_aliases": [
+          "center of the 3rd-floor room"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

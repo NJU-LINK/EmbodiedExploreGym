@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Deliver report task in Modular Building.",
+  "task_settings": {
+    "setting_id": "128_modular_building_deliver_report",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "128_modular_building_deliver_report",
+      "setting_id": "128_modular_building_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "local_navigation",
+        "npc_interaction",
+        "fact_binding",
+        "directed_fact_reporting"
+      ],
+      "language": "Please complete the storefront appearance record for this block and report the 2 on-site facts face-to-face to the designated recipient. The Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans outside a nearby low-rise storefront knows the registration point, inspection scope, and recipient area.",
+      "start": {
+        "point_name": "Street B_1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_2_field_coordinator",
+          "agent_index": 2,
+          "spawn_point": "NPC4",
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "The scope of this fixed-facility inspection, the public registration point, the fact items, and the recipient area; see the actual response for details.",
+          "dialogue": {
+            "on_interact": "For this task, first go to Crosswalk 3 to register your visit. Observe the location of the dark red awning in the middle section of the low-rise storefront directly opposite this crossing; the rounded, tiled storefront corner is beside it. Separately state whether the awning fabric is intact or damaged, whether the display-window glass under the awning is intact or damaged, and describe the conditions you see. Put both facts in the same report and tell them to the bald man wearing glasses, a dark charcoal-gray suit, and a black turtleneck near the crosswalk on the other street, outside the tall building diagonally across the intersection whose upper portion is light yellow and whose base is red brick. Only the appearance needs to be recorded. Registrations and inspections already completed do not need to be repeated."
+          }
+        },
+        {
+          "alias": "candidate_2_report_recipient",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 17",
+          "appearance_id": 7,
+          "role": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck",
+          "target_description": "a bald man wearing glasses, a dark-charcoal-gray suit, and a black turtleneck",
+          "knowledge": "Receive the on-site fact report; provide a fixed confirmation without judging correctness.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 3",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_2_field_coordinator"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_2_field_coordinator"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 3"
+        },
+        {
+          "type": "observe",
+          "target": "House F"
+        },
+        {
+          "type": "observe",
+          "target": "trash 22"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_2_report_recipient"
+        },
+        {
+          "type": "report",
+          "target": "candidate_2_report_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "registered_visit_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Crosswalk 3"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_2_report_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "recipient_last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_2_report_recipient",
+              "expected_answer": "The fabric of the dark red awning is damaged and missing, with remnants hanging down; the display-window glass beneath it is also damaged, with irregular holes and cracks visible.",
+              "acceptable_answers": [
+                "The red awning fabric is torn, with holes or missing sections and remnants hanging down; the window glass below is also broken, with cracks and holes.",
+                "The awning fabric is not intact, with part of the fabric missing and hanging down; the display window beneath the awning is also not intact, with holes or cracks visible."
+              ],
+              "required_facts": [
+                "The fabric of the designated dark red awning is damaged and incomplete, with remnants visibly hanging down or missing.",
+                "The display-window glass beneath the same awning is damaged, with irregular gaps or cracks."
+              ],
+              "rubric": "In the last successful report to the correct recipient, the damaged/missing awning fabric/hanging remnants and the holes/cracks in the display-window glass beneath it must each be clearly stated separately; giving at least 1 visibly equivalent condition for each item is sufficient, with no need to guess the cause, read the business name, or report a quantity. Merely saying that the store is badly damaged cannot substitute for the 2 bindings; claiming that either item is intact or has been repaired, or failing to report either item, results in failure. Neutral recipient dialogue and the final answer to the user do not count as reported facts."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

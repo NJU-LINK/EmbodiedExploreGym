@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "task_id": "252_modular_building_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/252_modular_building_instruction_revision.json",
+    "task_sha256": "04cf0110f1e624b4c12f4ac78aed1fefbb4b3a832ff92f91ebd974e4c53f8559"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from initial_dispatcher",
+      "parameters": {
+        "target": "initial_dispatcher",
+        "expected_response": "Tasks and their map registration locations: “Street-Segment Contact” at “Street B_1”; “Crossing Liaison” at “Crosswalk 5”; “Cross-Street Liaison” at “Crosswalk 17”; “Southern-Segment Contact” at “Street B_3”; “Near-End Contact” at “Crosswalk 3”; “Intersection Contact” at “intersection 4”. For this round, each task only requires using go_to to reach the corresponding map location and complete a visit registration; no object interaction is required. Merely walking through or passing by during navigation does not count as registration. Only registrations made after receiving the initial assignment are valid; within the same stage, the tasks may be completed in any order. After receiving the assignment, first complete “Street-Segment Contact”; only after completing it may you contact the coordinator. The coordinator is the bald man wearing a gray suit and a burgundy turtleneck, on the sidewalk along the street near Crosswalk 17; use talk_to_npc to hear the subsequent assignment. “Southern-Segment Contact” must be registered after hearing the subsequent assignment for the first time; an earlier visit cannot count toward it. “Near-End Contact” and “Intersection Contact” may each be completed once at any time after receiving the assignment, whether before or after the update. “Crossing Liaison” and “Cross-Street Liaison” may be handled at any chosen time after receiving the assignment; if they are subsequently adjusted, follow the adjustment. When a location is changed, stop registering at the old location from the moment the adjustment is first heard, and register at the new location after the adjustment; even if the new location was visited earlier, that visit cannot count. For a canceled task, stop registering it from the moment of cancellation. Valid completion of an old task before an adjustment is not penalized; unchanged tasks and their valid records remain in effect and do not need to be repeated. Normal travel along roads is unrestricted. Asking any issuer again does not reset the stage, and hearing the initial instructions again does not restore canceled tasks."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Street B_1",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Street B_1",
+        "location": [
+          6196.371,
+          1706.552,
+          68.15
+        ],
+        "point_aliases": [
+          "Street B_1"
+        ],
+        "instruction_phase": "before_update"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from revision_dispatcher",
+      "parameters": {
+        "target": "revision_dispatcher",
+        "expected_response": "Incremental notice for this round, effective from the first time it is received: “Crossing Liaison” is changed to “Crosswalk 6”; cancel “Cross-Street Liaison.” All other items and stage arrangements remain unchanged, and hearing the notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 6",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 6",
+        "location": [
+          6420.055,
+          -6975.162,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 6"
+        ],
+        "instruction_phase": "after_update"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Street B_3",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Street B_3",
+        "location": [
+          5349.12,
+          -4546.955,
+          68.15
+        ],
+        "point_aliases": [
+          "Street B_3"
+        ],
+        "instruction_phase": "after_update"
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 3",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 3",
+        "location": [
+          6241.315,
+          819.793,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 3"
+        ],
+        "instruction_phase": "any_after_initial"
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: intersection 4",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "intersection 4",
+        "location": [
+          5994.498,
+          -720.407,
+          68.152
+        ],
+        "point_aliases": [
+          "intersection 4"
+        ],
+        "instruction_phase": "any_after_initial"
+      }
+    }
+  ]
+}

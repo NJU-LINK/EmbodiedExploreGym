@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "218_university_classroom_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/218_university_classroom_conditional_instruction.json",
+    "task_sha256": "4aa1a92952f75ac666a5e40b1c1483840e183c16654ee945482aa29d4af2e0d3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "NPC_FRONT_ROW_ISSUER",
+        "expected_response": "First go to the “podium table” on the semantic map and confirm whether there is one complete large writing board behind the podium table; then go to the “Classroom” and confirm whether the main entrance/exit at the rear of the Classroom is a wide double door. If exactly one of the two is true (XOR), report to the recorder wearing a dark top in the podium area; if both are true or both are false, report to the recorder wearing a blue top in the rear aisle. You may report to only one branch, and must state both facts and the XOR determination."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: There is one large, continuous writing board behind the podium table",
+      "parameters": {
+        "required_facts": [
+          "Fact A: There is one large, continuous writing board behind the podium table"
+        ],
+        "observation_target": "podium table",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_REAR_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: The main entrance/exit at the rear of the Classroom is a wide double-leaf door",
+      "parameters": {
+        "required_facts": [
+          "Fact B: The main entrance/exit at the rear of the Classroom is a wide double-leaf door"
+        ],
+        "observation_target": "Classroom",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_REAR_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: podium table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "podium table",
+        "location": [
+          209.005,
+          -862.017,
+          183.718
+        ],
+        "point_aliases": [
+          "podium table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Classroom",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Classroom",
+        "location": [
+          -1781.758,
+          1734.101,
+          408.275
+        ],
+        "point_aliases": [
+          "Classroom"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

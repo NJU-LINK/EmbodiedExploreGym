@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Dialogue handoff task in Command Center.",
+  "task_settings": {
+    "setting_id": "006_command_center_dialogue_handoff",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers."
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "006_command_center_dialogue_handoff",
+      "setting_id": "006_command_center_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue_handoff",
+        "visual_person_grounding",
+        "cross_region_navigation",
+        "item_state_tracking"
+      ],
+      "language": "Go to the passageway in the center of the hall with gray consoles. Find the man with dark, fluffy short hair who wears a red short-sleeved collared top and light-khaki trousers. Receive the duty-dispatch handover package in his custody, then deliver it to the recipient according to his instructions. Receive and deliver the materials through dialogue. When delivering, use one complete statement to clearly specify the package name, the materials inside it, and their quantities, and explicitly hand it over to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and fully state, within that call, the delivery contents required by this task.",
+      "start": {
+        "point_name": "Corner of control room 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "agent_index": 2,
+          "spawn_point": "Center of control room 1",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "target_description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "knowledge": "Instructions for this handover packet and its recipient.",
+          "dialogue": {
+            "on_interact": "I am now giving you one duty scheduling handover package containing one duty summary and one to-do list. Please deliver this package to the woman wearing a light-gray collared short-sleeved top, blue trousers, and black boots, in the open area at the end of the workstation in the center of the hall with brown curved workstations. During delivery, state in one go the package name, the name and quantity of each of the two documents, and explicitly say that you are giving it to her. Repeated questions only confirm this same document package and do not increase the quantity; after complete delivery, you do not need to return or wait for any additional acknowledgment line."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "Building center 2",
+          "appearance_id": 4,
+          "role": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots.",
+          "target_description": "A female wearing a light gray short-sleeved collared top, blue trousers, and black boots.",
+          "knowledge": "Receive the handover statement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Go to the passageway in the center of the hall with gray consoles. Find the man with dark, fluffy short hair who wears a red short-sleeved collared top and light-khaki trousers. Receive the duty-dispatch handover package in his custody, then deliver it to the recipient according to his instructions. Receive and deliver the materials through dialogue. When delivering, use one complete statement to clearly specify the package name, the materials inside it, and their quantities, and explicitly hand it over to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and fully state, within that call, the delivery contents required by this task.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "door 2",
+              "type": "entrance",
+              "description": "Near the open doorway from the gray console hall to the short passageway."
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "Near the open doorway where the short passageway leads to the hall with brown curved workstations."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "NPC_SOURCE",
+              "target": "NPC_RECEIVER",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "One duty-scheduling handoff package containing one duty summary and one to-do list.",
+              "acceptable_answers": [
+                "One duty-dispatch handover package, containing one duty summary and one to-do list.",
+                "One document package: one duty summary and one to-do list."
+              ],
+              "required_facts": [
+                "The same duty scheduling and handover package.",
+                "Contains one duty summary.",
+                "Contains one to-do list."
+              ],
+              "rubric": "Verify the identity, contents, and quantities of the same duty-scheduling handover package: one duty summary and one to-do list. Natural synonymous rephrasings and equivalent inversions of the package name are allowed; the item names together with the complete contents may be used to identify the package. Observations, relayed content, preparations to deliver, merely claiming to have received it, empty reports, or fragments split across multiple messages must not count as one complete delivery. Delivery must not be judged successful merely because the recipient gives a fixed response indicating that the statement was heard. The evaluator will additionally verify the actual handover action separately during the receipt and delivery stages."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="EmbodiedExploreGym: completing embodied tasks through exploration, interaction, and memory. An interactive 3D gym and a benchmark of 307 tasks across 11 scenes.">
+  <meta property="og:title" content="EmbodiedExploreGym">
+  <meta property="og:description" content="Completing embodied tasks through exploration, interaction, and memory.">
+  <meta property="og:type" content="website">
+  <title>EmbodiedExploreGym</title>
+  <link rel="icon" href="assets/robot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="EmbodiedExploreGym home"><img class="brand-icon" src="assets/robot.svg" width="36" height="36" alt=""><span>EmbodiedExplore<span class="brand-light">Gym</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#demos">Demos</a><a href="#gym">Gym</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a class="nav-paper" href="assets/EmbodiedExploreGym.pdf" target="_blank" rel="noopener">Paper </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero project-hero container" id="top" aria-labelledby="paper-title">
+        <div class="hero-copy">
+
+          <h1 id="paper-title"><span class="title-part">Embodied</span><span class="title-part">Explore<span class="title-accent">Gym</span></span></h1>
+          <p class="hero-subtitle">Completing Embodied Tasks through <em>Exploration, Interaction, and Memory.</em></p>
+          <div class="hero-actions">
+            <a class="button primary" href="assets/EmbodiedExploreGym.pdf" target="_blank" rel="noopener">Read the paper</a>
+            <a class="button" id="watch-overview" href="#overview">Watch overview <span class="button-duration">1:15</span></a>
+            <a class="button" href="#citation">Citation</a>
+          </div>
+        </div>
+
+      <figure class="overview-film" id="overview">
+        <video id="overview-video" controls playsinline preload="metadata" poster="assets/overview/poster.jpg" width="2560" height="1440" aria-label="EmbodiedExploreGym overview video">
+          <source src="assets/overview/embodied-exploregym.mp4" type="video/mp4">
+          <p><a href="assets/overview/embodied-exploregym.mp4">Watch the overview video.</a></p>
+        </video>
+        <figcaption><a href="assets/overview/embodied-exploregym.mp4" download="EmbodiedExploreGym-overview.mp4">Download video </a></figcaption>
+      </figure>
+
+      <div class="authors-block">
+        <div class="paper-meta-label">Authors</div>
+        <div>
+        <p class="authors"><span class="author">Yiyan Ji<sup>*</sup></span>,
+          <span class="author">Ziteng Feng<sup>*</sup></span>,
+          <span class="author">Jiayi Tian<sup>*</sup></span>,
+          <span class="author">Qianqian Xie<sup>*</sup></span>,
+          <span class="author">Jingbo Wang</span>,
+          <span class="author">Jiaming Wang</span>,
+          <span class="author">Hang Zhang</span>,
+          <span class="author">Fei Wang</span>,
+          <span class="author">Yuting Xu</span>,
+          <span class="author">Tianlin Zhang</span>,
+          <span class="author">Xu Hu</span>,
+          <span class="author">Xiuxian Li</span>,
+          <span class="author">Wei Zhang</span>,
+          <span class="author">Mingyang Yin</span>,
+          <span class="author">Jia Lu</span>,
+          <span class="author">Junran Peng</span>,
+          <span class="author">Zhaoxiang Zhang</span>,
+          <span class="author">Mu Xu</span>,
+          <span class="author">Jiaheng Liu<sup>†</sup></span></p>
+        <p class="author-note">* Equal contribution &nbsp; † Corresponding author</p>
+        </div>
+      </div>
+      <div class="stats-strip" aria-label="Benchmark at a glance">
+        <div><strong>307</strong><span>Validated tasks</span></div><div><strong>11</strong><span>Interactive scenes</span></div><div><strong>12</strong><span>Task types</span></div><div><strong>1,448</strong><span>Annotated subtasks</span></div><div><strong>12</strong><span>Evaluated models</span></div>
+      </div>
+    </section>
+
+    <section class="research-intro container" aria-labelledby="abstract-title">
+      <div class="research-intro-copy">
+
+        <h2 id="abstract-title">The model plans.<br>The Gym executes.</h2>
+        <p><strong>EmbodiedExploreGym</strong> handles spatial computation and path execution through a unified tool interface. Models use first person observations and tool feedback to explore scenes, obtain information, and carry out tasks over multiple stages.</p>
+        <p><strong>EmbodiedExploreBench</strong> evaluates this planning ability on 307 validated tasks. Observations and NPC dialogue inform later decisions; agents must retain relevant information, adapt to revised instructions, and recover from failed actions.</p>
+      </div>
+      <figure class="planning-figure"><button class="figure-zoom" data-zoom="assets/planning-interface.svg" aria-label="Enlarge the task planning illustration"><img src="assets/planning-interface.svg" alt="Figure 1: the Gym handles basic motion while the agent organizes high-level task planning" width="2400" height="2231" loading="lazy"></button><figcaption>Spatial computation and path execution are handled by the Gym.</figcaption></figure>
+      <div class="contribution-row">
+        <a href="#gym"><h3>EmbodiedExploreGym</h3><p>A configurable 3D environment with observations, navigation, and NPC interaction.</p></a>
+        <a href="#benchmark"><h3>EmbodiedExploreBench</h3><p>307 tasks across 12 task types and 11 indoor and outdoor scenes.</p></a>
+        <a href="#results"><h3>Tasks and subtasks</h3><p>12 models evaluated on whole-task success and 1,448 annotated subtasks.</p></a>
+      </div>
+    </section>
+
+    <section class="container demos-section" id="demos" aria-labelledby="demos-title">
+      <div class="section-heading"><div><h2 id="demos-title">Task demonstrations</h2></div><p>30 successful episodes across all 11 scenes. Follow Gemini-4-Argon through exploration, interaction, and task completion.</p></div>
+      <div class="demo-toolbar"><p>Edited trajectory highlights · 60 s · 2560 × 1440</p><div class="demo-wall-controls"><label for="demo-speed">Playback</label><select id="demo-speed" aria-label="Video wall playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="demo-preview-toggle" type="button" aria-pressed="false">Play wall <span aria-hidden="true">▶</span></button></div></div>
+      <div class="demo-wall"><video id="demo-wall-video" muted loop playsinline preload="none" poster="assets/demos/wall-5cols-6rows.jpg" aria-hidden="true"></video><div class="demo-hotspots" id="demo-hotspots" aria-label="30 episode videos"></div></div><div class="demo-grid" id="demo-grid"></div>
+      <div class="demo-wall-footer"><a href="assets/demos/wall-5cols-6rows.mp4" download="EmbodiedExploreGym-video-wall.mp4">Download video wall</a></div>
+      <noscript><p>Enable JavaScript to view the demo gallery.</p></noscript>
+    </section>
+
+    <section class="section-card container" id="gym" aria-labelledby="gym-title">
+      <div class="section-heading"><div><h2 id="gym-title">EmbodiedExploreGym</h2></div><p>Built on UnrealZoo, Unreal Engine 5.7, and UnrealCV, the Gym connects first person perception with navigation, NPC interaction, and trace based evaluation.</p></div>
+      <figure class="paper-figure"><button class="figure-zoom" data-zoom="assets/gym-overview.svg" aria-label="Enlarge the EmbodiedExploreGym architecture figure"><img src="assets/gym-overview.svg" alt="EmbodiedExploreGym architecture: task configuration, scene observations, visual target approach with SAM2 and depth, navigation, NPC interaction, and evaluation" width="2400" height="1279" loading="lazy"></button><figcaption>The gym connects task configuration, agent actions, environment feedback, and outcome evaluation.</figcaption></figure>
+      <div class="capability-grid">
+        <article><h3>Observe &amp; navigate</h3><p>Inspect the scene, change viewing direction, and move to semantic locations or visually selected targets.</p></article>
+        <article><h3>Approach visual targets</h3><p>SAM2 segmentation and aligned depth localize a selected target in 3D for a NavMesh approach.</p></article>
+        <article><h3>Interact &amp; retain</h3><p>Obtain clues from NPCs, track updated instructions, and carry information across multiple stages.</p></article>
+        <article><h3>Evaluate the trajectory</h3><p>Recorded actions and reports support rule based checks and semantic judgments of task and subtask completion.</p></article>
+      </div>
+    </section>
+
+    <section class="container benchmark-section" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-heading"><div><h2 id="benchmark-title">Five categories, 12 task types</h2></div><p>Tasks combine visual search, spatial actions, communication, instruction reasoning, and memory. Each task contains 2 to 11 annotated subtasks.</p></div>
+      <div class="category-layout">
+        <div class="category-tabs" role="tablist" aria-label="Task categories" aria-orientation="vertical">
+          <button role="tab" id="tab-vss" aria-controls="category-panel" aria-selected="true" data-category="vss"><span class="category-code">VSS</span><span>Visual Search &amp; Selection<small>2 task types</small></span><b>64</b></button>
+          <button role="tab" id="tab-sare" aria-controls="category-panel" aria-selected="false" tabindex="-1" data-category="sare"><span class="category-code">SARE</span><span>Spatial Action &amp; Route Execution<small>3 task types</small></span><b>46</b></button>
+          <button role="tab" id="tab-igc" aria-controls="category-panel" aria-selected="false" tabindex="-1" data-category="igc"><span class="category-code">IGC</span><span>Information Gathering &amp; Communication<small>3 task types</small></span><b>91</b></button>
+          <button role="tab" id="tab-ira" aria-controls="category-panel" aria-selected="false" tabindex="-1" data-category="ira"><span class="category-code">IRA</span><span>Instruction Reasoning &amp; Adaptation<small>2 task types</small></span><b>54</b></button>
+          <button role="tab" id="tab-mst" aria-controls="category-panel" aria-selected="false" tabindex="-1" data-category="mst"><span class="category-code">MST</span><span>Memory &amp; State Tracking<small>2 task types</small></span><b>52</b></button>
+        </div>
+        <div class="category-detail" role="tabpanel" id="category-panel" aria-labelledby="tab-vss" tabindex="0">
+          <span class="detail-label">Find the relevant evidence</span><h3>Visual Search &amp; Selection</h3><p>Identify a target from its appearance, role, or surroundings, and compare candidates using the requested visual attributes.</p><div class="task-types"><article><h4>NPC Search</h4><p>Locate a person from descriptive clues and obtain the required information.</p></article><article><h4>Comparative Selection</h4><p>Inspect multiple candidates and select the one that satisfies the task criteria.</p></article></div><div class="category-total"><strong>64</strong><span>tasks in this category</span></div>
+        </div>
+      </div>
+      <figure class="paper-figure statistics-figure"><button class="figure-zoom" data-zoom="assets/benchmark-statistics.svg" aria-label="Enlarge benchmark statistics"><img src="assets/benchmark-statistics.svg" alt="Task categories, filtering from 839 candidates to 307 tasks, scene counts, and the distribution of subtasks" width="2400" height="988" loading="lazy"></button><figcaption>307 tasks, 12 task types, and 1,448 subtasks across diverse indoor and outdoor scenes.</figcaption></figure>
+      <div class="construction">
+        <div><h3>Task construction</h3><p>Scene annotations and visual evidence guide task construction. Ground truth verification, solvability review, and difficulty review refine 839 candidates into the final 307 tasks.</p><div class="filter-flow" aria-label="Task filtering counts"><span><strong>839</strong> candidates</span><span><strong>607</strong> verified</span><span><strong>461</strong> solvable</span><span><strong>307</strong> retained</span></div></div>
+        <figure><button class="figure-zoom" data-zoom="assets/task-pipeline.svg" aria-label="Enlarge the task construction pipeline"><img src="assets/task-pipeline.svg" alt="Scene evidence, task construction, and trajectory review form the dataset construction pipeline" width="2400" height="870" loading="lazy"></button></figure>
+      </div>
+    </section>
+
+    <section class="section-card results-section container" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><h2 id="results-title">Model evaluation</h2></div><p>12 models evaluated on the same 307 tasks, with a budget of 100 decision rounds and 480 × 360 observations.</p></div>
+      <div class="result-highlights"><article><span>Highest task success</span><strong>67.43<small>%</small></strong><p>Gemini-4-Argon</p></article><article><span>Strongest overall subtask completion</span><strong>78.91<small>%</small></strong><p>Gemini-4-Argon</p></article><article class="insight-card"><span>A persistent challenge</span><h3>Memory must stay useful across stages.</h3><p>Memory &amp; State Tracking shows wide performance gaps, from 0.00% to 63.46% task success.</p></article></div>
+      <div class="table-controls"><div class="segmented" role="group" aria-label="Result metric"><button aria-pressed="true" data-metric="sr">Task success · SR</button><button aria-pressed="false" data-metric="scr">Subtask completion · SCR</button></div><span id="metric-note" class="visually-hidden" role="status">Success rate (%) · sorted by overall SR</span></div>
+      <div class="table-scroll" role="region" aria-label="Model comparison results" tabindex="0"><table class="leaderboard"><caption class="visually-hidden">Model performance on EmbodiedExploreBench</caption><thead><tr><th scope="col">Model</th><th scope="col"><button data-sort="0" aria-label="Sort by Visual Search and Selection"><abbr title="Visual Search and Selection">VSS</abbr><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="1" aria-label="Sort by Spatial Action and Route Execution"><abbr title="Spatial Action and Route Execution">SARE</abbr><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="2" aria-label="Sort by Information Gathering and Communication"><abbr title="Information Gathering and Communication">IGC</abbr><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="3" aria-label="Sort by Instruction Reasoning and Adaptation"><abbr title="Instruction Reasoning and Adaptation">IRA</abbr><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="4" aria-label="Sort by Memory and State Tracking"><abbr title="Memory and State Tracking">MST</abbr><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" aria-sort="descending"><button data-sort="5" aria-label="Sort by Overall">Overall <span class="sort-indicator" aria-hidden="true">↓</span></button></th></tr></thead><tbody id="results-body"></tbody></table></div>
+      <noscript><p>Enable JavaScript to explore the model results, or view Table 2 in the <a href="assets/EmbodiedExploreGym.pdf">paper</a>.</p></noscript>
+      <div class="metric-definitions"><p><strong>SR</strong> · Percentage of tasks that satisfy their acceptance criteria.</p><p><strong>SCR</strong> · Mean fraction of completed subtasks, averaged equally across tasks.</p></div>
+      <a class="text-link" href="assets/EmbodiedExploreGym.pdf#page=8" target="_blank" rel="noopener">Experimental setup and complete results in the paper </a>
+      <div class="research-findings">
+        <article><h3>Memory separates model performance.</h3><p>Gemini-4-Argon achieves 63.46% SR on Memory &amp; State Tracking, compared with 40.38% for Claude-Opus-5.5.</p><div class="finding-bars"><div><span>Gemini-4-Argon</span><i style="--score:63.46%"></i><b>63.46%</b></div><div><span>Claude-Opus-5.5</span><i style="--score:40.38%"></i><b>40.38%</b></div></div></article>
+        <article><h3>More progress can still leave a task unfinished.</h3><p>Claude-Sonnet-5.5 completes a larger fraction of subtasks than GPT-6-Astra, while GPT-6-Astra completes more whole tasks.</p><table class="finding-table"><thead><tr><th scope="col">Model</th><th scope="col">SCR</th><th scope="col">SR</th></tr></thead><tbody><tr><th scope="row">Claude-Sonnet-5.5</th><td>75.09%</td><td>58.31%</td></tr><tr><th scope="row">GPT-6-Astra</th><td>70.26%</td><td>60.26%</td></tr></tbody></table></article>
+      </div>
+    </section>
+
+    <section class="container analysis-section" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-heading"><div><h2 id="analysis-title">Where task execution breaks down</h2></div><p>Initial spatial information, unresolved errors, and recovery decisions influence whether a task reaches completion.</p></div>
+      <div class="analysis-grid">
+        <article class="map-card"><div class="small-label">Initial spatial information</div><h3>Knowing more locations changes the task.</h3><p>Providing the full semantic map raises GPT-6-Sol success from 52.77% to 72.96% and reduces decision rounds. Discovering destinations from limited initial information accounts for a substantial part of the challenge.</p><div class="map-comparison"><div><span>GPT-6-Luna</span><div class="bar-line"><i style="--bar-width:14.01%"></i><b>14.01</b></div><div class="bar-line full-map"><i style="--bar-width:19.22%"></i><b>19.22</b></div></div><div><span>GPT-6-Sol</span><div class="bar-line"><i style="--bar-width:52.77%"></i><b>52.77</b></div><div class="bar-line full-map"><i style="--bar-width:72.96%"></i><b>72.96</b></div></div></div><div class="chart-legend"><span><i></i> Default SR (%)</span><span><i></i> Full semantic map SR (%)</span></div></article>
+        <article class="error-card"><div class="small-label">Trajectory review · 100 Gemini-4-Argon failures</div><h3>Failure often starts before the final step.</h3><div class="failure-chart"><div class="donut" role="img" aria-label="63 percent earlier error propagation, 15 percent terminal tool or environment errors, 12 percent joint model and environment errors, 10 percent direct decision errors"><div><strong>63<span>%</span></strong><small>earlier errors<br>propagate</small></div></div><ul class="failure-legend"><li><i></i><span>Earlier error propagation</span><b>63%</b></li><li><i></i><span>Terminal tool / environment</span><b>15%</b></li><li><i></i><span>Joint model + environment</span><b>12%</b></li><li><i></i><span>Direct decision errors</span><b>10%</b></li></ul></div><p>Earlier mistakes in exploration, state tracking, or instruction handling can shape the rest of a trajectory. The paper analyzes these 100 failures with GPT-6-Astra.</p></article>
+      </div>
+      <div class="case-study"><div class="case-intro"><h3>Recovery on Task 137</h3><p>Both agents need to locate the night inspection staff member and obtain the meeting time. Their trajectories diverge after navigation and interaction failures.</p></div><div class="case-columns"><article><div class="case-title"><h4>GPT-6-Astra</h4><span class="outcome incomplete">Unfinished</span></div><img src="assets/case-astra.webp" alt="GPT-6-Astra's street view in task 137" width="480" height="360" loading="lazy"><ol><li><b>Round 2</b><span>Visual target approach reports an unreachable location.</span></li><li><b>Round 7</b><span>No NPC is within interaction range.</span></li><li><b>Round 12</b><span>The agent reports that it has not completed the task.</span></li></ol></article><article><div class="case-title"><h4>Gemini-4-Argon</h4><span class="outcome success">Completed</span></div><img src="assets/case-gemini.webp" alt="Gemini-4-Argon near the staff member at a crosswalk in task 137" width="480" height="360" loading="lazy"><ol><li><b>Round 29</b><span>The attempted dialogue is out of range.</span></li><li><b>Round 30</b><span>A visual approach to the crosswalk moves the agent 2.91 m.</span></li><li><b>Rounds 31–32</b><span>The staff member gives the time, 20:15. The agent submits the answer.</span></li></ol></article></div><a class="text-link" href="assets/EmbodiedExploreGym.pdf#page=22" target="_blank" rel="noopener">Inspect the original trajectories and additional cases </a></div>
+      <details class="resolution-details"><summary><span>Observation resolution</span><span class="details-icon" aria-hidden="true">+</span></summary><p>Changing image resolution produces nonmonotonic changes in success rate. At 1080 × 640, both models use fewer decision rounds on average than at 480 × 360.</p><div class="table-scroll"><table class="resolution-table"><thead><tr><th scope="col" rowspan="2">Resolution</th><th scope="colgroup" colspan="2">GPT-6-Luna</th><th scope="colgroup" colspan="2">GPT-6-Sol</th></tr><tr><th scope="col">SR (%)</th><th scope="col">Mean rounds</th><th scope="col">SR (%)</th><th scope="col">Mean rounds</th></tr></thead><tbody><tr><th scope="row">320 × 240</th><td>14.33</td><td>36.72</td><td>55.05</td><td>56.06</td></tr><tr class="default-resolution"><th scope="row">480 × 360 <span>Default</span></th><td>14.01</td><td>37.53</td><td>52.77</td><td>53.73</td></tr><tr><th scope="row">1080 × 640</th><td>16.94</td><td>33.85</td><td>54.40</td><td>50.66</td></tr></tbody></table></div><p class="table-note">All settings use the same 307 tasks. Mean rounds includes successful and unsuccessful tasks.</p></details>
+    </section>
+
+    <section class="container citation-section" id="citation" aria-labelledby="citation-title"><div class="citation-intro"><h2 id="citation-title">Citation</h2></div><div class="citation-code"><div class="code-topbar"><span>BibTeX</span><button id="copy-citation">Copy citation </button></div><pre><code id="bibtex">@misc{ji2026embodiedexploregym,
+  title={EmbodiedExploreGym: Completing Embodied Tasks
+         through Exploration, Interaction, and Memory},
+  author={Ji, Yiyan and Feng, Ziteng and Tian, Jiayi
+          and Xie, Qianqian and Wang, Jingbo and Wang, Jiaming
+          and Zhang, Hang and Wang, Fei and Xu, Yuting
+          and Zhang, Tianlin and Hu, Xu and Li, Xiuxian
+          and Zhang, Wei and Yin, Mingyang and Lu, Jia
+          and Peng, Junran and Zhang, Zhaoxiang and Xu, Mu
+          and Liu, Jiaheng},
+  year={2026}
+}</code></pre><span id="copy-status" class="visually-hidden" role="status"></span></div></section>
+  </main>
+
+  <footer class="container"><a class="brand" href="#top"><img class="brand-icon" src="assets/robot.svg" width="36" height="36" alt=""><span>EmbodiedExploreGym</span></a><a href="#top" class="back-top">Back to top</a></footer>
+  <dialog id="figure-dialog" aria-label="Expanded paper figure"><button class="dialog-close" aria-label="Close expanded figure">Close ×</button><img id="dialog-image" src="assets/gym-overview.svg" alt=""></dialog>
+  <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="demo-dialog-heading"><div><p id="demo-dialog-meta"></p><h3 id="demo-dialog-title"></h3></div><button id="demo-close" type="button" aria-label="Close video">Close ×</button></div>
+    <video id="demo-player" controls playsinline preload="none"></video>
+    <div class="demo-action-line"><span id="demo-round"></span><p id="demo-action" aria-live="off"></p><span id="demo-action-speed"></span><span id="demo-action-status"></span></div>
+    <p id="demo-goal"></p>
+    <div class="demo-dialog-footer"><span>Gemini-4-Argon · Successful episode · 2K trajectory replay</span><a id="demo-download" download>Download video</a></div>
+  </dialog>
+</body>
+</html>

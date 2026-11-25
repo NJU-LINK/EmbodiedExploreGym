@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "task_id": "241_hospital_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/241_hospital_state_tracking.json",
+    "task_sha256": "0364bba45516cb6e66fd65b3d13414c25799ea2d119e5ebf0b265896bc7a134c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from ROOM_LIST",
+      "parameters": {
+        "target": "ROOM_LIST",
+        "expected_response": "I am responsible for this Operating room checklist: inspect the low seat inside the room below the wall-mounted display and beside the Operating table, and record the outline shape and main color of the seat surface, as well as whether it has a backrest. Record it separately from the object on the corridor checklist. My checklist is fixed; you may choose the observation order."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from HALL_LIST",
+      "parameters": {
+        "target": "HALL_LIST",
+        "expected_response": "I am responsible for this corridor inventory: find the office whose door is open and whose office cubicles are visible from the entrance. Look only from outside the doorway and find the low cart against the wall opposite the open-door office entrance, beside the row of waiting chairs. Record the overall outline of its base, whether the base consists of parallel slats or one solid flat panel, and whether its side enclosure is an open railing or closed panel walls. Record these attributes separately from the seating in the Operating room. My inventory is fixed and does not change; you may choose the order of observation."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The low seat below the wall-mounted display in the Operating room, beside the Operating table, has a circular seat surface. / The seat surface of this low seat in the Operating room is blue or cyan-blue. / This low seat in the Operating room has no backrest.",
+      "parameters": {
+        "required_facts": [
+          "The low seat below the wall-mounted display in the Operating room, beside the Operating table, has a circular seat surface.",
+          "The seat surface of this low seat in the Operating room is blue or cyan-blue.",
+          "This low seat in the Operating room has no backrest."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Operating table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Operating table",
+        "location": [
+          -295.2,
+          -830.414,
+          178.372
+        ],
+        "point_aliases": [
+          "Operating table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The base of the low cart against the wall opposite the open-door office entrance is rectangular overall. / The bottom platform of this corridor cart is made of parallel slats, not a single smooth solid panel. / The side enclosure of this corridor cart consists of open railings, not closed solid panels.",
+      "parameters": {
+        "required_facts": [
+          "The base of the low cart against the wall opposite the open-door office entrance is rectangular overall.",
+          "The bottom platform of this corridor cart is made of parallel slats, not a single smooth solid panel.",
+          "The side enclosure of this corridor cart consists of open railings, not closed solid panels."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: office",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "office",
+        "location": [
+          -108.841,
+          -2280.989,
+          138.15
+        ],
+        "point_aliases": [
+          "office"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

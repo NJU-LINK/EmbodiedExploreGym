@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "207_supermarket_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/207_supermarket_multi_stage_route.json",
+    "task_sha256": "70bf5de1db99cb36611b440949de8b27a8a742735c7a02c807e06fdfadafa837"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "ROUTE_ISSUER",
+        "expected_response": "There are three stops in this round: the double-row wooden display table holding whole fruit, the Potato Chip Area where bagged snacks and tall cylindrical containers share the same shelf, and the Laundry Supplies Area containing large bottles with handles and purple bottles. The wooden fruit-table stop comes before the snack stop, and the cleaning-supplies stop comes after the other two stops. Visit each once in this order, then make one report near the bakery counter to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans. This is the fixed arrangement for this round, and stops already completed remain valid."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Fruit Area",
+      "parameters": {
+        "target": "Fruit Area"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Potato Chip Area",
+      "parameters": {
+        "target": "Potato Chip Area"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Laundry Supplies Area",
+      "parameters": {
+        "target": "Laundry Supplies Area"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

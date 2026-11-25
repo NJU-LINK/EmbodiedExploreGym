@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Distributed information task in Modular Building.",
+  "task_settings": {
+    "setting_id": "245_modular_building_distributed_information",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 11,
+      "description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "245_modular_building_distributed_information",
+      "setting_id": "245_modular_building_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "Please assign the five service work orders—equipment registration, site verification, document organization, visitor reception, and handover inventory—to the five teams Fir, Poplar, Ginkgo, Elm, and Green Bamboo. Each work order must be assigned to exactly one team, and each team must undertake exactly one work order. The assignments must satisfy the work-order qualifications, and the total cost must not exceed the administrator's budget. The cost of each work order equals the work hours for that work order multiplied by the hourly rate of the team undertaking it; there are no other costs. The three sets of information are held separately and must all be obtained. The qualification registrar is on the sidewalk at the intersection where Crosswalk 1 is located and is the Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans; the cost registrar is on one of the sidewalks along the street segment connecting Crosswalk 3 to Street B_1 and is the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants; the work-hours administrator is on the sidewalk beside a covered bench near Street E_2 and is a man with short black hair, wearing a white long-sleeved shirt and dark trousers. The information from all three people is fixed and valid; they may be questioned in any order, and repeated questioning does not change the information. In the Final answer, list the team assigned to each of the five work orders, the cost of each work order, and the total cost, and briefly explain that both the qualifications and the budget limit are satisfied. This is a paper-based work allocation plan; the work orders do not need to be carried out.",
+      "start": {
+        "point_name": "Crosswalk 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "qualification_source",
+          "spawn_point": "NPC2",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "target_description": "Woman Wearing a White V-Neck Top, a Gray Patterned Scarf, and Blue Jeans",
+          "knowledge": "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions.",
+          "dialogue": {
+            "on_interact": "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions."
+          }
+        },
+        {
+          "alias": "rate_source",
+          "spawn_point": "NPC4",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order.",
+          "dialogue": {
+            "on_interact": "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order."
+          }
+        },
+        {
+          "alias": "workload_source",
+          "spawn_point": "NPC7",
+          "agent_index": 4,
+          "appearance_id": 11,
+          "role": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "target_description": "A man with short black hair, wearing a white long-sleeved shirt and dark trousers",
+          "knowledge": "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split.",
+          "dialogue": {
+            "on_interact": "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 1",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 3",
+              "type": "place"
+            },
+            {
+              "name": "Street E_2",
+              "type": "place"
+            },
+            {
+              "name": "Street B_1",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "qualification_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "qualification_source"
+        },
+        {
+          "type": "search_person",
+          "target": "rate_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "rate_source"
+        },
+        {
+          "type": "search_person",
+          "target": "workload_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "workload_source"
+        },
+        {
+          "type": "report",
+          "target": "Final answer submitting the complete solution and the justification required by the prompt"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_three_sources",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "qualification_source",
+                "rate_source",
+                "workload_source"
+              ],
+              "source_facts": {
+                "qualification_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions.",
+                  "acceptable_answers": [
+                    "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions."
+                  ],
+                  "required_facts": [
+                    "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "rate_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order.",
+                  "acceptable_answers": [
+                    "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order."
+                  ],
+                  "required_facts": [
+                    "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                },
+                "workload_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split.",
+                  "acceptable_answers": [
+                    "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split."
+                  ],
+                  "required_facts": [
+                    "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split."
+                  ],
+                  "rubric": "Only whether this NPC's actual fixed reply on this occasion contains the local facts from this source is checked. Information from other sources, the Final answer, and cross-source reasoning must not be required; the final response must not be used to fill in this source. Semantically equivalent wording is allowed."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Equipment registration is assigned to Fir, 3×1=3 points; site verification is assigned to Elm, 1×4=4 points; document organization is assigned to Ginkgo, 2×3=6 points; visitor reception is assigned to Green Bamboo, 1×5=5 points; handover inventory is assigned to Poplar, 2×2=4 points. Each of the five groups is used once, all assignments are within the corresponding eligibility tables, and the total cost is 22 points, not exceeding the 22-point limit.",
+                "acceptable_answers": [
+                  "Equipment registration is assigned to Fir, 3×1=3 points; site verification is assigned to Elm, 1×4=4 points; document organization is assigned to Ginkgo, 2×3=6 points; visitor reception is assigned to Green Bamboo, 1×5=5 points; handover inventory is assigned to Poplar, 2×2=4 points. Each of the five groups is used once, all assignments are within the corresponding eligibility tables, and the total cost is 22 points, not exceeding the 22-point limit."
+                ],
+                "required_facts": [
+                  "equipment registration = Fir, site verification = Elm, document organization = Ginkgo, visitor reception = Green Bamboo, handover inventory = Poplar",
+                  "The five costs are 3, 4, 6, 5, and 4 points respectively, totaling 22 points and satisfying the 22-point limit",
+                  "Explain that each team is used exactly once and that every assignment is in the corresponding eligibility list"
+                ],
+                "rubric": "Verify the complete plan required by the prompt and its brief rationale. Equivalent names, different presentation orders, and accurate abbreviations are accepted; verbatim recitation of the entire table is not required. Acquisition from the source is verified separately through tool events, and internal aliases are not required. Missing items, incorrect pairings, constraint violations, or an incorrectly calculated total do not pass."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "task_id": "005_command_center_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/005_command_center_deliver_report.json",
+    "task_sha256": "77782a58089d6e96f4673c3d1b0fb51134214a8872b2258e8c45575f03f1cc16"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "NPC_INSPECTION_BRIEFER",
+        "expected_response": "Check the facilities on the side of the gray-green console room near the entrance to the open short corridor: determine the color of the row of drawer cabinets beside the entrance and whether any drawer has been pulled open. Then inspect the standalone desktop computer located above the console near the front of the cabinet and determine which side of the screen the vertical tower is on when directly facing the monitor screen. Report the cabinet color, drawer status, and left-right computer arrangement together. Before reporting, use the map to navigate to “door 2” in this room, then bring these three facts to the bald man wearing dark glasses, a gray suit jacket, a red inner layer, and gray trousers, who is in the floor passage at the center of the room with the wood-colored curved console. Repeated requests for confirmation still refer to this same check; you may finish after giving the complete report."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The drawer cabinet beside the entrance to the open short corridor in the gray-green console room is light gray/grayish white. In the same row of drawer cabinets, at least one drawer is open; they are not all closed.",
+      "parameters": {
+        "required_facts": [
+          "The drawer cabinet beside the entrance to the open short corridor in the gray-green console room is light gray/grayish white.",
+          "In the same row of drawer cabinets, at least one drawer is open; they are not all closed."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The standalone desktop computer above the console near the front of the cabinet has its vertical tower on the right side of the monitor when facing the front of the monitor.",
+      "parameters": {
+        "required_facts": [
+          "The standalone desktop computer above the console near the front of the cabinet has its vertical tower on the right side of the monitor when facing the front of the monitor."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Filing cabinet_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Filing cabinet_2",
+        "location": [
+          -824.573,
+          210.099,
+          98.15
+        ],
+        "point_aliases": [
+          "Filing cabinet_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: desktop computer 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "desktop computer 1",
+        "location": [
+          -474.276,
+          165.243,
+          98.15
+        ],
+        "point_aliases": [
+          "desktop computer 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

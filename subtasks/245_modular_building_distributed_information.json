@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "task_id": "245_modular_building_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/245_modular_building_distributed_information.json",
+    "task_sha256": "f23aa20afe0d6aa611812e76f6d4d2fb79f8c1060d11957e5f3898fc749cb7e7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from qualification_source",
+      "parameters": {
+        "target": "qualification_source",
+        "expected_response": "Work-order qualification table: equipment registration=Fir, Poplar, Ginkgo; site verification=Poplar, Ginkgo, Elm; document organization=Fir, Ginkgo, Green Bamboo; visitor reception=Fir, Elm, Green Bamboo; handover inventory=Poplar, Elm, Green Bamboo. Each work order may be assigned only to a listed team, and the qualification table imposes no other restrictions."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from rate_source",
+      "parameters": {
+        "target": "rate_source",
+        "expected_response": "Hourly fee table: Fir = 1; Poplar = 2; Ginkgo = 3; Elm = 4; Green Bamboo = 5. All units are fee points, and each work team uses its own single hourly rate for every work order."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from workload_source",
+      "parameters": {
+        "target": "workload_source",
+        "expected_response": "Work-hour table: equipment registration=3; site verification=1; document organization=2; visitor reception=1; handover inventory=2. All units are hours. Total cost limit=22 points; exactly 22 is also allowed, and work orders cannot be split."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Submit the complete jointly feasible plan with its required justification",
+      "parameters": {
+        "required_facts": [
+          "equipment registration = Fir, site verification = Elm, document organization = Ginkgo, visitor reception = Green Bamboo, handover inventory = Poplar",
+          "The five costs are 3, 4, 6, 5, and 4 points respectively, totaling 22 points and satisfying the 22-point limit",
+          "Explain that each team is used exactly once and that every assignment is in the corresponding eligibility list"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        },
+        "scope": "one coupled schedule/assignment/packing plan, including its costs and justification; no extra point per rule or row"
+      }
+    }
+  ]
+}

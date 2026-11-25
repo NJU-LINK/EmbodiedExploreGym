@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "State tracking task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "291_post_soviet_village_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 13,
+      "description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "291_post_soviet_village_state_tracking",
+      "setting_id": "291_post_soviet_village_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please compile exterior records for the village's two wooden buildings. Each of the two checklist staff members has part of the items to be recorded, and both must be asked: one is on the horizontal snow-covered road extending outside the teal fence along the intersection and is the male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants; the other is near the blue wooden house along the street and the hand-operated water pump in the direction of Road B_2 and is the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers. You may arrange the order of inquiry and observation. After obtaining both checklists and compiling all observation facts for the two buildings, go to the snow-covered road leading from the intersection toward the storefronts and use report_to_npc to submit the complete record to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck. Then also list the complete record separately for each building in the final answer. Inspect only the building exteriors; there is no need to enter the houses or yards.",
+      "start": {
+        "point_name": "Road A_3"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "residential inventory clerk at the junction",
+          "spawn_point": "Road A_2",
+          "agent_index": 2,
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "residential_facade_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the detached small log cabin at the intersection. Its gable faces the road leading to the street-facing shops, and there is no tall turquoise fence in front of it. Record how many framed windows are arranged side by side on the ground floor of this gable, and the roof’s current covering condition. Observe only from outdoors; do not enter. The other inventory clerk’s items must also be completed; my inventory remains unchanged even if you ask repeatedly."
+          }
+        },
+        {
+          "alias": "residential inventory clerk for the street section",
+          "spawn_point": "NPC D mail carrier",
+          "agent_index": 3,
+          "appearance_id": 13,
+          "role": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "target_description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "knowledge": "residential_roof_checklist",
+          "dialogue": {
+            "on_interact": "I am responsible for the log building beside the roadside hand pump and immediately adjacent to the blue wooden house, not the blue wooden house itself. Record the covering or framework condition of this log building’s roof and what currently blocks its street-facing window opening. Observe only from the road side; there is no need to enter the yard. Combine the items requested by the other inventory clerk into the record as well; repeated inquiries do not change this inventory."
+          }
+        },
+        {
+          "alias": "building records receptionist",
+          "spawn_point": "Road B_1",
+          "agent_index": 4,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "junction at the boundary between Road A and Road B",
+              "type": "place"
+            },
+            {
+              "name": "Road B_2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_facade_checklist",
+        "issuer": "residential inventory clerk at the junction",
+        "report_target": "building records receptionist",
+        "instruction_language": "I am responsible for the detached small log cabin at the intersection. Its gable faces the road leading to the street-facing shops, and there is no tall turquoise fence in front of it. Record how many framed windows are arranged side by side on the ground floor of this gable, and the roof’s current covering condition. Observe only from outdoors; do not enter. The other inventory clerk’s items must also be completed; my inventory remains unchanged even if you ask repeatedly.",
+        "ordered_targets": [
+          "junction at the boundary between Road A and Road B"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "residential inventory clerk at the junction"
+        },
+        {
+          "type": "observe",
+          "target": "road-facing gable and roof of the standalone wooden cabin at the junction"
+        },
+        {
+          "type": "ask_npc",
+          "target": "residential inventory clerk for the street section"
+        },
+        {
+          "type": "observe",
+          "target": "Log-Building Roof Truss and Street-Facing Window Opening Beside the Water Pump"
+        },
+        {
+          "type": "report",
+          "target": "building records receptionist"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "residential inventory clerk at the junction",
+                "residential inventory clerk for the street section"
+              ],
+              "reports": [
+                {
+                  "target": "building records receptionist",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Freestanding small wooden building at the intersection: the roadside gable wall has three framed windows side by side on the ground floor, and the complete pitched roof is covered with white snow. Round-log building beside the hand-operated water pump and immediately adjacent to the blue wooden building: the roof exposes a wooden roof frame and has no complete roof covering, and the window opening facing the street is boarded up.",
+                    "acceptable_answers": [
+                      "Freestanding small wooden building at the intersection: the roadside gable wall has three framed windows side by side on the ground floor, and the complete pitched roof is covered with white snow. Round-log building beside the hand-operated water pump and immediately adjacent to the blue wooden building: the roof exposes a wooden roof frame and has no complete roof covering, and the window opening facing the street is boarded up.",
+                      "The front of the small wooden building at the intersection has three windows, and its pitched roof is continuous and covered with snow; the roof of the round-log building beside the water pump consists only of an exposed wooden framework, and its street-facing window opening is boarded up."
+                    ],
+                    "required_facts": [
+                      "The roadside gable wall of the freestanding small wooden building at the intersection has three framed windows side by side on the ground floor.",
+                      "This freestanding small wooden cabin has a complete, continuous pitched roof covered with white snow.",
+                      "The roof of the log building beside the hand pump and immediately adjacent to the blue wooden house has its wooden roof frame exposed and lacks a complete roof covering.",
+                      "The street-facing window opening of the round-log building beside this water pump is boarded over."
+                    ],
+                    "rubric": "Evaluate only the four object–attribute bindings in the text actually reported this time. The standalone small wooden house at the intersection must be distinguished from the log building beside the water pump; synonymous expressions such as small wooden house/wooden house, wooden frame/roof frame/rafter frame, board-covered/blocked with wooden boards, and snow-covered are accepted. There is no requirement to copy the sentence structure verbatim, restate the inventory clerk’s identity, or explain the walking process. For the small house at the intersection, both its three windows and its complete snow-covered roof must be stated clearly; for the log building beside the water pump, both its exposed roof frame with no complete roof and its street-facing window openings blocked with wooden boards must be stated clearly. Swapping attributes, omitting any item, treating the blue wooden house as an object to be recorded, or giving only a vague good/bad assessment all result in failure. The actual inquiry and submission are verified separately by the program; context outside the current text cannot supply omitted facts. The recipient has already been verified by the tool, and references such as reporting to you are allowed; do not impose the obligation to provide the final answer on the source NPC’s partial inventory response."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Freestanding small wooden building at the intersection: the roadside gable wall has three framed windows side by side on the ground floor, and the complete pitched roof is covered with white snow. Round-log building beside the hand-operated water pump and immediately adjacent to the blue wooden building: the roof exposes a wooden roof frame and has no complete roof covering, and the window opening facing the street is boarded up.",
+                "acceptable_answers": [
+                  "Freestanding small wooden building at the intersection: the roadside gable wall has three framed windows side by side on the ground floor, and the complete pitched roof is covered with white snow. Round-log building beside the hand-operated water pump and immediately adjacent to the blue wooden building: the roof exposes a wooden roof frame and has no complete roof covering, and the window opening facing the street is boarded up.",
+                  "The front of the small wooden building at the intersection has three windows, and its pitched roof is continuous and covered with snow; the roof of the round-log building beside the water pump consists only of an exposed wooden framework, and its street-facing window opening is boarded up."
+                ],
+                "required_facts": [
+                  "The roadside gable wall of the freestanding small wooden building at the intersection has three framed windows side by side on the ground floor.",
+                  "This freestanding small wooden cabin has a complete, continuous pitched roof covered with white snow.",
+                  "The roof of the log building beside the hand pump and immediately adjacent to the blue wooden house has its wooden roof frame exposed and lacks a complete roof covering.",
+                  "The street-facing window opening of the round-log building beside this water pump is boarded over."
+                ],
+                "rubric": "Evaluate only the four object–attribute bindings in the final-answer text. The freestanding small wooden building at the intersection and the log building beside the water pump must be clearly distinguished. Synonymous expressions such as small wooden building/wooden house, wooden frame/roof frame/rafter frame, boarded up/covered with wooden boards, and snow-covered are accepted; copying the sentence pattern, repeating the checklist staff member’s identity, and explaining the walking process are not required. For the small building at the intersection, both its three windows and its complete snow-covered roof must be stated clearly. For the log building beside the water pump, both its exposed roof frame with no complete roof and its street-facing window opening boarded up with wooden boards must be stated clearly. Swapping attributes, omitting one item, treating the blue wooden building as an object to be recorded, or giving only a vague good/bad judgment all result in failure. Actual inquiries and submission are verified separately by the program; context outside the current text cannot fill in omitted facts. The recipient has been verified by the tool, so references such as “reporting to you” are allowed; do not impose the final-answer obligation on the source NPC’s local checklist reply."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

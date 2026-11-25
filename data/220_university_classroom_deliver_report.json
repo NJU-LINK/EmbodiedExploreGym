@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/doors/doors_010.json",
+  "description": "Deliver report task in University Classroom.",
+  "task_settings": {
+    "setting_id": "220_university_classroom_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers"
+    },
+    {
+      "appearance_id": 13,
+      "description": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "220_university_classroom_deliver_report",
+      "setting_id": "220_university_classroom_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "npc_dialogue",
+        "fact_report",
+        "spatial_navigation"
+      ],
+      "language": "Please complete an on-site record of Classroom teaching supplies and report it to the designated colleague. In the middle section of the central stepped aisle in the seating area, there is a woman with a gray triangular scarf at the front of her neck, wearing a light-colored V-neck top and blue trousers; she will specify the items to record and the recipient for this task.",
+      "start": {
+        "point_name": "Middle aisle of the classroom"
+      },
+      "environment_setup": {
+        "num_agents": 4,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 4,
+          "role": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "target_description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "This record starts from “podium table” on the map. Observe the rectangular eraser attached to the end of the whiteboard near the blackboard and the rack that holds the pens, and note the eraser's color and whether the eraser is above or below the pen rack. Report these two items together to the man with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest, at the lower end of the seating steps along the wall."
+          }
+        },
+        {
+          "alias": "REPORT_RECIPIENT",
+          "agent_index": 3,
+          "spawn_point": "seating steps",
+          "appearance_id": 13,
+          "role": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest",
+          "target_description": "A male character with short dark hair, wearing a light-colored long-sleeved shirt and a dark blue vest",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Classroom podium step",
+              "type": "point"
+            },
+            {
+              "name": "podium table",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "INSPECTION_BRIEFER"
+        },
+        {
+          "type": "goto_point",
+          "target": "podium table"
+        },
+        {
+          "type": "observe",
+          "target": "Board Eraser and Pen Rack at the End of the Whiteboard Nearest the Blackboard"
+        },
+        {
+          "type": "search_person",
+          "target": "REPORT_RECIPIENT"
+        },
+        {
+          "type": "report",
+          "target": "REPORT_RECIPIENT"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "podium table"
+                },
+                {
+                  "type": "report",
+                  "target": "REPORT_RECIPIENT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "reported_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "REPORT_RECIPIENT",
+              "expected_answer": "The rectangular board eraser at the end of the whiteboard near the blackboard is blue and is located below the rack that holds the markers.",
+              "acceptable_answers": [
+                "Beside the whiteboard near the blackboard, the blue rectangular eraser is below the pen tray."
+              ],
+              "required_facts": [
+                "The rectangular board eraser at the end of the whiteboard near the blackboard is blue.",
+                "This board eraser is located below the rack that holds the pens."
+              ],
+              "rubric": "Evaluate only the single message in the last successful report_to_npc call to the actual recipient. It must explicitly state all required facts about the specified observed objects; synonymous wording and harmless additions are allowed, and no fixed word order is required. Omissions, merely saying that the objects were viewed or that the task was completed, asking or guessing, or contradicting the required facts all result in failure. Do not read the final answer to fill in missing information, and do not treat the recipient’s fixed acknowledgment as evidence of correctness."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

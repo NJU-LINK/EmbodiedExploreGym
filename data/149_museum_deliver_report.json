@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Deliver report task in Museum.",
+  "task_settings": {
+    "setting_id": "149_museum_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "149_museum_deliver_report",
+      "setting_id": "149_museum_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "semantic_map_alignment",
+        "npc_interaction",
+        "fact_reporting"
+      ],
+      "language": "Please complete this round of in-museum display inspection and deliver the on-site facts to the designated staff member. Near the end wall of the 1st-floor long gallery far from the grand staircase, the Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers is responsible for explaining the inspection target, required destination, and recipient. Inspect the site according to his instructions, then report in person to the designated recipient.",
+      "start": {
+        "point_name": "emergency exit 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_briefing",
+          "agent_index": 2,
+          "spawn_point": "1st-floor exhibition hall_1",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": {},
+          "dialogue": {
+            "on_interact": "The requirements for this inspection are as follows: first go to “exhibition hall” on the map, then inspect the large painting on the end wall of this floor’s long gallery far from the grand staircase. Note what the painting mainly depicts, the outer contour shape of the frame, and its main color, and tell these 3 items in person to the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers near the 2nd-floor stair entrance. The requirements for this round remain valid throughout; parts already completed do not need to be repeated."
+          }
+        },
+        {
+          "alias": "candidate_1_recipient",
+          "agent_index": 3,
+          "spawn_point": "2nd-floor exhibition hall",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": {},
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "exhibition hall",
+              "type": "room_center"
+            },
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_1_briefing"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_briefing"
+        },
+        {
+          "type": "goto_point",
+          "target": "exhibition hall"
+        },
+        {
+          "type": "observe",
+          "target": "giant sunflower painting"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_1_recipient"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "exhibition hall"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_1_recipient",
+              "expected_answer": "The large painting on the end wall of the 1st-floor long gallery far from the grand staircase depicts a field of sunflowers, and its frame is a golden rectangle.",
+              "acceptable_answers": [
+                "The large painting on the end wall shows a broad expanse of sunflowers, surrounded by a golden rectangular frame.",
+                "The large flower-field painting at the end of the 1st floor depicts sunflowers, and its rectangular frame is golden brown."
+              ],
+              "required_facts": [
+                "The report target is the large painting on the end wall of the 1st floor far from the grand staircase, and its subject is sunflowers or a field of sunflowers.",
+                "The painting's outer frame is rectangular.",
+                "The main color of the painting's frame is gold or golden brown."
+              ],
+              "rubric": "Judge only the complete message from the last successful report to the designated recipient. It must express all required_facts simultaneously and contain no contradictions. Synonymous paraphrases and natural omission of repeated object names are accepted. Merely saying that the task is complete, submitting only the Final answer, or mixing in attributes from another floor or another sculpture will all fail; do not concatenate multiple fragmentary reports. Do not add the painting's artist, text, material, exact color code, route traveled, or observation actions as semantic requirements. Confirmation by the fixed NPC does not mean the facts are correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

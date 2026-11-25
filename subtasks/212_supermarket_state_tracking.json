@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "task_id": "212_supermarket_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/212_supermarket_state_tracking.json",
+    "task_sha256": "5a56dd038a4e1ec3435b7210e1871b0b88b59011936d8aef74687bfff2b4f595"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer_a",
+      "parameters": {
+        "target": "inspection_issuer_a",
+        "expected_response": "I am responsible for the storeroom portion: inspect the tall shelving just inside the open double doors connecting to the sales floor, and record the color of the uprights, the color of the crossbeams, and the material of the large boxes on the shelves. The female colleague wearing a dark V-neck cropped top and olive-green trousers near the potato-chip shelves on the sales floor is responsible for the other set of inspection items. Combine and submit the records from both portions."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_issuer_b",
+      "parameters": {
+        "target": "inspection_issuer_b",
+        "expected_response": "I am responsible for the laundry-products portion: find the laundry-products shelving aisle with the hanging No. 4 sign. View it from the end near the checkout counters, with your back to the checkout counters and facing the rear wall of the sales floor. Inspect the curved endcap display surfaces of the left and right shelving rows that face the checkout counters: separately record the main color of the labels on the large handled jugs on the top shelf; then, on the shelf immediately below, record the base body color and main label color of the bottles in the left row, and the main body color of the bottles in the right row. When combining these with the storeroom records, preserve the left/right and shelf-level assignments."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Inside the open double doors connecting to the sales floor, the uprights of the storeroom's tall shelving are blue. The crossbeams of the tall shelving in the same storeroom are brownish yellow, yellowish brown, or orange-brown.",
+      "parameters": {
+        "required_facts": [
+          "Inside the open double doors connecting to the sales floor, the uprights of the storeroom's tall shelving are blue.",
+          "The crossbeams of the tall shelving in the same storeroom are brownish yellow, yellowish brown, or orange-brown."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The large crates on the tall storeroom shelving are Wooden crates, with visible wood-grain planks and frames; they are not ordinary cardboard boxes.",
+      "parameters": {
+        "required_facts": [
+          "The large crates on the tall storeroom shelving are Wooden crates, with visible wood-grain planks and frames; they are not ordinary cardboard boxes."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: Aisle No. 4 in the Laundry Supplies Area is near the checkout end. With your back to the checkout counter and facing the rear wall, the main color of the label on the large handled container on the top shelf at the rounded end of the left row is green.",
+      "parameters": {
+        "required_facts": [
+          "Aisle No. 4 in the Laundry Supplies Area is near the checkout end. With your back to the checkout counter and facing the rear wall, the main color of the label on the large handled container on the top shelf at the rounded end of the left row is green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: On the display face with the same orientation and curved endcap, the predominant color of the label on the large handled container on the top shelf of the right row is blue.",
+      "parameters": {
+        "required_facts": [
+          "On the display face with the same orientation and curved endcap, the predominant color of the label on the large handled container on the top shelf of the right row is blue."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "B",
+      "title": "Reported facts: On the immediately lower tier, the bottles in the left row on the same curved endcap display have white bottle bodies with blue labels.",
+      "parameters": {
+        "required_facts": [
+          "On the immediately lower tier, the bottles in the left row on the same curved endcap display have white bottle bodies with blue labels."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "B",
+      "title": "Reported facts: On the immediately lower tier, the main color of the bottle bodies in the right row on the same curved endcap display is purple.",
+      "parameters": {
+        "required_facts": [
+          "On the immediately lower tier, the main color of the bottle bodies in the right row on the same curved endcap display is purple."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: storage rack inside the warehouse",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "storage rack inside the warehouse",
+        "location": [
+          79.038,
+          -1414.854,
+          98.866
+        ],
+        "point_aliases": [
+          "storage rack inside the warehouse",
+          "storage rack inside the warehouse"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Laundry Supplies Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Laundry Supplies Area",
+        "location": [
+          -363.558,
+          411.187,
+          98.866
+        ],
+        "point_aliases": [
+          "Laundry Supplies Area",
+          "Laundry Supplies Area",
+          "Laundry Supplies Area",
+          "Laundry Supplies Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

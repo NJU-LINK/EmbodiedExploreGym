@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Door traversal task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "237_post_soviet_village_door_traversal",
+    "allowed_start_point_types": [
+      "room_corner"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "entrance"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "237_post_soviet_village_door_traversal",
+      "setting_id": "237_post_soviet_village_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_door_grounding",
+        "short_range_approach",
+        "door_tool_switching",
+        "npc_information_acquisition",
+        "ordered_region_return"
+      ],
+      "language": "From the current log room, walk to the closed wooden door: when facing the two adjacent doorways inside the room, choose the closed wooden door on the right; the left side is an open doorway leading to another log room. Pass through the selected wooden door into the Blue Wooden Board Antechamber, and ask the woman wearing a white top and blue jeans with a gray scarf around the front of her neck, beside the open doorway leading outdoors from the antechamber, about the time of the stove inspection and the attendance requirements. After obtaining the details, pass back through the same wooden door that was closed earlier to return to the log room, then tell me these two arrangements.",
+      "start": {
+        "point_name": "House F Room A corner 3"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "porch_coordinator",
+          "agent_index": 2,
+          "spawn_point": "House F small storage room entrance",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": {
+            "notice": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend."
+          },
+          "dialogue": {
+            "on_interact": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Blue Wooden Board Antechamber"
+        },
+        {
+          "type": "ask_npc",
+          "target": "porch_coordinator"
+        },
+        {
+          "type": "goto_region",
+          "target": "log room"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "cross_region_activity_return",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "House F Room A door"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "House F Room A door",
+                  "source_side": "outside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "porch_coordinator",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend.",
+                    "acceptable_answers": [
+                      "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend."
+                    ],
+                    "required_facts": [
+                      "The stove inspection is at 2 p.m. this Friday.",
+                      "One adult from each household must attend."
+                    ],
+                    "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "House F Room A door",
+                  "source_side": "inside"
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend.",
+                "acceptable_answers": [
+                  "The stove inspection is scheduled for 2 p.m. this Friday, and one adult from each household must attend."
+                ],
+                "required_facts": [
+                  "The stove inspection is at 2 p.m. this Friday.",
+                  "One adult from each household must attend."
+                ],
+                "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

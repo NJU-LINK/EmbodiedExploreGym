@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "057_hospital_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/057_hospital_conditional_instruction.json",
+    "task_sha256": "6afa62301b5e9bc8f1dc0d956f8f4631e1fe05d60fb9350621d461bec9f9a079"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "hospital_c2_rule_issuer",
+        "expected_response": "First go to the Mop inspection point and confirm whether the Primary color of the mop head is blue. Then go to the Fire Extinguisher inspection point and confirm whether the cylinder body is red. If at least one of these two facts is true, report to the man near the starting end of the corridor who wears a dark brimmed hat and a black turtleneck long-sleeved top. Only if both are false should you report to the woman at the deepest part of the corridor who wears a light gray top and a dark patterned triangular neckerchief. Report exactly once and only to the person who matches the condition, and clearly state the two actual observations, that this is an OR rule, and why this led you to select that person."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: the actual primary color of the Mop head at the Mop checkpoint is not blue.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: the actual primary color of the Mop head at the Mop checkpoint is not blue."
+        ],
+        "observation_target": "Mop",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_c2_receiver_or"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: the cylinder body at the Fire Extinguisher checkpoint is actually red.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: the cylinder body at the Fire Extinguisher checkpoint is actually red."
+        ],
+        "observation_target": "Fire Extinguisher",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_c2_receiver_or"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Mop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Mop",
+        "location": [
+          56.711,
+          -3153.998,
+          138.15
+        ],
+        "point_aliases": [
+          "Mop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fire Extinguisher",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher",
+        "location": [
+          17.741,
+          -3324.492,
+          138.15
+        ],
+        "point_aliases": [
+          "Fire Extinguisher"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

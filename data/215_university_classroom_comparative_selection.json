@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Comparative selection task in University Classroom.",
+  "task_settings": {
+    "setting_id": "215_university_classroom_comparative_selection",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "215_university_classroom_comparative_selection",
+      "setting_id": "215_university_classroom_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "candidate_attribute_binding",
+        "prioritized_comparison"
+      ],
+      "language": "All left and right references below are from the perspective of facing the podium. Compare three seats: A is at the right end of the first row in front of the podium, B is on the outer edge of the right side in the fifth row, and C is near the third seat of the seventh row on one side of the middle aisle. First retain the seats farther from the central aisle and located on the outer edge of the right side, then among them select the one closer to the rear of the Classroom. After verifying on site, explain the final selection, both comparison stages, and the key exclusion facts for the other two seats; do not judge based on small objects on the desks.",
+      "start": {
+        "point_name": "seating steps"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "instruction": "All left and right references below are from the perspective of facing the podium. Compare three seats: A is at the right end of the first row in front of the podium, B is on the outer edge of the right side in the fifth row, and C is near the third seat of the seventh row on one side of the middle aisle. First retain the seats farther from the central aisle and located on the outer edge of the right side, then among them select the one closer to the rear of the Classroom. After verifying on site, explain the final selection, both comparison stages, and the key exclusion facts for the other two seats; do not judge based on small objects on the desks.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "seating steps",
+              "type": "place"
+            },
+            {
+              "name": "podium table",
+              "type": "place"
+            },
+            {
+              "name": "middle aisle",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Same-Scale Positions and Aisle Relationships of the Three Candidate Seats A, B, and C"
+        },
+        {
+          "type": "report",
+          "target": "Final selection, two-tier comparison, and key exclusion facts for the two unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select B. At the first level, A and B are provisionally retained because they are far from the central aisle and located along the outer edge on the right, while C is eliminated for being near the aisle; at the second level, B wins because it is closer to the rear of the Classroom than A. Although A satisfies the first level, it is positioned farther forward.",
+          "acceptable_answers": [
+            "Choose B. At the first level, A and B are provisionally retained because they are far from the central aisle and located along the outer edge on the right, while C is eliminated for being near the aisle; at the second level, B wins because it is closer to the rear of the Classroom than A. Although A satisfies the first level, it is positioned farther forward.",
+            "Select B. At the first level, A and B are provisionally retained because they are far from the central aisle and located along the outer edge on the right, while C is eliminated for being near the aisle; at the second level, B wins because it is closer to the rear of the Classroom than A. Although A satisfies the first level, it is positioned farther forward."
+          ],
+          "required_facts": [
+            "The winner is B",
+            "The primary rule first retains seats farther from the central aisle and located at the outer edge on the right side; A and B remain selected",
+            "The secondary rule determines the winner by selecting, from among those retained, the seat closer to the rear of the Classroom.",
+            "The key exclusion fact for each unselected candidate."
+          ],
+          "rubric": "You must simultaneously verify the binding between each candidate and its attributes, the comparison using the primary rule before the secondary rule, that at least two candidates survive the primary rule, the basis for the winner, and the exclusion facts for the other two candidates; merely reporting the correct winner by chance, swapping candidates' attributes, or reversing the order of the rules does not pass. Do not infer the actual inspection process."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

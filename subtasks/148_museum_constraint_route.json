@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "task_id": "148_museum_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/148_museum_constraint_route.json",
+    "task_sha256": "2f0ffd4ce96c4678bd0eb1abb960cc84e0bdebf3f5051aed8e5546c0c66209ef"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: two-person painting verification station",
+      "parameters": {
+        "target": "two-person painting verification station",
+        "action": "confirm_station",
+        "claimed_station": "two-person painting verification station",
+        "geometry": {
+          "location": [
+            -1359.037,
+            -9.259,
+            98.275
+          ],
+          "point_name": "giant painting of two people side by side against a yellow background",
+          "additional_positions": [
+            {
+              "point_name": "recovery_museum_two-person_painting_review_station_1",
+              "location": [
+                -1069.688,
+                -289.974,
+                98.275
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 90,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Glass Display Stand Inspection Station",
+      "parameters": {
+        "target": "Glass Display Stand Inspection Station",
+        "action": "confirm_station",
+        "claimed_station": "Glass Display Stand Inspection Station",
+        "geometry": {
+          "location": [
+            -611.76,
+            -23.516,
+            98.275
+          ],
+          "point_name": "two chairs"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 90,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: double-portrait verification station",
+      "parameters": {
+        "target": "double-portrait verification station",
+        "action": "confirm_station",
+        "claimed_station": "double-portrait verification station",
+        "geometry": {
+          "location": [
+            42.755,
+            -236.815,
+            98.275
+          ],
+          "point_name": "black-and-white portrait of the same person",
+          "additional_positions": [
+            {
+              "point_name": "recovery_museum_double-portrait_review_station_1",
+              "location": [
+                -159.166,
+                -283.456,
+                98.275
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 90,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: ground-item station",
+      "parameters": {
+        "target": "ground-item station",
+        "action": "confirm_station",
+        "claimed_station": "ground-item station",
+        "geometry": {
+          "location": [
+            867.493,
+            -26.086,
+            98.275
+          ],
+          "point_name": "black garbage bag",
+          "additional_positions": [
+            {
+              "point_name": "recovery_museum_floor_item_station_1",
+              "location": [
+                1298.254,
+                26.144,
+                98.275
+              ]
+            },
+            {
+              "point_name": "recovery_museum_floor_item_station_2",
+              "location": [
+                1090.0,
+                0.0,
+                98.275
+              ]
+            }
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 90,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: lower-floor staircase station",
+      "parameters": {
+        "target": "lower-floor staircase station",
+        "action": "confirm_station",
+        "claimed_station": "lower-floor staircase station",
+        "geometry": {
+          "location": [
+            1133.197,
+            -319.561,
+            -611.725
+          ],
+          "point_name": "14 Paintings Between Pillar 3 and Pillar 2"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 90,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "Entrance A",
+      "type": "entrance",
+      "note": "gas station entrance",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -28963.752,
+        -47063.963,
+        3677.116,
+        0.0,
+        -125.047,
+        0.0
+      ],
+      "location": [
+        -28963.752,
+        -47063.963,
+        3677.116
+      ],
+      "rotation": [
+        0.0,
+        -125.047,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "fuel dispenser A",
+      "type": "object",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29265.763,
+        -47186.233,
+        3686.493,
+        0.0,
+        -84.423,
+        0.0
+      ],
+      "location": [
+        -29265.763,
+        -47186.233,
+        3686.493
+      ],
+      "rotation": [
+        0.0,
+        -84.423,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "fuel dispenser B",
+      "type": "object",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29397.729,
+        -47199.612,
+        3690.284,
+        0.0,
+        -111.748,
+        0.0
+      ],
+      "location": [
+        -29397.729,
+        -47199.612,
+        3690.284
+      ],
+      "rotation": [
+        0.0,
+        -111.748,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "Cafe",
+      "type": "place",
+      "note": "cafe, in gas station, has door",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -28778.887,
+        -47633.178,
+        3691.475,
+        0.0,
+        -121.227,
+        0.0
+      ],
+      "location": [
+        -28778.887,
+        -47633.178,
+        3691.475
+      ],
+      "rotation": [
+        0.0,
+        -121.227,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "Cafe_Door",
+      "type": "blocked",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29028.973,
+        -47830.887,
+        3686.976,
+        0.0,
+        -75.281,
+        0.0
+      ],
+      "location": [
+        -29028.973,
+        -47830.887,
+        3686.976
+      ],
+      "rotation": [
+        0.0,
+        -75.281,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "Auto Repair Workshop Door",
+      "type": "blocked",
+      "note": "door_not_interactive",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29761.069,
+        -47803.632,
+        3714.217,
+        0.0,
+        -108.888,
+        0.0
+      ],
+      "location": [
+        -29761.069,
+        -47803.632,
+        3714.217
+      ],
+      "rotation": [
+        0.0,
+        -108.888,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "Auto Repair Workshop",
+      "type": "place",
+      "note": "in gas sation",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29690.641,
+        -47573.463,
+        3709.203,
+        0.0,
+        -101.819,
+        0.0
+      ],
+      "location": [
+        -29690.641,
+        -47573.463,
+        3709.203
+      ],
+      "rotation": [
+        0.0,
+        -101.819,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "npc1",
+      "type": "npc_spawn",
+      "note": "near the fuel pumps",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29110.139,
+        -47593.32,
+        3694.049,
+        0.0,
+        127.262,
+        -0.0
+      ],
+      "location": [
+        -29110.139,
+        -47593.32,
+        3694.049
+      ],
+      "rotation": [
+        0.0,
+        127.262,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "garbage bin",
+      "type": "object",
+      "note": "Outside the Cafe entrance",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -29129.3,
+        -47608.445,
+        3694.7,
+        0.0,
+        -148.659,
+        0.0
+      ],
+      "location": [
+        -29129.3,
+        -47608.445,
+        3694.7
+      ],
+      "rotation": [
+        0.0,
+        -148.659,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+      "location": [
+        -32761.069,
+        -50830.887,
+        3691.475
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -32761.069,
+        -50830.887,
+        3691.475,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

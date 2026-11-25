@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "task_id": "140_modular_building_spatial_memory_return",
+  "task_type": "spatial_memory_return",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/140_modular_building_spatial_memory_return.json",
+    "task_sha256": "d2d8d3cf79e045bc7f41e7a59dd1eed8eb4c7deac51be6818c007173be5b99a4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Initial observation: remain at the spawn position, observe, and remember the surroundings",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Street C_1",
+        "location": [
+          -5249.901,
+          4730.701,
+          68.15
+        ],
+        "actual_start_override": true,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route observation stop: stop in the center of the intersection and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "intersection 7",
+        "location": [
+          -5224.271,
+          7236.464,
+          68.152
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Spatial requirement: stop at the next wide street intersection with a crosswalk and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "intersection 8",
+        "location": [
+          73.111,
+          7759.664,
+          68.15
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the complete return instructions from the correct NPC",
+      "parameters": {
+        "target": "return_staff",
+        "expected_response": "Next, please follow the same route you just took back to the location where you initially started this time, and stop there.",
+        "npc_location": [
+          73.111,
+          7759.664,
+          68.15
+        ],
+        "interaction_radius_cm": 300,
+        "height_tolerance_cm": 60,
+        "interaction_policy": {
+          "radius_cm": 300,
+          "height_tolerance_cm": 60
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Finish at rest within 2 m of the actual starting position",
+      "parameters": {
+        "target": "actual_episode_start",
+        "action": "return_endpoint",
+        "arrival_radius_cm": 200,
+        "distance_metric": "xyz_euclidean",
+        "start_reference": "actual_initial_ego_pose",
+        "finish_reference": "successful_settled_finish_task_pose",
+        "npc_target": "return_staff",
+        "preceding_interaction_required": true,
+        "reverse_route_required": false,
+        "return_checkpoint_order_required": false,
+        "scoring_contract": "interaction_and_return_200cm_v1"
+      }
+    }
+  ]
+}

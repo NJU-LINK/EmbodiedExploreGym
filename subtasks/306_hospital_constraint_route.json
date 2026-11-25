@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "task_id": "306_hospital_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/306_hospital_constraint_route.json",
+    "task_sha256": "77d4d48829ee36711428dcdb7fd42159e06ede728472914d93e6a2566334ad2e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Register station: Near Bed Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Near Bed Station",
+        "claimed_station": "Near Bed Station",
+        "geometry": {
+          "location": [
+            32.549,
+            -1720.44,
+            138.15
+          ],
+          "point_name": "Nearest Hospital Bed",
+          "additional_positions": [
+            {
+              "point_name": "near_bed_entry_end_verified",
+              "location": [
+                -73.773,
+                -1353.947,
+                138.15
+              ]
+            },
+            {
+              "point_name": "near_bed_probe_sample_23",
+              "location": [
+                0.743,
+                -1352.371,
+                138.15
+              ]
+            },
+            {
+              "point_name": "near_bed_probe_sample_27",
+              "location": [
+                14.243,
+                -1533.84,
+                138.15
+              ]
+            }
+          ],
+          "arrival_bounds_xy": [
+            -149.895,
+            -1920.44,
+            150.863,
+            -1345.601789
+          ]
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 75,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Register station: Far Fire Extinguisher Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Far Fire Extinguisher Station",
+        "claimed_station": "Far Fire Extinguisher Station",
+        "geometry": {
+          "location": [
+            17.741,
+            -3324.492,
+            138.15
+          ],
+          "point_name": "Far Fire Extinguisher"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 75,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Register station: Cleaning Area Bed Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Cleaning Area Bed Station",
+        "claimed_station": "Cleaning Area Bed Station",
+        "geometry": {
+          "location": [
+            19.21,
+            -2718.072,
+            138.15
+          ],
+          "point_name": "Cleaning Area Hospital Bed"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 75,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Register station: Near Fire Extinguisher Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Near Fire Extinguisher Station",
+        "claimed_station": "Near Fire Extinguisher Station",
+        "geometry": {
+          "location": [
+            -42.172,
+            -672.498,
+            138.15
+          ],
+          "point_name": "Near Fire Extinguisher"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 75,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    }
+  ]
+}

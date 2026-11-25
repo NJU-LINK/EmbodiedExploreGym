@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "114_industrial_area_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/114_industrial_area_door_traversal.json",
+    "task_sha256": "12d0bfe4c7b97bdb26343bbebc2774bdf9f5310f5dab1484298cbbfb1eff910f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door A (outside to inside)",
+      "parameters": {
+        "target": "3rd-floor room Door A",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "outside",
+        "destination_side": "inside"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from the person inside",
+      "parameters": {
+        "target": "shift_source",
+        "expected_response": "For the shift-handover check, first register the control cabinet indicator light, then record the position of the valve on the wall; give the registration form to the next shift for safekeeping."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door A (inside to outside)",
+      "parameters": {
+        "target": "3rd-floor room Door A",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "inside",
+        "destination_side": "outside"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "After exiting, relay all the acquired information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "First register the control cabinet indicator light",
+            "Then record the position of the valve on the wall",
+            "Give the registration form to the next shift for safekeeping"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

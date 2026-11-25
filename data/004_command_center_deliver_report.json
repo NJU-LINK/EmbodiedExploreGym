@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Deliver report task in Command Center.",
+  "task_settings": {
+    "setting_id": "004_command_center_deliver_report",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots."
+    },
+    {
+      "appearance_id": 8,
+      "description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "004_command_center_deliver_report",
+      "setting_id": "004_command_center_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_fact_grounding",
+        "cross_region_navigation",
+        "npc_identification",
+        "directed_fact_reporting"
+      ],
+      "language": "On the ground level of the room with the wood-colored curved control console, near the long row of drawer cabinets, find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots. Learn the on-site verification items and recipient arrangements, and then take the verification results to the designated recipient.",
+      "start": {
+        "point_name": "Building center 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_INSPECTION_BRIEFER",
+          "agent_index": 2,
+          "spawn_point": "Corner of control room 2",
+          "appearance_id": 3,
+          "role": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "target_description": "A female wearing a black low-neck short-sleeved top, gray-green trousers, and black boots.",
+          "knowledge": "On-site verification items and receiving arrangements for this task.",
+          "dialogue": {
+            "on_interact": "Check the area in this room with the wood-colored curved console that is opposite the slanted window and near the long row of drawer cabinets: record the four groups of numbers on the red digital sign above that wall and report them in left-to-right order. Then inspect the outline of the standalone office desk beside the drawer cabinets and state whether both ends of the desktop have curved, rounded corners or squared-off right angles. Before reporting, use the map to navigate to “Center of control room 1” in the other gray-green console room. Then, in that room, find the bald man wearing dark glasses, a gray suit jacket, a red inner layer, and gray trousers on the raised platform beside the slanted window, and report the numbers and desktop outline together. This is the same check; repeated inquiries do not add obligations. You may finish after giving the complete report."
+          }
+        },
+        {
+          "alias": "NPC_FACT_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "corner",
+          "appearance_id": 8,
+          "role": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "target_description": "A bald man wearing dark-colored glasses, a gray suit jacket, a red inner top, and gray pants.",
+          "knowledge": "Record statements of on-site facts.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "On the ground level of the room with the wood-colored curved control console, near the long row of drawer cabinets, find the woman wearing a black low-neck short-sleeved top, gray-green trousers, and black boots. Learn the on-site verification items and recipient arrangements, and then take the verification results to the designated recipient.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "door 2",
+              "type": "entrance",
+              "description": "Entrance where the gray-green console room connects to the open short corridor."
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "The entrance connecting the room with the wood-colored curved console to the same open short corridor."
+            },
+            {
+              "name": "Center of control room 1",
+              "type": "room_center",
+              "description": "The central public area of the gray-green console room."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_INSPECTION_BRIEFER"
+        },
+        {
+          "type": "observe",
+          "target": "office area 3; large red LED digital display"
+        },
+        {
+          "type": "goto_point",
+          "target": "Center of control room 1"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_FACT_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Center of control room 1"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_FACT_RECEIVER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_FACT_RECEIVER",
+              "expected_answer": "The red digital sign on the back wall of the room with the wood-colored console reads 031, 20, 12, and 48 from left to right; the freestanding office desk beside the long row of drawer cabinets has a long tabletop with arcs/rounded corners at both ends.",
+              "acceptable_answers": [
+                "The red signs on the back wall read 031, 20, 12, and 48 in sequence, and both ends of the elongated top of the separate Table beside the cabinet are rounded.",
+                "The four groups of red digits are zero-three-one, two-zero, one-two, and four-eight; the separate desktop by the cabinet is elongated with curved ends."
+              ],
+              "required_facts": [
+                "The red digital sign above the back wall near the long row of drawer cabinets in the room with the wood-colored curved console displays four groups of numbers from left to right: 031, 20, 12, and 48.",
+                "The two ends of the tabletop of the freestanding office desk beside this long row of drawer cabinets have an elongated rounded/round-cornered outline, not a squared rectangular shape with right-angled corners."
+              ],
+              "forbidden_facts": [
+                "The four groups of digits on the red numeric sign do not match 031 20 12 48.",
+                "The standalone desktop beside the cabinet is a squared-off right-angled rectangle."
+              ],
+              "rubric": "The same report must give all four groups of digits in full and preserve their left-to-right order, as well as the curved/rounded end feature of the separate desktop beside the cabinet. Spaces, commas, or Chinese-number readings are allowed, and the first group is checked as 031; do not interpret the digits as an actual date/time. The desktop may be described as an elongated shape with rounded corners, having curved ends, racetrack-shaped, or elongated oval; merely saying it is a round Table, a brown Table, or that the central console is curved cannot substitute for the outline of the specified separate office desk. A missing digit group, incorrect order, or describing the desktop as square with right-angled corners all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

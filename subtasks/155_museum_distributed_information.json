@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "155_museum_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/155_museum_distributed_information.json",
+    "task_sha256": "5dc5530d37dbc2c575b4c4376411b3f454637edff80a5dbe7cb8cfb0357fa9b3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "Complete target table for the 6 candidate plans: the Coordination Plan requires Collaboration Approval and Handover Approval; the Linkage Plan requires Collaboration Approval and Publication Approval; the Balance Plan requires Handover Approval and Publication Approval; the Joint Assurance Plan requires Assurance Approval and Reception Approval; the Consolidation Plan requires Liaison Approval and Handover Approval; the Continuation Plan requires Assurance Approval and Handover Approval. Both approvals listed for each plan must hold, and there are no additional targets."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "All of these approvals must be derived in this round; no approvals are already in effect. Complete prerequisite rules: Liaison Approval requires both Site Registration and Authorization Registration; Assurance Approval requires both Personnel Registration and Liaison Registration; Reception Approval requires both Site Registration and Liaison Approval; Collaboration Approval requires both Liaison Approval and Reception Approval; Handover Approval requires both Personnel Registration and Authorization Registration; Publication Approval requires both Materials Registration and Liaison Registration. Here, “requires” indicates a mandatory prerequisite relationship and cannot be inferred in reverse; the 6 registrations are basic materials and have no earlier prerequisites."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The only valid basic registrations this time are the Site Registration, Materials Registration, and Liaison Registration; all other basic registrations are missing. The complete set of permitted substitution rules is: a missing Personnel Registration may be substantiated by a valid Materials Registration, consuming 2 substitution slots; a missing Time-Slot Registration may be substantiated by a valid Site Registration, consuming 2 substitution slots; a missing Authorization Registration may be substantiated by a valid Materials Registration, consuming 1 substitution slot. The total number of substitution slots is 2; this limit cannot be exceeded, and no other substitutions are allowed. Materials used as substantiation must be directly valid; materials obtained through substitution cannot in turn be used as substantiation for another substitution. Valid substantiation may be used for multiple substitutions, but each distinct missing registration is still counted separately."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "Select the Linkage Plan",
+            "The correct expansion yields the required basic registrations: Site Registration, Materials Registration, Liaison Registration, and Authorization Registration",
+            "Missing registration and corresponding substitution: substitute the Materials Registration for the Authorization Registration",
+            "Total substitution slots: 1; limit: 2"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

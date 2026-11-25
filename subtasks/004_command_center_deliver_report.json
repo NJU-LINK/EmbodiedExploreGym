@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "task_id": "004_command_center_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/004_command_center_deliver_report.json",
+    "task_sha256": "b6a29413784e65fcd894e76ff405f298aafe512b626f03305e1db5f25c165a2e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "NPC_INSPECTION_BRIEFER",
+        "expected_response": "Check the area in this room with the wood-colored curved console that is opposite the slanted window and near the long row of drawer cabinets: record the four groups of numbers on the red digital sign above that wall and report them in left-to-right order. Then inspect the outline of the standalone office desk beside the drawer cabinets and state whether both ends of the desktop have curved, rounded corners or squared-off right angles. Before reporting, use the map to navigate to “Center of control room 1” in the other gray-green console room. Then, in that room, find the bald man wearing dark glasses, a gray suit jacket, a red inner layer, and gray trousers on the raised platform beside the slanted window, and report the numbers and desktop outline together. This is the same check; repeated inquiries do not add obligations. You may finish after giving the complete report."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The red digital sign above the back wall near the long row of drawer cabinets in the room with the wood-colored curved console displays four groups of numbers from left to right: 031, 20, 12, and 48.",
+      "parameters": {
+        "required_facts": [
+          "The red digital sign above the back wall near the long row of drawer cabinets in the room with the wood-colored curved console displays four groups of numbers from left to right: 031, 20, 12, and 48."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The two ends of the tabletop of the freestanding office desk beside this long row of drawer cabinets have an elongated rounded/round-cornered outline, not a squared rectangular shape with right-angled corners.",
+      "parameters": {
+        "required_facts": [
+          "The two ends of the tabletop of the freestanding office desk beside this long row of drawer cabinets have an elongated rounded/round-cornered outline, not a squared rectangular shape with right-angled corners."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_FACT_RECEIVER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: large red LED digital tube display",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "large red LED digital tube display",
+        "location": [
+          -3400.161,
+          -1199.576,
+          98.15
+        ],
+        "point_aliases": [
+          "large red LED digital tube display"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: office area 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "office area 3",
+        "location": [
+          -2940.284,
+          -1172.912,
+          98.15
+        ],
+        "point_aliases": [
+          "office area 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

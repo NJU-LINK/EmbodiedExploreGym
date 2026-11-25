@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Instruction revision task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "180_post_soviet_village_instruction_revision",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    },
+    {
+      "appearance_id": 13,
+      "description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "180_post_soviet_village_instruction_revision",
+      "setting_id": "180_post_soviet_village_instruction_revision",
+      "task_family": "instruction_revision",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_npc_identification",
+        "instruction_revision",
+        "phase_sensitive_checkpoint_tracking",
+        "preserved_obligation_memory"
+      ],
+      "language": "Please complete this round of village visit arrangements. First, go outside the wooden house around the junction at the boundary between Road A and Road B and find the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck to receive the original arrangements. Then follow her instructions to complete the preceding stage and contact another person to obtain the subsequent arrangements. The site names are listed on the candidate map. For each visit registration, use the location-navigation tool go_to to reach that site; merely passing nearby or walking next to someone does not count as registration at that site. Contact the updater only after completing the preceding stage described by the issuer. Visits made before receiving the instructions do not count toward this round. After obtaining the update, adjust the plan according to the update; registrations that have already been completed and remain required do not need to be repeated. You may finish after completing the currently valid arrangements.",
+      "start": {
+        "point_name": "Road A_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "initial_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc A",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "The items and locations for this round are as follows: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\". Each item requires only a visit and registration according to the map; no item interaction is required, and merely passing by does not count. After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round. \"Rest-Point Inspection\" is scheduled for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. \"Village Patrol\" may be handled at any time after receiving the arrangements, and any subsequent adjustment takes precedence. If an item's location is changed, registration at the original location is no longer valid from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements.",
+          "dialogue": {
+            "on_interact": "The items and locations for this round are as follows: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\". Each item requires only a visit and registration according to the map; no item interaction is required, and merely passing by does not count. After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round. \"Rest-Point Inspection\" is scheduled for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. \"Village Patrol\" may be handled at any time after receiving the arrangements, and any subsequent adjustment takes precedence. If an item's location is changed, registration at the original location is no longer valid from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+          }
+        },
+        {
+          "alias": "revision_issuer",
+          "agent_index": 3,
+          "spawn_point": "NPC D mail carrier",
+          "appearance_id": 13,
+          "role": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "target_description": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers",
+          "knowledge": "The adjustment for this round takes effect upon first receipt of this notice: \"Village Patrol\" is moved to \"mailbox B\". All other arrangements remain unchanged; hearing this repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "The adjustment for this round takes effect upon first receipt of this notice: \"Village Patrol\" is moved to \"mailbox B\". All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "junction at the boundary between Road A and Road B",
+              "type": "place"
+            },
+            {
+              "name": "Road A_4",
+              "type": "place"
+            },
+            {
+              "name": "Road B_1",
+              "type": "place"
+            },
+            {
+              "name": "Bench A",
+              "type": "object"
+            },
+            {
+              "name": "mailbox A",
+              "type": "object"
+            },
+            {
+              "name": "mailbox B",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Road B_1"
+        },
+        {
+          "type": "search_person",
+          "target": "Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "mailbox B"
+        },
+        {
+          "type": "goto_point",
+          "target": "Bench A"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revision_contract",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_issuer",
+              "update_issuer": "revision_issuer",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The items and locations for this round are as follows: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\". Each item requires only a visit and registration according to the map; no item interaction is required, and merely passing by does not count. After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round. \"Rest-Point Inspection\" is scheduled for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. \"Village Patrol\" may be handled at any time after receiving the arrangements, and any subsequent adjustment takes precedence. If an item's location is changed, registration at the original location is no longer valid from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements.",
+                "acceptable_answers": [
+                  "The items and locations for this round are as follows: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\". Each item requires only a visit and registration according to the map; no item interaction is required, and merely passing by does not count. After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round. \"Rest-Point Inspection\" is scheduled for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. \"Village Patrol\" may be handled at any time after receiving the arrangements, and any subsequent adjustment takes precedence. If an item's location is changed, registration at the original location is no longer valid from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing the original instruction again does not restore revoked requirements."
+                ],
+                "required_facts": [
+                  "The correspondence between items and registration locations is: register \"Access Inspection\" at \"Road B_1\"; register \"Village Patrol\" at \"Road A_4\"; register \"Rest-Point Inspection\" at \"Bench A\".",
+                  "After receiving the arrangements, first complete \"Access Inspection,\" and contact the subsequent person in charge only after it is fully completed; order within the same stage is unrestricted.",
+                  "Once the preceding stage is complete, go to the street near mailbox A, find the Male Figure Wearing a Blue-Gray V-Neck Vest, a Light-Colored Long-Sleeved Shirt, and Dark Trousers, and ask him about the subsequent arrangements for this round.",
+                  "“Rest-Point Inspection” must be logged after the subsequent arrangements are first obtained; visiting early is not a violation, but cannot count toward this stage.",
+                  "\"Village Patrol\" may be handled at any time after receiving the arrangements; subsequent adjustments take precedence.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The adjustment for this round takes effect upon first receipt of this notice: \"Village Patrol\" is moved to \"mailbox B\". All other arrangements remain unchanged; hearing this repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "The adjustment for this round takes effect upon first receipt of this notice: \"Village Patrol\" is moved to \"mailbox B\". All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "\"Village Patrol\" is moved to \"mailbox B\".",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "Road B_1"
+              ],
+              "after_update_points": [
+                "mailbox B",
+                "Bench A"
+              ],
+              "cancelled_points": [
+                "Road A_4"
+              ],
+              "required_points": [
+                "Bench A"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

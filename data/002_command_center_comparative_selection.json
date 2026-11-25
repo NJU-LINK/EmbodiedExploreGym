@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/records/records_015.json",
+  "description": "Comparative selection task in Command Center.",
+  "task_settings": {
+    "setting_id": "002_command_center_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "002_command_center_comparative_selection",
+      "setting_id": "002_command_center_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "intra_room_navigation",
+        "candidate_attribute_binding",
+        "lexicographic_comparison",
+        "semantic_reporting"
+      ],
+      "language": "In Control room 2, compare three candidate areas: the office area near the connecting passage between the two Control rooms, the office area against a wall with rows of filing cabinets behind that wall, and the meeting area separated by a waist-high fence. First retain candidates where at least two complete desktop computers can be seen simultaneously within the same candidate area. If multiple candidates remain, select from among them the candidate with one side immediately adjacent to a continuous row of large boundary structures, such as an entire row of filing cabinets or a continuous fence. If there is still a tie after the second level, list all tied candidates. Do not count a single cabinet, small desktop objects, or text on screens as large boundary structures. The final answer must identify the selected area, report individually whether each of the three candidates satisfies each of the two conditions, explain which candidates were retained at the first level and how the second level broke the tie, and give the key reason for excluding each unselected candidate.",
+      "start": {
+        "point_name": "Control room corner"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Building center 2",
+              "type": "room_center",
+              "description": "The central area of Control room 2"
+            },
+            {
+              "name": "door 3",
+              "type": "entrance",
+              "description": "The end of the passage between the two control rooms near Control Room 2."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "observe",
+          "target": "office area beside the passageway"
+        },
+        {
+          "type": "observe",
+          "target": "Office area in front of the row of filing cabinets"
+        },
+        {
+          "type": "observe",
+          "target": "meeting area separated by a fence"
+        },
+        {
+          "type": "report",
+          "target": "three-candidate attribute table, two-level comparison process, winner, and reasons for excluding unselected options"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the office area against the wall, with rows of filing cabinets behind the wall. The office area beside the connecting passageway has at least two complete desktop computers visible at the same time, but there is no immediately adjacent continuous row of large boundary structures on one side; the Office area in front of the row of filing cabinets both has at least two complete desktop computers visible at the same time and is immediately adjacent to a continuous row of large boundary structures; the meeting area separated by a fence does not have at least two complete desktop computers visible at the same time, but it is immediately adjacent to a continuous fence. The first stage retains the two office areas and excludes the meeting area; the second stage selects the Office area in front of the row of filing cabinets based on the continuous row of large boundary structures and excludes the office area beside the passageway.",
+          "acceptable_answers": [
+            "Select the office area with an entire row of filing cabinets behind the wall. The office area beside the passageway and the Office area in front of the row of filing cabinets each have at least two complete desktop computers, while the meeting area does not, so the meeting area is eliminated first; among the first two, only the Office area in front of the row of filing cabinets is immediately adjacent to a continuous large boundary structure, so it wins, and the office area beside the passageway is eliminated at the second stage."
+          ],
+          "required_facts": [
+            "The winner is the office area against the wall, with rows of filing cabinets behind the wall.",
+            "The attribute binding for the office area near the connecting passage is: at least two complete desktop computers = yes; continuous large boundary structure = no.",
+            "The attribute binding for the Office area in front of the row of filing cabinets is at least two complete desktop computers=yes, continuous large boundary structure=yes",
+            "The attribute bindings for the meeting area separated by a fence are at least two complete desktop computers = no and continuous large boundary structure = yes.",
+            "The first stage retains the two office areas and eliminates the meeting area; the second stage eliminates the office area beside the passageway and selects the Office area in front of the row of filing cabinets."
+          ],
+          "forbidden_facts": [
+            "Count a single cabinet, a small tabletop object, or screen text as a continuous large boundary structure",
+            "Swap the computer or boundary attributes of any two candidates.",
+            "Reports only the winner without reporting the two levels of comparison or the exclusion facts for the two unselected candidates."
+          ],
+          "rubric": "You must fully provide the bindings between the three candidates and their multiple computers and large boundary structures, the two survivors of the first level, the second-level tiebreaker, the sole winner, and the exclusion levels of the two unselected options. Merely guessing the Office area in front of the row of filing cabinets, omitting a candidate, swapping attributes, or reversing the rules will fail."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

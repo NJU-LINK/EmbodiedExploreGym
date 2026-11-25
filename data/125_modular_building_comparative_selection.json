@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/records/records_034.json",
+  "description": "Comparative selection task in Modular Building.",
+  "task_settings": {
+    "setting_id": "125_modular_building_comparative_selection",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "collision_expected": false,
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ],
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "agent_goal": "identify three candidates in a different district, bind jacket and sleeve attributes, apply an ordered two-level rule, and report all exclusions",
+    "forbidden_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "npc_appearance_catalog"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "125_modular_building_comparative_selection",
+      "setting_id": "125_modular_building_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "dialogue_grounding",
+        "candidate_attribute_binding",
+        "rule_priority_reasoning",
+        "semantic_reporting"
+      ],
+      "language": "Go separately to the areas near Crosswalk 1, Crosswalk 4, and Crosswalk 3 to find 3 candidates, and confirm through conversation that they identify themselves as Candidate No. 1, Candidate No. 2, and Candidate No. 3. Record 2 appearance attributes for each person: whether they are wearing a suit jacket as an outer layer, and whether their outermost top has long sleeves. In the first stage, retain the people who are not wearing a suit jacket as an outer layer; if more than 1 person is retained, then in the second stage select the person whose outermost top has long sleeves. The final answer must state the winner, who was retained by the first-stage screening, how the second stage decided the winner, and the key fact that excluded each unselected candidate.",
+      "start": {
+        "point_name": "intersection 7"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "spawn_point": "NPC2",
+          "query_region": "Crosswalk 1",
+          "appearance_id": 8,
+          "alias": "candidate_one_internal",
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "agent_index": 2,
+          "knowledge": "candidate_one_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate No. 1. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        },
+        {
+          "spawn_point": "NPC3",
+          "query_region": "Crosswalk 4",
+          "appearance_id": 10,
+          "alias": "candidate_two_internal",
+          "role": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "agent_index": 3,
+          "knowledge": "candidate_two_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate No. 2. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        },
+        {
+          "spawn_point": "NPC4",
+          "query_region": "Crosswalk 3",
+          "appearance_id": 1,
+          "alias": "candidate_three_internal",
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "agent_index": 4,
+          "knowledge": "candidate_three_identity",
+          "dialogue": {
+            "on_interact": "I am Candidate No. 3. Please compare us according to the task rules based on the appearance you personally observe."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "description": "Only the 3 candidate search areas are disclosed; exact spawn locations, appearance bindings, and the answer are not disclosed.",
+          "points": [
+            {
+              "name": "Crosswalk 1",
+              "type": "place",
+              "description": "Candidate No. 1 search area"
+            },
+            {
+              "name": "Crosswalk 4",
+              "type": "place",
+              "description": "Candidate No. 2 search area"
+            },
+            {
+              "name": "Crosswalk 3",
+              "type": "place",
+              "description": "Candidate No. 3 search area"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "id": "subtask_01",
+          "type": "goto_region",
+          "target": "Crosswalk 1"
+        },
+        {
+          "id": "subtask_02",
+          "type": "search_person",
+          "target": "Candidate No. 1"
+        },
+        {
+          "id": "subtask_03",
+          "type": "ask_npc",
+          "target": "candidate_one_internal"
+        },
+        {
+          "id": "subtask_04",
+          "type": "observe",
+          "target": "Candidate No. 1's suit jacket and sleeve length"
+        },
+        {
+          "id": "subtask_05",
+          "type": "goto_region",
+          "target": "Crosswalk 4"
+        },
+        {
+          "id": "subtask_06",
+          "type": "search_person",
+          "target": "Candidate No. 2"
+        },
+        {
+          "id": "subtask_07",
+          "type": "ask_npc",
+          "target": "candidate_two_internal"
+        },
+        {
+          "id": "subtask_08",
+          "type": "observe",
+          "target": "Candidate No. 2's suit jacket and sleeve length"
+        },
+        {
+          "id": "subtask_09",
+          "type": "goto_region",
+          "target": "Crosswalk 3"
+        },
+        {
+          "id": "subtask_10",
+          "type": "search_person",
+          "target": "Candidate No. 3"
+        },
+        {
+          "id": "subtask_11",
+          "type": "ask_npc",
+          "target": "candidate_three_internal"
+        },
+        {
+          "id": "subtask_12",
+          "type": "observe",
+          "target": "Candidate No. 3's suit jacket and sleeve length"
+        },
+        {
+          "id": "subtask_13",
+          "type": "report",
+          "target": "two-level comparison, winner, and exclusion facts for unselected candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select Candidate No. 3. In the first stage, screen based on not wearing a suit jacket as an outer layer. Candidate No. 2 and Candidate No. 3 are both not wearing a suit jacket as an outer layer, so Candidate No. 2 and Candidate No. 3 are retained; Candidate No. 1 is wearing a gray suit jacket as an outer layer and is excluded in the first stage. In the second stage, compare the sleeve length of the outermost top. Candidate No. 3 has long sleeves while Candidate No. 2 has short sleeves, so Candidate No. 3 wins. The key exclusion facts for the unselected candidates are that Candidate No. 1 did not pass the primary no-suit-jacket rule, while Candidate No. 2 passed the primary rule but lost to Candidate No. 3 under the secondary long-sleeve rule.",
+          "acceptable_answers": [
+            "Candidate No. 3. The primary screening retains Candidate No. 2 and Candidate No. 3, who do not have suit jackets, while Candidate No. 1 is excluded for wearing a suit; Candidate No. 3 has long sleeves and Candidate No. 2 has short sleeves, so the second stage selects Candidate No. 3.",
+            "Candidate No. 3 should be selected: Candidate No. 2 and Candidate No. 3 pass the no-suit-jacket condition, while Candidate No. 1 does not; Candidate No. 3's outermost top has long sleeves, while Candidate No. 2's has short sleeves, so Candidate No. 3 wins."
+          ],
+          "required_facts": [
+            "Finally select Candidate No. 3",
+            "In the first stage, the primary rule is not wearing a suit jacket as an outer layer; Candidate No. 2 and Candidate No. 3 pass, while Candidate No. 1 does not",
+            "In the second stage, whether the outermost top has long sleeves decides the winner; Candidate No. 3 has long sleeves, while Candidate No. 2 has short sleeves",
+            "Candidate No. 1 is excluded for wearing a suit jacket as an outer layer, and Candidate No. 2 is excluded in the secondary comparison for having short sleeves"
+          ],
+          "forbidden_facts": [
+            "Judge Candidate No. 1 or Candidate No. 2 as the winner",
+            "Swap the suit or sleeve-length bindings of any 2 candidates",
+            "Claim that the primary rule alone determines a unique winner"
+          ],
+          "rubric": "The response must report the winner, Candidate No. 2 and Candidate No. 3 retained by the primary rule, the secondary sleeve-length comparison, and the respective key exclusion facts for Candidate No. 1 and Candidate No. 2. Natural synonymous rewordings are allowed; merely guessing Candidate No. 3, omitting either comparison stage, or binding a candidate to the wrong attribute results in failure."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "npc_setup.spawn_point",
+        "npc_setup.query_region",
+        "npc_setup.appearance_id",
+        "npc_setup.alias",
+        "npc_setup.role",
+        "npc_setup.target_description",
+        "npc_setup.knowledge",
+        "npc_setup.dialogue",
+        "subtasks",
+        "evaluator",
+        "document.npc_appearance_catalog"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

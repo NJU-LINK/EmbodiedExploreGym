@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/records/records_015.json",
+  "description": "Distributed information task in Command Center.",
+  "task_settings": {
+    "setting_id": "013_command_center_distributed_information",
+    "allowed_start_point_types": [
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 14,
+      "description": "A bald man wearing a red long-sleeved top and dark-gray pants."
+    },
+    {
+      "appearance_id": 13,
+      "description": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "013_command_center_distributed_information",
+      "setting_id": "013_command_center_distributed_information",
+      "task_family": "distributed_information",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "distributed_information",
+        "visual_person_grounding",
+        "navigation",
+        "cross_source_information_integration"
+      ],
+      "language": "You must identify the unique display station that both belongs to the white interface group and is included on the joint review checklist, from among Monitor 1, large red LED digital tube display, one row of large display screens, five in total, and one large row of display screens, four in total. At the end of Control room 2 near the office area, there is a bald man wearing a red long-sleeved top and dark gray trousers; he knows the interface grouping. At the end of the same Control room near the glass-dome fence and long table, there is a man wearing a light-blue shirt, dark-blue sleeveless vest, and dark-blue trousers; he knows the joint review checklist. Ask the two men separately, then give the unique display station as your final answer and explain, one by one, the facts from the two sources and the cross-elimination process. There is no need to read screen text or operate any equipment.",
+      "start": {
+        "point_name": "corner"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_interface_source",
+          "spawn_point": "Corner of control room 2",
+          "agent_index": 2,
+          "appearance_id": 14,
+          "role": "A bald man wearing a red long-sleeved top and dark-gray pants.",
+          "target_description": "A bald man wearing a red long-sleeved top and dark-gray pants.",
+          "knowledge": "In the interface registry, Monitor 1 and one row of large display screens, five in total belong to the blue-group interfaces; large red LED digital tube display and one large row of display screens, four in total belong to the white-group interfaces.",
+          "dialogue": {
+            "on_interact": "In the interface registry, Monitor 1 and one row of large display screens, five in total belong to the blue-group interfaces; large red LED digital tube display and one large row of display screens, four in total belong to the white-group interfaces."
+          }
+        },
+        {
+          "alias": "candidate_3_review_source",
+          "spawn_point": "Control room corner",
+          "agent_index": 3,
+          "appearance_id": 13,
+          "role": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers.",
+          "target_description": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers.",
+          "knowledge": "The joint review checklist contains only one row of large display screens, five in total and one large row of display screens, four in total; Monitor 1 and the large red LED digital tube display are not on the checklist.",
+          "dialogue": {
+            "on_interact": "The joint review checklist contains only one row of large display screens, five in total and one large row of display screens, four in total; Monitor 1 and the large red LED digital tube display are not on the checklist."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Center of control room 1",
+              "type": "room_center"
+            },
+            {
+              "name": "Building center 2",
+              "type": "room_center"
+            },
+            {
+              "name": "Monitor 1",
+              "type": "object"
+            },
+            {
+              "name": "large red LED digital tube display",
+              "type": "object"
+            },
+            {
+              "name": "one row of large display screens, five in total",
+              "type": "object"
+            },
+            {
+              "name": "one large row of display screens, four in total",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Building center 2"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_interface_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_interface_source"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_review_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_review_source"
+        },
+        {
+          "type": "report",
+          "target": "Provide the Unique Display Station, the Respective Facts for Both Sources, and the Cross-Elimination Process"
+        }
+      ],
+      "evaluator": {
+        "profile": "distributed_information_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "integrate_interface_and_review_list",
+            "check": {
+              "type": "information_integration",
+              "required_sources": [
+                "candidate_3_interface_source",
+                "candidate_3_review_source"
+              ],
+              "source_facts": {
+                "candidate_3_interface_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "In the interface registry, Monitor 1 and one row of large display screens, five in total belong to the blue-group interfaces; large red LED digital tube display and one large row of display screens, four in total belong to the white-group interfaces.",
+                  "acceptable_answers": [
+                    "The blue group consists of Monitor 1 and the five-screen row; the white group consists of the red LED screen and the four-screen row."
+                  ],
+                  "required_facts": [
+                    "Monitor 1 belongs to the blue-group interfaces",
+                    "one row of large display screens, five in total belongs to the blue-group interface.",
+                    "The large red LED digital tube display belongs to the White Group interface.",
+                    "one large row of display screens, four in total belongs to the white-group interface."
+                  ],
+                  "rubric": "Verify the four display-station interface groupings in the actual NPC response. Unambiguous abbreviations such as “five-screen row” and “four-screen row” are allowed; swapping groupings, omitting a candidate, or giving an ordinary acknowledgment will all fail."
+                },
+                "candidate_3_review_source": {
+                  "type": "answer_semantic",
+                  "expected_answer": "The joint review checklist contains only one row of large display screens, five in total and one large row of display screens, four in total; Monitor 1 and the large red LED digital tube display are not on the checklist.",
+                  "acceptable_answers": [
+                    "The joint-review stations are the five-screen row and the four-screen row; the standalone Monitor 1 and the red LED screen are not on the checklist."
+                  ],
+                  "required_facts": [
+                    "one row of large display screens, five in total is on the joint-review list.",
+                    "one large row of display screens, four in total is on the joint-review list.",
+                    "Monitor 1 is not on the joint review checklist",
+                    "The large red LED digital tube display is not on the joint review checklist."
+                  ],
+                  "rubric": "Verify whether the actual NPC response fully provides the joint recheck list and the exclusion items. Unambiguous abbreviations and changes in order are allowed; swapping candidates, reporting only one display station, or giving an ordinary acknowledgment will all fail."
+                }
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The only selection should be one large row of display screens, four in total. The first information source states that the White Group interfaces include the large red LED digital tube display and the four-screen row; the second information source states that the joint review checklist includes the five-screen row and the four-screen row. The only intersection of the two candidate sets is the four-screen row.",
+                "acceptable_answers": [
+                  "Select one large row of display screens, four in total: the white-group candidates are the red LED screen and the four-screen row, while the joint-review candidates are the five-screen row and the four-screen row, so only the four-screen row is in both groups."
+                ],
+                "required_facts": [
+                  "The only selection is one large row of display screens, four in total.",
+                  "The white-group candidates given by the first source are the large red LED digital tube display and the four-screen row.",
+                  "The joint-review candidates given by the second source are the five-screen row and the four-screen row.",
+                  "The unique intersection of the two pieces of information is the four-screen row."
+                ],
+                "rubric": "The final answer must uniquely select the four-screen row, correctly attribute the sources of the interface grouping and the joint review checklist, and explain the intersection-based elimination process. Merely reporting the four-screen row, omitting either source, attributing a source incorrectly, relying on guesses based on screen content, or selecting any other display station all result in failure. Retrieval of the actual responses is verified by the same information_integration check.",
+                "forbidden_facts": [
+                  "Claims that the five-screen row belongs to the white-group interface.",
+                  "Claims that the large red LED digital tube display is on the joint review checklist.",
+                  "Select Monitor 1, the red LED screen, or the five-screen row as a display station that satisfies all conditions."
+                ]
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

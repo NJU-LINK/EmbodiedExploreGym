@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Conditional instruction task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "262_hotel_corridor_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "262_hotel_corridor_conditional_instruction",
+      "setting_id": "262_hotel_corridor_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "navigation",
+        "evidence_based_reporting"
+      ],
+      "language": "Please go to the central rest area on the third floor and ask the short-haired woman wearing a white short-sleeved top and a patterned neckerchief for the guest-room inspection rules. After obtaining the rules, go to the specified inspection point and examine the site, then use report_to_npc to report the observed quantity and the reason for the selection to the recipient corresponding to the condition. Throughout the task, report only to the branch recipient selected by the rules and do not report to the recipient for the other branch.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "rule_issuer",
+          "spawn_point": "npc2_1",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "fixed_conditional_rule",
+          "dialogue": {
+            "on_interact": "After receiving this rule, go to the Room 302 inspection point on the map and inspect the head of the bed. Separately count the total number of pillows placed on the bed near the headboard and the total number of table lamps on the bedside cabinets on both sides of the bed; do not count pendant lights, ceiling lights, or wall lights. If the two quantities are equal and both are nonzero, go to the Elevator Entrance and find the man with fluffy short hair who is wearing sunglasses, a dark red short-sleeved top, and light-colored trousers; otherwise, go to the curtain end of the corridor containing food cart 2 and find the bald man wearing glasses and a black suit. Use report_to_npc to report to the corresponding person the two quantities, whether they satisfy being equal and nonzero, and why that recipient was selected; do not report to the recipient from the other branch."
+          }
+        },
+        {
+          "alias": "receiver_equal",
+          "spawn_point": "npc2_2",
+          "agent_index": 3,
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "target_description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "receiver_other",
+          "spawn_point": "npc1",
+          "agent_index": 4,
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area",
+              "type": "place"
+            },
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "food cart 2",
+              "type": "object"
+            },
+            {
+              "name": "Room 302",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_rule",
+        "issuer": "rule_issuer",
+        "instruction_language": "After receiving this rule, go to the Room 302 inspection point on the map and inspect the head of the bed. Separately count the total number of pillows placed on the bed near the headboard and the total number of table lamps on the bedside cabinets on both sides of the bed; do not count pendant lights, ceiling lights, or wall lights. If the two quantities are equal and both are nonzero, go to the Elevator Entrance and find the man with fluffy short hair who is wearing sunglasses, a dark red short-sleeved top, and light-colored trousers; otherwise, go to the curtain end of the corridor containing food cart 2 and find the bald man wearing glasses and a black suit. Use report_to_npc to report to the corresponding person the two quantities, whether they satisfy being equal and nonzero, and why that recipient was selected; do not report to the recipient from the other branch.",
+        "ordered_targets": [
+          "Room 302"
+        ],
+        "report_target": "receiver_equal"
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Room 302"
+        },
+        {
+          "type": "observe",
+          "target": "Room 302"
+        },
+        {
+          "type": "report",
+          "target": "receiver_equal"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Room 302"
+                },
+                {
+                  "type": "report",
+                  "target": "receiver_equal"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "receiver_other"
+                }
+              ]
+            }
+          },
+          {
+            "id": "branch_report_basis",
+            "check": {
+              "type": "report_semantic",
+              "target": "receiver_equal",
+              "expected_answer": "There are two pillows at the head of the bed in Room 302, and the bedside cabinet on each side has one table lamp, for a total of two lamps. The pillow count of 2 equals the table-lamp count of 2, and both are nonzero; therefore, choose the man at the Elevator Entrance who is wearing sunglasses, a dark red short-sleeved shirt, and light-colored trousers, and report to you.",
+              "acceptable_answers": [
+                "There are two pillows at the head of the bed in Room 302, and the bedside cabinet on each side has one table lamp, for a total of two lamps. The pillow count of 2 equals the table-lamp count of 2, and both are nonzero; therefore, choose the man at the Elevator Entrance who is wearing sunglasses, a dark red short-sleeved shirt, and light-colored trousers, and report to you.",
+                "In Room 302, I counted a total of two bedside lamps and two pillows. Both categories have a count of 2, satisfying the rule that the quantities are equal and nonzero, so I came to the Elevator Entrance to report to you as required."
+              ],
+              "required_facts": [
+                "The total number of pillows placed at the head of the bed in Room 302 is 2.",
+                "There is 1 table lamp on each bedside cabinet on the two sides of the bed, for a total of 2; ceiling lights and wall lights are not counted.",
+                "2=2 and is nonzero, satisfying the true branch of the received rule.",
+                "The correct branch is the man at the Elevator Entrance who is wearing a dark red short-sleeved top and light-colored trousers; when successfully reporting to him, “you” may be used to refer to him."
+              ],
+              "forbidden_facts": [
+                "Say that there are 1, 3, or zero pillows or bedside lamps.",
+                "Include non-table-lamp light fixtures in the count of bedside table lamps.",
+                "State that the quantities are unequal or that the report should be made to the man in a black suit at the end of the corridor."
+              ],
+              "rubric": "Only the content of the current successful report_to_npc sent to the actual recipient is checked: it must completely and correctly provide every specified observation quantity, calculation/relationship judgment, and how these determine the branch. Equivalent wording is allowed; there is no requirement to repeat the issuer's exact words or the person's appearance. verified_recipient may resolve the referent of “you,” but it cannot supply missing facts or reasons. Merely selecting the correct recipient, fabricating any quantity, omitting an item, making a logical error, or explicitly selecting another recipient all fail. The actual acceptance of the task, the post-acceptance checkpoint order, and reporting for an incorrect branch are verified by an independent ordered_sequence check; these actions are not inferred from self-reported claims in the current report."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

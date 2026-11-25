@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "200_supermarket_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/200_supermarket_dialogue_handoff.json",
+    "task_sha256": "5fd0dbcec1de0898eb333d17688c65c788a83b1a905f3802ba9a58b9608d5eb3"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now handing you the 1 cleaning supplies replenishment request form that must be delivered this time. Please deliver this material to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans between the shelves displaying large bottles of laundry supplies on the sales floor. When delivering it, clearly state the material's name and quantity, and explicitly say that you are handing it to her."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is a cleaning supplies replenishment request form",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

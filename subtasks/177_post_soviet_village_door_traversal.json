@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "task_id": "177_post_soviet_village_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/177_post_soviet_village_door_traversal.json",
+    "task_sha256": "b5fae154c9538ce54821a8cd234d0e112dd09da27c502b12ee71f4dcdc2269e4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: street to Wooden house courtyard",
+      "parameters": {
+        "target": "House B courtyard gate",
+        "action": "cross_door",
+        "door_pair": "House B courtyard gate",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "semantic_transition": {
+          "from_region": "street",
+          "to_region": "Wooden house courtyard"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from the person inside",
+      "parameters": {
+        "target": "local_informant",
+        "expected_response": "The snow-clearing assembly is at 9:00 tomorrow morning, beside the Water Tower at the village entrance."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: Wooden house courtyard to street",
+      "parameters": {
+        "target": "House B courtyard gate",
+        "action": "cross_door",
+        "door_pair": "House B courtyard gate",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "semantic_transition": {
+          "from_region": "Wooden house courtyard",
+          "to_region": "street"
+        },
+        "side_label_policy": "source_side and destination_side retain the task's internal door-pair labels. Do not interpret them directly as physical indoor and outdoor regions. Verify them against the matching runtime records and semantic regions in the task; do not reverse the geometric sides without evidence."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "After exiting, relay all the acquired information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Assemble at 9:00 tomorrow morning",
+            "Assemble beside the Water Tower at the village entrance"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

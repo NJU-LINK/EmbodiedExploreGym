@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Instruction revision task in Modular Building.",
+  "task_settings": {
+    "setting_id": "134_modular_building_instruction_revision",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald man wearing glasses, a burgundy turtleneck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "134_modular_building_instruction_revision",
+      "setting_id": "134_modular_building_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "instruction_revision",
+        "npc_visual_identification",
+        "phase_aware_checkpoint_visits",
+        "preserved_obligation_tracking"
+      ],
+      "language": "Please complete this neighborhood round of visits. First, find the man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants around intersection 5 and receive the initial arrangements from him in person, then complete this round's tasks according to the adjustments provided by the coordinator along the way. The map lists the available candidate stops; personnel will specify the particular required stops and changes. Register a visit to each stop at its mapped location; merely passing along a road does not count as an additional stop. Choose the roads yourself.",
+      "start": {
+        "point_name": "Crosswalk 2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "initial_dispatcher",
+          "agent_index": 2,
+          "spawn_point": "NPC6",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "The tasks and locations for this round are as follows: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located. “Rest-Point Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn.",
+          "dialogue": {
+            "on_interact": "The tasks and locations for this round are as follows: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located. “Rest-Point Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn."
+          }
+        },
+        {
+          "alias": "revision_dispatcher",
+          "agent_index": 3,
+          "spawn_point": "NPC7",
+          "appearance_id": 14,
+          "role": "bald man wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "target_description": "bald man wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "knowledge": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Crosswalk 2",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 7",
+              "type": "place"
+            },
+            {
+              "name": "bench 3",
+              "type": "place"
+            },
+            {
+              "name": "Crosswalk 18",
+              "type": "place"
+            },
+            {
+              "name": "intersection 5",
+              "type": "place"
+            },
+            {
+              "name": "Street E_2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "126_s2_017_modular_building_instruction-revision_delta_state_v1_update",
+        "issuer": "revision_dispatcher",
+        "instruction_language": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 18"
+        },
+        {
+          "type": "search_person",
+          "target": "bald man wearing glasses, a burgundy turtleneck top, and gray trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Crosswalk 7"
+        },
+        {
+          "type": "goto_point",
+          "target": "bench 3"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revision_obligations",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_dispatcher",
+              "update_issuer": "revision_dispatcher",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The tasks and locations for this round are as follows: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located. “Rest-Point Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn.",
+                "acceptable_answers": [
+                  "The tasks and locations for this round are as follows: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located. “Rest-Point Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn."
+                ],
+                "required_facts": [
+                  "The correspondence between tasks and registration locations is: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.”",
+                  "After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after everything is complete; order within the same stage is unrestricted.",
+                  "The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located.",
+                  "“Rest-Point Inspection” must be logged after the subsequent arrangements are first obtained; visiting early is not a violation, but cannot count toward this stage.",
+                  "Handle “Crossing Inspection” at any time after receiving the arrangements; subsequent adjustments take priority.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "“Crossing Inspection” is moved to “Crosswalk 7.”",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "Crosswalk 18"
+              ],
+              "after_update_points": [
+                "Crosswalk 7",
+                "bench 3"
+              ],
+              "cancelled_points": [
+                "Crosswalk 2"
+              ],
+              "required_points": [
+                "bench 3"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

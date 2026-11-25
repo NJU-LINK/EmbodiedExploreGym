@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "171_post_soviet_village_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/171_post_soviet_village_deliver_report.json",
+    "task_sha256": "a5a67197de32497de8b9826b79994bcd589e437bb0b0a533d58f8b031ab63960"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "This registration covers the van by the roadside outside the blue wooden house and the facade of the adjacent wooden house: report the vehicle body's main color, whether there is snow on the roof, and how many windows are on the road-facing gable of the blue wooden house. Before reporting, pass through the Road B_2 section on the map, follow the road toward the woodland outside the village, pass the area around the cylindrical roadside tower, and find the Bald Male Figure Wearing a Gray Suit with a Burgundy Turtleneck Underneath on the woodland road continuing uphill. Tell him all 3 facts together. The registration items remain unchanged."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The main body color of the roadside van is olive green or military green There is white snow on the roof of this roadside van",
+      "parameters": {
+        "required_facts": [
+          "The main body color of the roadside van is olive green or military green",
+          "There is white snow on the roof of this roadside van"
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The street-facing gable of the adjacent blue wooden house has a total of 3 windows",
+      "parameters": {
+        "required_facts": [
+          "The street-facing gable of the adjacent blue wooden house has a total of 3 windows"
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Car A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Car A",
+        "location": [
+          -153579.09,
+          -120523.88,
+          4955.895
+        ],
+        "point_aliases": [
+          "Car A",
+          "Car A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

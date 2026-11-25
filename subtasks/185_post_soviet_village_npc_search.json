@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "185_post_soviet_village_npc_search",
+  "task_type": "npc_search",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/185_post_soviet_village_npc_search.json",
+    "task_sha256": "e4c4342b4ee4513c704f8ec0c7aa38e9d76904662955047e3dbf0b2a53571438"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_r",
+        "expected_response": "I am responsible for the nighttime inspection. Tonight's assembly time is 20:30.",
+        "candidate_locations": {
+          "person_m": [
+            -155037.747,
+            -111383.684,
+            4888.283
+          ],
+          "person_r": [
+            -157156.939,
+            -112030.669,
+            4872.803
+          ],
+          "person_k": [
+            -154453.31,
+            -112886.602,
+            4857.274
+          ]
+        },
+        "interaction_radius_cm": 150,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for the nighttime inspection. Tonight's assembly time is 20:30.",
+          "required_facts": [
+            "The speaker is responsible for nighttime inspection",
+            "Tonight's assembly time is 20:30"
+          ],
+          "rubric": "The actual response must confirm both the responsibility being sought and the complete time; denying that responsibility, mentioning only the time, or merely claiming to know the person responsible all fail."
+        },
+        "interaction_policy": {
+          "radius_cm": 150,
+          "height_tolerance_cm": 80
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Nighttime inspection: tonight's assembly time is 20:30"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

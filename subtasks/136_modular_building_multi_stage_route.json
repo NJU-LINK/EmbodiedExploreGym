@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "136_modular_building_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/136_modular_building_multi_stage_route.json",
+    "task_sha256": "9e4d37bbfdf48202b0a67cb835bf69f6a65e3ee1875690ef3705ef3551439fe4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "This visit has 3 stops: Crosswalk 2 is last; Street A_2 is after Street A_1 and before Crosswalk 2. Simply arrive at the 3 stops in this order. After completing them, go near intersection 5 and give 1 concluding report to the bald man wearing glasses, a dark charcoal-gray suit, and a black turtleneck. This is always the same set of arrangements; asking again only repeats it, and completed stops do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Street A_1",
+      "parameters": {
+        "target": "Street A_1"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Street A_2",
+      "parameters": {
+        "target": "Street A_2"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Crosswalk 2",
+      "parameters": {
+        "target": "Crosswalk 2"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_1_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

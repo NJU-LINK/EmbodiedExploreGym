@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "task_id": "163_museum_spatial_memory_return",
+  "task_type": "spatial_memory_return",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/163_museum_spatial_memory_return.json",
+    "task_sha256": "bf33894c52e144e28190748e229d2d6785883d80820009a7298a854d0c29049b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Initial observation: from the starting position, inspect your location relative to the large sunflower painting on the end wall and the nearby pillar and seats",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "1st-floor exhibition hall_1",
+        "location": [
+          -919.151,
+          2.746,
+          -611.725
+        ],
+        "actual_start_override": true,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route observation stop: stop in the open area directly opposite the two side-by-side black-and-white portraits on the left wall and look around",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "exhibition hall",
+        "location": [
+          138.652,
+          -54.54,
+          -611.725
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "look_around"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Route observation stop: stop before the group of pillars ahead on the right and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Pillar 3_1",
+        "location": [
+          937.528,
+          78.016,
+          -611.725
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Route observation stop: stop in front of the bottom step of the large staircase and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Stairs",
+        "location": [
+          2298.829,
+          -256.522,
+          -610.79
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Spatial requirement: stop beside the closed door under the green exit sign",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "emergency exit 2",
+        "location": [
+          2253.02,
+          -453.274,
+          -610.611
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": false,
+        "observation_mode": "not_required"
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "A",
+      "title": "Obtain the complete return instructions from the correct NPC",
+      "parameters": {
+        "target": "return_instruction_staff",
+        "expected_response": "Please return along the same route you just took to the location where you initially started this time, and stop there to finish; there is no need to come back and report to me.",
+        "npc_location": [
+          2253.02,
+          -453.274,
+          -610.611
+        ],
+        "interaction_radius_cm": 160,
+        "height_tolerance_cm": 30,
+        "interaction_policy": {
+          "radius_cm": 160,
+          "height_tolerance_cm": 30
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Finish at rest within 2 m of the actual starting position",
+      "parameters": {
+        "target": "actual_episode_start",
+        "action": "return_endpoint",
+        "arrival_radius_cm": 200,
+        "distance_metric": "xyz_euclidean",
+        "start_reference": "actual_initial_ego_pose",
+        "finish_reference": "successful_settled_finish_task_pose",
+        "npc_target": "return_instruction_staff",
+        "preceding_interaction_required": true,
+        "reverse_route_required": false,
+        "return_checkpoint_order_required": false,
+        "scoring_contract": "interaction_and_return_200cm_v1"
+      }
+    }
+  ]
+}

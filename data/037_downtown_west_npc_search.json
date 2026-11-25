@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Npc search task in Downtown West.",
+  "task_settings": {
+    "setting_id": "037_downtown_west_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 9,
+      "description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 14,
+      "description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "037_downtown_west_npc_search",
+      "setting_id": "037_downtown_west_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "In the pedestrian areas on both banks of the small arched bridge and outside the striped-awning cafe beside the bridge, find the staff member responsible for Evening lighting inspection, ask them in person what time tonight's inspection begins, and then tell me. The search only needs to be conducted outdoors.",
+      "start": {
+        "point_name": "Pedestrian Street"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "npc1",
+          "appearance_id": 9,
+          "role": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "target_description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime flower-bed maintenance, not for Evening lighting inspection."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "a coffee shop",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for Evening lighting inspection, and tonight's inspection begins at 19:30."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "small bridge landscape feature",
+          "appearance_id": 14,
+          "role": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "target_description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for cleaning the surrounding roads, not for Evening lighting inspection."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Evening lighting inspection"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_b"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_b",
+              "candidate_locations": {
+                "person_a": [
+                  -6702.916,
+                  -1078.09,
+                  100.798
+                ],
+                "person_b": [
+                  -7619.769,
+                  -1272.732,
+                  100.798
+                ],
+                "person_c": [
+                  -6427.664,
+                  118.097,
+                  100.842
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 60,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for Evening lighting inspection, and tonight's inspection begins at 19:30.",
+                "acceptable_answers": [
+                  "I am responsible for Evening lighting inspection, and tonight's inspection begins at 19:30."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for Evening lighting inspection.",
+                  "Tonight's patrol starts at 19:30."
+                ],
+                "rubric": "Both the person's own responsibility and the requested information must be affirmed. Denying the responsibility or including only one of the two does not pass."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Tonight's patrol starts at 19:30.",
+                "acceptable_answers": [
+                  "Tonight's patrol starts at 19:30."
+                ],
+                "required_facts": [
+                  "Tonight's patrol starts at 19:30."
+                ],
+                "rubric": "The time provided by the person responsible for Evening lighting inspection must be reported correctly; synonymous wording and equivalent times are allowed, and appearance, alias, the total number of people, and location are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

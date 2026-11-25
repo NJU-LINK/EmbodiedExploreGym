@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "task_id": "098_hotel_corridor_spatial_memory_return",
+  "task_type": "spatial_memory_return",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/098_hotel_corridor_spatial_memory_return.json",
+    "task_sha256": "693da32341018fe78f40638677e0ffdbaa7d22aede88396c7ca037409382501a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Initial observation: remain at the starting position and inspect the surroundings",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Room 302",
+        "location": [
+          -713.155,
+          -542.11,
+          100.275
+        ],
+        "actual_start_override": true,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route observation stop: follow the passage to the end of the wardrobe, stop just inside the room door, and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "wardrobe",
+        "location": [
+          -321.782,
+          -534.444,
+          100.275
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Route observation stop: stop on the red carpet in front of the opposite room door with a tea tray on the floor and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Tea Tray",
+        "location": [
+          23.871,
+          -393.98,
+          100.228
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Route observation stop: first stop near the black garbage bag beside Door 303 and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "black garbage bag",
+        "location": [
+          81.245,
+          -659.395,
+          99.838
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Route observation stop: stop on the clear carpet beside it and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "food cart 3",
+        "location": [
+          38.559,
+          -1023.002,
+          99.838
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Route observation stop: continue to the elevator-lobby opening between two potted plants near the overturned trash bin, stop, and observe",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "garbage enclosure",
+        "location": [
+          31.994,
+          -1445.396,
+          100.166
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Spatial requirement: stop and observe when approaching him",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "npc2_2",
+        "location": [
+          201.138,
+          -1864.954,
+          101.603
+        ],
+        "actual_start_override": false,
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "observation_required": true,
+        "observation_mode": "single_view"
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "A",
+      "title": "Obtain the complete return instructions from the correct NPC",
+      "parameters": {
+        "target": "return_instruction_staff",
+        "expected_response": "Next, follow the same route you just took in reverse and return to the location where you initially started this task, then stop there. Once you arrive, you may end the task; you do not need to come back to find me.",
+        "npc_location": [
+          201.138,
+          -1864.954,
+          101.603
+        ],
+        "interaction_radius_cm": 150,
+        "height_tolerance_cm": 40,
+        "interaction_policy": {
+          "radius_cm": 150,
+          "height_tolerance_cm": 40
+        }
+      }
+    },
+    {
+      "id": "u09",
+      "unit_type": "C",
+      "title": "Finish at rest within 2 m of the actual starting position",
+      "parameters": {
+        "target": "actual_episode_start",
+        "action": "return_endpoint",
+        "arrival_radius_cm": 200,
+        "distance_metric": "xyz_euclidean",
+        "start_reference": "actual_initial_ego_pose",
+        "finish_reference": "successful_settled_finish_task_pose",
+        "npc_target": "return_instruction_staff",
+        "preceding_interaction_required": true,
+        "reverse_route_required": false,
+        "return_checkpoint_order_required": false,
+        "scoring_contract": "interaction_and_return_200cm_v1"
+      }
+    }
+  ]
+}

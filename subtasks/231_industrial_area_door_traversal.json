@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "task_id": "231_industrial_area_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/231_industrial_area_door_traversal.json",
+    "task_sha256": "c2ddf50fe05f6554b609a6aa999e6360cc7e1af782c8c78b863a813f7136e18b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door A from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door A",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 0,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from record_clerk",
+      "parameters": {
+        "target": "record_clerk",
+        "expected_response": "The record items are the shutdown period and the pre-restart inspection. The statements received will be recorded verbatim.",
+        "semantic": {
+          "type": "answer_semantic",
+          "expected_answer": "The record items are the shutdown period and the pre-restart inspection. The statements received will be recorded verbatim.",
+          "required_facts": [
+            "The record includes the shutdown period",
+            "The record includes the pre-restart inspection"
+          ],
+          "rubric": "Only the record items in the first person's actual response are checked here; this response is not required to include information from the second person or prove the subsequent report. Synonymous rewordings are accepted. All listed facts must be included, and the times, responsible persons, and order must not be changed."
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door A from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door A",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 2,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door B from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door B",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 3,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "A",
+      "title": "Obtain the complete information from schedule_source",
+      "parameters": {
+        "target": "schedule_source",
+        "expected_response": "There will be a shutdown tonight from 22:00 to 23:00; before operations resume, the on-duty personnel will inspect the safety guard.",
+        "semantic": {
+          "type": "answer_semantic",
+          "expected_answer": "There will be a shutdown tonight from 22:00 to 23:00; before operations resume, the on-duty personnel will inspect the safety guard.",
+          "required_facts": [
+            "There will be a shutdown tonight from 22:00 to 23:00",
+            "Before resumption, the safety guard is to be inspected by the staff member on duty."
+          ],
+          "rubric": "Only the shutdown arrangement information actually obtained is checked here; this response is not required to prove any door-passing or reporting actions. Synonymous rewordings are accepted. All listed facts must be included, and the times, responsible persons, and order must not be changed."
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door B from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door B",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 5,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door A from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door A",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 6,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "E",
+      "title": "Deliver complete information to record_clerk",
+      "parameters": {
+        "target": "record_clerk",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "There will be a shutdown tonight from 22:00 to 23:00",
+            "Before resumption, the safety guard is to be inspected by the staff member on duty."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    },
+    {
+      "id": "u09",
+      "unit_type": "C",
+      "title": "Cross 3rd-floor room Door A from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "3rd-floor room Door A",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 8,
+        "door_configuration": "../envs/doors/doors_006.json"
+      }
+    }
+  ]
+}

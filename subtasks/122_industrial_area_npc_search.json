@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "task_id": "122_industrial_area_npc_search",
+  "task_type": "npc_search",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/122_industrial_area_npc_search.json",
+    "task_sha256": "c011129c78b7ee1bbad735bdbd56b9a84679dabbb4b3a0281ce0e807aaaf09c7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7.",
+        "candidate_locations": {
+          "person_a": [
+            665.73,
+            -1678.295,
+            561.15
+          ],
+          "person_b": [
+            -370.332,
+            -2108.545,
+            561.15
+          ]
+        },
+        "interaction_radius_cm": 100,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7.",
+          "acceptable_answers": [
+            "I am responsible for training sign-in. The registration passphrase this time is Green Pine No. 7.",
+            "I am responsible for training sign-in, and the passphrase is Green Pine No. 7."
+          ],
+          "required_facts": [
+            "The speaker themself is responsible for training sign-in",
+            "The registration passphrase is Green Pine No. 7"
+          ],
+          "rubric": "The response must confirm the speaker's own responsibility and provide the complete passphrase; giving only the responsibility or denying the responsibility does not pass."
+        },
+        "interaction_policy": {
+          "radius_cm": 100,
+          "height_tolerance_cm": 80
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The training sign-in registration passphrase is Green Pine No. 7"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

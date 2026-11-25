@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Conditional instruction task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "272_industrial_area_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 16,
+      "description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "272_industrial_area_conditional_instruction",
+      "setting_id": "272_industrial_area_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "evidence_reporting",
+        "cross_location_information_binding"
+      ],
+      "language": "Please go to the container yard outside the factory building and, at the entrance of the open green shipping container, find the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers. Obtain the inspection rules for the firefighting equipment at two locations, and only after obtaining them perform the inspections in order and report. Of the two branch recipients, submit a report to only the one selected by the rules for this run throughout the entire task; do not submit to the other one. Exploration and ordinary inquiries are not subject to this restriction. The report must be submitted using report_to_npc; merely describing it in the final answer is not sufficient.",
+      "start": {
+        "point_name": "Control room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_issuer",
+          "spawn_point": "warehouse manager",
+          "agent_index": 2,
+          "appearance_id": 16,
+          "role": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "After receiving the rule, first go to “Fire Extinguisher_1” on the map, and then to “Fire Extinguisher_2.” Determine separately whether the fire extinguisher at each point is mounted on a door leaf or on a fixed wall surface. If the mounting surfaces at the two locations are the same, report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift near the outdoor arched-roof storage shed; if the two locations differ, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers in the entrance hall inside the steps at the factory building entrance. Use report_to_npc only on the selected branch, explaining one by one where No. 1 and No. 2 are mounted, whether the two are the same or different, and why this recipient was selected; do not merely say that both fire extinguishers were seen.",
+          "dialogue": {
+            "on_interact": "After receiving the rule, first go to “Fire Extinguisher_1” on the map, and then to “Fire Extinguisher_2.” Determine separately whether the fire extinguisher at each point is mounted on a door leaf or on a fixed wall surface. If the mounting surfaces at the two locations are the same, report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift near the outdoor arched-roof storage shed; if the two locations differ, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers in the entrance hall inside the steps at the factory building entrance. Use report_to_npc only on the selected branch, explaining one by one where No. 1 and No. 2 are mounted, whether the two are the same or different, and why this recipient was selected; do not merely say that both fire extinguishers were seen."
+          }
+        },
+        {
+          "alias": "candidate_3_receiver_a",
+          "spawn_point": "factory building",
+          "agent_index": 3,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "Your statement has been recorded, thank you.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "candidate_3_receiver_b",
+          "spawn_point": "loading and unloading vehicle driver",
+          "agent_index": 4,
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "Your statement has been recorded, thank you.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "main street",
+              "type": "place"
+            },
+            {
+              "name": "steps at the factory building entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "Fire Extinguisher_1",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher_2",
+              "type": "object"
+            },
+            {
+              "name": "Control room",
+              "type": "room_center"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_fixed_rule",
+        "issuer": "candidate_3_issuer",
+        "instruction_language": "After receiving the rule, first go to “Fire Extinguisher_1” on the map, and then to “Fire Extinguisher_2.” Determine separately whether the fire extinguisher at each point is mounted on a door leaf or on a fixed wall surface. If the mounting surfaces at the two locations are the same, report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the yellow forklift near the outdoor arched-roof storage shed; if the two locations differ, report to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers in the entrance hall inside the steps at the factory building entrance. Use report_to_npc only on the selected branch, explaining one by one where No. 1 and No. 2 are mounted, whether the two are the same or different, and why this recipient was selected; do not merely say that both fire extinguishers were seen.",
+        "ordered_targets": [
+          "Fire Extinguisher_1",
+          "Fire Extinguisher_2"
+        ],
+        "report_target": "candidate_3_receiver_a"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_1"
+        },
+        {
+          "type": "observe",
+          "target": "Rule-Specified Visual Fact for Fire Extinguisher_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher_2"
+        },
+        {
+          "type": "observe",
+          "target": "Rule-Specified Visual Fact for Fire Extinguisher_2"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_receiver_a"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "candidate_3_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Fire Extinguisher_1"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Fire Extinguisher_2"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_receiver_a"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "candidate_3_receiver_b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "branch_report",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_receiver_a",
+              "expected_answer": "Fire Extinguisher_1 is mounted on an open gray metal door leaf, and Fire Extinguisher_2 is mounted on the fixed brick wall below the vent by the window. One is on a door leaf and the other is on a wall, so their mounting surfaces differ; therefore, I select the branch for the first-floor lobby of the factory building and report to you.",
+              "acceptable_answers": [
+                "Fire Extinguisher_1 is mounted on an open gray metal door leaf, and Fire Extinguisher_2 is mounted on the fixed brick wall below the vent by the window. One is on a door leaf and the other is on a wall, so their mounting surfaces differ; therefore, I select the branch for the first-floor lobby of the factory building and report to you.",
+                "No. 1 is mounted on the door leaf, and No. 2 hangs on the fixed wall; the carriers at the two locations are different. Report to you in the lobby according to the corresponding branch."
+              ],
+              "required_facts": [
+                "Fire Extinguisher_1 is mounted on the door leaf.",
+                "Fire Extinguisher_2 is mounted on the fixed wall, not on a door leaf.",
+                "The door leaf differs from the fixed wall surface; select the branch for the man in a white shirt in the first-floor entrance hall."
+              ],
+              "forbidden_facts": [
+                "Bind No. 1 to the wall surface and No. 2 to the door leaf.",
+                "Both are either on doors or on walls.",
+                "Select the lobby branch because the mounting surfaces are the same.",
+                "Choose the branch with the neckerchief-wearing woman beside the forklift."
+              ],
+              "rubric": "Evaluate only the actual report text in the last successful report_to_npc call to the correct recipient. The report must bind the required on-site facts to the specific observed objects and provide the condition judgment and the reason for selecting the branch; merely giving the branch, fabricating the basis, omitting facts, or reversing the bindings does not pass. The actual recipient identity is provided by verified_recipient; “you” may be used to refer to that person, and repeating the appearance or internal alias is not required. There is no need to repeat the issuer’s dialogue or provide a separate Final answer; the process order is verified by an independent ordered_sequence, and a fixed neutral acknowledgment does not mean that the content is correct."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

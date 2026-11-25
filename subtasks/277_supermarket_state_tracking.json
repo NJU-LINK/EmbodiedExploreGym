@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "task_id": "277_supermarket_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/277_supermarket_state_tracking.json",
+    "task_sha256": "d03ebfc42efeacb37d90a0b5f709065fc8d93e7714a54796c76854891fb675e0"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from seating_source",
+      "parameters": {
+        "target": "seating_source",
+        "expected_response": "I am responsible for the entrance-seating portion: inspect the indoor rest area near the main entrance and record the number of seats in the long row of connected seats directly against the glass window beside the main entrance and the main color of their seat surfaces; then, in the same rest area away from the window and toward the checkout counters, record the number of seats in the separate short row of connected seats beside the advertising sign and garbage bin. These are the seats in the entrance rest area, not the seats beside the bakery counter. After obtaining both colleagues' checklists and completing the observations, report the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from checkout_source",
+      "parameters": {
+        "target": "checkout_source",
+        "expected_response": "I am responsible for the checkout-equipment portion: among the row of checkout counters inside the main entrance, find the one with the hanging No. 3 sign and separately record the main colors of the cash register's main housing, the conveyor belt, and the large side panel of the cabinet. The housing does not include the screen or buttons. Combine these with the entrance-seating records, use report_to_npc to submit the complete record to the male colleague wearing dark sunglasses, a dark gray crew-neck top, and light gray work trousers near the shelves of bagged snacks on the sales floor, and also include the full record in the Final answer."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The long connected bench seats along the window have four seats. / The seat surfaces of this long row of connected chairs placed against the window are green",
+      "parameters": {
+        "required_facts": [
+          "The long connected bench seats along the window have four seats.",
+          "The seat surfaces of this long row of connected chairs placed against the window are green"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: rest area 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area 1",
+        "location": [
+          -548.723,
+          1528.042,
+          98.866
+        ],
+        "point_aliases": [
+          "rest area 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The standalone short row of connected seats beside the advertising board and garbage bin has two seats.",
+      "parameters": {
+        "required_facts": [
+          "The standalone short row of connected seats beside the advertising board and garbage bin has two seats."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Final object facts: At the checkout counter with the hanging No. 3 sign, the main housing of the cash register is gray or dark gray.",
+      "parameters": {
+        "required_facts": [
+          "At the checkout counter with the hanging No. 3 sign, the main housing of the cash register is gray or dark gray."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Visit inspection reference: turnstile area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "turnstile area",
+        "location": [
+          348.057,
+          1331.898,
+          98.866
+        ],
+        "point_aliases": [
+          "turnstile area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "B",
+      "title": "Final object facts: The conveyor belt of checkout counter No. 3 is black / The large side panel of the cabinet of checkout counter No. 3 is orange or orange-brown",
+      "parameters": {
+        "required_facts": [
+          "The conveyor belt of checkout counter No. 3 is black",
+          "The large side panel of the cabinet of checkout counter No. 3 is orange or orange-brown"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    }
+  ]
+}

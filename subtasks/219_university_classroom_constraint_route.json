@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "task_id": "219_university_classroom_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/219_university_classroom_constraint_route.json",
+    "task_sha256": "7f08e58d64af0f1c89681fa89a26b86b6f89e3271e032f395c7499ef79a94062"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Exit Station Beside the Bin",
+      "parameters": {
+        "target": "Exit Station Beside the Bin",
+        "action": "confirm_station",
+        "claimed_station": "Exit Station Beside the Bin",
+        "geometry": {
+          "location": [
+            -1195.565,
+            -962.209,
+            108.275
+          ],
+          "point_name": "garbage bin"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: Fire Exit Station",
+      "parameters": {
+        "target": "Fire Exit Station",
+        "action": "confirm_station",
+        "claimed_station": "Fire Exit Station",
+        "geometry": {
+          "location": [
+            828.088,
+            -793.333,
+            127.439
+          ],
+          "point_name": "Fire Extinguisher"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: front-row side-aisle station",
+      "parameters": {
+        "target": "front-row side-aisle station",
+        "action": "confirm_station",
+        "claimed_station": "front-row side-aisle station",
+        "geometry": {
+          "location": [
+            1131.359,
+            -180.962,
+            148.168
+          ],
+          "point_name": "book"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: back-row right-corner station",
+      "parameters": {
+        "target": "back-row right-corner station",
+        "action": "confirm_station",
+        "claimed_station": "back-row right-corner station",
+        "geometry": {
+          "location": [
+            1666.439,
+            1513.698,
+            408.275
+          ],
+          "point_name": "Classroom corner"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Record a valid station confirmation: back-row left-corner station",
+      "parameters": {
+        "target": "back-row left-corner station",
+        "action": "confirm_station",
+        "claimed_station": "back-row left-corner station",
+        "geometry": {
+          "location": [
+            -1781.758,
+            1734.101,
+            408.275
+          ],
+          "point_name": "Classroom"
+        },
+        "arrival_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "allow_region_overlap": true
+      }
+    }
+  ]
+}

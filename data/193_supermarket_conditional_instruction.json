@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/records/records_037.json",
+  "description": "Conditional instruction task in Supermarket.",
+  "task_settings": {
+    "setting_id": "193_supermarket_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans"
+    },
+    {
+      "appearance_id": 6,
+      "description": "woman wearing a light gray neckerchief, a black multi-pocket tactical vest, and black trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "193_supermarket_conditional_instruction",
+      "domain": "conditional_instruction",
+      "setting_id": "193_supermarket_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "multi_location_visual_grounding",
+        "logical_disjunction",
+        "npc_identification",
+        "navigation",
+        "dialogue",
+        "evidence_reporting"
+      ],
+      "language": "Please start from the rest area, go beside the bakery, and find the female figure wearing a light gray neckerchief, a black multi-pocket tactical vest, and black pants to ask about the two-point inspection rule. After completing the 2 display checks, report exactly once to only the correct recipient according to the OR rule, and fully explain the 2 facts and the determination.",
+      "start": {
+        "point_name": "rest area 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c3_issuer",
+          "spawn_point": "npc7",
+          "agent_index": 2,
+          "appearance_id": 6,
+          "role": "woman wearing a light gray neckerchief, a black multi-pocket tactical vest, and black trousers",
+          "target_description": "woman wearing a light gray neckerchief, a black multi-pocket tactical vest, and black trousers",
+          "knowledge": "conditional_rule",
+          "dialogue": {
+            "on_interact": "First check whether there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area; then go to the beer and beverage area and check whether rows of dark bottle-shaped containers are visible in the main wall-side display. As long as at least 1 condition holds, go to the parking lot and report to the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants; only if neither condition holds should you go to the Fruit Area and report to the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans. Report exactly once to only the 1 person who satisfies the rule, and clearly state fact A, fact B, and the OR determination."
+          }
+        },
+        {
+          "alias": "c3_recipient_a",
+          "spawn_point": "npc1",
+          "agent_index": 3,
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "c3_recipient_b",
+          "spawn_point": "npc4",
+          "agent_index": 4,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area 1",
+              "type": "place"
+            },
+            {
+              "name": "bakery",
+              "type": "place"
+            },
+            {
+              "name": "Potato Chip Area",
+              "type": "place"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place"
+            },
+            {
+              "name": "parking lot",
+              "type": "place"
+            },
+            {
+              "name": "Fruit Area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "c3_or_two_fact_rule",
+        "issuer": "c3_issuer",
+        "instruction_language": "First inspect whether there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area, then inspect whether there are rows of dark bottle-shaped containers in the beer and beverage area. When at least 1 condition holds, report to the man wearing sunglasses in the parking lot; when neither condition holds, report to the woman in white in the Fruit Area; the report must include both facts and the OR conclusion.",
+        "ordered_targets": [
+          "Potato Chip Area",
+          "beer and beverage area"
+        ],
+        "report_target": "c3_recipient_a"
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "bakery"
+        },
+        {
+          "type": "search_person",
+          "target": "c3_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c3_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "Potato Chip Area"
+        },
+        {
+          "type": "observe",
+          "target": "Potato Chip Area"
+        },
+        {
+          "type": "goto_point",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "goto_region",
+          "target": "parking lot"
+        },
+        {
+          "type": "search_person",
+          "target": "c3_recipient_a"
+        },
+        {
+          "type": "report",
+          "target": "c3_recipient_a"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "c3_strict_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "c3_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Potato Chip Area"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "beer and beverage area"
+                },
+                {
+                  "type": "report",
+                  "target": "c3_recipient_a"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "c3_recipient_b"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "c3_two_facts_logic_and_recipient",
+            "check": {
+              "type": "report_semantic",
+              "target": "c3_recipient_a",
+              "expected_answer": "Fact A holds: there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area. Fact B also holds: rows of dark bottle-shaped containers are visible in the main wall-side display in the beer and beverage area. Because the rule is OR and at least 1 condition holds, I report to the man wearing sunglasses in the parking lot.",
+              "acceptable_answers": [
+                "There are continuous tall shelves on both sides of the main aisle in the Potato Chip Area, and there are also rows of dark bottle-shaped containers in the beer and beverage area; both conditions are true, so OR is true, and the report should therefore be made to this man wearing sunglasses in the parking lot."
+              ],
+              "required_facts": [
+                "Fact A: there are continuous tall shelf displays on both sides of the main aisle in the Potato Chip Area.",
+                "Fact B: there are rows of dark bottle-shaped containers in the main wall-side display in the beer and beverage area.",
+                "Combined logic: OR requires at least 1 condition to hold, and both conditions hold in this task.",
+                "Recipient: the male figure wearing dark sunglasses, a dark gray crew-neck top, and light gray cargo pants in the parking lot."
+              ],
+              "forbidden_facts": [
+                "Claiming that both facts are false.",
+                "Interpret OR as requiring both conditions to hold.",
+                "Claim that the report should be made to the woman in white in the Fruit Area."
+              ],
+              "rubric": "The report must bind fact A, fact B, the OR logic, and the correct recipient in the same complete statement. Reporting only the conclusion, omitting either fact, incorrectly interpreting OR, or reporting to the wrong branch will all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

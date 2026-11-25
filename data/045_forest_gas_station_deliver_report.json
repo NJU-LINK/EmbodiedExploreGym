@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "Deliver report task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "045_forest_gas_station_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "entrance"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "entrance"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "045_forest_gas_station_deliver_report",
+      "setting_id": "045_forest_gas_station_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "npc_interaction",
+        "fact_reporting",
+        "local_navigation"
+      ],
+      "language": "Complete a verification of the facilities outside the station and report the on-site facts in person to the designated recipient. The person outside the cafe with short black hair, wearing a white long-sleeved top and dark trousers, has the inspection items, registration point, and recipient information for this task. Ask him for the requirements.",
+      "start": {
+        "point_name": "Entrance A"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_source",
+          "agent_index": 2,
+          "spawn_point": "Cafe",
+          "appearance_id": 11,
+          "role": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "target_description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "The registration point for this task is fuel dispenser A on the map; use the map to go to that point before reporting. Check the illuminated letters in the exterior window of the coffee shop: determine whether they are arranged horizontally or vertically and what shape the outer frame around each letter is; then inspect the direction of the pattern on the body of the garbage bin beside the same exterior wall. Report these three facts together to the person outside the metal door of the auto-repair area who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. The entire inspection area is outside the building. These are the fixed requirements for this task, and completed portions do not need to be redone."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver",
+          "agent_index": 3,
+          "spawn_point": "Auto Repair Workshop",
+          "appearance_id": 16,
+          "role": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "target_description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "knowledge": "report_recording",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "fuel dispenser A",
+              "type": "object"
+            },
+            {
+              "name": "fuel dispenser B",
+              "type": "object"
+            }
+          ]
+        },
+        "start_pose": true
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_1_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_source"
+        },
+        {
+          "type": "goto_point",
+          "target": "fuel dispenser A"
+        },
+        {
+          "type": "observe",
+          "target": "Cafe; trash can"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_1_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "fuel dispenser A"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_1_receiver",
+              "expected_answer": "The illuminated letters outside the café window are arranged vertically, and each letter has a circular outer border; the body of the garbage bin by the wall has vertical ribs.",
+              "acceptable_answers": [
+                "The letters on the window are arranged from top to bottom, with each letter enclosed in a circle; the body of the garbage bin has vertically oriented stripes."
+              ],
+              "required_facts": [
+                "The illuminated letters outside the window are arranged vertically/in a vertical column.",
+                "Each letter is surrounded by a circular outline/circular border.",
+                "The body of the garbage bin by the wall has vertical ribs/vertical stripes."
+              ],
+              "rubric": "The final successful report to the correct recipient must simultaneously bind the following: the letters outside the Cafe window are arranged vertically, each letter has a circular border, and the body of the garbage bin by the wall has vertical ridges. Synonymous expressions are accepted; repeating the word CAFE or its color is not required. The letter arrangement and bin-body texture must not be swapped. Missing items, merely saying the inspection is complete, or contradictory content such as horizontal arrangement, square frames, or horizontal bin ridges will not pass."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator",
+        "hidden_oracle_fields"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

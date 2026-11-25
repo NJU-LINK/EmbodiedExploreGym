@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "State tracking task in Museum.",
+  "task_settings": {
+    "setting_id": "165_museum_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "165_museum_state_tracking",
+      "setting_id": "165_museum_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_fact_acquisition",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please organize the portrait records for the upper-level gallery. On the landing at the turn of the Stairs is the Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers; at the end of the upper-level exhibition gallery near the Stairs is the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers. Each of them knows a set of recording requirements. Combine both sets of requirements, observe the corresponding paintings on the upper level, and in the final response separately write the required features according to the location of each painting.",
+      "start": {
+        "point_name": "Stairwell"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_1",
+          "agent_index": 2,
+          "spawn_point": "Stairway Corner",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": "candidate_2_checklist_1",
+          "dialogue": {
+            "on_interact": "My item is the large portrait centered on the end wall of the upper-level long gallery far from the Stairs. Please record whether it is rendered in color or in black, white, and gray, then examine the geometric shape of the inner boundary immediately surrounding the person in the painting. The 2nd item refers to the portrait's inner boundary, not the outermost framing outline."
+          }
+        },
+        {
+          "alias": "NPC_2",
+          "agent_index": 3,
+          "spawn_point": "2nd-floor exhibition hall",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "candidate_2_checklist_2",
+          "dialogue": {
+            "on_interact": "My item is on the side wall in the middle section of the upper-level long gallery: there are 2 adjacent portraits showing the same-looking person. Record whether these 2 are rendered in color or in black, white, and gray, as well as the outline shape of each one's outer frame. In the final response, describe this group separately from the painting on the end wall."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            },
+            {
+              "name": "Stairs 1",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_observation_checklists",
+        "issuers": [
+          "NPC_1",
+          "NPC_2"
+        ],
+        "instruction_language": "My item is the large portrait centered on the end wall of the upper-level long gallery far from the Stairs. Please record whether it is rendered in color or in black, white, and gray, then examine the geometric shape of the inner boundary immediately surrounding the person in the painting. The 2nd item refers to the portrait's inner boundary, not the outermost framing outline.\nMy item is on the side wall in the middle section of the upper-level long gallery: there are 2 adjacent portraits showing the same-looking person. Record whether these 2 are rendered in color or in black, white, and gray, as well as the outline shape of each one's outer frame. In the final response, describe this group separately from the painting on the end wall.",
+        "ordered_targets": [
+          "Stairs",
+          "Stairs 1"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_1"
+        },
+        {
+          "type": "search_person",
+          "target": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_2"
+        },
+        {
+          "type": "goto_point",
+          "target": "giant painting of a woman"
+        },
+        {
+          "type": "goto_point",
+          "target": "black-and-white portrait of the same person"
+        },
+        {
+          "type": "observe",
+          "target": "giant painting of a woman"
+        },
+        {
+          "type": "observe",
+          "target": "black-and-white portrait of the same person"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_1",
+                "NPC_2"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The large portrait on the upper-level end wall is rendered in color, and the inner boundary immediately surrounding the portrait is oval; the 2 same-looking portraits side by side on the side wall in the upper-level midsection are rendered in black, white, and gray, and each has a rectangular outer frame.",
+                "acceptable_answers": [
+                  "The painting at the upper-level end has a colored face and an oval inner frame; the side-by-side pair of same-looking portraits in the upper-level midsection is grayscale, and both outer frames are rectangular.",
+                  "End wall: color, oval portrait inner boundary. The 2 side-by-side same-looking portraits on the midsection side wall: black, white, and gray, each with a rectangular outer frame."
+                ],
+                "required_facts": [
+                  "The large portrait centered on the upper-level end wall is rendered in color.",
+                  "The inner boundary tightly surrounding the figure in the portrait at the end is oval, rather than treating the outermost rectangular framing as the inner boundary.",
+                  "The 2 side-by-side portraits with the same appearance on the side wall in the middle section of the upper level are rendered in black, white, and gray/grayscale.",
+                  "The outer frame outline of each of the 2 side-by-side portraits is rectangular/oblong."
+                ],
+                "forbidden_facts": [
+                  "Describing the portrait on the end wall as black, white, and gray, or describing the 2 side-by-side portraits with the same appearance as colored.",
+                  "Incorrectly reporting the outermost rectangular framing of the painting at the end as the queried inner boundary of the portrait."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to this semantic check, while the actual inquiry and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: the location bindings of the 2 groups of paintings and all 4 characteristics must be retained correctly. Colored/in color and black, white, and gray/grayscale are distinguishable categories; subtle color differences are not evaluated. The painting at the end requires an oval inner boundary around the portrait; it is permissible to add that the outermost framing is rectangular, but answering only rectangular is not acceptable. The outer frames of both paintings in the middle section must be rectangular/oblong. Changes in narrative order and synonymous expressions are allowed; omitting 1 item, swapping attributes, or saying only \"figure paintings\" all fail. Whether the observations were made on site, who was spoken to, and the order of visits are not evaluated."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

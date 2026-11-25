@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "015_command_center_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/015_command_center_instruction_revision.json",
+    "task_sha256": "6fb073fa1ee10fc21a1bd4c82508197b5afd1b9acb2f91166ef91c33b1cf43fa"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_dispatcher",
+        "expected_response": "The items and locations for this round are as follows: \"Initial Office Inspection\" is registered at \"office area 3\"; \"Initial Equipment Inspection\" is registered at \"large red LED digital tube display\"; \"Equipment Reinspection\" is registered at \"one row of large display screens, five in total\"; and \"Office Reinspection\" is registered at \"office area 4.\" Each item only requires visiting its location on the map to register it; no object interaction is required, and merely passing by does not count. After receiving the arrangement, first complete \"Initial Office Inspection\" and \"Initial Equipment Inspection\"; once both are complete, contact the follow-up person in charge. Their order within the same stage is unrestricted. Then go to the central passage of the Control room containing the gray-green console and find the man with short dark hair who is wearing a light-blue long-sleeved shirt, a dark-blue sleeveless vest over it, and dark-blue trousers. Ask about the adjustments for this round. \"Office Reinspection\" is assigned to the post-verification stage and must be registered after first hearing the follow-up arrangement; visiting it early is not a violation, but cannot count toward this stage. \"Equipment Reinspection\" may be completed at any chosen time after receiving the arrangement, and if it is later adjusted, follow the adjustment. If an item's location changes, the original location no longer registers that item from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and any earlier visit cannot count. If an item is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be called into question, and normal transit is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: office area 3",
+      "parameters": {
+        "target": "office area 3",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Initial office inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: large red LED digital tube display",
+      "parameters": {
+        "target": "large red LED digital tube display",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Initial equipment inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_dispatcher",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Equipment Reinspection” is moved to “Monitor 1” and “one large row of display screens, four in total”; registration is required at both locations, in either order. All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Monitor 1",
+      "parameters": {
+        "target": "Monitor 1",
+        "phase": "after_first_update",
+        "business_obligation": "Equipment reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: one large row of display screens, four in total",
+      "parameters": {
+        "target": "one large row of display screens, four in total",
+        "phase": "after_first_update",
+        "business_obligation": "Equipment reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: office area 4",
+      "parameters": {
+        "target": "office area 4",
+        "phase": "after_first_update",
+        "business_obligation": "Office reinspection",
+        "version": 2
+      }
+    }
+  ]
+}

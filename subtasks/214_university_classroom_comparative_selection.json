@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "214_university_classroom_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/214_university_classroom_comparative_selection.json",
+    "task_sha256": "1bc6c06484aef0a6daf925c4a0e1d6f62d64d286954414a88d804de25cf75d79"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate A: at the right outer edge of the fifth row, in the middle section.",
+      "parameters": {
+        "criterion": "Candidate A: at the right outer edge of the fifth row, in the middle section.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate B: in the rear half, farther from the aisle than Candidate C.",
+      "parameters": {
+        "criterion": "Candidate B: in the rear half, farther from the aisle than Candidate C.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate C: in the rear half, closer to the aisle.",
+      "parameters": {
+        "criterion": "Candidate C: in the rear half, closer to the aisle.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is C",
+          "The primary rule first retains seats in the rear half of the tiered seating; B and C remain selected",
+          "The secondary rule determines the winner by selecting, from among those retained, the seat closer to the middle aisle.",
+          "The key exclusion fact for each unselected candidate."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

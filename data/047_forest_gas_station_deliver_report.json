@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "Deliver report task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "047_forest_gas_station_deliver_report",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "entrance"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "entrance"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "047_forest_gas_station_deliver_report",
+      "setting_id": "047_forest_gas_station_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "npc_interaction",
+        "fact_reporting",
+        "local_navigation"
+      ],
+      "language": "Conduct an appearance registration of the gas station forecourt, and report the on-site facts face-to-face to the designated recipient. The person outside the auto-repair shop's metal door who has short black hair and wears a white long-sleeved top and dark trousers knows the registration location, the items to verify, and the recipient information. Ask him for the requirements.",
+      "start": {
+        "point_name": "Cafe"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_source",
+          "agent_index": 2,
+          "spawn_point": "Auto Repair Workshop",
+          "appearance_id": 11,
+          "role": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "target_description": "A male person with short black hair, wearing a white long-sleeved top and dark trousers",
+          "knowledge": "inspection_brief",
+          "dialogue": {
+            "on_interact": "The registration point for this task is fuel dispenser A on the map; use the map to go to that point before reporting. Inspect the entire group of fuel dispensers beneath the canopy: record how many there are and the main color of their bodies; also record the shape of the light fixtures on the underside of the canopy. Report these three facts together to the person beside the paved road at the gas station entrance who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. These are the fixed requirements for this task, and completed portions do not need to be redone."
+          }
+        },
+        {
+          "alias": "candidate_3_receiver",
+          "agent_index": 3,
+          "spawn_point": "Entrance A",
+          "appearance_id": 16,
+          "role": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "target_description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "knowledge": "report_recording",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "fuel dispenser A",
+              "type": "object"
+            },
+            {
+              "name": "fuel dispenser B",
+              "type": "object"
+            }
+          ]
+        },
+        "start_pose": true
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "candidate_3_source"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_source"
+        },
+        {
+          "type": "goto_point",
+          "target": "fuel dispenser A"
+        },
+        {
+          "type": "observe",
+          "target": "garbage bin; auto repair workshop"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "fuel dispenser A"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "delivered_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_receiver",
+              "expected_answer": "There are two fuel pumps under the canopy, and their bodies are mainly orange-brown or rusty orange; the fixtures on the underside of the canopy are long and narrow.",
+              "acceptable_answers": [
+                "There are two orange fuel dispensers in total, and long strip lights are installed beneath the canopy.",
+                "There are two rust-brown fuel pumps beneath the canopy, and the overhead light fixtures are slender tube lights."
+              ],
+              "required_facts": [
+                "The complete set of fuel pumps under the canopy consists of two pumps.",
+                "The main body color of the fuel dispensers is in the orange/orange-brown/rusty orange-brown color range.",
+                "The fixtures on the underside of the canopy are long and narrow."
+              ],
+              "rubric": "The final successful report to the correct recipient must include all three of the following: a total of two units, bodies in an orange/orange-brown/rust-orange or rust-brown color range, and slender strip-shaped light fixtures beneath the canopy. The lighting is dim, so subtle color differences, exact color codes, the number of lights, and brightness are not required. Treating the shape of the pendant lights inside the Cafe as the canopy light fixtures is not accepted, nor are other quantities, blue-green bodies, spherical or disc-shaped light fixtures, or merely saying that registration is complete."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator",
+        "hidden_oracle_fields"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

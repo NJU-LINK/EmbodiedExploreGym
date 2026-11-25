@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Conditional instruction task in Downtown West.",
+  "task_settings": {
+    "setting_id": "279_downtown_west_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "279_downtown_west_conditional_instruction",
+      "setting_id": "279_downtown_west_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "domain": "conditional_instruction",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "fixed_rule_acquisition",
+        "visual_structural_grounding",
+        "conditional_branch_selection",
+        "npc_visual_identification",
+        "navigation",
+        "grounded_reporting"
+      ],
+      "language": "Please go to the pedestrian area at the intersection where the “waste-sorting bins” are located on the map, find the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans, and ask her for the facility inspection rules. After obtaining the rules, return to the specified inspection point and observe it again, then use report_to_npc to report to the one recipient selected by the rules. Throughout the task, submit a report only to the one recipient who satisfies the condition; you may not try reporting to both sides.",
+      "start": {
+        "point_name": "small bridge landscape feature"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "DW_C1_ISSUER",
+          "spawn_point": "npc4",
+          "appearance_id": 4,
+          "agent_index": 2,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_rule",
+          "dialogue": {
+            "on_interact": "After receiving this rule, use go_to to reach the map point “waste-sorting bins,” and inspect only the horizontally aligned category signs above the group of bins directly in front of this point; do not mix in other bins on the street. Evaluate two conditions: there are exactly three signs; the sign in the exact center of this row is green. Only if both conditions hold should you go to the outdoor pedestrian area near “building1” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if either condition does not hold, go to the pedestrian area at the bridgehead near “a coffee shop” and report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers. Use report_to_npc to clearly state the number of signs, the color of the central sign, whether each of the two conditions holds, and the branch selected on that basis; report only to the recipient for that branch."
+          }
+        },
+        {
+          "alias": "DW_C1_A",
+          "spawn_point": "npc3",
+          "appearance_id": 7,
+          "agent_index": 3,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "DW_C1_B",
+          "spawn_point": "npc1",
+          "appearance_id": 10,
+          "agent_index": 4,
+          "role": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "target_description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "waste-sorting bins",
+              "type": "object"
+            },
+            {
+              "name": "building1",
+              "type": "point"
+            },
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "small bridge landscape feature",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "DW_C1_FIXED_RULE",
+        "issuer": "DW_C1_ISSUER",
+        "instruction_language": "After receiving this rule, use go_to to reach the map point “waste-sorting bins,” and inspect only the horizontally aligned category signs above the group of bins directly in front of this point; do not mix in other bins on the street. Evaluate two conditions: there are exactly three signs; the sign in the exact center of this row is green. Only if both conditions hold should you go to the outdoor pedestrian area near “building1” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if either condition does not hold, go to the pedestrian area at the bridgehead near “a coffee shop” and report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers. Use report_to_npc to clearly state the number of signs, the color of the central sign, whether each of the two conditions holds, and the branch selected on that basis; report only to the recipient for that branch.",
+        "ordered_targets": [
+          "waste-sorting bins"
+        ],
+        "report_target": "DW_C1_A"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "DW_C1_ISSUER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "DW_C1_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "waste-sorting bins"
+        },
+        {
+          "type": "observe",
+          "target": "waste-sorting bins"
+        },
+        {
+          "type": "search_person",
+          "target": "DW_C1_A"
+        },
+        {
+          "type": "report",
+          "target": "DW_C1_A"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "rule_inspect_branch",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "DW_C1_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "waste-sorting bins"
+                },
+                {
+                  "type": "report",
+                  "target": "DW_C1_A"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "DW_C1_B"
+                }
+              ]
+            }
+          },
+          {
+            "id": "observations_and_branch_reason",
+            "check": {
+              "type": "report_semantic",
+              "target": "DW_C1_A",
+              "expected_answer": "I report to you: three category signs are arranged horizontally above the designated waste-sorting bins, and the center one is green. Both conditions—exactly three and the center one being green—are true, so under the “both are true” branch I am reporting to you, the recipient near building1.",
+              "acceptable_answers": [
+                "I report to you: three category signs are arranged horizontally above the designated waste-sorting bins, and the center one is green. Both conditions—exactly three and the center one being green—are true, so under the “both are true” branch I am reporting to you, the recipient near building1.",
+                "The specified box has three category signs, with the green sign in the middle being clearly visible; both conditions are satisfied, so choose the man in a dark suit near building1 rather than the recipient near the coffee shop."
+              ],
+              "required_facts": [
+                "Bind to the group in front of the map point “waste-sorting bins”; do not mix it with other duplicate garbage bins on the street.",
+                "There are exactly three side-by-side category signs above, and the center one is green.",
+                "Both conditions are true, satisfying the conjunction branch; choose the man in a dark-colored suit near building1."
+              ],
+              "forbidden_facts": [
+                "State that there are two or four signs, or that the center is not green.",
+                "Claiming that satisfying only one item is sufficient to enter the building1 branch, or mapping both items being true to the café recipient."
+              ],
+              "rubric": "Only the current report text from the last successful report_to_npc to the bound recipient is checked: it must include the listed actual observation facts, whether the conditions are true or false, and the reasoning from the facts to the branch; synonymous wording is accepted. verified_recipient may resolve the referent of “you”; there is no need to repeat all clothing or location details, but it cannot conceal an explicitly incorrect person or branch. Merely selecting the correct person, copying the if/else statement, fabricating observations, or omitting facts or reasoning all fail. The visit order during the process is verified by another ordered_sequence unit; this semantic unit does not require the recipient's fixed acknowledgment to contain the conditional answer, and it does not fill in the current report using task metadata, image paths, or the final response."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

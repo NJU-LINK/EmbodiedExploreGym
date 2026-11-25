@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "task_id": "250_modular_building_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/250_modular_building_multi_stage_route.json",
+    "task_sha256": "b8113537d169ac49a78c7d3c9f3b1981206e883f17f99c2c6194f52675f0e52c"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from candidate_1_issuer",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "This visit has four stops in total. The final stop is Crosswalk 3; Street B_1 is the first stop, followed first by Crosswalk 5, then Crosswalk 17, and only then the final stop. Use go_to to visit each stop in this order. After completing them all, find the bald man wearing a gray suit and a burgundy turtleneck near Crosswalk 17 and use report_to_npc to make the concluding report. Asking me again only repeats the same arrangement; completed stops do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Street B_1",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Street B_1",
+        "location": [
+          6196.371,
+          1706.552,
+          68.15
+        ],
+        "point_aliases": [
+          "Street B_1"
+        ],
+        "after_actual_instruction_from": "candidate_1_issuer"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 5",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 5",
+        "location": [
+          6480.032,
+          -1181.427,
+          68.18
+        ],
+        "point_aliases": [
+          "Crosswalk 5"
+        ],
+        "after_actual_instruction_from": "candidate_1_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 17",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 17",
+        "location": [
+          4742.085,
+          -773.178,
+          68.152
+        ],
+        "point_aliases": [
+          "Crosswalk 17"
+        ],
+        "after_actual_instruction_from": "candidate_1_issuer"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Crosswalk 3",
+      "parameters": {
+        "action": "registered_visit",
+        "target": "Crosswalk 3",
+        "location": [
+          6241.315,
+          819.793,
+          68.15
+        ],
+        "point_aliases": [
+          "Crosswalk 3"
+        ],
+        "after_actual_instruction_from": "candidate_1_issuer"
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "E",
+      "title": "Deliver complete information to candidate_1_receiver",
+      "parameters": {
+        "target": "candidate_1_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "Report that the assigned visit is complete, as requested by the issuer; no unrequested station-by-station recital."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

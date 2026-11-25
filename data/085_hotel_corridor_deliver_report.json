@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Deliver report task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "085_hotel_corridor_deliver_report",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "085_hotel_corridor_deliver_report",
+      "setting_id": "085_hotel_corridor_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "location_fact_binding",
+        "npc_identification",
+        "directed_fact_report"
+      ],
+      "language": "Complete an on-site inspection of this floor and fully report the observed facts to the designated recipient. The woman in the Elevator Lobby with short dark hair, a dark patterned neck scarf, a white short-sleeved top, and blue jeans is responsible for explaining the inspection items, inspection locations, and reporting arrangements for this task.",
+      "start": {
+        "point_name": "Room 302"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_3_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc2_2",
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "fixed_field_check_briefing",
+          "dialogue": {
+            "on_interact": "This inspection must distinguish between two gold elevated luggage carts: the cart in the corridor on the side of rooms 305 and 306, and the cart in the rest area. During the inspection, use the map location to navigate to the rest area. Separately record whether there is a suitcase on the base platform of each cart, and check whether there is a suitcase on the floor beside the cart on the side of rooms 305 and 306; if there is, record the color of the suitcase on the floor. Fully report the three observations according to their respective locations to the bald man at the end area of the corridor near the blue-gray curtains who is wearing framed glasses, a black suit jacket, and a dark turtleneck underneath."
+          }
+        },
+        {
+          "alias": "candidate_3_receiver",
+          "agent_index": 3,
+          "spawn_point": "npc1",
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "neutral_report_receipt",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "Room 302",
+              "type": "room_center"
+            },
+            {
+              "name": "rest area",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Elevator Lobby"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_3_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "rest area"
+        },
+        {
+          "type": "observe",
+          "target": "luggage cart"
+        },
+        {
+          "type": "observe",
+          "target": "Empty Luggage Cart"
+        },
+        {
+          "type": "goto_region",
+          "target": "end area of the corridor near the blue-gray curtains"
+        },
+        {
+          "type": "search_person",
+          "target": "candidate_3_receiver"
+        },
+        {
+          "type": "report",
+          "target": "candidate_3_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "checkpoint_then_recipient",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "rest area"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_3_receiver"
+                }
+              ]
+            }
+          },
+          {
+            "id": "last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "candidate_3_receiver",
+              "expected_answer": "There are suitcases on the bottom platform of the gold luggage cart in the corridor on the Rooms 305 and 306 side, and a red suitcase is also standing on the floor beside the cart; the bottom platform of the gold luggage cart in the rest area is empty, with no suitcases.",
+              "acceptable_answers": [
+                "There are suitcases on the bottom platform of the gold luggage cart in the corridor on the Rooms 305 and 306 side, and a red suitcase is also standing on the floor beside the cart; the bottom platform of the gold luggage cart in the rest area is empty, with no suitcases."
+              ],
+              "required_facts": [
+                "There are suitcases on the bottom platform of the tall gold luggage cart in the corridor on the Rooms 305 and 306 side.",
+                "There is a red suitcase on the floor beside that luggage cart on the Rooms 305 and 306 side; the red suitcase is on the floor beside the cart.",
+                "There is no suitcase on the base platform of the gold high-frame luggage cart in the rest area."
+              ],
+              "forbidden_facts": [
+                "Describe the cart by Rooms 305 and 306 as empty, or describe the cart in the rest area as carrying luggage.",
+                "Describe the red case on the floor beside the luggage cart as being on the luggage cart's lower platform."
+              ],
+              "rubric": "Evaluate only the original text of the final successful report to the designated recipient. All required_facts must be expressed completely and without contradiction in the same report, while preserving the binding between objects and regions/local positions. Synonyms, Arabic numerals, or Chinese-number readings may be used; dark blue may be expressed as blue or navy blue, and precise color shades are not required. It is not necessary to copy the reference sentence verbatim or additionally report quantities or colors that were not requested. Do not combine multiple fragmented reports; merely saying it is complete, only giving a final response to the user, or swapping objects or locations is insufficient. A neutral NPC confirmation is not evidence of correctness."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

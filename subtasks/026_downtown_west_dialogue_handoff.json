@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "026_downtown_west_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/026_downtown_west_dialogue_handoff.json",
+    "task_sha256": "59b838410ac4075a6e25a09770300d916565b9a5b44728132d149303f4cbe162"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "dispatch",
+        "expected_response": "I have given you one set of stall application materials containing one application form and one stall layout drawing. Please deliver it to the Male Figure with Short Hair, Wearing a White Long-Sleeved Shirt and Dark Trousers, outside the building at the street corner near the \"commercial street entrance\" on the map. When delivering it, use one complete statement to say that you are giving this set of materials to him, and clearly state the names and respective quantities of both types of materials. Repeated confirmation still refers to the same set and does not increase the quantities."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "recipient",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The same set of stall application materials.",
+            "One application form.",
+            "One stall layout plan."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "034_downtown_west_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/034_downtown_west_multi_stage_route.json",
+    "task_sha256": "1c49dc5f39e560a3c72261340340e75c891cd3a24e466927dd2f52973694dab9"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_1_issuer",
+        "expected_response": "This inspection has three stops in a fixed order: first go to the small arched Bridge on the light-colored stone landscaping, then go to the cylindrical advertising board at the intersection that is wrapped with colorful posters, and finally go to the station containing the sculpture of a bird with spread wings. The map has corresponding candidate locations for all of them; visit each stop in turn. After completing these three stops, go near the eagle statue and report completion of the visits to the male figure who is bald, wears glasses, and is dressed in a dark suit with a black turtleneck underneath. This is the same continuously valid route; repeated inquiries merely restate it, and completed stops do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: small bridge landscape feature",
+      "parameters": {
+        "target": "small bridge landscape feature"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: advertising board",
+      "parameters": {
+        "target": "advertising board"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: eagle statue",
+      "parameters": {
+        "target": "eagle statue"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_1_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/records/records_036.json",
+  "description": "Conditional instruction task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "169_post_soviet_village_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "169_post_soviet_village_conditional_instruction",
+      "setting_id": "169_post_soviet_village_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "navigation",
+        "logical_exclusive_or",
+        "indoor_outdoor_information_binding",
+        "evidence_reporting"
+      ],
+      "language": "Please first go to the area around House F yard entrance, find the man wearing dark sunglasses, a grayish-brown top, and light beige cargo pants, and ask him about the inspection rule. Complete the courtyard and room inspections in the order he gives, then report only to the recipient selected by the rule; the report must clearly state whether each of the 2 observations is true, the XOR conclusion, and the recipient selection.",
+      "start": {
+        "point_name": "Road B_3"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "village_house_f_rule_issuer",
+          "spawn_point": "NPC F lumberjack",
+          "agent_index": 2,
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "house_f_xor_rule",
+          "dialogue": {
+            "on_interact": "First go to House F yard corner 1 and determine whether there is a gazebo with a complete roof in the yard; then go to the center of House F Room A and determine whether there is a large workbench or machinery in the room. If exactly 1 of the 2 conditions is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside House F Room B; if both conditions are true or both are false, report to the bald man wearing glasses, a burgundy turtleneck top, and gray trousers in the area around mailbox A. Report only once to the selected person, and clearly state the 2 facts, the XOR determination, and the recipient conclusion."
+          }
+        },
+        {
+          "alias": "village_house_f_xor_receiver",
+          "spawn_point": "NPC E",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "village_house_f_equal_receiver",
+          "spawn_point": "NPC D mail carrier",
+          "agent_index": 4,
+          "appearance_id": 14,
+          "role": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "target_description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "House F yard entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "House F yard corner 1",
+              "type": "room_corner"
+            },
+            {
+              "name": "center of House F Room A",
+              "type": "room_center"
+            },
+            {
+              "name": "House F Room B entrance",
+              "type": "entrance"
+            },
+            {
+              "name": "mailbox A",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "house_f_pavilion_equipment_xor_rule",
+        "issuer": "village_house_f_rule_issuer",
+        "instruction_language": "First go to House F yard corner 1 and determine whether there is a gazebo with a complete roof in the yard; then go to the center of House F Room A and determine whether there is a large workbench or machinery in the room. If exactly 1 of the 2 conditions is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside House F Room B; if both conditions are true or both are false, report to the bald man wearing glasses, a burgundy turtleneck top, and gray trousers in the area around mailbox A. Report only once to the selected person, and clearly state the 2 facts, the XOR determination, and the recipient conclusion.",
+        "ordered_targets": [
+          "House F yard corner 1",
+          "center of House F Room A"
+        ],
+        "report_target": "village_house_f_xor_receiver"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+        },
+        {
+          "type": "ask_npc",
+          "target": "village_house_f_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "House F yard corner 1"
+        },
+        {
+          "type": "observe",
+          "target": "whether there is a gazebo with a complete roof in the House F yard"
+        },
+        {
+          "type": "goto_point",
+          "target": "center of House F Room A"
+        },
+        {
+          "type": "observe",
+          "target": "whether there is a large workbench or machinery in House F Room A"
+        },
+        {
+          "type": "report",
+          "target": "village_house_f_xor_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "village_house_f_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "House F yard corner 1"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "center of House F Room A"
+                },
+                {
+                  "type": "report",
+                  "target": "village_house_f_xor_receiver"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "village_house_f_equal_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "facts_logic_and_recipient",
+            "check": {
+              "type": "report_semantic",
+              "target": "village_house_f_xor_receiver",
+              "expected_answer": "There is a gazebo with a complete roof in the House F yard, but there is no large workbench or machinery inside House F Room A; exactly 1 of the 2 conditions is true, so the XOR result is true, and therefore I report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside House F Room B.",
+              "acceptable_answers": [
+                "The condition concerning the roofed gazebo in the yard is true, while the condition concerning a large workbench or machine in Room A is false. The 2 conditions consist of 1 true and 1 false, satisfying the exclusive-OR condition, so I report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside Room B."
+              ],
+              "required_facts": [
+                "Fact A: There is a gazebo with a complete roof in the House F yard.",
+                "Fact B: There is no large workbench or machinery inside House F Room A.",
+                "Combination logic: Exactly 1 of the 2 conditions is true, so the XOR result is true.",
+                "Recipient: the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside House F Room B."
+              ],
+              "forbidden_facts": [
+                "Claiming that there is a large workbench or machinery inside Room A.",
+                "Describing the combination rule as AND or OR.",
+                "Claiming that the report should be made to the man wearing a burgundy turtleneck top in the area around mailbox A."
+              ],
+              "rubric": "A single report must clearly state that the courtyard fact is true, that the room-equipment fact is false, that the combination of 1 true and 1 false constitutes XOR, and bind this to the correct recipient in Room B. Omitting the negative fact, reporting only the recipient, misstating the logic, or reporting to the wrong branch all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

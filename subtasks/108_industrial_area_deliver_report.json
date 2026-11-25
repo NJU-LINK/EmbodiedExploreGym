@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "108_industrial_area_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/108_industrial_area_deliver_report.json",
+    "task_sha256": "4116c6467fdaa7306c8e9135416f9bcd6a4dee9def4b97910a08185c0dcfefd4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_3_briefing",
+        "expected_response": "This registration concerns the equipment room behind door A. First go to the station on the corridor side of door A on the map, and then inspect room A: determine the shape of the meters on the cabinets on both sides of the door, which colors of indicator lights are visible, and how many parallel horizontal thick pipes are beneath the windowsill. Report these 3 groups of facts together to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans in the room behind door B. Register only the appearance; operating the equipment or reading the gauge needle values is not required."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The dark floor-standing control cabinets on both sides of the door to room A have square pointer-type/analog meters. Red and green indicator lights are visible on the control cabinets in the same room A.",
+      "parameters": {
+        "required_facts": [
+          "The dark floor-standing control cabinets on both sides of the door to room A have square pointer-type/analog meters.",
+          "Red and green indicator lights are visible on the control cabinets in the same room A."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: There are 3 parallel horizontal thick pipes beneath the windowsill in room A.",
+      "parameters": {
+        "required_facts": [
+          "There are 3 parallel horizontal thick pipes beneath the windowsill in room A."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_3_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: 3rd-floor room Door A door_out",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "3rd-floor room Door A door_out",
+        "location": [
+          1226.563,
+          -1642.551,
+          911.15
+        ],
+        "point_aliases": [
+          "3rd-floor room Door A door_out",
+          "3rd-floor room Door A door_out"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

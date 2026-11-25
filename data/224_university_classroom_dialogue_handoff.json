@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/doors/doors_010.json",
+  "description": "Dialogue handoff task in University Classroom.",
+  "task_settings": {
+    "setting_id": "224_university_classroom_dialogue_handoff",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "224_university_classroom_dialogue_handoff",
+      "setting_id": "224_university_classroom_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_person_grounding",
+        "dialogue_pickup",
+        "item_identity_tracking",
+        "recipient_handoff"
+      ],
+      "language": "Before class, the discussion arrangements must be delivered to the staff member at the front. Go to the middle section of the central stepped aisle, between the two sections of table rows, and find the male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo pants. Obtain this class’s seminar materials package from him, listen carefully to the recipient instructions, and deliver the same set of materials to that person. For this task, the materials are obtained and delivered through dialogue with staff members; when delivering them, state the name of the materials package, the materials it contains, and the quantity of each. When making the final delivery report to the recipient, you must invoke the report_to_npc tool and fully state the delivery contents required by this task in that invocation.",
+      "start": {
+        "point_name": "seating steps"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "dispatch staff member",
+          "agent_index": 2,
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 1,
+          "role": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "target_description": "male character wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "knowledge": "virtual_packet_sender",
+          "dialogue": {
+            "on_interact": "I have now given you one classroom seminar materials package containing one group roster and one discussion outline. Please deliver this same package to the staff member responsible for front-area teaching preparation: she is the female character with a gray triangular scarf at the front of her neck, wearing a light-colored V-neck top and blue trousers, located in front of the teaching platform at the lower end of the central stepped aisle. When delivering it, clearly state the name of the materials package, the names of the two materials, and the quantity of each. Only this one package is to be handed over this time; repeated inquiries still confirm the same package."
+          }
+        },
+        {
+          "alias": "Receiving staff member",
+          "agent_index": 3,
+          "spawn_point": "first row of the middle aisle",
+          "appearance_id": 4,
+          "role": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "target_description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "knowledge": "neutral_statement_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "dispatch staff member"
+        },
+        {
+          "type": "ask_npc",
+          "target": "dispatch staff member"
+        },
+        {
+          "type": "search_person",
+          "target": "Receiving staff member"
+        },
+        {
+          "type": "report",
+          "target": "Receiving staff member"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "dispatch staff member",
+              "target": "Receiving staff member",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "One classroom seminar materials package containing one group roster and one discussion outline",
+              "acceptable_answers": [
+                "One set of seminar materials, including one group roster and one discussion outline",
+                "One set of classroom seminar materials: one group roster and one discussion outline"
+              ],
+              "required_facts": [
+                "The handover item is one classroom seminar materials package",
+                "It contains one group roster",
+                "It contains one discussion outline"
+              ],
+              "rubric": "Verify the same classroom seminar materials package, its two contents, and a quantity of one copy of each; natural synonymous wording is allowed. The materials are virtual materials provided through NPC dialogue and do not need to be picked up in UE. Receipt must be confirmed by an actual reply from the source stating that the materials were given to the agent; delivery must consist of one separate, complete message explicitly handing this materials package to the current recipient. Merely observing, asking, planning, claiming that the materials have already been received, or generally stating that the task is complete does not constitute delivery; fragments from multiple messages cannot be combined."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

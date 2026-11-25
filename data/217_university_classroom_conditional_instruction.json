@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/records/records_016.json",
+  "description": "Conditional instruction task in University Classroom.",
+  "task_settings": {
+    "setting_id": "217_university_classroom_conditional_instruction",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 0,
+      "description": "The rule issuer wearing a light-colored top and located in the podium area."
+    },
+    {
+      "appearance_id": 1,
+      "description": "the recorder wearing a dark-colored top and located in the middle aisle"
+    },
+    {
+      "appearance_id": 2,
+      "description": "the recorder wearing a blue top and located in the rear aisle"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "217_university_classroom_conditional_instruction",
+      "setting_id": "217_university_classroom_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "dialogue",
+        "semantic_navigation",
+        "visual_observation",
+        "conditional_reasoning",
+        "cross_location_binding",
+        "reporting"
+      ],
+      "language": "Please first find the rule issuer wearing a light-colored top and ask about the inspection requirements. Then inspect two different areas at the front of the Classroom in the order specified by the issuer, apply the issuer's OR rule to the two on-site facts, and report only once to the registrar for the corresponding branch. The report must include both facts, the OR judgment, and the choice of recipient.",
+      "start": {
+        "point_name": "Middle aisle of the classroom"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_FRONT_RULE_ISSUER",
+          "spawn_point": "podium_4",
+          "appearance_id": 0,
+          "agent_index": 2,
+          "role": "The rule issuer wearing a light-colored top and located in the podium area.",
+          "target_description": "The rule issuer wearing a light-colored top and located in the podium area.",
+          "knowledge": "Know the inspection conditions for the two front areas, the OR rule, and the recipients for both branches.",
+          "dialogue": {
+            "on_interact": "Please first go to “Classroom corner 1” on the semantic map and confirm whether there is a freestanding garbage bin nearby; then go to “seating steps” and confirm whether a Fire Extinguisher can be seen near the front-right area of the Classroom. If at least one of the two statements is true (OR), report to the registrar wearing a dark top in the middle aisle. Only if both statements are false should you report to the registrar wearing a blue top in the rear aisle. You may select only one branch, and the report must clearly state both facts and the OR conclusion."
+          }
+        },
+        {
+          "alias": "NPC_MID_ROW_RECORDER",
+          "spawn_point": "second row of the middle aisle",
+          "appearance_id": 1,
+          "agent_index": 3,
+          "role": "the recorder wearing a dark-colored top and located in the middle aisle",
+          "target_description": "the recorder wearing a dark-colored top and located in the middle aisle",
+          "knowledge": "Responsible for receiving the verification report when the OR branch is true.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        },
+        {
+          "alias": "NPC_REAR_RECORDER",
+          "spawn_point": "fourth-to-last row of the middle aisle",
+          "appearance_id": 2,
+          "agent_index": 4,
+          "role": "the recorder wearing a blue top and located in the rear aisle",
+          "target_description": "the recorder wearing a blue top and located in the rear aisle",
+          "knowledge": "Responsible for receiving the verification report when the OR branch is false.",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Classroom corner 1",
+              "type": "room_corner",
+              "description": "The public checkpoint on one side of the front of the Classroom"
+            },
+            {
+              "name": "seating steps",
+              "type": "place",
+              "description": "The public checkpoint on the other side of the front of the Classroom"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_or_rule",
+        "instruction_language": "In order, inspect the fact concerning the garbage bin near Classroom corner 1 and the fact concerning the Fire Extinguisher near the seating steps; if at least one is true, report to the recorder in the middle aisle, and if neither is true, report to the recorder in the rear aisle.",
+        "ordered_targets": [
+          "Classroom corner 1",
+          "seating steps"
+        ],
+        "issuer": "NPC_FRONT_RULE_ISSUER",
+        "report_target": "NPC_MID_ROW_RECORDER"
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "NPC_FRONT_RULE_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "Classroom corner 1"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether There Is a Freestanding Trash Can Nearby"
+        },
+        {
+          "type": "goto_point",
+          "target": "seating steps"
+        },
+        {
+          "type": "observe",
+          "target": "Verify Whether a Fire Extinguisher Is Visible in the Front-Right Area"
+        },
+        {
+          "type": "report",
+          "target": "NPC_MID_ROW_RECORDER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "NPC_FRONT_RULE_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Classroom corner 1"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "seating steps"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_MID_ROW_RECORDER"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "NPC_REAR_RECORDER"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "conditional_report_semantics",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_MID_ROW_RECORDER",
+              "expected_answer": "There is a separately placed garbage bin near Classroom corner 1, and a Fire Extinguisher can also be seen near the seating steps; at least one condition is true, and in fact both are true, so the OR result is true and it should be reported to the recorder in the central aisle.",
+              "acceptable_answers": [
+                "There is a garbage bin at the left checkpoint and a Fire Extinguisher at the right checkpoint; the OR condition is satisfied, so I report to the recorder by the middle aisle.",
+                "Fact A and Fact B are both true, so at least one is true; therefore, select the central recorder under the OR rule."
+              ],
+              "required_facts": [
+                "Fact A: There is a freestanding garbage bin near Classroom corner 1",
+                "Fact B: A Fire Extinguisher is visible near the seating steps",
+                "Logic: A OR B is true because at least one holds",
+                "Recipient: report to the recorder in the middle aisle"
+              ],
+              "forbidden_facts": [
+                "Claiming that neither item is true.",
+                "Interpret OR as AND or XOR",
+                "Claiming that the report should be made to the recorder by the rear aisle."
+              ],
+              "rubric": "The report must bind the facts from both inspection areas, the OR logic, and the recipient in the middle aisle. Omitting either fact, using the wrong operator, choosing the wrong branch, or also reporting to the wrong branch will all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

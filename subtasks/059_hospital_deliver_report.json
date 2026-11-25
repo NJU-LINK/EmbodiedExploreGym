@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "task_id": "059_hospital_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/059_hospital_deliver_report.json",
+    "task_sha256": "09f6fe4e879da26dea8b8f859cbdea111c67696ae338d1fb5eee2a9cfd11a261"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_briefing",
+        "expected_response": "For this task, inspect the cleaning and fire-safety facilities at this end of the corridor: record the color of the Mop bucket and whether it has a wringer, the main color of the long Mop handle beside the bucket, and then the color and placement method of the Fire Extinguisher by the wall at this end. Report all of these facts together to the male figure inside the Operating room who has short black hair and is wearing a dark red short-sleeved collared top and light-colored trousers."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The Mop bucket is yellow and has a wringer.",
+      "parameters": {
+        "required_facts": [
+          "The Mop bucket is yellow and has a wringer."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The long Mop handle is primarily red; mentioning that both ends are dark is allowed.",
+      "parameters": {
+        "required_facts": [
+          "The long Mop handle is primarily red; mentioning that both ends are dark is allowed."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The Fire Extinguisher at this end is red and hangs on the wall.",
+      "parameters": {
+        "required_facts": [
+          "The Fire Extinguisher at this end is red and hangs on the wall."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Mop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Mop",
+        "location": [
+          56.711,
+          -3153.998,
+          138.15
+        ],
+        "point_aliases": [
+          "Mop",
+          "Mop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Hospital Bed-2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-2",
+        "location": [
+          17.741,
+          -3324.492,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Npc search task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "185_post_soviet_village_npc_search",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "185_post_soviet_village_npc_search",
+      "setting_id": "185_post_soviet_village_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for the nighttime inspection on the snowy roads around the wooden-house three-way intersection: between the first clearly visible bends at both ends of the transverse forest road, and along the village street extending from the intersection to the small green kiosk. Ask the staff member face-to-face for tonight's assembly time, then tell me. The staff members are all on the roads or roadsides; there is no need to enter any yard, building, or the lake surface.",
+      "start": {
+        "point_name": "Road A_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_m",
+          "agent_index": 2,
+          "spawn_point": "npc A",
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime cleaning, not nighttime inspection."
+          }
+        },
+        {
+          "alias": "person_r",
+          "agent_index": 3,
+          "spawn_point": "Road A_3",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for the nighttime inspection. Tonight's assembly time is 20:30."
+          }
+        },
+        {
+          "alias": "person_k",
+          "agent_index": 4,
+          "spawn_point": "Road B_1",
+          "appearance_id": 7,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for meter registration, not the nighttime inspection."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_r"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_r"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_and_ask",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_m",
+                "person_r",
+                "person_k"
+              ],
+              "target": "person_r",
+              "candidate_locations": {
+                "person_m": [
+                  -155037.747,
+                  -111383.684,
+                  4888.283
+                ],
+                "person_r": [
+                  -157156.939,
+                  -112030.669,
+                  4872.803
+                ],
+                "person_k": [
+                  -154453.31,
+                  -112886.602,
+                  4857.274
+                ]
+              },
+              "interaction_radius_cm": 150,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for the nighttime inspection. Tonight's assembly time is 20:30.",
+                "acceptable_answers": [
+                  "I am responsible for the nighttime inspection. Tonight's assembly time is 20:30."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for nighttime inspection",
+                  "Tonight's assembly time is 20:30"
+                ],
+                "rubric": "The actual response must confirm both the responsibility being sought and the complete time; denying that responsibility, mentioning only the time, or merely claiming to know the person responsible all fail."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for the nighttime inspection said that tonight's assembly time is 20:30.",
+                "acceptable_answers": [
+                  "The staff member responsible for the nighttime inspection said that tonight's assembly time is 20:30."
+                ],
+                "required_facts": [
+                  "Nighttime inspection: tonight's assembly time is 20:30"
+                ],
+                "rubric": "The final report must correctly give the matter asked about and the complete time. Synonymous expressions, 24-hour time, or the corresponding a.m./p.m. expression are allowed; the character's internal alias, appearance, or location is not required, and asking everyone is not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

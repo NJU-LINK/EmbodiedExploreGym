@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "094_hotel_corridor_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/094_hotel_corridor_multi_stage_route.json",
+    "task_sha256": "63650f35530b286020ae9af36a5d1ca1b1b1e5cf3c80556a8563aaa147d772b0"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "route_dispatcher",
+        "expected_response": "The three-stop arrangement for this round is as follows: first, go to the overturned food cart with plates and cups scattered beside it; next, go to the gold-frame luggage cart carrying a suitcase; finally, go to the upright food cart at the curtain end of the corridor beside the upright suitcase. After completing these three stops, go to at one end of the corridor curtains, near the upright suitcase and make the completion report to the man wearing a black brimmed hat and a black long-sleeved turtleneck top. This is the same fixed arrangement for this round; asking again will not add tasks, and completed stops do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: food cart 3",
+      "parameters": {
+        "target": "food cart 3"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: luggage cart",
+      "parameters": {
+        "target": "luggage cart"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: food cart 2",
+      "parameters": {
+        "target": "food cart 2"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "route_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

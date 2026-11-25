@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "Comparative selection task in Supermarket.",
+  "task_settings": {
+    "setting_id": "265_supermarket_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "265_supermarket_comparative_selection",
+      "setting_id": "265_supermarket_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "navigation",
+        "cross_location_comparison",
+        "object_fact_binding",
+        "rule_application",
+        "tie_handling"
+      ],
+      "language": "Please compare three groups of green seats for a group of customers traveling together: ① the continuous row near the front window in rest area 1, from which the parking lot can be seen outside the window; ② the separate freestanding seat group beside the signboard in the supermarket hall, near the checkout lanes and separate from the row by the front window; ③ the continuous row beneath the customer-side window of the bakery. The candidates are limited to these three groups. Do not merge chairs from another adjacent group into the same group, and do not assign identities to chairs based on their left-right positions in the image. Compare the groups by the actual number of independently usable seats in each group and select every group with the greatest number of seats. If the highest number is tied, all tied groups must be listed; you may not retain only one group based on distance, location, or personal preference. You may decide the order of observation. At the end, directly state how many seats each of the three groups has, the highest number, and the complete set of group names that should be selected.",
+      "start": {
+        "point_name": "rest area 1"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area 1",
+              "type": "place"
+            },
+            {
+              "name": "supermarket hall",
+              "type": "place"
+            },
+            {
+              "name": "bakery",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "candidate defined by the prompt for rest area 1"
+        },
+        {
+          "type": "observe",
+          "target": "prompt-defined candidate in the supermarket hall"
+        },
+        {
+          "type": "observe",
+          "target": "prompt-defined candidate in the bakery"
+        },
+        {
+          "type": "report",
+          "target": "Comparison result and all candidate facts in the final answer"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "The continuous row beneath the front window of rest area 1 has 4 seats; the separate group beside the freestanding sign in the supermarket hall, detached from the window-side row, has 2 seats; the continuous row beneath the window on the customer side of the bakery has 4 seats. The highest quantity is 4, and the window-side group in rest area 1 and the window-side group in the bakery are tied, so both groups must be selected; the separate group beside the freestanding sign in the hall has only 2 seats and is not selected.",
+          "acceptable_answers": [
+            "The three groups are 4 seats by the window in the rest area, 2 seats in a freestanding group beside the lobby signboard, and 4 seats by the bakery window. The maximum is 4 seats; select both the front-window rest area group and the bakery group, and do not select the lobby group.",
+            "There are 4 beneath the window at the bakery, also 4 beneath the window in front of rest area 1, and 2 in the group beside the lobby signboard. Therefore, 4 is the maximum, and the selected set consists of the group by the bakery window and the group by the rest area 1 window, which are tied."
+          ],
+          "required_facts": [
+            "The continuous row beneath the front window of rest area 1 has 4 seats",
+            "The separate standalone group beside the lobby signboard has 2 seats.",
+            "The continuous row beneath the window on the customer side of the bakery has 4 seats",
+            "The maximum number of seats is 4.",
+            "The complete selected set consists exactly of the window-side group in rest area 1 and the window-side group at the bakery, with the two groups selected in parallel; the standalone lobby group is not selected."
+          ],
+          "forbidden_facts": [
+            "Merge the two seats in the hall’s freestanding group into the four seats by the rest area window and report 6 seats",
+            "Select only one of the two parallel groups.",
+            "List the hall’s freestanding group as a candidate for the maximum value",
+            "Swap the seat counts of the three groups"
+          ],
+          "rubric": "Evaluate only the final bindings between the three groups and their quantities, the maximum value, and the complete tied set. 4/2/4 must correspond respectively to window-side in the rest area/freestanding in the lobby/window-side in the bakery; any order is allowed, and synonymous group names are accepted. Reporting only one location, omitting the other highest group, adding the two groups together, omitting any candidate’s quantity, swapping attributes, or inventing distance criteria that break the tie rule all result in failure. Do not require a fixed observation order, actual sitting, or NPC interaction, and do not infer from the answer that all groups were observed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

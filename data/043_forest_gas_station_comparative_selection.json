@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/records/records_030.json",
+  "description": "Comparative selection task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "043_forest_gas_station_comparative_selection",
+    "allowed_start_point_types": [
+      "entrance",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "043_forest_gas_station_comparative_selection",
+      "setting_id": "043_forest_gas_station_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_comparison",
+        "attribute_binding",
+        "rule_priority",
+        "semantic_reporting"
+      ],
+      "language": "Compare the area in front of the Cafe entrance, the area in front of the Auto Repair Workshop Door, and the area around fuel dispenser B as three candidate service areas. First determine whether each candidate has a clearly closed building frontage; only candidates satisfying this condition advance to the next level. If multiple candidates still remain, then determine whether there is a freestanding garbage bin nearby, giving priority to candidates that have one. The final answer must provide the selected service area, the candidates retained by the primary rule, the comparison result under the secondary rule, and the key exclusion fact for each of the two unselected candidates. Do not read small text on signs or equipment, and do not use subtle color differences.",
+      "start": {
+        "point_name": "Cafe"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "instruction": "Inspect the three public service areas, bind the two same-scale attributes to their respective candidates, and then choose according to the primary and secondary rules.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Cafe",
+              "type": "place",
+              "description": "Candidate service area in front of the Cafe."
+            },
+            {
+              "name": "Auto Repair Workshop",
+              "type": "place",
+              "description": "Candidate service area in front of the Auto Repair Workshop Door."
+            },
+            {
+              "name": "fuel dispenser B",
+              "type": "object",
+              "description": "Candidate service area around fuel dispenser B."
+            },
+            {
+              "name": "garbage bin",
+              "type": "object",
+              "description": "Public reference point used to observe large standalone facilities within the candidate area."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "closed storefront and standalone trash can in the candidate area in front of the Cafe entrance"
+        },
+        {
+          "type": "observe",
+          "target": "Closed Storefront and Freestanding Trash Can in the Candidate Area in Front of the Auto Repair Workshop Door"
+        },
+        {
+          "type": "observe",
+          "target": "closed storefront and freestanding trash bin in the candidate area around fuel dispenser B"
+        },
+        {
+          "type": "report",
+          "target": "Report the unique service area and two exclusion reasons according to the two-tier rules"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the area in front of Cafe. In the first-stage comparison, the areas in front of Cafe and the Auto Repair Workshop Door both have an obvious closed building frontage, while the area around fuel dispenser B does not, so the first two proceed to the second stage. In the second-stage comparison, there is a nearby standalone garbage bin in front of Cafe, while there is none in front of the Auto Repair Workshop Door, so the area in front of Cafe wins. The area in front of the Auto Repair Workshop Door is not selected because it fails the secondary rule, and the area around fuel dispenser B is not selected because it fails the primary rule.",
+          "acceptable_answers": [
+            "Select the area in front of Cafe; the primary filter for a closed storefront retains Cafe and the Auto Repair Workshop while eliminating fuel dispenser B, and Cafe then defeats the Auto Repair Workshop by having a nearby standalone garbage bin.",
+            "The final answer is the area in front of Cafe. Cafe and the Auto Repair Workshop both pass the first layer, while Zone B has no closed storefront; in the second layer, only the area near Cafe has an independent floor-standing garbage bin."
+          ],
+          "required_facts": [
+            "The winner is in front of Cafe.",
+            "The primary rule is to first compare whether there is an obvious closed building frontage.",
+            "The area in front of the Cafe and the area in front of the Auto Repair Workshop Door pass the primary rule; the area around fuel dispenser B does not pass.",
+            "The secondary rule is to compare whether there is a standalone freestanding garbage bin nearby.",
+            "The area in front of the Cafe satisfies the secondary rule, while the area in front of the Auto Repair Workshop Door does not.",
+            "Clearly provide the respective key exclusion reasons for the area in front of the Auto Repair Workshop Door and the area around fuel dispenser B"
+          ],
+          "forbidden_facts": [
+            "Describe the area around fuel dispenser B as having a closed building frontage",
+            "Describe the area in front of the Auto Repair Workshop Door as the winner under the secondary rule",
+            "Use small print, equipment readings, or subtle colors as the basis for selection."
+          ],
+          "rubric": "You must verify all of the following together: the service-area identity, the first-level screening, the second-level tiebreaker, and the key facts of the two rejected options. Reporting only the Cafe, omitting either level, binding the garbage bin to the Auto Repair Workshop, or reversing the rule priority will all fail; synonymous rewording that preserves the facts is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

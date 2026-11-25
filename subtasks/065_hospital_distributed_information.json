@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "065_hospital_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/065_hospital_distributed_information.json",
+    "task_sha256": "391ca943dc9822e9cd92d7dc6147dd3cffb677ead368799c094724d9fb747f2a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "The complete applicable scopes of the report requirements are as follows: the primary report is logistics area/internal review/early shift; the review report is logistics area/external briefing/late shift; the handover report is ward area/internal review/early shift. Each report must simultaneously match all three dimensions."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "Candidate record registration form: the Morning Dew Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 2; the Mountain Mist Record is in the Special Spot-Check category, was recorded on the morning shift, and comes from Collection Group 2; the Stream Stone Record is in the joint reinspection category, was recorded on the evening shift, and comes from Collection Group 1; the Spruce Record is in the Stationed Inspection category, was recorded on the evening shift, and comes from Collection Group 3; the Sea Breeze Record is in the joint reinspection category, was recorded on the morning shift, and comes from Collection Group 1; the Autumn Leaves Record is in the Special Spot-Check category, was recorded on the evening shift, and comes from Collection Group 1. Each record has only the one category, one shift, and one collection group registered here, with no other candidates."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The complete category authorizations are as follows: the Stationed Inspection category permits internal inspections in the logistics area, external briefings for the logistics area, and external briefings for the ward area; the Joint Review category permits internal inspections in the logistics area, internal inspections in the ward area, and external briefings for the logistics area; the Special Spot-Check category permits external briefings for the logistics area. Region-and-purpose combinations not listed in the category authorizations are not permitted; the authorizations themselves apply to both morning and evening shifts, but selected records must still match the reporting shift. The complete set of individual exceptions is as follows: the Mountain Mist Record is additionally authorized for citation only within the ward area/internal inspection/morning shift scope; permission to cite the Autumn Leaves Record is revoked only within the logistics area/external briefing/evening shift scope. Within the specified scope, an exception overrides the general category rule; in all other scopes, the original category rule continues to apply. There are no other authorizations or exceptions."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Assignment: The main report corresponds to the Sea Breeze Record.",
+      "parameters": {
+        "required_facts": [
+          "The main report corresponds to the Sea Breeze Record."
+        ]
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "D",
+      "title": "Assignment: The review report corresponds to the Spruce Record",
+      "parameters": {
+        "required_facts": [
+          "The review report corresponds to the Spruce Record"
+        ]
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "D",
+      "title": "Assignment: The handover report corresponds to the Mountain Mist Record.",
+      "parameters": {
+        "required_facts": [
+          "The handover report corresponds to the Mountain Mist Record."
+        ]
+      }
+    }
+  ]
+}

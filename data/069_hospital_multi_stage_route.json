@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Multi stage route task in Hospital.",
+  "task_settings": {
+    "setting_id": "069_hospital_multi_stage_route",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "069_hospital_multi_stage_route",
+      "setting_id": "069_hospital_multi_stage_route",
+      "task_family": "multi_stage_route",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_landmark_binding",
+        "npc_dialogue",
+        "ordered_station_visits",
+        "multi_stage_route_execution"
+      ],
+      "language": "Complete a three-station visit. First, near the Operating room at the end of the corridor with the gray double doors, find the female figure wearing a light gray top and a dark patterned triangular neckerchief, and ask her for this route. After receiving the instructions, use go_to to visit the corresponding map stations in the order she gives. Finally, report to the person wearing a dark brimmed hat and a black turtleneck long-sleeved top near the corner at the other end of the corridor.",
+      "start": {
+        "point_name": "Operating room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "ROUTE_ISSUER",
+          "agent_index": 2,
+          "spawn_point": "point_011",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "route_instruction",
+          "dialogue": {
+            "on_interact": "This route has only three stops. The office where partitioned workstations can be seen through the open doorway is in the middle; before it, go beside the wheelchair with a blue seat and large rear wheels, and after it, go beside the wall-mounted Fire Extinguisher at this end by the corridor corner. Only go to the office doorway. After visiting them in this order, go near the corner at the other end of the corridor and report to the person wearing a dark brimmed hat and a black long-sleeved turtleneck top. This is the same route; repeated inquiries do not add stops, and completed stops do not need to be revisited."
+          }
+        },
+        {
+          "alias": "ROUTE_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_acknowledgement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "office",
+              "type": "entrance",
+              "description": "The visit point at the office entrance."
+            },
+            {
+              "name": "Fire Extinguisher-2",
+              "type": "object",
+              "description": "The visit point beside another wall-mounted Fire Extinguisher."
+            },
+            {
+              "name": "wheelchair",
+              "type": "object",
+              "description": "The visit point beside the wheelchair."
+            },
+            {
+              "name": "Mop",
+              "type": "object",
+              "description": "The visit point near the Mop."
+            },
+            {
+              "name": "Fire Extinguisher",
+              "type": "object",
+              "description": "A visit point beside a wall-mounted Fire Extinguisher."
+            },
+            {
+              "name": "Operating room entrance",
+              "type": "entrance",
+              "description": "The entrance connecting the Operating room to the main corridor."
+            },
+            {
+              "name": "corridor",
+              "type": "place",
+              "description": "Public area of the blue-walled main corridor."
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_route",
+        "issuer": "ROUTE_ISSUER",
+        "instruction_language": "This route has only three stops. The office where partitioned workstations can be seen through the open doorway is in the middle; before it, go beside the wheelchair with a blue seat and large rear wheels, and after it, go beside the wall-mounted Fire Extinguisher at this end by the corridor corner. Only go to the office doorway. After visiting them in this order, go near the corner at the other end of the corridor and report to the person wearing a dark brimmed hat and a black long-sleeved turtleneck top. This is the same route; repeated inquiries do not add stops, and completed stops do not need to be revisited.",
+        "ordered_targets": [
+          "wheelchair",
+          "office",
+          "Fire Extinguisher"
+        ],
+        "report_target": "ROUTE_RECEIVER"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "ROUTE_ISSUER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "ROUTE_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "wheelchair"
+        },
+        {
+          "type": "goto_point",
+          "target": "office"
+        },
+        {
+          "type": "goto_point",
+          "target": "Fire Extinguisher"
+        },
+        {
+          "type": "search_person",
+          "target": "ROUTE_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "ROUTE_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "ordered_route",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "ROUTE_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "wheelchair"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "office"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "Fire Extinguisher"
+                },
+                {
+                  "type": "report",
+                  "target": "ROUTE_RECEIVER"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

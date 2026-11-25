@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "task_id": "233_hospital_spatial_memory_return",
+  "task_type": "spatial_memory_return",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/233_hospital_spatial_memory_return.json",
+    "task_sha256": "fe487be59808749b8ab0b607ce6e362b057ff4494811e8c78f89b385a2d395e5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Operating room",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "Operating room",
+        "location": [
+          -330.353,
+          -928.622,
+          139.387
+        ],
+        "point_aliases": [
+          "Operating room"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "actual_start_override": true,
+        "observation_required": true,
+        "observation_mode": "single_view",
+        "phase": "before_first_successful_target_interaction",
+        "first_move_boundary": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection reference: corridor",
+      "parameters": {
+        "action": "numeric_route_stop",
+        "target": "corridor",
+        "location": [
+          12.522,
+          -840.529,
+          138.15
+        ],
+        "point_aliases": [
+          "corridor"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": true,
+        "actual_start_override": false,
+        "observation_required": true,
+        "observation_mode": "look_around",
+        "phase": "before_first_successful_target_interaction",
+        "first_move_boundary": false
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the complete information from return_guide_2",
+      "parameters": {
+        "target": "return_guide_2",
+        "expected_response": "Next, retrace the exact route by which you just came, return to the location where you originally started this task, and stop there to finish. There is no need to return and report to me.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 30
+        },
+        "height_tolerance_cm": 30,
+        "npc_location": [
+          150.863,
+          -448.621,
+          138.15
+        ],
+        "interaction_radius_cm": 200
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Finish back at the actual episode start",
+      "parameters": {
+        "target": "actual_episode_start",
+        "action": "return_endpoint",
+        "arrival_radius_cm": 200,
+        "distance_metric": "xyz_euclidean",
+        "start_reference": "actual_initial_ego_pose",
+        "finish_reference": "last_successful_nonreflection_finish_task_pose",
+        "finished_required": true,
+        "settled_required": true,
+        "npc_target": "return_guide_2",
+        "preceding_interaction_required": true,
+        "reverse_route_required": false,
+        "return_checkpoint_order_required": false,
+        "scoring_contract": "interaction_and_return_200cm_v1"
+      }
+    }
+  ]
+}

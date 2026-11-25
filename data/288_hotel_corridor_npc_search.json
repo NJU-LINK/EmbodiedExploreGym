@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Npc search task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "288_hotel_corridor_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "288_hotel_corridor_npc_search",
+      "setting_id": "288_hotel_corridor_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_region_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the person responsible for sealing the nighttime spare keys in the hotel corridor on this floor, the connected Elevator Lobby, the rest area, and the open guest rooms. Ask them in person for tonight’s sealing deadline, then tell me. Do not enter areas behind closed doors, ride the elevator, or go to other floors.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_c",
+          "agent_index": 2,
+          "spawn_point": "npc1",
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for laundry pickup and delivery registration, not sealing the nighttime spare keys."
+          }
+        },
+        {
+          "alias": "person_h",
+          "agent_index": 3,
+          "spawn_point": "Room 302",
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for sealing the nighttime spare keys. Tonight's deadline for sealing them is 22:10."
+          }
+        },
+        {
+          "alias": "person_p",
+          "agent_index": 4,
+          "spawn_point": "npc2_2",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "target_description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for breakfast seating registration, not sealing the nighttime spare keys."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_h"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_h"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_identity_and_report",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_c",
+                "person_h",
+                "person_p"
+              ],
+              "target": "person_h",
+              "candidate_locations": {
+                "person_c": [
+                  84.34,
+                  2516.897,
+                  99.794
+                ],
+                "person_h": [
+                  -713.155,
+                  -542.11,
+                  100.275
+                ],
+                "person_p": [
+                  201.138,
+                  -1864.954,
+                  101.603
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for sealing the nighttime spare keys. Tonight's deadline for sealing them is 22:10.",
+                "acceptable_answers": [
+                  "I am responsible for sealing the nighttime spare keys. Tonight's deadline for sealing them is 22:10."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for sealing and storing the nighttime spare keys",
+                  "Tonight’s deadline for sealing items into storage is 22:10"
+                ],
+                "rubric": "Evaluate only whether this NPC’s actual fixed reply confirms both that the NPC personally holds the relevant responsibility and the time asked about. Equivalent expressions of the time are accepted; facts about other characters, the search route, and the final report are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The person responsible for sealing the nighttime spare key stated that tonight's sealing deadline is 22:10.",
+                "acceptable_answers": [
+                  "The person responsible for sealing the nighttime spare key stated that tonight's sealing deadline is 22:10."
+                ],
+                "required_facts": [
+                  "Tonight’s deadline for sealing items into storage is 22:10"
+                ],
+                "rubric": "The final report must give the correct time corresponding to sealing the nighttime spare key; numeric times and equivalent expressions are accepted. Internal aliases, appearance, visiting all candidates, or a specific search order are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Conditional instruction task in Downtown West.",
+  "task_settings": {
+    "setting_id": "280_downtown_west_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "280_downtown_west_conditional_instruction",
+      "setting_id": "280_downtown_west_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "domain": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "fixed_rule_acquisition",
+        "visual_structural_grounding",
+        "conditional_branch_selection",
+        "npc_visual_identification",
+        "navigation",
+        "grounded_reporting"
+      ],
+      "language": "Please go to the bridgehead near “a coffee shop” on the map and find the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans to obtain the landscape inspection rules. After obtaining them, return to the two locations and inspect them again in the order she gives, then use report_to_npc to explain the basis for the judgment to the one selected recipient. Throughout the task, submit a report only to the one recipient who satisfies the condition; you may not try reporting to both sides.",
+      "start": {
+        "point_name": "commercial street entrance"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "DW_C2_ISSUER",
+          "spawn_point": "npc1",
+          "appearance_id": 4,
+          "agent_index": 2,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_rule",
+          "dialogue": {
+            "on_interact": "After receiving this, first use go_to to reach the “small bridge landscape feature,” and then use go_to to reach the “40th-anniversary performance poster.” At the small bridge, determine whether the upper edges of the handrails on both sides arch upward toward the middle along the length of the bridge. At the poster, determine whether the main body of the pavilion holding this poster is cylindrical; inspect the side of the main body and do not count the top cover above it as part of the main body. If exactly one of the two judgments is “yes,” go outside the corner café at the “commercial street entrance” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if both judgments are “yes” or both are “no,” find the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers in the pedestrian-street passage near the “40th-anniversary performance poster” and report to him. Use report_to_npc to state the actual shapes at both locations, the truth values of both judgments, and why they fall under the exactly-one branch or the both-true/both-false branch. Report only to the corresponding person."
+          }
+        },
+        {
+          "alias": "DW_C2_A",
+          "spawn_point": "streetside café",
+          "appearance_id": 7,
+          "agent_index": 3,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "DW_C2_B",
+          "spawn_point": "Pedestrian Street",
+          "appearance_id": 10,
+          "agent_index": 4,
+          "role": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "target_description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "a coffee shop",
+              "type": "place"
+            },
+            {
+              "name": "small bridge landscape feature",
+              "type": "place"
+            },
+            {
+              "name": "40th-anniversary performance poster",
+              "type": "object"
+            },
+            {
+              "name": "commercial street entrance",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "DW_C2_FIXED_RULE",
+        "issuer": "DW_C2_ISSUER",
+        "instruction_language": "After receiving this, first use go_to to reach the “small bridge landscape feature,” and then use go_to to reach the “40th-anniversary performance poster.” At the small bridge, determine whether the upper edges of the handrails on both sides arch upward toward the middle along the length of the bridge. At the poster, determine whether the main body of the pavilion holding this poster is cylindrical; inspect the side of the main body and do not count the top cover above it as part of the main body. If exactly one of the two judgments is “yes,” go outside the corner café at the “commercial street entrance” and report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath; if both judgments are “yes” or both are “no,” find the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers in the pedestrian-street passage near the “40th-anniversary performance poster” and report to him. Use report_to_npc to state the actual shapes at both locations, the truth values of both judgments, and why they fall under the exactly-one branch or the both-true/both-false branch. Report only to the corresponding person.",
+        "ordered_targets": [
+          "small bridge landscape feature",
+          "40th-anniversary performance poster"
+        ],
+        "report_target": "DW_C2_A"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "DW_C2_ISSUER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "DW_C2_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "small bridge landscape feature"
+        },
+        {
+          "type": "observe",
+          "target": "small bridge landscape feature"
+        },
+        {
+          "type": "goto_point",
+          "target": "40th-anniversary performance poster"
+        },
+        {
+          "type": "observe",
+          "target": "40th-anniversary performance poster"
+        },
+        {
+          "type": "search_person",
+          "target": "DW_C2_A"
+        },
+        {
+          "type": "report",
+          "target": "DW_C2_A"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "rule_inspect_branch",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "DW_C2_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "small bridge landscape feature"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "40th-anniversary performance poster"
+                },
+                {
+                  "type": "report",
+                  "target": "DW_C2_A"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "DW_C2_B"
+                }
+              ]
+            }
+          },
+          {
+            "id": "observations_and_branch_reason",
+            "check": {
+              "type": "report_semantic",
+              "target": "DW_C2_A",
+              "expected_answer": "I report to you: the upper edges of the handrails on both sides of the small Bridge arch upward toward the middle along the Bridge's length, so the first item is yes. The main body of the pavilion holding the 40th-anniversary poster is a square column with flat sides and edges, not a cylinder, so the second item is no. Exactly one item is yes, so under the rule I am reporting to you outside the corner café at the commercial street entrance.",
+              "acceptable_answers": [
+                "I report to you: the upper edges of the handrails on both sides of the small Bridge arch upward toward the middle along the Bridge's length, so the first item is yes. The main body of the pavilion holding the 40th-anniversary poster is a square column with flat sides and edges, not a cylinder, so the second item is no. Exactly one item is yes, so under the rule I am reporting to you outside the corner café at the commercial street entrance.",
+                "The handrails of the small Bridge are arched; the main body of the poster pavilion has flat surfaces and straight edges and is a square column rather than a cylinder. Therefore, the judgment is one true and one false: take the branch where exactly one item is true and report to the man in a dark suit outside the corner café."
+              ],
+              "required_facts": [
+                "The upper edges of the handrails on both sides of the small Bridge arch upward toward the middle along the length of the Bridge, so the first item is true.",
+                "The main body of the 40th-anniversary poster kiosk is a rectangular prism with flat faces and edges, not a cylinder, so the second item is false.",
+                "Exactly one condition holds; select the man in a dark suit outside the corner café at the commercial street entrance."
+              ],
+              "forbidden_facts": [
+                "Describing the main body of the poster pavilion as a cylinder, or saying that the upper edges of the Bridge handrails are completely straight.",
+                "Claiming that both items are true or both are false, or interpreting both having the same truth value as exactly one item being true."
+              ],
+              "rubric": "Only the current report text from the last successful report_to_npc to the bound recipient is checked: it must include the listed actual observation facts, whether the conditions are true or false, and the reasoning from the facts to the branch; synonymous wording is accepted. verified_recipient may resolve the referent of “you”; there is no need to repeat all clothing or location details, but it cannot conceal an explicitly incorrect person or branch. Merely selecting the correct person, copying the if/else statement, fabricating observations, or omitting facts or reasoning all fail. The visit order during the process is verified by another ordered_sequence unit; this semantic unit does not require the recipient's fixed acknowledgment to contain the conditional answer, and it does not fill in the current report using task metadata, image paths, or the final response."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

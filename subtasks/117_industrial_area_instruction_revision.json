@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "117_industrial_area_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/117_industrial_area_instruction_revision.json",
+    "task_sha256": "72740432155b2ef986d41fec9c1a5b898e147ef154a7d09022e897d47f4dbb31"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_issuer",
+        "expected_response": "The items and locations for this round are as follows: register “Fuel Inspection” at the “Oil Drum”; register “Materials Inspection” at the “Wooden crate”; register “Equipment Inspection” at the “Pipe Valve”; register “Backup Inspection” at the “Fire Extinguisher_1”; register “Fire Safety Inspection” at the “Fire Extinguisher_2.” Each item only requires visiting and registering via the map; operating the object is not required, and passing by does not count. After receiving the arrangements, first complete “Fuel Inspection” and “Materials Inspection,” and contact the subsequent person in charge only after completing them; either order is allowed within the same stage. Next, go to the room on the second floor containing piles of equipment boxes and a central cardboard box, with a dark instrument cabinet beside the door, and find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers to hear the subsequent arrangements. “Fire Safety Inspection” is arranged for the stage after verification and must be registered after hearing the subsequent arrangements for the first time; visiting early is not a violation, but cannot count toward this stage. “Equipment Inspection” and “Backup Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If an item's location is changed, stop registering at the original location from the first time the adjustment is received; the new location must be visited after the adjustment, and an earlier visit cannot count. If an item is canceled, stop any subsequent registration for it. Lawful completion before an adjustment will not be penalized, and normal transit is unrestricted. Unchanged items and their valid completion records are retained and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore rescinded requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Oil Drum",
+      "parameters": {
+        "target": "Oil Drum",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Fuel inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Wooden crate",
+      "parameters": {
+        "target": "Wooden crate",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Supply inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_issuer",
+        "expected_response": "This round's adjustment takes effect from the first time this notice is received: “Equipment Inspection” is moved to the “instrument” and “equipment box”; all these locations must be registered, in any order. “Backup Inspection” is canceled. All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: instrument",
+      "parameters": {
+        "target": "instrument",
+        "phase": "after_first_update",
+        "business_obligation": "Equipment inspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: equipment box",
+      "parameters": {
+        "target": "equipment box",
+        "phase": "after_first_update",
+        "business_obligation": "Equipment inspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher_2",
+      "parameters": {
+        "target": "Fire Extinguisher_2",
+        "phase": "after_first_update",
+        "business_obligation": "Fire-safety inspection",
+        "version": 2
+      }
+    }
+  ]
+}

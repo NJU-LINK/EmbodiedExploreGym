@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "081_hotel_corridor_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/081_hotel_corridor_conditional_instruction.json",
+    "task_sha256": "e0fca347ec040d790fa3e4ec2cd42d8a15b1e58afebbc3f61f99060ed0c2a4af"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "c1_rule_issuer",
+        "expected_response": "Check the following two things in order: A, whether the telescoping handle of the suitcase standing alone upright on the floor beside food cart 2 has been extended and whether its grip is clearly higher than the suitcase body; B, whether exactly one of the two elevators at the Elevator Entrance has its doors open. Only if both A and B are true should you report to the bald man at the end of the corridor containing food cart 2 who wears glasses and a black suit. In each of the other three cases, report to the man at the Elevator Entrance who has fluffy short hair, wears sunglasses, a dark red short-sleeved shirt, and light-colored trousers. Report exactly once and only to the person corresponding to the condition, and clearly state the observed results of A and B and the conclusion under the AND rule."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: the telescoping handle of the suitcase standing separately beside food cart 2 has been pulled up, with the grip clearly extending above the suitcase body.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: the telescoping handle of the suitcase standing separately beside food cart 2 has been pulled up, with the grip clearly extending above the suitcase body."
+        ],
+        "observation_target": "food cart 2",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c1_receiver_true"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: of the two elevators at the Elevator Entrance, exactly one elevator door is open.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: of the two elevators at the Elevator Entrance, exactly one elevator door is open."
+        ],
+        "observation_target": "Elevator Entrance",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c1_receiver_true"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: food cart 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 2",
+        "location": [
+          -79.224,
+          2043.358,
+          99.908
+        ],
+        "point_aliases": [
+          "food cart 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Elevator Entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Elevator Entrance",
+        "location": [
+          171.891,
+          -1813.388,
+          101.826
+        ],
+        "point_aliases": [
+          "Elevator Entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

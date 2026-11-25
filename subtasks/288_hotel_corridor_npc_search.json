@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "288_hotel_corridor_npc_search",
+  "task_type": "npc_search",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/288_hotel_corridor_npc_search.json",
+    "task_sha256": "518e4200a0e325705b45aad139a6e1b109cce3cec354d209e84758439256ff64"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_h",
+      "parameters": {
+        "target": "person_h",
+        "expected_response": "I am responsible for sealing the nighttime spare keys. Tonight's deadline for sealing them is 22:10.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_c": [
+            84.34,
+            2516.897,
+            99.794
+          ],
+          "person_h": [
+            -713.155,
+            -542.11,
+            100.275
+          ],
+          "person_p": [
+            201.138,
+            -1864.954,
+            101.603
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for sealing the nighttime spare keys. Tonight's deadline for sealing them is 22:10.",
+          "required_facts": [
+            "The speaker is responsible for sealing and storing the nighttime spare keys",
+            "Tonight’s deadline for sealing items into storage is 22:10"
+          ],
+          "rubric": "Evaluate only whether this NPC’s actual fixed reply confirms both that the NPC personally holds the relevant responsibility and the time asked about. Equivalent expressions of the time are accepted; facts about other characters, the search route, and the final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tonight’s deadline for sealing items into storage is 22:10"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

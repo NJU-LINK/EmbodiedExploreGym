@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "104_industrial_area_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/104_industrial_area_comparative_selection.json",
+    "task_sha256": "94b018e0e70b7cafc158c6178557ed595951dbff80959fa1bb50a7cc81c75cdb"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Loading vehicle: in an open-air paved area; the main body is not cylindrical.",
+      "parameters": {
+        "criterion": "Loading vehicle: in an open-air paved area; the main body is not cylindrical.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Oil barrel: not in an open-air area; a cylindrical body.",
+      "parameters": {
+        "criterion": "Oil barrel: not in an open-air area; a cylindrical body.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Tank group: in an open-air paved area; cylindrical bodies.",
+      "parameters": {
+        "criterion": "Tank group: in an open-air paved area; cylindrical bodies.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the large vertical storage tank group",
+          "The first layer retains the loading and unloading vehicle and the large vertical storage tank group and excludes the Oil Drum",
+          "The second layer selects the large vertical storage tank group based on its prominently cylindrical main body",
+          "The key exclusion reasons for the loading and unloading vehicle and the Oil Drum are each stated"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

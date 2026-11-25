@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "115_industrial_area_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/115_industrial_area_door_traversal.json",
+    "task_sha256": "90cc7c49a1b2d1d8873ee4127d0f12772de02bcec18e51c7335cdcc8fbbebf72"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door B (outside to inside)",
+      "parameters": {
+        "target": "3rd-floor room Door B",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "outside",
+        "destination_side": "inside"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the complete message to notice_receiver in a single report",
+      "parameters": {
+        "target": "notice_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "This afternoon's routine equipment inspection has been moved to tomorrow morning",
+            "The existing duty arrangement will remain in place this afternoon"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door B (inside to outside)",
+      "parameters": {
+        "target": "3rd-floor room Door B",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "inside",
+        "destination_side": "outside"
+      }
+    }
+  ]
+}

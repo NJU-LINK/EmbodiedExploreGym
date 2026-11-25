@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "State tracking task in Museum.",
+  "task_settings": {
+    "setting_id": "296_museum_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers"
+    },
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "296_museum_state_tracking",
+      "setting_id": "296_museum_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_fact_acquisition",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please compile a record of the ceiling structures of the museum's long exhibition galleries on the upper and lower floors. At the end of the lower-floor gallery far from the Stairs, beside the side-wall exit, there is a man wearing a dark crew-neck long-sleeved top and light-colored loose trousers; beside the side-wall exit at the bottom of the lower-floor Stairs, there is a man wearing a white long-sleeved shirt and dark trousers. Ask each person for his observation checklist, keeping clear which floor each checklist corresponds to. After making the observations, fully list the structural characteristics of each floor in the final response. The questioning and observation order is unrestricted. This task does not require submitting the record to an NPC.",
+      "start": {
+        "point_name": "Stairway Corner"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "LOWER_LIST",
+          "agent_index": 2,
+          "spawn_point": "emergency exit 1",
+          "appearance_id": 1,
+          "role": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "target_description": "Male Figure Wearing a Dark Crew-Neck Long-Sleeved Top and Light-Colored Loose Trousers",
+          "knowledge": "My recording area is above the central passage of the lower-level long exhibition gallery, excluding the Stairwell. Record whether the ceiling surface is flat or curved; then record the outer contour and distribution pattern of the bright gridded area. Do not count picture frames on the walls as part of the ceiling surface.",
+          "dialogue": {
+            "on_interact": "My recording area is above the central passage of the lower-level long exhibition gallery, excluding the Stairwell. Record whether the ceiling surface is flat or curved; then record the outer contour and distribution pattern of the bright gridded area. Do not count picture frames on the walls as part of the ceiling surface."
+          }
+        },
+        {
+          "alias": "UPPER_LIST",
+          "agent_index": 3,
+          "spawn_point": "emergency exit 2",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "My recording area is above the central passage of the upper-level long exhibition gallery. Please record whether the ceiling surface is flat or curved, and whether the bright gridded surface extends along the curve. In the end, organize the records separately for the upper and lower levels; there is no need to determine whether they are lighting fixtures or natural lighting.",
+          "dialogue": {
+            "on_interact": "My recording area is above the central passage of the upper-level long exhibition gallery. Please record whether the ceiling surface is flat or curved, and whether the bright gridded surface extends along the curve. In the end, organize the records separately for the upper and lower levels; there is no need to determine whether they are lighting fixtures or natural lighting."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Stairs",
+              "type": "entrance"
+            },
+            {
+              "name": "Stairs 1",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_lists",
+        "issuers": [
+          "LOWER_LIST",
+          "UPPER_LIST"
+        ],
+        "instruction_language": "My recording area is above the central passage of the lower-level long exhibition gallery, excluding the Stairwell. Record whether the ceiling surface is flat or curved; then record the outer contour and distribution pattern of the bright gridded area. Do not count picture frames on the walls as part of the ceiling surface.\nMy recording area is above the central passage of the upper-level long exhibition gallery. Please record whether the ceiling surface is flat or curved, and whether the bright gridded surface extends along the curve. In the end, organize the records separately for the upper and lower levels; there is no need to determine whether they are lighting fixtures or natural lighting.",
+        "ordered_targets": [
+          "Stairs",
+          "Stairs 1"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "ask_npc",
+          "target": "LOWER_LIST"
+        },
+        {
+          "type": "ask_npc",
+          "target": "UPPER_LIST"
+        },
+        {
+          "type": "observe",
+          "target": "exhibition hall"
+        },
+        {
+          "type": "observe",
+          "target": "bench 1_2"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_binding",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "LOWER_LIST",
+                "UPPER_LIST"
+              ],
+              "reports": [],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Above the central passage of the lower-level long gallery is a flat ceiling, with the illuminated panels divided into mutually separated groups of rectangular panels; above the central passage of the upper-level long gallery is a transversely arched, curved vaulted ceiling, and the gridded illuminated surface also extends along the curved surface.",
+                "acceptable_answers": [
+                  "The ceiling of the first-floor passage is flat, with separate groups of rectangular illuminated panels distributed across it; the ceiling of the second-floor passage is arched, with illuminated panels extending along the curved ceiling surface."
+                ],
+                "required_facts": [
+                  "The ceiling surface above the passage of the lower-level long gallery is flat.",
+                  "The illuminated area on the lower level consists of mutually separated groups of rectangular panels.",
+                  "Above the passage of the upper-level long gallery is a curved/arched vaulted ceiling.",
+                  "The upper-level gridded illuminated surface extends along the curved ceiling surface."
+                ],
+                "forbidden_facts": [
+                  "Record the lower level as having a curved dome and the upper level as having a flat, straight roof.",
+                  "Record the lower-level panel group as extending along the arched surface, or record the upper-level grid roof as a group of flat rectangular panels on the lower level."
+                ],
+                "rubric": "Only the object–location–attribute bindings in this text are checked; all necessary facts must be explicit. Synonyms and any narrative order are accepted. Omissions in this item must not be filled in using replies from other sources, historical reports, or the Final answer. Swapping attributes, merely saying that an inspection was completed, or using vague boilerplate all fail. Actual source interactions and the actual reporting required by the task prompt are independently verified by the program and are not judged again in this semantic check; there is no requirement to restate the NPC's appearance. Record only visible structures; do not determine whether illumination comes from a light fixture or natural lighting. The number, color, and material of the grid cells and the operating state of the lighting are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

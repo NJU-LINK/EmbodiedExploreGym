@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "task_id": "260_supermarket_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/260_supermarket_conditional_instruction.json",
+    "task_sha256": "77427342c132a22050cc885512beacac1095fb13e327403f128649faa6b2c56b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from issuer",
+      "parameters": {
+        "target": "issuer",
+        "expected_response": "First use go_to to go to the Laundry Supplies Area, look around at the shelves on both sides of the aisle, and inspect A: whether the topmost display contains a large jug with a clearly through-cut handle opening in its body, without relying on packaging text or color. Then use go_to to go to the turnstile area and inspect B: whether there is a checkout counter there with a black conveyor belt connected to a gray keyboard-style cash register, without determining whether the equipment is powered on. Only when A is true and B is false, go to the central shelf aisle near the Potato Chip Area and find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans; in all other cases, go to the customer side of the bakery counter and find the female figure wearing a light gray neckerchief, a black multi-pocket tactical vest, and black long pants. Use report_to_npc on only the one person matching the condition, separately reporting the observed facts for A and B and explaining why the condition “there is a handled jug and there is no such checkout counter” is or is not satisfied. Do not submit a report to the other branch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: There is a large jug on the top shelf in the Laundry Supplies Area whose body has an obvious through handle opening, so A is true.",
+      "parameters": {
+        "required_facts": [
+          "There is a large jug on the top shelf in the Laundry Supplies Area whose body has an obvious through handle opening, so A is true."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "branch_else"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Laundry Supplies Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Laundry Supplies Area",
+        "location": [
+          -363.558,
+          411.187,
+          98.866
+        ],
+        "point_aliases": [
+          "Laundry Supplies Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: The turnstile area has a black conveyor belt connected to the countertop of a gray keypad-style cash register, so B is true.",
+      "parameters": {
+        "required_facts": [
+          "The turnstile area has a black conveyor belt connected to the countertop of a gray keypad-style cash register, so B is true."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "branch_else"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Visit inspection reference: turnstile area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "turnstile area",
+        "location": [
+          348.057,
+          1331.898,
+          98.866
+        ],
+        "point_aliases": [
+          "turnstile area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "issuer"
+      }
+    }
+  ]
+}

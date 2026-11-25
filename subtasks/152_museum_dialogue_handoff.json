@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "task_id": "152_museum_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/152_museum_dialogue_handoff.json",
+    "task_sha256": "431de6036f561d2c92bcdd002ab329e3a93558ec6f42e4426a6e12c19bd39280"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "handoff_sender",
+        "expected_response": "I am now giving you 1 1st-floor gallery closing-shift handoff checklist. This is a dialogue-simulated document handoff. Please deliver these materials to the Female Figure Wearing a Light-Colored Top, a Dark Triangular Scarf at the Front of Her Neck, and Blue Trousers near the bench in the middle section of the long gallery on the same floor. During delivery, state the material name and quantity clearly in a single utterance, and explicitly say that you are giving her the original materials; if the materials include a page count, also state the page count clearly. Asking again only confirms these same materials and will not increase the quantity."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "handoff_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item is a 1st-floor gallery closing-shift handoff checklist.",
+            "The quantity is 1 copy"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

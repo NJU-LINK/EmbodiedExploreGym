@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "task_id": "305_command_center_constraint_route",
+  "task_type": "constraint_route",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/305_command_center_constraint_route.json",
+    "task_sha256": "46bd5f547d0513d7ca8e2f073727a906d2ef8b8af1ca3866d6a80c2850bac5f4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Register station: Equipment Inspection Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Equipment Inspection Station",
+        "claimed_station": "Equipment Inspection Station",
+        "geometry": {
+          "location": [
+            337.009,
+            -1029.664,
+            98.15
+          ],
+          "point_name": "Equipment Cabinets 1",
+          "arrival_bounds_xy": [
+            -850,
+            -1160,
+            700,
+            -850
+          ]
+        },
+        "arrival_radius_cm": 2000,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Register station: Archive Check Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Archive Check Station",
+        "claimed_station": "Archive Check Station",
+        "geometry": {
+          "location": [
+            -824.573,
+            210.099,
+            98.15
+          ],
+          "point_name": "Filing Cabinets 2",
+          "arrival_bounds_xy": [
+            -890,
+            -120,
+            -650,
+            375
+          ]
+        },
+        "arrival_radius_cm": 2000,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Register station: Gray Hall Display Check Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Gray Hall Display Check Station",
+        "claimed_station": "Gray Hall Display Check Station",
+        "geometry": {
+          "location": [
+            -323.636,
+            935.662,
+            98.15
+          ],
+          "point_name": "Long Row of Displays (Four Panels)",
+          "arrival_bounds_xy": [
+            -500,
+            800,
+            150,
+            1100
+          ]
+        },
+        "arrival_radius_cm": 2000,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Register station: Brown Hall Archive End Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Brown Hall Archive End Station",
+        "claimed_station": "Brown Hall Archive End Station",
+        "geometry": {
+          "location": [
+            -3400.161,
+            -1199.576,
+            98.15
+          ],
+          "point_name": "Large Red LED Numeric Display",
+          "arrival_bounds_xy": [
+            -3750,
+            -1230,
+            -3300,
+            -1000
+          ]
+        },
+        "arrival_radius_cm": 2000,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Register station: Raised Platform Station",
+      "parameters": {
+        "action": "confirm_station",
+        "target": "Raised Platform Station",
+        "claimed_station": "Raised Platform Station",
+        "geometry": {
+          "location": [
+            -803.609,
+            1450.652,
+            198.15
+          ],
+          "point_name": "Foreground Control Console",
+          "arrival_bounds_xy": [
+            -950,
+            1250,
+            950,
+            1750
+          ]
+        },
+        "arrival_radius_cm": 2000,
+        "height_tolerance_cm": 25,
+        "allow_region_overlap": true,
+        "settled_required": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "task_id": "107_industrial_area_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/107_industrial_area_deliver_report.json",
+    "task_sha256": "509d3485686fb281498decb22422189522a4b4049ed3ff36561633d105bba22a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_briefing",
+        "expected_response": "This registration concerns the room on the same floor containing round drums and tall Wooden crates. First go to the Pipe Valve inspection point on the map, and then follow the window-side corridor to find the open entrance to that room. Record the main color and placement orientation of the round drums; then inspect the 2 side-by-side rows of tall Wooden crates by the window and record their overall outline, arrangement direction, and the geometric shape of the warning signs on the crate surfaces. There is no need to read the small text on the crate surfaces. Report all these facts together to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans beside the control cabinet in another room containing stacked crates on the same floor."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Route checkpoint: Pipe Valve",
+      "parameters": {
+        "target": "Pipe Valve",
+        "task_landmark": "Pipe Valve"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The round drums in the specified second-floor storage room are rust-red/reddish-brown and are placed upright.",
+      "parameters": {
+        "required_facts": [
+          "The round drums in the specified second-floor storage room are rust-red/reddish-brown and are placed upright."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The tall Wooden crates by the window form 2 side-by-side rows with tall, narrow, vertical outlines. The surfaces of these tall Wooden crates bear triangular warning signs.",
+      "parameters": {
+        "required_facts": [
+          "The tall Wooden crates by the window form 2 side-by-side rows with tall, narrow, vertical outlines.",
+          "The surfaces of these tall Wooden crates bear triangular warning signs."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Oil Drum",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Oil Drum",
+        "location": [
+          1139.978,
+          -1843.974,
+          561.15
+        ],
+        "point_aliases": [
+          "Oil Drum"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Wooden crate",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Wooden crate",
+        "location": [
+          1293.315,
+          -2407.502,
+          561.15
+        ],
+        "point_aliases": [
+          "Wooden crate"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

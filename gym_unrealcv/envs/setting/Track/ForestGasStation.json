@@ -1,0 +1,560 @@
+{
+  "env_name": "ForestGasStation",
+  "env_bin": "UnrealZoo_UE5_7/Binaries/Linux/UnrealZoo_UE5_7",
+  "env_map": "ForestGasStation",
+  "third_cam": {
+    "cam_id": 0,
+    "pitch": -90,
+    "yaw": 0,
+    "roll": 0,
+    "height_top_view": 4692.246,
+    "fov": 90
+  },
+  "height": 3692.246,
+  "interval": 1000,
+  "agents": {
+    "player": {
+      "class_name": [
+        "bp_character_C"
+      ],
+      "asset_path": [
+        "/Game/SmartLocomotion/Blueprints/BP_Character.BP_Character_C"
+      ],
+      "internal_nav": true,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "relative_location": [
+        20,
+        0,
+        0
+      ],
+      "relative_rotation": [
+        0,
+        0,
+        0
+      ],
+      "head_action_continuous": {
+        "high": [
+          15,
+          15,
+          15
+        ],
+        "low": [
+          -15,
+          -15,
+          -15
+        ]
+      },
+      "head_action": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          -30,
+          0
+        ]
+      ],
+      "animation_action": [
+        "stand",
+        "jump",
+        "crouch",
+        "open_door",
+        "enter_vehicle",
+        "pickup"
+      ],
+      "move_action": [
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          -100
+        ],
+        [
+          15,
+          50
+        ],
+        [
+          -15,
+          50
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          -30,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "move_action_continuous": {
+        "high": [
+          30,
+          100
+        ],
+        "low": [
+          -30,
+          -100
+        ]
+      }
+    },
+    "animal": {
+      "class_name": [
+        "bp_character_C"
+      ],
+      "asset_path": [
+        "/Game/SmartLocomotion/Blueprints/BP_Character.BP_Character_C"
+      ],
+      "internal_nav": true,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "relative_location": [
+        20,
+        0,
+        0
+      ],
+      "relative_rotation": [
+        0,
+        0,
+        0
+      ],
+      "head_action_continuous": {
+        "high": [
+          15,
+          15,
+          15
+        ],
+        "low": [
+          -15,
+          -15,
+          -15
+        ]
+      },
+      "head_action": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          -30,
+          0
+        ]
+      ],
+      "animation_action": [
+        "stand",
+        "jump",
+        "crouch",
+        "open_door",
+        "enter_vehicle",
+        "pickup"
+      ],
+      "move_action": [
+        [
+          0,
+          200
+        ],
+        [
+          0,
+          -200
+        ],
+        [
+          15,
+          100
+        ],
+        [
+          -15,
+          100
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          -30,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "move_action_continuous": {
+        "high": [
+          30,
+          200
+        ],
+        "low": [
+          -30,
+          -200
+        ]
+      }
+    },
+    "drone": {
+      "class_name": [
+        "BP_drone01_C"
+      ],
+      "asset_path": [
+        "/Game/Drone_Pack/Drone_Bp/BP_drone01.BP_drone01_C"
+      ],
+      "internal_nav": false,
+      "scale": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "relative_location": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation": [
+        0,
+        0,
+        0
+      ],
+      "move_action": [
+        [
+          0.5,
+          0,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "move_action_continuous": {
+        "high": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "low": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      }
+    },
+    "car": {
+      "class_name": [
+        "BP_Hatchback_child_base_C"
+      ],
+      "asset_path": [
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Hatchback/BP_Hatchback_child_base.BP_Hatchback_child_base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Hatchback/BP_Hatchback_child_extras.BP_Hatchback_child_extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Hatchback/BP_Hatchback_child_police.BP_Hatchback_child_police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Hatchback/BP_Hatchback_child_taxi.BP_Hatchback_child_taxi_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Sedan/BP_Sedan_child_base.BP_Sedan_child_base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Sedan/BP_Sedan_child_extras.BP_Sedan_child_extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Sedan/BP_Sedan_child_police.BP_Sedan_child_police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Cars/Sedan/BP_Sedan_child_taxi.BP_Sedan_child_taxi_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/SUV/BP_SUV_child_base.BP_SUV_child_base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/SUV/BP_SUV_child_extras.BP_SUV_child_extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/SUV/BP_SUV_child_police.BP_SUV_child_police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/SUV/BP_SUV_child_taxi.BP_SUV_child_taxi_C"
+      ],
+      "internal_nav": true,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "relative_location": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation": [
+        0,
+        0,
+        0
+      ],
+      "move_action": [
+        [
+          1,
+          0
+        ],
+        [
+          -0.3,
+          0
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.5,
+          -1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "move_action_continuous": {
+        "high": [
+          1,
+          1
+        ],
+        "low": [
+          0,
+          -1
+        ]
+      }
+    },
+    "motorbike": {
+      "class_name": [
+        "BP_BaseBike_C"
+      ],
+      "asset_path": [
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Custom/BP_Custom_Base.BP_Custom_Base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Custom/BP_Custom_Extras.BP_Custom_Extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Custom/BP_Custom_Police.BP_Custom_Police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Enduro/BP_Enduro_Base.BP_Enduro_Base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Enduro/BP_Enduro_Extras.BP_Enduro_Extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Enduro/BP_Enduro_Police.BP_Enduro_Police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Naked/BP_Naked_Base.BP_Naked_Base_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Naked/BP_Naked_Extras.BP_Naked_Extras_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Naked/BP_Naked_Police.BP_Naked_Police_C",
+        "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/BP_BaseBike_TwoPassengers.BP_BaseBike_TwoPassengers_C"
+      ],
+      "internal_nav": true,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "relative_location": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation": [
+        0,
+        0,
+        0
+      ],
+      "move_action": [
+        [
+          1,
+          0
+        ],
+        [
+          -0.3,
+          0
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.5,
+          -1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "move_action_continuous": {
+        "high": [
+          1,
+          1
+        ],
+        "low": [
+          0,
+          -1
+        ]
+      }
+    }
+  },
+  "safe_start": [
+    [
+      -29527.857,
+      -47075.701,
+      3650.49
+    ],
+    [
+      -29703.675,
+      -46980.0,
+      3692.246
+    ],
+    [
+      -28517.273,
+      -46150.519,
+      3647.335
+    ],
+    [
+      -30265.934,
+      -47544.121,
+      3667.57
+    ],
+    [
+      -30390.942,
+      -47779.096,
+      3664.05
+    ],
+    [
+      -29193.165,
+      -46165.492,
+      3642.761
+    ],
+    [
+      -31451.787,
+      -46164.836,
+      3651.238
+    ],
+    [
+      -27905.25,
+      -47477.707,
+      3620.0
+    ],
+    [
+      -30987.898,
+      -45825.159,
+      3640.242
+    ],
+    [
+      -30184.093,
+      -48032.965,
+      3653.821
+    ],
+    [
+      -29580.621,
+      -46689.685,
+      3647.819
+    ],
+    [
+      -30406.536,
+      -46474.104,
+      3648.133
+    ]
+  ],
+  "reset_area": [
+    -31451.787,
+    -27905.25,
+    -48032.965,
+    -45825.159,
+    3620.0,
+    3692.246
+  ],
+  "random_init": false,
+  "env": {
+    "interactive_door": [],
+    "Extra_Vehicles": {
+      "car": [
+        "BP_Hatchback_child_extras_C",
+        "BP_Hatchback_child_police_C",
+        "BP_Hatchback_child_taxi_C",
+        "BP_Sedan_child_base_C",
+        "BP_Sedan_child_extras_C",
+        "BP_Sedan_child_police_C",
+        "BP_Sedan_child_taxi_C",
+        "BP_SUV_child_base_C",
+        "BP_SUV_child_extras_C",
+        "BP_SUV_child_police_C",
+        "BP_SUV_child_taxi_C"
+      ],
+      "motorbike": [
+        "BP_Custom_Base_C",
+        "BP_Custom_Extras_C",
+        "BP_Custom_Police_C",
+        "BP_Enduro_Base_C",
+        "BP_Enduro_Extras_C",
+        "BP_Enduro_Police_C",
+        "BP_Naked_Base_C",
+        "BP_Naked_Extras_C",
+        "BP_Naked_Police_C",
+        "BP_BaseBike_TwoPassengers_C"
+      ]
+    },
+    "Pickable_object": {
+      "class_name": "BP_GrabMoveDrop_C"
+    },
+    "targets": {
+      "Point": []
+    }
+  },
+  "obj_num": 439,
+  "size": 5600.0,
+  "area": 3500.0,
+  "bbox": [
+    70.0,
+    50.0,
+    1.6
+  ]
+}

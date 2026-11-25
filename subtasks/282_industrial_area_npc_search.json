@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "282_industrial_area_npc_search",
+  "task_type": "npc_search",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/282_industrial_area_npc_search.json",
+    "task_sha256": "66f91740f64e3980286775ed2dd42d50cbc13ff7c2da4643fce3b376defeb102"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_b",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for visitor-vehicle appointment registration. Today's appointment acceptance closes at 17:10.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            -1696.199,
+            702.043,
+            117.978
+          ],
+          "person_b": [
+            -758.886,
+            -667.061,
+            98.15
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for visitor-vehicle appointment registration. Today's appointment acceptance closes at 17:10.",
+          "required_facts": [
+            "The speaker personally handles reservation registration for visiting vehicles",
+            "The deadline for accepting appointments today is 17:10"
+          ],
+          "rubric": "Only whether this NPC's local fixed reply on this occasion both confirms the NPC's own role and provides the requested time is checked; facts about other people, the visitation process, the final report, and reasoning are not required. Denying the role, providing only the role, or providing only the time all fail."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The deadline for accepting appointments today is 17:10"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "task_id": "284_downtown_west_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/284_downtown_west_state_tracking.json",
+    "task_sha256": "c321726d15ba2a20df943b61288dbf8686542c2659b5e149adb221fb7dd20c87"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from street_source",
+      "parameters": {
+        "target": "street_source",
+        "expected_response": "My inventory checks two types of facilities in the part of the plaza near the intersection: for the advertising board near the intersection displaying multiple posters, record the shape of its main body and the outline of its top cover; then inspect the long canopy mounted on columns in the plaza and record whether its top surface is an open slatted grid or a continuous closed surface, as well as the external shape of the ground-level pedestal bases of the supporting columns. There is no need to record the advertisement text or the total number of canopies. Obtain the other inventory from the man wearing sunglasses beside the sculpture flower bed, and retain both inventories."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from sculpture_source",
+      "parameters": {
+        "target": "sculpture_source",
+        "expected_response": "My inventory checks only the bird-shaped sculpture in the flower bed beside me. Record the posture of both of the bird’s wings and the external shape of the base supporting the bird’s body; there is no need to guess the bird’s species or the sculpture’s material. Combine it with the facility inventory provided by the woman at the street corner, and report everything in full to the man wearing a white long-sleeved shirt and dark trousers near the food cart beside the lattice shelter."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The main body of the advertising board in the intersection plaza is cylindrical. / The top cover of this advertising board is rounded-arch-shaped or hemispherical",
+      "parameters": {
+        "required_facts": [
+          "The main body of the advertising board in the intersection plaza is cylindrical.",
+          "The top cover of this advertising board is rounded-arch-shaped or hemispherical"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: advertising board",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "advertising board",
+        "location": [
+          1273.514,
+          -751.21,
+          100.798
+        ],
+        "point_aliases": [
+          "advertising board"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The top surface of the long canopy in the plaza is an open-slatted or open-grid structure with gaps. / The ground-level pier base of the canopy column is square or square-column-shaped",
+      "parameters": {
+        "required_facts": [
+          "The top surface of the long canopy in the plaza is an open-slatted or open-grid structure with gaps.",
+          "The ground-level pier base of the canopy column is square or square-column-shaped"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: mobile food cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "mobile food cart",
+        "location": [
+          5202.658,
+          219.774,
+          100.798
+        ],
+        "point_aliases": [
+          "mobile food cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "B",
+      "title": "Final object facts: The bird-shaped sculpture has both wings spread / The bird-shaped sculpture is supported by an irregular stone-block-shaped base",
+      "parameters": {
+        "required_facts": [
+          "The bird-shaped sculpture has both wings spread",
+          "The bird-shaped sculpture is supported by an irregular stone-block-shaped base"
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u08",
+      "unit_type": "C",
+      "title": "Visit inspection reference: eagle statue",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "eagle statue",
+        "location": [
+          9881.11,
+          667.758,
+          122.39
+        ],
+        "point_aliases": [
+          "eagle statue"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

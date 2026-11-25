@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "State tracking task in Hospital.",
+  "task_settings": {
+    "setting_id": "077_hospital_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "077_hospital_state_tracking",
+      "setting_id": "077_hospital_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "At the end of the corridor near the Operating room, find the Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers and receive the facility-recording requirements for this task. After making the required observations, report the record to the male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers near the corner at the other end of the corridor. Preserve the complete object-to-fact correspondences in the final answer. You must use the report_to_npc tool when submitting the record to the recipient; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "corridor"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "agent_index": 2,
+          "spawn_point": "point_011",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "dynamic_multi_object_check",
+          "dialogue": {
+            "on_interact": "For this task, record three groups of objects. First, inspect the wheelchair on the side opposite the sliding door of the Operating room that is closest to the Operating room, and record the main colors of its seat and backrest and whether it has large wheels on the sides. Second, proceed along the main corridor toward the corner at the other end and inspect the single chair beside the last Hospital Bed in the main corridor, specifically the chair closer to the corner; record the main colors of its seat and backrest and whether it has chair legs or large wheels underneath. Third, inspect the cleaning bucket and Mop at that same corner, separately recording the bucket's main color and the color of the middle section of the long Mop handle. The recipient is near that corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 16,
+          "role": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "corridor",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_inspection",
+        "issuer": "NPC_SOURCE",
+        "report_target": "NPC_RECEIVER",
+        "instruction_language": "For this task, record three groups of objects. First, inspect the wheelchair on the side opposite the sliding door of the Operating room that is closest to the Operating room, and record the main colors of its seat and backrest and whether it has large wheels on the sides. Second, proceed along the main corridor toward the corner at the other end and inspect the single chair beside the last Hospital Bed in the main corridor, specifically the chair closer to the corner; record the main colors of its seat and backrest and whether it has chair legs or large wheels underneath. Third, inspect the cleaning bucket and Mop at that same corner, separately recording the bucket's main color and the color of the middle section of the long Mop handle. The recipient is near that corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer.",
+        "ordered_targets": [
+          "corridor"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "observe",
+          "target": "wheelchair"
+        },
+        {
+          "type": "observe",
+          "target": "Hospital Bed-3"
+        },
+        {
+          "type": "observe",
+          "target": "Mop"
+        },
+        {
+          "type": "search_person",
+          "target": "male figure wearing a dark brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "NPC_SOURCE"
+              ],
+              "reports": [
+                {
+                  "target": "NPC_RECEIVER",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "The wheelchair near the Operating room has a blue seat and backrest, with large wheels on its sides; beside the last Hospital Bed in the main corridor before the far-end corner, the single chair closer to the corner also has a blue seat and backrest, with thin metal chair legs underneath; the cleaning bucket at the corner is yellow, and the middle section of the long Mop handle is red.",
+                    "acceptable_answers": [
+                      "The wheelchair near the Operating room has a blue seat and backrest, with large wheels on its sides; beside the last Hospital Bed in the main corridor before the far-end corner, the single chair closer to the corner also has a blue seat and backrest, with thin metal chair legs underneath; the cleaning bucket at the corner is yellow, and the middle section of the long Mop handle is red.",
+                      "The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue.; That wheelchair has clearly visible large wheels on its sides.; Beside the last Hospital Bed in the main corridor before the corner at the other end, the seat and backrest of the single chair closer to the corner are also blue.; Beneath that single chair by the corner bed are thin metal chair legs, not large wheelchair-style wheels.; The main body of the cleaning bucket at the corner is yellow.; The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft."
+                    ],
+                    "required_facts": [
+                      "The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue.",
+                      "There is a clearly visible large wheel on the side of this wheelchair.",
+                      "Beside the final main-corridor Hospital Bed before the corner at the other end, the single chair closer to the corner also has a blue seat and backrest.",
+                      "Beneath the single chair beside the bed at this corner are thin metal chair legs, not wheelchair-style large wheels.",
+                      "The main body of the cleaning bucket at the corner is yellow.",
+                      "The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in this report, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The wheelchair near the Operating room has a blue seat and backrest, with large wheels on its sides; beside the last Hospital Bed in the main corridor before the far-end corner, the single chair closer to the corner also has a blue seat and backrest, with thin metal chair legs underneath; the cleaning bucket at the corner is yellow, and the middle section of the long Mop handle is red.",
+                "acceptable_answers": [
+                  "The wheelchair near the Operating room has a blue seat and backrest, with large wheels on its sides; beside the last Hospital Bed in the main corridor before the far-end corner, the single chair closer to the corner also has a blue seat and backrest, with thin metal chair legs underneath; the cleaning bucket at the corner is yellow, and the middle section of the long Mop handle is red.",
+                  "The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue.; That wheelchair has clearly visible large wheels on its sides.; Beside the last Hospital Bed in the main corridor before the corner at the other end, the seat and backrest of the single chair closer to the corner are also blue.; Beneath that single chair by the corner bed are thin metal chair legs, not large wheelchair-style wheels.; The main body of the cleaning bucket at the corner is yellow.; The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft."
+                ],
+                "required_facts": [
+                  "The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue.",
+                  "There is a clearly visible large wheel on the side of this wheelchair.",
+                  "Beside the final main-corridor Hospital Bed before the corner at the other end, the single chair closer to the corner also has a blue seat and backrest.",
+                  "Beneath the single chair beside the bed at this corner are thin metal chair legs, not wheelchair-style large wheels.",
+                  "The main body of the cleaning bucket at the corner is yellow.",
+                  "The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text; statements such as \"do not check the process\" apply only to the semantic check of this text, while actual inquiries and the reporting required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: verify only the object-position-fact bindings in the final response, and all required_facts must be explicit and complete. Synonyms that do not change the facts, coarse color terms of the same category, and reordered presentation are accepted; the attributes of different positions or objects must not be swapped. Omitting any item, merely saying it was checked or everything is normal, or contradicting the reference results in failure. The reference concerns static visible appearance and does not infer equipment operating status or changes over time. This scoring is not used to infer actual observation, NPC interaction, visits, or action order."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

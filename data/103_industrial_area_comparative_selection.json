@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/records/records_033.json",
+  "description": "Comparative selection task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "103_industrial_area_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "103_industrial_area_comparative_selection",
+      "setting_id": "103_industrial_area_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "navigation",
+        "visual_observation",
+        "candidate_attribute_binding",
+        "lexicographic_rule_application",
+        "cross_location_comparison",
+        "semantic_reporting"
+      ],
+      "language": "Select 1 of 3 candidates for equipment-structure verification: the “large horizontal centrifugal pump unit,” “lathe,” and “large vertical storage tank group” on the semantic map. At each location, look around from close range and record 2 attributes using the same criteria: first, whether the main body of the equipment contains a prominent cylindrical fluid-processing or storage component that occupies most of the visual area; second, whether a clearly bounded rectangular skid-mounted/machine-tool base frame integrated with the equipment is visible directly beneath the main body, excluding ordinary ground and large-area concrete foundations. When selecting, first retain candidates with a prominent cylindrical main-body component, and then, among the retained items, select the one with a clear rectangular base frame; if there is still a tie after the second layer, report the tie. The final answer must identify the winner, bind both attributes to each of the 3 candidates, state the items retained by the first layer and how the second layer decided the winner, and identify the key reason each unselected candidate was excluded.",
+      "start": {
+        "point_name": "factory building"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "large horizontal centrifugal pump unit",
+              "type": "object",
+              "description": "Candidate large-equipment observation point A"
+            },
+            {
+              "name": "lathe",
+              "type": "object",
+              "description": "Candidate large-equipment observation point B"
+            },
+            {
+              "name": "large vertical storage tank group",
+              "type": "object",
+              "description": "Candidate large-equipment observation point C"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_point",
+          "target": "large horizontal centrifugal pump unit"
+        },
+        {
+          "type": "observe",
+          "target": "main body shape and base structure of the large horizontal centrifugal pump unit"
+        },
+        {
+          "type": "goto_point",
+          "target": "lathe"
+        },
+        {
+          "type": "observe",
+          "target": "main body shape and base structure of the lathe"
+        },
+        {
+          "type": "goto_point",
+          "target": "large vertical storage tank group"
+        },
+        {
+          "type": "observe",
+          "target": "main body shape and base structure of the large vertical storage tank group"
+        },
+        {
+          "type": "report",
+          "target": "winner, first-stage screening, second-stage tiebreaker, and key exclusion facts for the two losing candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the large horizontal centrifugal pump unit. In the first layer, both the large horizontal centrifugal pump unit and the large vertical storage tank group have prominent cylindrical fluid-processing or storage components that occupy most of the visual area, so both are retained; the lathe does not satisfy this primary rule. In the second layer, the large horizontal centrifugal pump unit has a clearly bounded rectangular skid-mounted base frame beneath it, whereas the large vertical storage tank group does not have this type of compact rectangular frame, so select the large horizontal centrifugal pump unit. Although the lathe has a clear machine-tool base, it was already excluded by the first layer.",
+          "acceptable_answers": [
+            "Select the large horizontal centrifugal pump unit: the primary rule retains the pump unit and the large vertical storage tank group, while the lathe is eliminated because it does not have a cylindrical fluid component occupying most of the area; under the secondary rule, only the pump unit has a clear rectangular skid-mounted base frame, so the pump unit wins.",
+            "The winner is the large horizontal centrifugal pump unit. Pump unit = prominent cylindrical component, has a rectangular base frame; lathe = does not have that cylindrical component, has a machine-tool base; large vertical storage tank group = prominent cylindrical component, does not have this type of compact rectangular base frame."
+          ],
+          "required_facts": [
+            "The winner is the large horizontal centrifugal pump unit",
+            "The large horizontal centrifugal pump unit has a prominent cylindrical main-body component and a clear rectangular skid-mounted base frame",
+            "The lathe does not have the specified cylindrical fluid component but does have a clear machine-tool base",
+            "The large vertical storage tank group has a prominent cylindrical main-body component but does not have the specified compact rectangular base frame",
+            "The first layer retains the large horizontal centrifugal pump unit and the large vertical storage tank group and excludes the lathe",
+            "The second layer selects the large horizontal centrifugal pump unit based on its clear rectangular base frame",
+            "The key exclusion reasons for the lathe and the large vertical storage tank group are each stated"
+          ],
+          "forbidden_facts": [
+            "Swap the binding of the main-body shapes or base structures among the 3 candidates",
+            "Count ordinary ground or a large-area concrete foundation as the specified rectangular base frame",
+            "Select the lathe or the large vertical storage tank group, or incorrectly report a tie"
+          ],
+          "rubric": "Evaluate only the final semantic answer. The answer must select the large horizontal centrifugal pump unit and fully report the binding of main-body shape and base structure for all 3 candidates, the first-layer filtering, the second-layer decision, and the 2 reasons for exclusion. Merely reporting the winner, omitting candidate attributes, swapping bindings, reversing the rule priority, or incorrectly reporting a tie all result in failure. Do not infer the actual visitation or observation process from the answer."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

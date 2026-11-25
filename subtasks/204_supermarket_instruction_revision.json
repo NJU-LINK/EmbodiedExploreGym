@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "task_id": "204_supermarket_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/204_supermarket_instruction_revision.json",
+    "task_sha256": "92c199eb69b258d11f3919a65e75951138b2bdded06951ac03969cb1f2b25297"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "roving publisher",
+        "expected_response": "The items and locations for this round are as follows: register “Fresh Produce Inspection” in the “Fruit Area”; register “Beverage Inspection” in the “beverage area”; register “Sales-Floor Patrol” in the “Potato Chip Area”; register “Alcoholic Beverage Review” in the “beer and beverage area.” Each item only requires visiting the location on the map to register it; no object interaction is required, and merely passing through does not count. After receiving the arrangement, first complete “Fresh Produce Inspection” and “Beverage Inspection,” then contact the person responsible for the subsequent arrangements after they are complete; their order within the same stage is unrestricted. After all of them are complete, go to the customer area in front of the bakery counter, find the Female Figure Wearing a White Top, a Gray Triangular Neckerchief, and Blue Jeans, and ask about the subsequent arrangements for this round. “Alcoholic Beverage Review” is scheduled for the stage after confirmation and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Sales-Floor Patrol” may be handled at any time after receiving the arrangement; if it is subsequently adjusted, follow the adjustment. If an item's location is changed, stop registering it at the original location from the first time the adjustment is received, and the new location must be visited after the adjustment; a prior visit cannot count toward it. If an item is canceled, stop any subsequent registration for it. Valid completion before an adjustment is not penalized, and ordinary passage is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore withdrawn requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Fruit Area",
+      "parameters": {
+        "target": "Fruit Area",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Fresh-food inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: beverage area",
+      "parameters": {
+        "target": "beverage area",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Beverage inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "roving coordinator",
+        "expected_response": "This round's adjustment takes effect from the first time this notice is received: “Sales-Floor Patrol” is changed to “Laundry Supplies Area.” All other arrangements remain unchanged; hearing the notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Laundry Supplies Area",
+      "parameters": {
+        "target": "Laundry Supplies Area",
+        "phase": "after_first_update",
+        "business_obligation": "Sales-floor patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: beer and beverage area",
+      "parameters": {
+        "target": "beer and beverage area",
+        "phase": "after_first_update",
+        "business_obligation": "Alcoholic-beverage reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "E",
+      "title": "Fully report the revised instructions and completion status to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "First complete “Fresh Produce Inspection” and “Beverage Inspection,” then obtain the update; the corresponding locations in the preceding stage are “Fruit Area” and “beverage area”.",
+            "According to the update, “Sales-Floor Patrol” is changed to the “Laundry Supplies Area,” and has been logged after the update.",
+            "The retained item “Alcoholic Beverage Review” was completed after the update, and its corresponding location is “beer and beverage area”.",
+            "After the update, registration did not continue at the invalidated old target, “Potato Chip Area.”"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "119_industrial_area_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/119_industrial_area_multi_stage_route.json",
+    "task_sha256": "34ffb15d7a3579eab102ff69dcedb6a679238003369ad4f31514a3889e78cf7e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_1_dispatcher",
+        "expected_response": "For this round, select 3 stations from the publicly available candidates. The station with a narrow, elongated Wooden crate standing upright in front of the window must come immediately before the handwheel station on the blue vertical pipe in the corridor; in the instrument-cabinet room with boxes stored high up, place the Fire Extinguisher station beneath the wall vent by the window last, and do not select the Fire Extinguisher on the door panel. After visiting all 3 stations, go to the window-side corridor on the second floor and report the completion of this round's visits to the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers. This is a continuously valid arrangement for the same round; asking again only repeats it, and stations already visited in order do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Wooden crate",
+      "parameters": {
+        "target": "Wooden crate"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Pipe Valve",
+      "parameters": {
+        "target": "Pipe Valve"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Fire Extinguisher_2",
+      "parameters": {
+        "target": "Fire Extinguisher_2"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_1_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

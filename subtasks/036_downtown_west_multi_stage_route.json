@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "036_downtown_west_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/036_downtown_west_multi_stage_route.json",
+    "task_sha256": "9f279c79f32aa29d184c643b73209b40184c4dff1d8a1315e05eb94b64685543"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_3_issuer",
+        "expected_response": "The inspection tour has three stops: the cylindrical advertising board at the intersection, wrapped with colorful posters, must be placed between the two food-and-drink stops. The open-air coffee shop with a large blue-purple parasol and a blue-and-white striped shop awning comes first, and the food cart under the red-and-yellow parasol in the plaza comes afterward. Go to the corresponding locations on the map in the order of these three stops. After visiting all three stops, report completion of the visits near the eagle statue to the bald Male Figure wearing glasses, a dark suit, and a black turtleneck underneath. This is the same continuously valid route; repeated questions merely restate it, and completed stops do not need to be repeated."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: a coffee shop",
+      "parameters": {
+        "target": "a coffee shop"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: advertising board",
+      "parameters": {
+        "target": "advertising board"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: mobile food cart",
+      "parameters": {
+        "target": "mobile food cart"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_3_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

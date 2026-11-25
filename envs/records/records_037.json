@@ -1,0 +1,984 @@
+{
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "parking lot",
+      "type": "place",
+      "note": "The area directly in front of the supermarket entrance and exit",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        869.769,
+        3471.573,
+        87.15,
+        0.0,
+        94.486,
+        -0.0
+      ],
+      "location": [
+        869.769,
+        3471.573,
+        87.15
+      ],
+      "rotation": [
+        0.0,
+        94.486,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "parking lot streetlight 1",
+      "type": "object",
+      "note": "on the right side of the parking lot when facing the supermarket entrance and exit",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        894.541,
+        3298.263,
+        97.973,
+        0.0,
+        -81.866,
+        0.0
+      ],
+      "location": [
+        894.541,
+        3298.263,
+        97.973
+      ],
+      "rotation": [
+        0.0,
+        -81.866,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "garbage bin",
+      "type": "object",
+      "note": "beside parking lot streetlight 1",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1020.923,
+        3362.866,
+        97.994,
+        0.0,
+        -83.379,
+        0.0
+      ],
+      "location": [
+        1020.923,
+        3362.866,
+        97.994
+      ],
+      "rotation": [
+        0.0,
+        -83.379,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "full view of the supermarket entrance",
+      "type": "observation",
+      "note": "Opposite the supermarket entrance, with the entire entrance visible",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        131.337,
+        3266.095,
+        98.052,
+        0.0,
+        -80.988,
+        0.0
+      ],
+      "location": [
+        131.337,
+        3266.095,
+        98.052
+      ],
+      "rotation": [
+        0.0,
+        -80.988,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "barrier post",
+      "type": "blocked",
+      "note": "In front of the supermarket entrance and exit",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        208.662,
+        2444.815,
+        87.15,
+        0.0,
+        -83.927,
+        0.0
+      ],
+      "location": [
+        208.662,
+        2444.815,
+        87.15
+      ],
+      "rotation": [
+        0.0,
+        -83.927,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "supermarket entrance",
+      "type": "entrance",
+      "note": "The door is normally open",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        210.613,
+        2139.029,
+        98.026,
+        0.0,
+        -83.927,
+        0.0
+      ],
+      "location": [
+        210.613,
+        2139.029,
+        98.026
+      ],
+      "rotation": [
+        0.0,
+        -83.927,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "supermarket hall",
+      "type": "place",
+      "note": "The area just inside the entrance but before entering the turnstile",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        282.271,
+        1754.668,
+        98.866,
+        0.0,
+        -88.814,
+        0.0
+      ],
+      "location": [
+        282.271,
+        1754.668,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -88.814,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "turnstile area",
+      "type": "place",
+      "note": "In the supermarket hall, in the area straight ahead",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        348.057,
+        1331.898,
+        98.866,
+        0.0,
+        -86.858,
+        0.0
+      ],
+      "location": [
+        348.057,
+        1331.898,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -86.858,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Fruit Area",
+      "type": "place",
+      "note": "The area on the right after entering the supermarket",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1467.863,
+        511.247,
+        98.866,
+        0.0,
+        93.623,
+        -0.0
+      ],
+      "location": [
+        1467.863,
+        511.247,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        93.623,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "watermelon area",
+      "type": "place",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1513.571,
+        920.19,
+        98.866,
+        0.0,
+        -179.813,
+        0.0
+      ],
+      "location": [
+        1513.571,
+        920.19,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -179.813,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "Apple Area",
+      "type": "place",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1485.279,
+        766.444,
+        98.866,
+        0.0,
+        170.629,
+        -0.0
+      ],
+      "location": [
+        1485.279,
+        766.444,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        170.629,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "banana area",
+      "type": "place",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1485.279,
+        766.444,
+        98.866,
+        0.0,
+        170.629,
+        -0.0
+      ],
+      "location": [
+        1485.279,
+        766.444,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        170.629,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "beverage area",
+      "type": "place",
+      "note": "In front of the Fruit Area, by the wall",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1610.564,
+        20.393,
+        98.866,
+        0.0,
+        1.396,
+        -0.0
+      ],
+      "location": [
+        1610.564,
+        20.393,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        1.396,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "toilet area",
+      "type": "place",
+      "note": "Go straight along the beverage area",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1802.379,
+        -1157.595,
+        98.866,
+        0.0,
+        -93.382,
+        0.0
+      ],
+      "location": [
+        1802.379,
+        -1157.595,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -93.382,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "Men's Toilet",
+      "type": "place",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1815.594,
+        -2092.221,
+        98.866,
+        0.0,
+        -145.899,
+        0.0
+      ],
+      "location": [
+        1815.594,
+        -2092.221,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -145.899,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "rest area 1",
+      "type": "place",
+      "note": "Turn right on the left-hand side of the supermarket hall",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -548.723,
+        1528.042,
+        98.866,
+        0.0,
+        89.29,
+        -0.0
+      ],
+      "location": [
+        -548.723,
+        1528.042,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        89.29,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "beer and beverage area",
+      "type": "place",
+      "note": "At the end after turning left from the supermarket entrance",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1762.914,
+        -586.609,
+        98.866,
+        0.0,
+        -179.03,
+        0.0
+      ],
+      "location": [
+        -1762.914,
+        -586.609,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -179.03,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "bakery",
+      "type": "place",
+      "note": "In the corner on the left-hand side of the supermarket",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1500.556,
+        -1082.742,
+        98.866,
+        0.0,
+        -87.388,
+        0.0
+      ],
+      "location": [
+        -1500.556,
+        -1082.742,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -87.388,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "warehouse door 1",
+      "type": "object",
+      "note": "Connects the supermarket area and the warehouse and is normally open",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -208.19,
+        -1190.254,
+        98.866,
+        0.0,
+        -98.342,
+        0.0
+      ],
+      "location": [
+        -208.19,
+        -1190.254,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -98.342,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "warehouse door 2",
+      "type": "object",
+      "note": "Connects the outdoors and the warehouse and is normally open",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -178.311,
+        -2221.378,
+        98.866,
+        0.0,
+        -91.114,
+        0.0
+      ],
+      "location": [
+        -178.311,
+        -2221.378,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -91.114,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "warehouse",
+      "type": "room_center",
+      "note": "Supermarket warehouse area",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -191.031,
+        -1569.685,
+        98.866,
+        0.0,
+        -92.168,
+        0.0
+      ],
+      "location": [
+        -191.031,
+        -1569.685,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -92.168,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "storage rack inside the warehouse",
+      "type": "object",
+      "note": "to the right of warehouse door 1, where goods are placed",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        79.038,
+        -1414.854,
+        98.866,
+        0.0,
+        94.873,
+        -0.0
+      ],
+      "location": [
+        79.038,
+        -1414.854,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        94.873,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "Potato Chip Area",
+      "type": "place",
+      "note": "At the supermarket entrance, in the area straight ahead after passing through the turnstile",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        708.813,
+        -472.729,
+        98.866,
+        0.0,
+        -104.561,
+        0.0
+      ],
+      "location": [
+        708.813,
+        -472.729,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -104.561,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "Laundry Supplies Area",
+      "type": "place",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -363.558,
+        411.187,
+        98.866,
+        0.0,
+        -92.728,
+        0.0
+      ],
+      "location": [
+        -363.558,
+        411.187,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -92.728,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "Load-bearing wall 1",
+      "type": "blocked",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        820.052,
+        726.104,
+        98.866,
+        0.0,
+        17.415,
+        -0.0
+      ],
+      "location": [
+        820.052,
+        726.104,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        17.415,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "Cleaning Cart",
+      "type": "blocked",
+      "note": "in the aisle opposite the fruit section",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1098.84,
+        244.486,
+        98.867,
+        0.0,
+        -76.53,
+        0.0
+      ],
+      "location": [
+        1098.84,
+        244.486,
+        98.867
+      ],
+      "rotation": [
+        0.0,
+        -76.53,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "npc1",
+      "type": "npc_spawn",
+      "note": "parking lot NPC",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        380.278,
+        3397.466,
+        87.15,
+        0.0,
+        79.464,
+        -0.0
+      ],
+      "location": [
+        380.278,
+        3397.466,
+        87.15
+      ],
+      "rotation": [
+        0.0,
+        79.464,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "npc2",
+      "type": "npc_spawn",
+      "note": "NPC at the supermarket entrance",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        964.595,
+        2175.508,
+        98.15,
+        0.0,
+        159.052,
+        -0.0
+      ],
+      "location": [
+        964.595,
+        2175.508,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        159.052,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "npc3",
+      "type": "npc_spawn",
+      "note": "NPC located at the supermarket entrance",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        469.669,
+        812.167,
+        98.866,
+        0.0,
+        -158.566,
+        0.0
+      ],
+      "location": [
+        469.669,
+        812.167,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -158.566,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "npc4",
+      "type": "npc_spawn",
+      "note": "Fruit Area npc",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1540.478,
+        500.623,
+        98.866,
+        0.0,
+        169.427,
+        -0.0
+      ],
+      "location": [
+        1540.478,
+        500.623,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        169.427,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "npc5",
+      "type": "npc_spawn",
+      "note": "NPC at the center of the shelves",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        407.249,
+        -126.822,
+        98.866,
+        0.0,
+        -135.154,
+        0.0
+      ],
+      "location": [
+        407.249,
+        -126.822,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -135.154,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "npc6",
+      "type": "npc_spawn",
+      "note": "warehouse NPC",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -65.422,
+        -1880.659,
+        98.866,
+        0.0,
+        94.693,
+        -0.0
+      ],
+      "location": [
+        -65.422,
+        -1880.659,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        94.693,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "npc7",
+      "type": "npc_spawn",
+      "note": "Beside the bakery",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1420.8,
+        -979.86,
+        98.866,
+        0.0,
+        -87.05,
+        0.0
+      ],
+      "location": [
+        -1420.8,
+        -979.86,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        -87.05,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+      "location": [
+        -4762.914,
+        -5221.378000000001,
+        98.866
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -4762.914,
+        -5221.378000000001,
+        98.866,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

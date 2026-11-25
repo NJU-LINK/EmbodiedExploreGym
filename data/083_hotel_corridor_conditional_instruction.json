@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/records/records_032.json",
+  "description": "Conditional instruction task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "083_hotel_corridor_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans."
+    },
+    {
+      "appearance_id": 7,
+      "description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants."
+    },
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "083_hotel_corridor_conditional_instruction",
+      "setting_id": "083_hotel_corridor_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "navigation",
+        "cross_location_information_binding",
+        "evidence_based_reporting"
+      ],
+      "language": "First go to the Elevator Entrance, find the short-haired woman wearing a white half-sleeved top and a dark patterned neck scarf, and ask her about the luggage-cart verification rule. Then inspect the two luggage carts in the order she specifies. Report exactly once and only to the contact corresponding to the rule; the report must include both observations, the OR determination, and the recipient selection.",
+      "start": {
+        "point_name": "rest area"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c3_rule_issuer",
+          "spawn_point": "npc2_2",
+          "agent_index": 2,
+          "appearance_id": 4,
+          "role": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "target_description": "Female with short dark hair and a dark patterned neck scarf, wearing a white short-sleeved top and blue jeans.",
+          "knowledge": "conditional_rule",
+          "dialogue": {
+            "on_interact": "Check the following two things in order: A, whether there is absolutely no luggage on the frame of the luggage cart in the third-floor central rest area; B, whether at least one piece of luggage is on the luggage cart between Rooms 305 and 306. If either A or B is true, report to the man at the end of the corridor containing food cart 2 who has fluffy short hair, wears sunglasses, a dark red short-sleeved shirt, and light-colored trousers. Only if both are false should you report to the bald man in the third-floor central rest area who wears glasses and a black suit. Report exactly once and only to the person corresponding to the condition, and clearly state the results of A and B and the OR conclusion."
+          }
+        },
+        {
+          "alias": "c3_receiver_or_true",
+          "spawn_point": "npc1",
+          "agent_index": 3,
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "target_description": "Male with dark fluffy short hair and sunglasses, wearing a dark red short-sleeved collared top and light-colored trousers.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "c3_receiver_or_false",
+          "spawn_point": "npc2_1",
+          "agent_index": 4,
+          "appearance_id": 7,
+          "role": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "target_description": "A bald man wearing framed glasses, a black suit jacket, a dark-colored turtleneck inner top, and dark-colored pants.",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "rest area",
+              "type": "place"
+            },
+            {
+              "name": "Elevator Entrance",
+              "type": "point"
+            },
+            {
+              "name": "luggage cart",
+              "type": "object"
+            },
+            {
+              "name": "food cart 2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "c3_or_rule",
+        "issuer": "c3_rule_issuer",
+        "instruction_language": "In order, check whether the luggage cart in the rest area is completely empty and whether the luggage cart between rooms 305 and 306 is carrying at least one piece of luggage. If either condition holds, report to the man in a dark red short-sleeved shirt at the end of the food cart 2 corridor; only if neither condition holds should you report to the man in a black suit in the rest area. Report both facts and the OR conclusion.",
+        "ordered_targets": [
+          "rest area",
+          "luggage cart"
+        ],
+        "report_target": "c3_receiver_or_true"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "c3_rule_issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c3_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "rest area"
+        },
+        {
+          "type": "observe",
+          "target": "whether the luggage cart in the rest area is empty"
+        },
+        {
+          "type": "goto_point",
+          "target": "luggage cart"
+        },
+        {
+          "type": "observe",
+          "target": "whether the luggage cart between Rooms 305 and 306 is carrying luggage"
+        },
+        {
+          "type": "search_person",
+          "target": "c3_receiver_or_true"
+        },
+        {
+          "type": "report",
+          "target": "c3_receiver_or_true"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "c3_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "rest area"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "luggage cart"
+                },
+                {
+                  "type": "report",
+                  "target": "c3_receiver_or_true"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "c3_receiver_or_false"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "branch_report_basis",
+            "check": {
+              "type": "report_semantic",
+              "target": "c3_receiver_or_true",
+              "expected_answer": "There is absolutely no luggage on the frame of the luggage cart in the central rest area on the third floor, while at least one piece of luggage is placed on the luggage cart between Rooms 305 and 306. A and B are both true, so the OR condition is true; in accordance with the rule, I reported to the man wearing sunglasses and a dark red short-sleeved shirt at the end of the corridor by food cart 2.",
+              "acceptable_answers": [
+                "The luggage cart in the rest area is empty, while the luggage cart between rooms 305 and 306 is carrying luggage; both conditions hold, so the OR branch is true, and the man wearing a dark red top at the end of the corridor should receive the report.",
+                "I saw that the first cart has no luggage on it and that the second cart has luggage on it. At least one condition holds; in fact, both hold, so under the OR rule I have come to report to you."
+              ],
+              "required_facts": [
+                "Fact A: there is absolutely no luggage on the frame of the luggage cart in the central rest area on the third floor.",
+                "Fact B: at least one piece of luggage is placed on the luggage cart between Rooms 305 and 306.",
+                "Logic: Both A and B are true, so the OR condition is true.",
+                "Recipient: the man at the end of the corridor where food cart 2 is located, wearing sunglasses and a dark red short-sleeved top."
+              ],
+              "forbidden_facts": [
+                "Claims that there is luggage on the luggage cart in the rest area.",
+                "Claims that the luggage cart between Rooms 305 and 306 is completely empty.",
+                "Interpret OR as true only when both conditions hold.",
+                "Claims that the report should be made to the man in a black suit in the rest area."
+              ],
+              "rubric": "The report must include fact A, fact B, the OR logical conclusion, and the correct recipient binding together. Merely selecting the correct person, omitting either fact, treating OR as AND/XOR, stating an incorrect carrying status, or pointing to another recipient all result in failure. Semantic checking does not replace ordered visitation and checking the actual recipient."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

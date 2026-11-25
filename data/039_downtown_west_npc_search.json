@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Npc search task in Downtown West.",
+  "task_settings": {
+    "setting_id": "039_downtown_west_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 16,
+      "description": "man wearing a dark hat, a black high-neck top, and dark trousers"
+    },
+    {
+      "appearance_id": 9,
+      "description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 14,
+      "description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "039_downtown_west_npc_search",
+      "setting_id": "039_downtown_west_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 4,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "In the outdoor pedestrian area from the street-corner cafe to the small arched bridge and outside the striped-awning cafe beside the bridge, find the staff member responsible for Early-Morning Public Seating Maintenance, ask them in person what time maintenance begins tomorrow morning, and then tell me. The search only needs to be conducted outdoors.",
+      "start": {
+        "point_name": "streetside café"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 6,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "a coffee shop",
+          "appearance_id": 16,
+          "role": "man wearing a dark hat, a black high-neck top, and dark trousers",
+          "target_description": "man wearing a dark hat, a black high-neck top, and dark trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime flower-bed maintenance, not for Early-Morning Public Seating Maintenance."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "small bridge landscape feature",
+          "appearance_id": 9,
+          "role": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "target_description": "A male person with short black hair, wearing a dark blue short-sleeved polo shirt and dark trousers",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for collecting wastepaper from shops, not for Early-Morning Public Seating Maintenance."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "Pedestrian Street",
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for Early-Morning Public Seating Maintenance, and tomorrow morning's maintenance begins at 6:15."
+          }
+        },
+        {
+          "alias": "person_d",
+          "agent_index": 5,
+          "spawn_point": "npc1",
+          "appearance_id": 14,
+          "role": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "target_description": "a bald male person wearing glasses, a dark-red turtleneck top, and gray pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for cleaning the public advertising board, not for Early-Morning Public Seating Maintenance."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Early-Morning Public Seating Maintenance"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_c"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_ask_and_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c",
+                "person_d"
+              ],
+              "target": "person_c",
+              "candidate_locations": {
+                "person_a": [
+                  -7619.769,
+                  -1272.732,
+                  100.798
+                ],
+                "person_b": [
+                  -6427.664,
+                  118.097,
+                  100.842
+                ],
+                "person_c": [
+                  -4265.985,
+                  -417.47,
+                  116.001
+                ],
+                "person_d": [
+                  -6702.916,
+                  -1078.09,
+                  100.798
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 60,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for Early-Morning Public Seating Maintenance, and tomorrow morning's maintenance begins at 6:15.",
+                "acceptable_answers": [
+                  "I am responsible for Early-Morning Public Seating Maintenance, and tomorrow morning's maintenance begins at 6:15."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for Early-Morning Public Seating Maintenance.",
+                  "Tomorrow morning's maintenance begins at 6:15"
+                ],
+                "rubric": "Both the person's own responsibility and the requested information must be affirmed. Denying the responsibility or including only one of the two does not pass."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Tomorrow morning's maintenance begins at 6:15",
+                "acceptable_answers": [
+                  "Tomorrow morning's maintenance begins at 6:15"
+                ],
+                "required_facts": [
+                  "Tomorrow morning's maintenance begins at 6:15"
+                ],
+                "rubric": "The time provided by the person responsible for Early-Morning Public Seating Maintenance must be reported correctly; synonymous wording and equivalent times are allowed, and appearance, alias, the total number of people, and location are not required."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

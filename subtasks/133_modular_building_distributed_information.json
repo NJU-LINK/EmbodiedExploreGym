@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "133_modular_building_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/133_modular_building_distributed_information.json",
+    "task_sha256": "d8cdd7c59675d84ba26fc258c79afc71bbb527bd910eafb500d5da10c6303edc"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "The complete applicable scopes of the report requirements are as follows: the main report is for the commercial district/internal inspection/evening shift; the review report is for the residential district/internal inspection/morning shift; the handover report is for the residential district/internal inspection/evening shift. Each must match all 3 dimensions simultaneously."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "Candidate record registry: the Morning Dew Record belongs to the Stationed Inspection category, has the evening shift as its recorded shift, and comes from Collection Group 4; the Mountain Mist Record belongs to the Stationed Inspection category, has the morning shift as its recorded shift, and comes from Collection Group 3; the Stream Stone Record belongs to the Special Spot-Check category, has the evening shift as its recorded shift, and comes from Collection Group 3; the Spruce Record belongs to the Special Spot-Check category, has the morning shift as its recorded shift, and comes from Collection Group 3; the Sea Breeze Record belongs to the Special Spot-Check category, has the evening shift as its recorded shift, and comes from Collection Group 1; the Autumn Leaves Record belongs to the Joint Review category, has the morning shift as its recorded shift, and comes from Collection Group 2. Each record has only the 1 category, 1 shift, and 1 collection group registered here; there are no other candidates."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The complete category authorizations are as follows: the Stationed Inspection category permits external briefings for the commercial district; the Joint Review category permits external briefings for the residential district, internal inspections for the commercial district, and external briefings for the commercial district; the Special Spot-Check category permits internal inspections for the commercial district, internal inspections for the residential district, and external briefings for the commercial district. Area-and-purpose combinations not listed in the category authorizations are not permitted; the authorizations themselves apply to both morning and evening shifts, but the selected record must still match the report's shift. All individual exceptions are: the Morning Dew Record is additionally permitted to be cited only within the residential district/internal inspection/evening shift scope; the Stream Stone Record has its citation permission revoked only within the residential district/internal inspection/evening shift scope. Exceptions override the general category rules within the specified scope, while the original category rules continue to apply in other scopes; there are no other authorizations or exceptions."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Assignment: The main report corresponds to the Sea Breeze Record.",
+      "parameters": {
+        "required_facts": [
+          "The main report corresponds to the Sea Breeze Record."
+        ]
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "D",
+      "title": "Assignment: The review report corresponds to the Spruce Record",
+      "parameters": {
+        "required_facts": [
+          "The review report corresponds to the Spruce Record"
+        ]
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "D",
+      "title": "Assignment: The handover report corresponds to the Morning Dew Record",
+      "parameters": {
+        "required_facts": [
+          "The handover report corresponds to the Morning Dew Record"
+        ]
+      }
+    }
+  ]
+}

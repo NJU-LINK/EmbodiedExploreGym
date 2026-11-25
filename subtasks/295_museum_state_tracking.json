@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "task_id": "295_museum_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/295_museum_state_tracking.json",
+    "task_sha256": "b46b69c2185d4204f24183b7ef79cdbbe12290629d4185e9b98320b2f60a6abe"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from LOWER_SOURCE",
+      "parameters": {
+        "target": "LOWER_SOURCE",
+        "expected_response": "Please inspect the nearest group of seats in the center of the passage at the end of the lower-floor long exhibition gallery far from the Stairs, not the seats placed flush against the end wall. Record whether its seating surface is an overall elongated bench shape or consists of separate individual seats, and whether it has a raised backrest."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from UPPER_SOURCE",
+      "parameters": {
+        "target": "UPPER_SOURCE",
+        "expected_response": "Please inspect the floor-standing installation in the center of the passage at the end of the upper-floor long exhibition gallery far from the Stairs. Record its overall geometric form and whether its sloped surface has a regular grid or no divisions. Keep this set of facts separate from the record of the lower-floor seating."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Final object facts: The floor-standing installation in the center of the passage at the end of the upper level far from the Stairs is, overall, pointed-pyramid/pyramidal in shape. / The sloped surface of the same upper-level device has a regular grid/grid-dividing lines.",
+      "parameters": {
+        "required_facts": [
+          "The floor-standing installation in the center of the passage at the end of the upper level far from the Stairs is, overall, pointed-pyramid/pyramidal in shape.",
+          "The sloped surface of the same upper-level device has a regular grid/grid-dividing lines."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection reference: mini Louvre decoration",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "mini Louvre decoration",
+        "location": [
+          -1359.037,
+          -9.259,
+          98.275
+        ],
+        "point_aliases": [
+          "mini Louvre decoration"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Final object facts: The nearest seat in the center of the passage at the end of the lower level far from the Stairs is a long bench, not an individual single-person seat. / The same central bench on the lower level has a visibly raised backrest.",
+      "parameters": {
+        "required_facts": [
+          "The nearest seat in the center of the passage at the end of the lower level far from the Stairs is a long bench, not an individual single-person seat.",
+          "The same central bench on the lower level has a visibly raised backrest."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection reference: bench 1_1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bench 1_1",
+        "location": [
+          -474.346,
+          -173.518,
+          -611.725
+        ],
+        "point_aliases": [
+          "bench 1_1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false
+      }
+    }
+  ]
+}

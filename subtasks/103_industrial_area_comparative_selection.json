@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task_id": "103_industrial_area_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/103_industrial_area_comparative_selection.json",
+    "task_sha256": "ea83eca685ad0a57e027939484a6936432586c3e77f22dc6002563b594d8134e"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Horizontal pump: a cylindrical fluid-handling component and a rectangular base.",
+      "parameters": {
+        "criterion": "Horizontal pump: a cylindrical fluid-handling component and a rectangular base.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Lathe: not a cylindrical fluid-handling component; a machine-tool base.",
+      "parameters": {
+        "criterion": "Lathe: not a cylindrical fluid-handling component; a machine-tool base.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Tank group: cylindrical components; no compact rectangular base.",
+      "parameters": {
+        "criterion": "Tank group: cylindrical components; no compact rectangular base.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the large horizontal centrifugal pump unit",
+          "The first layer retains the large horizontal centrifugal pump unit and the large vertical storage tank group and excludes the lathe",
+          "The second layer selects the large horizontal centrifugal pump unit based on its clear rectangular base frame",
+          "The key exclusion reasons for the lathe and the large vertical storage tank group are each stated"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

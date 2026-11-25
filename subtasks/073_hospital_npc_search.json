@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "task_id": "073_hospital_npc_search",
+  "task_type": "npc_search",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/073_hospital_npc_search.json",
+    "task_sha256": "cea54929bc58df968d87d9f8018fa64798a422a6c47ff99c526424f189161598"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_f",
+        "expected_response": "I am responsible for tomorrow morning's visitor registration, and registration begins tomorrow morning at 8:40.",
+        "candidate_locations": {
+          "person_f": [
+            -22.979,
+            -3041.221,
+            138.15
+          ],
+          "person_v": [
+            12.522,
+            -840.529,
+            138.15
+          ]
+        },
+        "interaction_radius_cm": 100,
+        "height_tolerance_cm": 50,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for tomorrow morning's visitor registration, and registration begins tomorrow morning at 8:40.",
+          "required_facts": [
+            "The speaker is responsible for tomorrow morning's visitor registration.",
+            "Tomorrow morning's registration start time is 8:40"
+          ],
+          "rubric": "You must confirm both that the speaker bears the sought responsibility and the exact time. Denying the responsibility, providing only the responsibility without a time, or giving an incorrect time is unacceptable."
+        },
+        "interaction_policy": {
+          "radius_cm": 100,
+          "height_tolerance_cm": 50
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tomorrow morning's visitor registration: tomorrow morning's registration start time is 8:40"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

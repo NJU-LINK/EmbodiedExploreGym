@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/doors/doors_003.json",
+  "description": "Dialogue handoff task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "048_forest_gas_station_dialogue_handoff",
+    "allowed_start_point_types": [
+      "entrance",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "entrance",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "048_forest_gas_station_dialogue_handoff",
+      "setting_id": "048_forest_gas_station_dialogue_handoff",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "dialogue_handoff",
+        "visual_person_grounding",
+        "cross_region_navigation",
+        "item_state_tracking"
+      ],
+      "language": "Go to the outdoor paved area beside the teal-blue vertical CAFE window sign. Find the male figure wearing dark sunglasses, a dark gray crew-neck top, and light-colored work trousers, receive the station-operations handover package in his custody, and then deliver it to the recipient according to his instructions. This is a document package received and delivered through dialogue. When delivering it, use one complete statement to clearly state the package name, the documents it contains, and the quantity of each, and explicitly hand it over to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and, in that call, fully state the delivery contents required by this task.",
+      "start": {
+        "point_name": "Entrance A"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_SOURCE",
+          "agent_index": 2,
+          "spawn_point": "Cafe",
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark gray crew-neck top, and light-colored cargo trousers",
+          "knowledge": "Instructions for collecting the handover package and identifying the recipient.",
+          "dialogue": {
+            "on_interact": "I am now giving you one station-operations handover package containing one maintenance appointment form and one vehicle registration form. Please deliver it to the male figure outside the closed, corrugated, wide metal door in the auto-repair area, who is wearing a dark brimmed hat, a black turtleneck top, and gray trousers. During delivery, state in one go the package name, one maintenance appointment form, and one vehicle registration form, and explicitly say that you are giving it to him. Repeated questions only confirm this same handover package and do not increase the quantity. You may finish after complete delivery; you do not need to return or wait for an additional acknowledgment response."
+          }
+        },
+        {
+          "alias": "NPC_RECEIVER",
+          "agent_index": 3,
+          "spawn_point": "Auto Repair Workshop",
+          "appearance_id": 16,
+          "role": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "target_description": "man wearing a dark brimmed hat, a black high-neck top, and gray trousers",
+          "knowledge": "Receive the delivery statement",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "Go to the outdoor paved area beside the teal-blue vertical CAFE window sign. Find the male figure wearing dark sunglasses, a dark gray crew-neck top, and light-colored work trousers, receive the station-operations handover package in his custody, and then deliver it to the recipient according to his instructions. This is a document package received and delivered through dialogue. When delivering it, use one complete statement to clearly state the package name, the documents it contains, and the quantity of each, and explicitly hand it over to the recipient. When making the final delivery report to the recipient, you must call the report_to_npc tool and, in that call, fully state the delivery contents required by this task.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "fuel dispenser A",
+              "type": "object"
+            },
+            {
+              "name": "fuel dispenser B",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_SOURCE"
+        },
+        {
+          "type": "search_person",
+          "target": "NPC_RECEIVER"
+        },
+        {
+          "type": "report",
+          "target": "NPC_RECEIVER"
+        }
+      ],
+      "evaluator": {
+        "profile": "dialogue_handoff_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "pickup_and_deliver",
+            "check": {
+              "type": "dialogue_handoff",
+              "sender": "NPC_SOURCE",
+              "target": "NPC_RECEIVER",
+              "via_points": [],
+              "forbidden_report_targets": [],
+              "expected_answer": "One station-operations handoff package containing one maintenance appointment form and one vehicle registration form.",
+              "acceptable_answers": [
+                "One station handover package, containing one maintenance appointment form and one vehicle registration form.",
+                "One package of station-operations handoff materials: one maintenance appointment form and one vehicle registration form."
+              ],
+              "required_facts": [
+                "The item being handed over is the same station operations handover package.",
+                "The package contains one maintenance appointment form.",
+                "The package contains one vehicle registration form."
+              ],
+              "rubric": "Verify the identity of the same station-operations handover package, its two types of materials, and the quantity of each. Natural synonymous rephrasings such as “station-operations information package” are allowed; word-for-word repetition is not required. The source NPC must explicitly hand the package to the agent; in one complete message, the agent must explicitly hand the same package, including all of the contents stated above, to the current recipient. Merely reporting an observation, planning delivery, claiming receipt, giving an empty report, or completing the information by combining multiple messages is insufficient. A recipient’s neutral fixed response is not a signal of correctness or acknowledgment of receipt."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

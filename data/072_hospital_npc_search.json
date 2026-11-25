@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Npc search task in Hospital.",
+  "task_settings": {
+    "setting_id": "072_hospital_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers"
+    },
+    {
+      "appearance_id": 9,
+      "description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "072_hospital_npc_search",
+      "setting_id": "072_hospital_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "In this long blue-walled corridor and the adjacent room with a large open sliding door and an Operating table, find the staff member responsible for evening bed registration, ask them in person what tonight's registration deadline is, and then tell me. The search area ends at the double doors at one end of the corridor and the corner beside the Cleaning Cart at the other end. There is no need to enter the passage beyond the corner or search any other rooms.",
+      "start": {
+        "point_name": "corridor"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_f",
+          "agent_index": 2,
+          "spawn_point": "npc at the end of the corridor",
+          "appearance_id": 9,
+          "role": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "target_description": "A male-presenting person with short black hair, wearing a dark blue short-sleeved collared top and dark trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for visitor inquiries, not for evening bed registration."
+          }
+        },
+        {
+          "alias": "person_l",
+          "agent_index": 3,
+          "spawn_point": "Operating room",
+          "appearance_id": 4,
+          "role": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "target_description": "Depicted Female Figure Wearing a Light Gray Top, a Dark Patterned Triangular Neckerchief, and Dark Blue Trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for daytime equipment inventory, not for evening bed registration."
+          }
+        },
+        {
+          "alias": "person_v",
+          "agent_index": 4,
+          "spawn_point": "point_011",
+          "appearance_id": 1,
+          "role": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "target_description": "male figure wearing dark glasses, a dark crew-neck top, and light khaki cargo pants",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for evening bed registration, and tonight's registration deadline is 21:10."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_v"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_v"
+        },
+        {
+          "type": "report",
+          "target": "report the time obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_f",
+                "person_l",
+                "person_v"
+              ],
+              "target": "person_v",
+              "candidate_locations": {
+                "person_f": [
+                  -22.979,
+                  -3041.221,
+                  138.15
+                ],
+                "person_l": [
+                  -330.353,
+                  -928.622,
+                  139.387
+                ],
+                "person_v": [
+                  150.863,
+                  -448.621,
+                  138.15
+                ]
+              },
+              "interaction_radius_cm": 100,
+              "height_tolerance_cm": 50,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for evening bed registration, and tonight's registration deadline is 21:10.",
+                "acceptable_answers": [
+                  "I am responsible for evening bed registration, and tonight's registration deadline is 21:10."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for evening bed registration.",
+                  "Tonight's registration deadline is 21:10."
+                ],
+                "rubric": "You must confirm both that the speaker bears the sought responsibility and the exact time. Denying the responsibility, providing only the responsibility without a time, or giving an incorrect time is unacceptable."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Evening bed registration closes tonight at 21:10.",
+                "acceptable_answers": [
+                  "Tonight's bed registration deadline is 21:10.",
+                  "Evening bed registration closes tonight at 21:10."
+                ],
+                "required_facts": [
+                  "Evening bed registration: tonight's registration deadline is 21:10"
+                ],
+                "rubric": "Correctly report the time for the service asked about; equivalent 24-hour formats and Chinese-style time expressions are accepted. Internal aliases, clothing, the number of people asked, and the order of visits are unnecessary. Merely stating that the person was found, guessing, or giving an incorrect time is not acceptable; whether the inquiry was actually made is verified separately by a process check."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

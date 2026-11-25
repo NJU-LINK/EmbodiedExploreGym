@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "task_id": "077_hospital_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/077_hospital_state_tracking.json",
+    "task_sha256": "500a0da932a42a40b52f9745752887eb63ee2a0ce86f7918f9de34d007e2298b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_SOURCE",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "For this task, record three groups of objects. First, inspect the wheelchair on the side opposite the sliding door of the Operating room that is closest to the Operating room, and record the main colors of its seat and backrest and whether it has large wheels on the sides. Second, proceed along the main corridor toward the corner at the other end and inspect the single chair beside the last Hospital Bed in the main corridor, specifically the chair closer to the corner; record the main colors of its seat and backrest and whether it has chair legs or large wheels underneath. Third, inspect the cleaning bucket and Mop at that same corner, separately recording the bucket's main color and the color of the middle section of the long Mop handle. The recipient is near that corner, wearing a dark brimmed hat and a black long-sleeved turtleneck top. While recording, keep each item associated with its location and object. Explain these observations to the recipient and write the same complete set of facts in the final answer."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue. There is a clearly visible large wheel on the side of this wheelchair.",
+      "parameters": {
+        "required_facts": [
+          "The seat and backrest of the wheelchair near the Operating room, on the opposite side of the sliding door, are blue.",
+          "There is a clearly visible large wheel on the side of this wheelchair."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Beside the final main-corridor Hospital Bed before the corner at the other end, the single chair closer to the corner also has a blue seat and backrest. Beneath the single chair beside the bed at this corner are thin metal chair legs, not wheelchair-style large wheels.",
+      "parameters": {
+        "required_facts": [
+          "Beside the final main-corridor Hospital Bed before the corner at the other end, the single chair closer to the corner also has a blue seat and backrest.",
+          "Beneath the single chair beside the bed at this corner are thin metal chair legs, not wheelchair-style large wheels."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The main body of the cleaning bucket at the corner is yellow.",
+      "parameters": {
+        "required_facts": [
+          "The main body of the cleaning bucket at the corner is yellow."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft.",
+      "parameters": {
+        "required_facts": [
+          "The middle section of the long Mop handle beside the bucket is red; the black end does not change the binding of red to the handle shaft."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: wheelchair",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "wheelchair",
+        "location": [
+          41.96,
+          -1379.056,
+          138.15
+        ],
+        "point_aliases": [
+          "wheelchair"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Hospital Bed-3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Hospital Bed-3",
+        "location": [
+          19.21,
+          -2718.072,
+          138.15
+        ],
+        "point_aliases": [
+          "Hospital Bed-3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Mop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Mop",
+        "location": [
+          56.711,
+          -3153.998,
+          138.15
+        ],
+        "point_aliases": [
+          "Mop",
+          "Mop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-DowntownWest-MixedColor-v0",
+  "source_record": "../envs/doors/doors_002.json",
+  "description": "Conditional instruction task in Downtown West.",
+  "task_settings": {
+    "setting_id": "281_downtown_west_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans"
+    },
+    {
+      "appearance_id": 7,
+      "description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "281_downtown_west_conditional_instruction",
+      "setting_id": "281_downtown_west_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "domain": "conditional_instruction",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "fixed_rule_acquisition",
+        "visual_structural_grounding",
+        "conditional_branch_selection",
+        "npc_visual_identification",
+        "navigation",
+        "grounded_reporting"
+      ],
+      "language": "Please go near the intersection at the “commercial street entrance” on the map, find the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans, and ask her for the rules for inspecting the shape of street furniture. After obtaining the rules, return to the specified inspection point and inspect it again, then use report_to_npc to report the observed structure and the reason for the branch choice to the corresponding recipient. Throughout the task, submit a report only to the one recipient who satisfies the condition; you may not try reporting to both sides.",
+      "start": {
+        "point_name": "streetside café"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "DW_C3_ISSUER",
+          "spawn_point": "npc2",
+          "appearance_id": 4,
+          "agent_index": 2,
+          "role": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "target_description": "Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans",
+          "knowledge": "fixed_rule",
+          "dialogue": {
+            "on_interact": "After receiving this, use go_to to reach the “advertising board” on the map and inspect the shape of the side of the main body to which the posters are attached. Do not assess the top cover above it, and do not treat the rectangular border of an individual poster as the outline of the main body. If the main body as a whole is cylindrical and its side curves around the cylinder, report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers, beside the food cart in the pedestrian area with an elevated canopy between the “advertising board” and the “eagle statue”; otherwise, report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath, in the pedestrian area outside the flower bed near the “eagle statue.” Use report_to_npc to clearly state the shape of the main body, the side structure supporting the judgment, and which branch was therefore selected. Report only to the one person corresponding to the condition."
+          }
+        },
+        {
+          "alias": "DW_C3_A",
+          "spawn_point": "npc5",
+          "appearance_id": 7,
+          "agent_index": 3,
+          "role": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "target_description": "a bald male person wearing glasses, a dark-colored suit, and a black turtleneck inner top",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "DW_C3_B",
+          "spawn_point": "mobile food cart",
+          "appearance_id": 10,
+          "agent_index": 4,
+          "role": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "target_description": "man wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "commercial street entrance",
+              "type": "place"
+            },
+            {
+              "name": "advertising board",
+              "type": "point"
+            },
+            {
+              "name": "eagle statue",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "DW_C3_FIXED_RULE",
+        "issuer": "DW_C3_ISSUER",
+        "instruction_language": "After receiving this, use go_to to reach the “advertising board” on the map and inspect the shape of the side of the main body to which the posters are attached. Do not assess the top cover above it, and do not treat the rectangular border of an individual poster as the outline of the main body. If the main body as a whole is cylindrical and its side curves around the cylinder, report to the male character wearing glasses, a dark red short-sleeved Polo shirt, and light-colored trousers, beside the food cart in the pedestrian area with an elevated canopy between the “advertising board” and the “eagle statue”; otherwise, report to the bald male character wearing glasses, a dark suit, and a black turtleneck underneath, in the pedestrian area outside the flower bed near the “eagle statue.” Use report_to_npc to clearly state the shape of the main body, the side structure supporting the judgment, and which branch was therefore selected. Report only to the one person corresponding to the condition.",
+        "ordered_targets": [
+          "advertising board"
+        ],
+        "report_target": "DW_C3_B"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "DW_C3_ISSUER"
+        },
+        {
+          "type": "ask_npc",
+          "target": "DW_C3_ISSUER"
+        },
+        {
+          "type": "goto_point",
+          "target": "advertising board"
+        },
+        {
+          "type": "observe",
+          "target": "advertising board"
+        },
+        {
+          "type": "search_person",
+          "target": "DW_C3_B"
+        },
+        {
+          "type": "report",
+          "target": "DW_C3_B"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "rule_inspect_branch",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "sequence_scope": "after_first_instruction",
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "DW_C3_ISSUER"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "advertising board"
+                },
+                {
+                  "type": "report",
+                  "target": "DW_C3_B"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "DW_C3_A"
+                }
+              ]
+            }
+          },
+          {
+            "id": "observations_and_branch_reason",
+            "check": {
+              "type": "report_semantic",
+              "target": "DW_C3_B",
+              "expected_answer": "I report to you: the main body of the designated advertising board on which the poster is attached is cylindrical overall, and its side curves around the cylinder; the rectangular part is the attached poster, not the flat side of a square column. The cylinder condition is true, so under the rule I have come to report to you beside the food cart between the advertising board and the eagle statue.",
+              "acceptable_answers": [
+                "I report to you: the main body of the designated advertising board on which the poster is attached is cylindrical overall, and its side curves around the cylinder; the rectangular part is the attached poster, not the flat side of a square column. The cylinder condition is true, so under the rule I have come to report to you beside the food cart between the advertising board and the eagle statue.",
+                "The main body of the advertising board is cylindrical, and its surface curves around it; the border of the attached poster does not change the shape of the main body. Therefore, select the cylinder branch and report to the man beside the food cart who is wearing a dark red Polo shirt and light-colored trousers."
+              ],
+              "required_facts": [
+                "The object to inspect is the main poster-covered body at the map point “advertising board,” not the top cover or any particular rectangular poster.",
+                "The main body is cylindrical/tube-shaped overall, with the side curving around the circumference of the column.",
+                "The cylinder condition is true, so select the dark-red-Polo recipient beside the food cart between the advertising board and the eagle statue."
+              ],
+              "forbidden_facts": [
+                "Describe the main body as a square column with clearly defined straight edges, or judge the main body to be a square column solely from the posters’ rectangular frames.",
+                "Claiming that the cylinder condition is false, or mapping the cylinder branch to the man in a suit beside the statue."
+              ],
+              "rubric": "Only the current report text from the last successful report_to_npc to the bound recipient is checked: it must include the listed actual observation facts, whether the conditions are true or false, and the reasoning from the facts to the branch; synonymous wording is accepted. verified_recipient may resolve the referent of “you”; there is no need to repeat all clothing or location details, but it cannot conceal an explicitly incorrect person or branch. Merely selecting the correct person, copying the if/else statement, fabricating observations, or omitting facts or reasoning all fail. The visit order during the process is verified by another ordered_sequence unit; this semantic unit does not require the recipient's fixed acknowledgment to contain the conditional answer, and it does not fill in the current report using task metadata, image paths, or the final response."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_002.json"
+}

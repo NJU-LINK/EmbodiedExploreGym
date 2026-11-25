@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "task_id": "167_post_soviet_village_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/167_post_soviet_village_comparative_selection.json",
+    "task_sha256": "80deea1ce37dea444fa49f0705508bba6b12d87c15cefa57b1f532f30b7bb18a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: House B: a complete entrance; no complete clothes-drying rack.",
+      "parameters": {
+        "criterion": "House B: a complete entrance; no complete clothes-drying rack.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: House C: no complete entrance; a complete clothes-drying rack.",
+      "parameters": {
+        "criterion": "House C: no complete entrance; a complete clothes-drying rack.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: House F: a complete entrance and a complete clothes-drying rack.",
+      "parameters": {
+        "criterion": "House F: a complete entrance and a complete clothes-drying rack.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The final selection is the House F yard entrance site",
+          "The primary rule retains the House B and House F sites and excludes the House C drying station",
+          "The secondary rule selects House F and excludes House B because of the complete Clothes drying rack frame"
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "106_industrial_area_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/106_industrial_area_conditional_instruction.json",
+    "task_sha256": "5f53f719a7be7961832ae03bbe8cb8050f12a7926ce79655ef56a84827f46360"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "NPC_RULE_C3",
+        "expected_response": "First go to the second floor of the factory building on the map and check whether exposed Pipe Valves can be seen in that area; then go to the workshop on the map and check whether a lathe can be seen inside. If exactly 1 of the 2 facts is true, go to the outdoor loading and unloading area and report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans; if both are true or neither is true, go to the storeroom and report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers. Report only once to the 1 person corresponding to the condition, and clearly state both facts, that this is an “exactly 1 is true” rule, and why this recipient was selected."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: Exposed Pipe Valves can be seen on the second floor of the factory building.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: Exposed Pipe Valves can be seen on the second floor of the factory building."
+        ],
+        "observation_target": "second floor of the factory building",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_ELSE_C3"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: A lathe can be seen in the workshop.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: A lathe can be seen in the workshop."
+        ],
+        "observation_target": "workshop",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_ELSE_C3"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: second floor of the factory building",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "second floor of the factory building",
+        "location": [
+          665.73,
+          -1678.295,
+          561.15
+        ],
+        "point_aliases": [
+          "second floor of the factory building"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: workshop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "workshop",
+        "location": [
+          -211.627,
+          -1975.264,
+          211.15
+        ],
+        "point_aliases": [
+          "workshop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

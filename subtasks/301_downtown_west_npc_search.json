@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "301_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/301_downtown_west_npc_search.json",
+    "task_sha256": "de8df662a50dcc2e07ac0f0de57940a20bf0838dbee1c18391e6421073b50efc"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_c",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for temporary road sign return inventory count. Tonight, temporary road sign return inventory count begins at 19:20.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            -137.602,
+            1199.975,
+            101.635
+          ],
+          "person_b": [
+            1865.369,
+            5828.001,
+            100.723
+          ],
+          "person_c": [
+            -3891.14,
+            5960.054,
+            100.862
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for temporary road sign return inventory count. Tonight, temporary road sign return inventory count begins at 19:20.",
+          "required_facts": [
+            "The speaker is responsible for temporary road sign return inventory count",
+            "The temporary road sign return inventory count will begin tonight at 19:20"
+          ],
+          "rubric": "This stage only confirms that the current NPC personally affirms being responsible for the target duty and provides the requested information; denying responsibility cannot count as affirmation. Facts about other people, the visit process, and the final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The temporary road sign return inventory count will begin tonight at 19:20"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

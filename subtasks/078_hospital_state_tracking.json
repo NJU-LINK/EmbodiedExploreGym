@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "task_id": "078_hospital_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/078_hospital_state_tracking.json",
+    "task_sha256": "bce8074b6418072b8e2a3bf07b4499d36fa4b589eb92097d0a95ee6136f6c0e7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_SOURCE",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "For this inspection, check the Operating room and the nearby facilities immediately outside its door: record the main color of the Operating table cushion; determine whether the lower drawers of the tall cabinet whose upper half consists of open shelves are currently all closed or whether several are pulled out; and record the color and approximate shape of the lidded box on that cabinet’s work surface. Then inspect the Fire Extinguisher beside the wall on the side of the sliding door facing the short end of the corridor, and record the main body color and whether it is hanging or standing on the floor. The recipient is inside the Operating room and wears a dark brimmed cap and a black long-sleeved turtleneck top. When recording, associate each item with its location and object. Explain these observations to the recipient, and write the same complete set of facts in the final answer."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The Operating table cushion surface in the Operating room is blue.",
+      "parameters": {
+        "required_facts": [
+          "The Operating table cushion surface in the Operating room is blue."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed.",
+      "parameters": {
+        "required_facts": [
+          "Multiple drawers in the lower half of the tall cabinet in the Operating room are pulled out; they are not all closed."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The lidded container on the work surface of this tall cabinet is gray or silver-gray. This lidded container is shaped like a rectangular box.",
+      "parameters": {
+        "required_facts": [
+          "The lidded container on the work surface of this tall cabinet is gray or silver-gray.",
+          "This lidded container is shaped like a rectangular box."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red. This Fire Extinguisher is hanging on the wall, not placed on the floor.",
+      "parameters": {
+        "required_facts": [
+          "The main body of the Fire Extinguisher on the short-corridor-end side of the Operating room sliding door is red.",
+          "This Fire Extinguisher is hanging on the wall, not placed on the floor."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Operating room",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Operating room",
+        "location": [
+          -330.353,
+          -928.622,
+          139.387
+        ],
+        "point_aliases": [
+          "Operating room",
+          "Operating room",
+          "Operating room"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fire Extinguisher-2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher-2",
+        "location": [
+          -42.172,
+          -672.498,
+          138.15
+        ],
+        "point_aliases": [
+          "Fire Extinguisher-2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

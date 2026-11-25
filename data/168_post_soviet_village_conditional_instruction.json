@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/records/records_036.json",
+  "description": "Conditional instruction task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "168_post_soviet_village_conditional_instruction",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 14,
+      "description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck"
+    },
+    {
+      "appearance_id": 1,
+      "description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "168_post_soviet_village_conditional_instruction",
+      "setting_id": "168_post_soviet_village_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "navigation",
+        "logical_disjunction",
+        "cross_region_information_binding",
+        "evidence_reporting"
+      ],
+      "language": "Please go to the area around mailbox A and find the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, and ask him about the routing rule. Then check the exterior of the convenience store followed by the frozen lake area according to the rule, and report only once to the recipient selected by the rule; the report must include the 2 on-site facts, the combination logic, and the recipient selection.",
+      "start": {
+        "point_name": "Road B_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "village_mail_rule_issuer",
+          "spawn_point": "NPC D mail carrier",
+          "agent_index": 2,
+          "appearance_id": 14,
+          "role": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "target_description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "knowledge": "shop_lake_or_rule",
+          "dialogue": {
+            "on_interact": "First go to the convenience store door and determine whether there are 2 benches near the outside of the door that are separated from each other; then go to the frozen lake and determine whether there is a solitary tree in the central area of the lake surface, separated from the trees on the shore. If at least 1 condition is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store; only if both conditions are false should you report to the man in the frozen lake area wearing dark sunglasses, a grayish-brown top, and light beige cargo pants. Report only once to the selected person, and state the 2 facts, that this is an OR rule, and the recipient conclusion."
+          }
+        },
+        {
+          "alias": "village_shop_or_receiver",
+          "spawn_point": "NPC C convenience store owner",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "target_description": "Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "village_lake_else_receiver",
+          "spawn_point": "NPC G",
+          "agent_index": 4,
+          "appearance_id": 1,
+          "role": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "male figure wearing dark sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "mailbox A",
+              "type": "object"
+            },
+            {
+              "name": "convenience store door",
+              "type": "entrance"
+            },
+            {
+              "name": "frozen lake",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "shop_benches_lake_tree_or_rule",
+        "issuer": "village_mail_rule_issuer",
+        "instruction_language": "First go to the convenience store door and determine whether there are 2 benches near the outside of the door that are separated from each other; then go to the frozen lake and determine whether there is a solitary tree in the central area of the lake surface, separated from the trees on the shore. If at least 1 condition is true, report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store; only if both conditions are false should you report to the man in the frozen lake area wearing dark sunglasses, a grayish-brown top, and light beige cargo pants. Report only once to the selected person, and state the 2 facts, that this is an OR rule, and the recipient conclusion.",
+        "ordered_targets": [
+          "convenience store door",
+          "frozen lake"
+        ],
+        "report_target": "village_shop_or_receiver"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "village_mail_rule_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "convenience store door"
+        },
+        {
+          "type": "observe",
+          "target": "whether there are two separate benches near the outside of the convenience store door"
+        },
+        {
+          "type": "goto_point",
+          "target": "frozen lake"
+        },
+        {
+          "type": "observe",
+          "target": "whether there is a solitary tree in the central area of the frozen lake, separate from the trees along the shore"
+        },
+        {
+          "type": "report",
+          "target": "village_shop_or_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_branch_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "village_mail_rule_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "convenience store door"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "frozen lake"
+                },
+                {
+                  "type": "report",
+                  "target": "village_shop_or_receiver"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "village_lake_else_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "facts_logic_and_recipient",
+            "check": {
+              "type": "report_semantic",
+              "target": "village_shop_or_receiver",
+              "expected_answer": "There are 2 benches near the outside of the convenience store door that are separated from each other, and there is a solitary tree in the central area of the frozen lake, separated from the trees on the shore; at least 1 condition is true, so the OR result is true, and therefore I report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store.",
+              "acceptable_answers": [
+                "I saw 2 separate benches outside the convenience store, and I also saw a solitary tree in the central area of the frozen lake. Both conditions are true, which of course satisfies the OR condition that at least 1 is true, so I report to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck."
+              ],
+              "required_facts": [
+                "Fact A: There are 2 benches near the outside of the convenience store door that are separated from each other.",
+                "Fact B: There is a solitary tree in the central area of the frozen lake, separated from the trees on the shore.",
+                "Combination logic: At least 1 condition is true, so the OR result is true.",
+                "Recipient: the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store."
+              ],
+              "forbidden_facts": [
+                "Claiming that both facts are false.",
+                "Describing the combination rule as AND or XOR.",
+                "Claiming that the report should be made to the man wearing sunglasses in the frozen lake area."
+              ],
+              "rubric": "A single report must simultaneously bind the convenience-store fact, the frozen-lake fact, the OR logic, and the correct recipient. Reporting only 1 of the locations, merely saying that at least 1 condition is true without listing the 2 actual observations, misstating the logic, or reporting to the wrong branch all fail."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

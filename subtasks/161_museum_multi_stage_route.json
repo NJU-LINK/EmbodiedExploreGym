@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "161_museum_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/161_museum_multi_stage_route.json",
+    "task_sha256": "748043165cb974d35ebf02fc116f075fad7edca5cd937d6aabd1574060d4e7b4"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "NPC_ROUTE_ISSUER",
+        "expected_response": "Among the 3 stations in this round, first visit the single chair in the rear area beneath the Stairs beside the door marked with a green emergency exit sign; the walkway bench near the sunflower end wall is in the middle; last, visit the single chair in the 1st-floor gallery beside the group of pillars and beneath the ship painting. Please proceed to the corresponding stations on the map in sequence, then report to the female figure wearing a light-colored top and blue trousers near the sunflower end wall on the 1st floor. These instructions remain valid when asked repeatedly, and stations already completed do not need to be redone."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Chair_2",
+      "parameters": {
+        "target": "Chair_2"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: bench 1_1",
+      "parameters": {
+        "target": "bench 1_1"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Chair_1",
+      "parameters": {
+        "target": "Chair_1"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "NPC_ROUTE_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

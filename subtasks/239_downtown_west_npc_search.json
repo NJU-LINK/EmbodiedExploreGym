@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "239_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/239_downtown_west_npc_search.json",
+    "task_sha256": "28d8c1590d6a0deaf8e7c0d4447e2600ff4741c45ff0a57f9c7e96ff4586a8b7"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_a",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for temporary lighting equipment return registration. Tonight, all temporary lighting equipment will be boxed at 20:10.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            -674.241,
+            -1319.103,
+            100.798
+          ],
+          "person_b": [
+            -137.602,
+            1199.975,
+            101.635
+          ],
+          "person_c": [
+            1865.369,
+            5828.001,
+            100.723
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for temporary lighting equipment return registration. Tonight, all temporary lighting equipment will be boxed at 20:10.",
+          "required_facts": [
+            "The speaker is responsible for temporary lighting equipment return registration",
+            "All temporary lighting equipment will be boxed up tonight at 20:10"
+          ],
+          "rubric": "This stage verifies only the fixed reply from the NPC who was successfully questioned: the NPC personally affirms being responsible for the sought duty and provides the requested fact. A denial of responsibility cannot be treated as affirmation; facts from other NPCs, the search order, and a final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "All temporary lighting equipment will be boxed up tonight at 20:10"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

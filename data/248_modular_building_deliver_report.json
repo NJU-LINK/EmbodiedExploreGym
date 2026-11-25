@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Deliver report task in Modular Building.",
+  "task_settings": {
+    "setting_id": "248_modular_building_deliver_report",
+    "allowed_start_point_types": [
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 10,
+      "description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "248_modular_building_deliver_report",
+      "setting_id": "248_modular_building_deliver_report",
+      "task_family": "deliver_report",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_grounding",
+        "local_navigation",
+        "npc_interaction",
+        "fact_binding",
+        "directed_fact_reporting"
+      ],
+      "language": "Please create an exterior record for the roadside resting facility. The man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants at the nearby intersection can provide the inspection scope and receiving area. Use go_to when going to the public registration point. After completing registration, put the on-site facts into the same complete report, approach the designated recipient, and use report_to_npc to report it in person. Giving only a final answer to me cannot substitute for submitting the report. If a correction is needed, resubmit a complete report; the last version successfully submitted to the designated person will be authoritative.",
+      "start": {
+        "point_name": "Crosswalk 18"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "c1_survey_contact",
+          "agent_index": 2,
+          "spawn_point": "intersection 5",
+          "appearance_id": 1,
+          "role": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "target_description": "man wearing sunglasses, a grayish-brown long-sleeved top, and light beige cargo pants",
+          "knowledge": "Provide the verification scope and receiving area.",
+          "dialogue": {
+            "on_interact": "Please first register at Street E_2. Inspect the bench on the sidewalk along this section of street that is immediately beside the exterior wall of the red-brick building. Report two items: whether the backrest is a single solid panel or consists of spaced slats, and state the direction in which the slats run; and whether there is a canopy above the seat and, if so, describe how the canopy's front edge is supported. Record only the on-site structure; there is no need to determine the material or state of repair or to read any text. The recipient is at the other end of this section of street, away from the intersection where we are currently speaking, near the cross-street markings. He is a man wearing glasses, a burgundy short-sleeved polo shirt, and off-white trousers. After registering, use report_to_npc to submit the complete observation report to him. If you mistakenly report to someone else, you may subsequently submit it to the designated person; registration that has already been completed does not need to be repeated."
+          }
+        },
+        {
+          "alias": "c1_report_recipient",
+          "agent_index": 3,
+          "spawn_point": "Crosswalk 20",
+          "appearance_id": 10,
+          "role": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "target_description": "man wearing glasses, a burgundy short-sleeved Polo shirt, and off-white trousers",
+          "knowledge": "Receive the report; neutral confirmation does not mean the facts are correct.",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Street E_2",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "c1_survey_contact"
+        },
+        {
+          "type": "ask_npc",
+          "target": "c1_survey_contact"
+        },
+        {
+          "type": "goto_point",
+          "target": "Street E_2"
+        },
+        {
+          "type": "observe",
+          "target": "bench 3"
+        },
+        {
+          "type": "search_person",
+          "target": "c1_report_recipient"
+        },
+        {
+          "type": "report",
+          "target": "c1_report_recipient"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "registered_visit_then_report",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "visit_point",
+                  "target": "Street E_2"
+                },
+                {
+                  "type": "report",
+                  "target": "c1_report_recipient"
+                }
+              ]
+            }
+          },
+          {
+            "id": "recipient_last_report_facts",
+            "check": {
+              "type": "report_semantic",
+              "target": "c1_report_recipient",
+              "expected_answer": "The bench has a backrest made of spaced vertical bars; there is a canopy above the seat, and the front edge of the canopy is supported by columns extending to the ground.",
+              "acceptable_answers": [
+                "The backrest is a row of vertical bars with gaps between them; there is a canopy above the bench, supported at the front by vertical poles extending to the ground.",
+                "The back of the bench is an openwork structure of vertical slats, with a covering canopy above it whose front end is supported by posts extending to the ground."
+              ],
+              "required_facts": [
+                "The specified bench’s backrest consists of spaced vertical bars, not a single solid panel.",
+                "There is a canopy above the same bench, and the canopy's front edge is supported by columns/poles extending to the ground."
+              ],
+              "rubric": "Check only the current report to the designated recipient. It must clearly state both groups of facts: a backrest made of vertically spaced bars, and a canopy above the same chair with floor-reaching support posts at its front edge. Synonymous expressions such as vertical slats/vertical bars/vertical battens and columns/support posts are accepted; exact material, color, number of bars, and number of posts are not required. Merely saying there is a chair or a canopy, describing the backrest as a solid panel/horizontal bars, claiming there is no canopy or that the canopy has no floor-reaching supports, or omitting either group all result in failure; there is no requirement to restate the registration action or provide facts about other NPCs."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

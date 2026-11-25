@@ -1,0 +1,1098 @@
+{
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "loading and unloading vehicle",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1696.199,
+        702.043,
+        117.978,
+        0.0,
+        21.185,
+        -0.0
+      ],
+      "location": [
+        -1696.199,
+        702.043,
+        117.978
+      ],
+      "rotation": [
+        0.0,
+        21.185,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "loading and unloading vehicle driver",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1696.199,
+        702.043,
+        117.978,
+        0.0,
+        21.185,
+        -0.0
+      ],
+      "location": [
+        -1696.199,
+        702.043,
+        117.978
+      ],
+      "rotation": [
+        0.0,
+        21.185,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "main street",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -758.886,
+        -667.061,
+        98.15,
+        0.0,
+        13.148,
+        -0.0
+      ],
+      "location": [
+        -758.886,
+        -667.061,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        13.148,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "street beside the factory building",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -758.886,
+        -667.061,
+        98.15,
+        0.0,
+        13.148,
+        -0.0
+      ],
+      "location": [
+        -758.886,
+        -667.061,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        13.148,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "steps at the factory building entrance",
+      "type": "entrance",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        468.981,
+        -1022.862,
+        138.565,
+        0.0,
+        -50.372,
+        0.0
+      ],
+      "location": [
+        468.981,
+        -1022.862,
+        138.565
+      ],
+      "rotation": [
+        0.0,
+        -50.372,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "factory building",
+      "type": "room_center",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        496.901,
+        -1339.136,
+        211.127,
+        0.0,
+        -83.972,
+        0.0
+      ],
+      "location": [
+        496.901,
+        -1339.136,
+        211.127
+      ],
+      "rotation": [
+        0.0,
+        -83.972,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "first-floor steps of the factory building",
+      "type": "point",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        556.4,
+        -2560.036,
+        345.628,
+        0.0,
+        -89.972,
+        0.0
+      ],
+      "location": [
+        556.4,
+        -2560.036,
+        345.628
+      ],
+      "rotation": [
+        0.0,
+        -89.972,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "second floor of the factory building",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        665.73,
+        -1678.295,
+        561.15,
+        0.0,
+        122.108,
+        -0.0
+      ],
+      "location": [
+        665.73,
+        -1678.295,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        122.108,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Pipe Valve",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        451.602,
+        -1502.961,
+        561.15,
+        0.0,
+        138.933,
+        -0.0
+      ],
+      "location": [
+        451.602,
+        -1502.961,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        138.933,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "Fire Extinguisher_1",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -55.031,
+        -1531.145,
+        561.15,
+        0.0,
+        -106.923,
+        0.0
+      ],
+      "location": [
+        -55.031,
+        -1531.145,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        -106.923,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "Zhang San",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -317.516,
+        -1886.405,
+        561.15,
+        0.0,
+        -107.122,
+        0.0
+      ],
+      "location": [
+        -317.516,
+        -1886.405,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        -107.122,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "Fire Extinguisher_2",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -506.751,
+        -2252.328,
+        561.289,
+        0.0,
+        -158.148,
+        0.0
+      ],
+      "location": [
+        -506.751,
+        -2252.328,
+        561.289
+      ],
+      "rotation": [
+        0.0,
+        -158.148,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "Control room",
+      "type": "room_center",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -370.332,
+        -2108.545,
+        561.15,
+        0.0,
+        57.187,
+        -0.0
+      ],
+      "location": [
+        -370.332,
+        -2108.545,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        57.187,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "instrument",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -400.69,
+        -1981.228,
+        561.15,
+        0.0,
+        110.4,
+        -0.0
+      ],
+      "location": [
+        -400.69,
+        -1981.228,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        110.4,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "equipment box",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -423.695,
+        -2248.594,
+        561.15,
+        0.0,
+        -99.145,
+        0.0
+      ],
+      "location": [
+        -423.695,
+        -2248.594,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        -99.145,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "Oil Drum",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1139.978,
+        -1843.974,
+        561.15,
+        0.0,
+        -118.29,
+        0.0
+      ],
+      "location": [
+        1139.978,
+        -1843.974,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        -118.29,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "Wooden crate",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1293.315,
+        -2407.502,
+        561.15,
+        0.0,
+        -15.771,
+        0.0
+      ],
+      "location": [
+        1293.315,
+        -2407.502,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        -15.771,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "2nd-floor staircase",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        387.059,
+        -2550.456,
+        832.721,
+        0.0,
+        116.837,
+        -0.0
+      ],
+      "location": [
+        387.059,
+        -2550.456,
+        832.721
+      ],
+      "rotation": [
+        0.0,
+        116.837,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "2nd-floor door",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        550.834,
+        -2340.618,
+        911.15,
+        0.0,
+        83.237,
+        -0.0
+      ],
+      "location": [
+        550.834,
+        -2340.618,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        83.237,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "3rd-floor room",
+      "type": "room_center",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        590.692,
+        -2013.396,
+        911.15,
+        0.0,
+        83.237,
+        -0.0
+      ],
+      "location": [
+        590.692,
+        -2013.396,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        83.237,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "3rd-floor room Door A",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1225.621,
+        -1723.523,
+        911.15,
+        0.0,
+        -71.2,
+        0.0
+      ],
+      "location": [
+        1225.621,
+        -1723.523,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -71.2,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "center of the 3rd-floor room",
+      "type": "room_center",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1239.106,
+        -2057.329,
+        911.15,
+        0.0,
+        -93.6,
+        0.0
+      ],
+      "location": [
+        1239.106,
+        -2057.329,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -93.6,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "3rd-floor room Door B",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -265.609,
+        -1721.376,
+        911.15,
+        0.0,
+        -105.325,
+        0.0
+      ],
+      "location": [
+        -265.609,
+        -1721.376,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -105.325,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "Li Si",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -313.55,
+        -1941.31,
+        911.15,
+        0.0,
+        -105.325,
+        0.0
+      ],
+      "location": [
+        -313.55,
+        -1941.31,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -105.325,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "large horizontal centrifugal pump unit",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1245.346,
+        -1821.161,
+        211.15,
+        0.0,
+        -41.881,
+        0.0
+      ],
+      "location": [
+        1245.346,
+        -1821.161,
+        211.15
+      ],
+      "rotation": [
+        0.0,
+        -41.881,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "industrial pump house",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1245.346,
+        -1821.161,
+        211.15,
+        0.0,
+        -41.881,
+        0.0
+      ],
+      "location": [
+        1245.346,
+        -1821.161,
+        211.15
+      ],
+      "rotation": [
+        0.0,
+        -41.881,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "lathe",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -211.627,
+        -1975.264,
+        211.15,
+        0.0,
+        -119.485,
+        0.0
+      ],
+      "location": [
+        -211.627,
+        -1975.264,
+        211.15
+      ],
+      "rotation": [
+        0.0,
+        -119.485,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "workshop",
+      "type": "room_center",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -211.627,
+        -1975.264,
+        211.15,
+        0.0,
+        -119.485,
+        0.0
+      ],
+      "location": [
+        -211.627,
+        -1975.264,
+        211.15
+      ],
+      "rotation": [
+        0.0,
+        -119.485,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "factory building corner 1",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1570.751,
+        -3080.154,
+        117.697,
+        0.0,
+        36.962,
+        -0.0
+      ],
+      "location": [
+        1570.751,
+        -3080.154,
+        117.697
+      ],
+      "rotation": [
+        0.0,
+        36.962,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "large vertical storage tank group",
+      "type": "object",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1899.698,
+        -2832.621,
+        114.149,
+        0.0,
+        36.962,
+        -0.0
+      ],
+      "location": [
+        1899.698,
+        -2832.621,
+        114.149
+      ],
+      "rotation": [
+        0.0,
+        36.962,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "storeroom",
+      "type": "place",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1446.819,
+        -1673.216,
+        98.15,
+        0.0,
+        -121.968,
+        0.0
+      ],
+      "location": [
+        -1446.819,
+        -1673.216,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        -121.968,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "warehouse manager",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1620.073,
+        -1871.439,
+        98.15,
+        0.0,
+        96.981,
+        -0.0
+      ],
+      "location": [
+        -1620.073,
+        -1871.439,
+        98.15
+      ],
+      "rotation": [
+        0.0,
+        96.981,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 35,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "location": [
+        -4696.1990000000005,
+        -6080.154,
+        561.15
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -4696.1990000000005,
+        -6080.154,
+        561.15,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 36,
+      "name": "2nd-floor door door_out",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        549.961,
+        -2363.052,
+        911.15,
+        0.0,
+        -92.23,
+        0.0
+      ],
+      "location": [
+        549.961,
+        -2363.052,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -92.23,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 37,
+      "name": "2nd-floor door door_in",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        573.272,
+        -2192.224,
+        911.15,
+        0.0,
+        85.104,
+        -0.0
+      ],
+      "location": [
+        573.272,
+        -2192.224,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        85.104,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 38,
+      "name": "3rd-floor room Door A door_in",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1252.979,
+        -1876.338,
+        911.15,
+        0.0,
+        -90.133,
+        0.0
+      ],
+      "location": [
+        1252.979,
+        -1876.338,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -90.133,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 39,
+      "name": "3rd-floor room Door A door_out",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1226.563,
+        -1642.551,
+        911.15,
+        0.0,
+        89.333,
+        -0.0
+      ],
+      "location": [
+        1226.563,
+        -1642.551,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        89.333,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 40,
+      "name": "3rd-floor room Door B door_in",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -275.926,
+        -1874.356,
+        911.15,
+        0.0,
+        -93.858,
+        0.0
+      ],
+      "location": [
+        -275.926,
+        -1874.356,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        -93.858,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 41,
+      "name": "3rd-floor room Door B door_out",
+      "type": "interaction_door",
+      "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -267.263,
+        -1638.077,
+        911.15,
+        0.0,
+        91.137,
+        -0.0
+      ],
+      "location": [
+        -267.263,
+        -1638.077,
+        911.15
+      ],
+      "rotation": [
+        0.0,
+        91.137,
+        -0.0
+      ],
+      "collision": false
+    }
+  ]
+}

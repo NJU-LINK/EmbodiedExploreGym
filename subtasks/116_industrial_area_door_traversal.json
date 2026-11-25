@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "task_id": "116_industrial_area_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/116_industrial_area_door_traversal.json",
+    "task_sha256": "311c826dbae07fac5311cf3c41b0718bbaf0167fc20321d2ee6fbe8fdae83171"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door A (outside to inside)",
+      "parameters": {
+        "target": "3rd-floor room Door A",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "outside",
+        "destination_side": "inside"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from the person inside",
+      "parameters": {
+        "target": "inspection_source",
+        "expected_response": "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door A (inside to outside)",
+      "parameters": {
+        "target": "3rd-floor room Door A",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door A",
+        "source_side": "inside",
+        "destination_side": "outside"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door B (outside to inside)",
+      "parameters": {
+        "target": "3rd-floor room Door B",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "outside",
+        "destination_side": "inside"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Deliver the complete message to inspection_receiver in a single report",
+      "parameters": {
+        "target": "inspection_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "First check the position of the valve on the wall",
+            "Then record the control cabinet indicator light",
+            "Put both records on the same form"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Cross the specified door: 3rd-floor room Door B (inside to outside)",
+      "parameters": {
+        "target": "3rd-floor room Door B",
+        "action": "cross_door",
+        "door_pair": "3rd-floor room Door B",
+        "source_side": "inside",
+        "destination_side": "outside"
+      }
+    }
+  ]
+}

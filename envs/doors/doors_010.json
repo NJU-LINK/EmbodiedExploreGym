@@ -1,0 +1,997 @@
+{
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "Classroom podium step",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -992.317,
+        -778.037,
+        145.831,
+        0.0,
+        -88.482,
+        0.0
+      ],
+      "location": [
+        -992.317,
+        -778.037,
+        145.831
+      ],
+      "rotation": [
+        0.0,
+        -88.482,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "lectern",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -711.225,
+        -874.307,
+        183.788,
+        0.0,
+        -3.856,
+        0.0
+      ],
+      "location": [
+        -711.225,
+        -874.307,
+        183.788
+      ],
+      "rotation": [
+        0.0,
+        -3.856,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "podium_1",
+      "type": "npc_spawn",
+      "note": "teacher",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -711.225,
+        -874.307,
+        183.788,
+        0.0,
+        58.837,
+        -0.0
+      ],
+      "location": [
+        -711.225,
+        -874.307,
+        183.788
+      ],
+      "rotation": [
+        0.0,
+        58.837,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "podium_2",
+      "type": "place",
+      "note": "Facing the seats, with the viewpoint angled to the left",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -711.225,
+        -874.307,
+        183.788,
+        0.0,
+        58.837,
+        -0.0
+      ],
+      "location": [
+        -711.225,
+        -874.307,
+        183.788
+      ],
+      "rotation": [
+        0.0,
+        58.837,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "podium_3",
+      "type": "place",
+      "note": "Facing the seats, with the viewpoint angled to the right",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -711.225,
+        -874.307,
+        183.788,
+        0.0,
+        89.65,
+        -0.0
+      ],
+      "location": [
+        -711.225,
+        -874.307,
+        183.788
+      ],
+      "rotation": [
+        0.0,
+        89.65,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "garbage bin",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1195.565,
+        -962.209,
+        108.275,
+        0.0,
+        -176.937,
+        0.0
+      ],
+      "location": [
+        -1195.565,
+        -962.209,
+        108.275
+      ],
+      "rotation": [
+        0.0,
+        -176.937,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "emergency exit 1",
+      "type": "entrance",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1320.882,
+        -916.011,
+        108.275,
+        0.0,
+        158.944,
+        -0.0
+      ],
+      "location": [
+        -1320.882,
+        -916.011,
+        108.275
+      ],
+      "rotation": [
+        0.0,
+        158.944,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "Classroom corner 1",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1320.882,
+        -916.011,
+        108.275,
+        0.0,
+        158.944,
+        -0.0
+      ],
+      "location": [
+        -1320.882,
+        -916.011,
+        108.275
+      ],
+      "rotation": [
+        0.0,
+        158.944,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Fire Extinguisher",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        828.088,
+        -793.333,
+        127.439,
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "location": [
+        828.088,
+        -793.333,
+        127.439
+      ],
+      "rotation": [
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "emergency exit 2",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        828.088,
+        -793.333,
+        127.439,
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "location": [
+        828.088,
+        -793.333,
+        127.439
+      ],
+      "rotation": [
+        0.0,
+        -44.279,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "seating steps",
+      "type": "place",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1104.734,
+        -320.505,
+        120.59,
+        0.0,
+        72.347,
+        -0.0
+      ],
+      "location": [
+        1104.734,
+        -320.505,
+        120.59
+      ],
+      "rotation": [
+        0.0,
+        72.347,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "first seat on the right in the front row facing the podium",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1131.359,
+        -180.962,
+        148.168,
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "location": [
+        1131.359,
+        -180.962,
+        148.168
+      ],
+      "rotation": [
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "book",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1131.359,
+        -180.962,
+        148.168,
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "location": [
+        1131.359,
+        -180.962,
+        148.168
+      ],
+      "rotation": [
+        0.0,
+        172.454,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "Mobile phone",
+      "type": "object",
+      "note": "Facing the lectern, the leftmost position in the fifth row",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1348.443,
+        239.192,
+        228.17,
+        0.0,
+        147.362,
+        -0.0
+      ],
+      "location": [
+        1348.443,
+        239.192,
+        228.17
+      ],
+      "rotation": [
+        0.0,
+        147.362,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "middle aisle",
+      "type": "place",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        16.453,
+        434.023,
+        284.001,
+        0.0,
+        162.843,
+        -0.0
+      ],
+      "location": [
+        16.453,
+        434.023,
+        284.001
+      ],
+      "rotation": [
+        0.0,
+        162.843,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "Xiaoming's laptop",
+      "type": "object",
+      "note": "Facing the lectern, the third seat in the seventh row by the middle aisle",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        255.243,
+        588.103,
+        311.213,
+        0.0,
+        -46.739,
+        0.0
+      ],
+      "location": [
+        255.243,
+        588.103,
+        311.213
+      ],
+      "rotation": [
+        0.0,
+        -46.739,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "Dazhuang's schoolbag",
+      "type": "object",
+      "note": "second-to-last row of seats in the middle aisle",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -58.823,
+        803.446,
+        317.39,
+        0.0,
+        94.702,
+        -0.0
+      ],
+      "location": [
+        -58.823,
+        803.446,
+        317.39
+      ],
+      "rotation": [
+        0.0,
+        94.702,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "Large door at the back of the classroom",
+      "type": "entrance",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1112.582,
+        1898.332,
+        408.275,
+        0.0,
+        12.397,
+        -0.0
+      ],
+      "location": [
+        -1112.582,
+        1898.332,
+        408.275
+      ],
+      "rotation": [
+        0.0,
+        12.397,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "Classroom",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -1781.758,
+        1734.101,
+        408.275,
+        0.0,
+        -176.242,
+        0.0
+      ],
+      "location": [
+        -1781.758,
+        1734.101,
+        408.275
+      ],
+      "rotation": [
+        0.0,
+        -176.242,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "Classroom corner",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        1666.439,
+        1513.698,
+        408.275,
+        0.0,
+        -14.135,
+        0.0
+      ],
+      "location": [
+        1666.439,
+        1513.698,
+        408.275
+      ],
+      "rotation": [
+        0.0,
+        -14.135,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "Middle aisle of the classroom",
+      "type": "room_center",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -251.461,
+        607.178,
+        276.607,
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "location": [
+        -251.461,
+        607.178,
+        276.607
+      ],
+      "rotation": [
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "watch",
+      "type": "observation",
+      "note": "clock, check what time it is now",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -228.587,
+        152.888,
+        185.105,
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "location": [
+        -228.587,
+        152.888,
+        185.105
+      ],
+      "rotation": [
+        0.0,
+        -89.323,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "loudspeaker 1",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        487.273,
+        -571.53,
+        108.275,
+        0.0,
+        -70.652,
+        0.0
+      ],
+      "location": [
+        487.273,
+        -571.53,
+        108.275
+      ],
+      "rotation": [
+        0.0,
+        -70.652,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "Teacher's Seat 2",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -32.293,
+        -796.626,
+        183.718,
+        0.0,
+        -144.588,
+        0.0
+      ],
+      "location": [
+        -32.293,
+        -796.626,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        -144.588,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "lecture whiteboard",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -28.683,
+        -840.424,
+        183.718,
+        0.0,
+        -125.401,
+        0.0
+      ],
+      "location": [
+        -28.683,
+        -840.424,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        -125.401,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "colored markers and blackboard eraser",
+      "type": "object",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -140.006,
+        -896.261,
+        183.718,
+        0.0,
+        -120.201,
+        0.0
+      ],
+      "location": [
+        -140.006,
+        -896.261,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        -120.201,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "podium seat",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -358.295,
+        -954.421,
+        183.665,
+        0.0,
+        144.199,
+        -0.0
+      ],
+      "location": [
+        -358.295,
+        -954.421,
+        183.665
+      ],
+      "rotation": [
+        0.0,
+        144.199,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "blackboard",
+      "type": "point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -358.295,
+        -954.421,
+        183.665,
+        0.0,
+        -158.082,
+        0.0
+      ],
+      "location": [
+        -358.295,
+        -954.421,
+        183.665
+      ],
+      "rotation": [
+        0.0,
+        -158.082,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "loudspeaker 2",
+      "type": "object",
+      "note": "speaker equipment",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -476.347,
+        -957.985,
+        183.718,
+        0.0,
+        -169.883,
+        0.0
+      ],
+      "location": [
+        -476.347,
+        -957.985,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        -169.883,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "podium table",
+      "type": "place",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        209.005,
+        -862.017,
+        183.718,
+        0.0,
+        27.264,
+        -0.0
+      ],
+      "location": [
+        209.005,
+        -862.017,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        27.264,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "podium_4",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -700.596,
+        -564.324,
+        108.275,
+        0.0,
+        -101.624,
+        0.0
+      ],
+      "location": [
+        -700.596,
+        -564.324,
+        108.275
+      ],
+      "rotation": [
+        0.0,
+        -101.624,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "first row of the middle aisle",
+      "type": "npc_spawn",
+      "note": "Student A",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        34.087,
+        -169.477,
+        109.12,
+        0.0,
+        75.589,
+        -0.0
+      ],
+      "location": [
+        34.087,
+        -169.477,
+        109.12
+      ],
+      "rotation": [
+        0.0,
+        75.589,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "second row of the middle aisle",
+      "type": "npc_spawn",
+      "note": "Student B",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -160.936,
+        73.155,
+        167.389,
+        0.0,
+        -172.805,
+        0.0
+      ],
+      "location": [
+        -160.936,
+        73.155,
+        167.389
+      ],
+      "rotation": [
+        0.0,
+        -172.805,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "fourth-to-last row of the middle aisle",
+      "type": "npc_spawn",
+      "note": "Student C",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -38.199,
+        455.615,
+        253.968,
+        0.0,
+        72.208,
+        -0.0
+      ],
+      "location": [
+        -38.199,
+        455.615,
+        253.968
+      ],
+      "rotation": [
+        0.0,
+        72.208,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 35,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "location": [
+        -4781.758,
+        -3962.209,
+        183.718
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -4781.758,
+        -3962.209,
+        183.718,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

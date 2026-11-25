@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "254_modular_building_npc_search",
+  "task_type": "npc_search",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/254_modular_building_npc_search.json",
+    "task_sha256": "453f1794164fb19b593a1f452272b611f2de7ef196ef1f69be51b51c05b0a67b"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_b",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for community first-aid training registration. The next registration deadline is 17:00 this Friday.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            6196.371,
+            1706.552,
+            68.15
+          ],
+          "person_b": [
+            4685.412,
+            -1340.93,
+            108.105
+          ],
+          "person_c": [
+            6480.032,
+            -1181.427,
+            68.18
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for community first-aid training registration. The next registration deadline is 17:00 this Friday.",
+          "required_facts": [
+            "The speaker is responsible for registration for community first-aid training.",
+            "The next registration deadline is 17:00 this Friday"
+          ],
+          "rubric": "Only this NPC's fixed reply on this occasion is checked: it must both affirm that the NPC personally performs the sought role and provide the requested information. Denying the role, giving only the identity without the information, or giving only the information without the identity does not satisfy the requirement; the NPC is not required to provide other people's identities or the final report. Equivalent wording is allowed."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "The next registration deadline is 17:00 this Friday"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

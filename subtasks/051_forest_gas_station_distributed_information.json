@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "051_forest_gas_station_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "forest_gas_station",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/051_forest_gas_station_distributed_information.json",
+    "task_sha256": "dd7afadfdc71313cb4da4e4da80d0954db0eca02a07fc7d46936b861fd1fcdab"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "Complete target table for the six candidate plans: the Coordination Plan requires Assurance Approval and Reception Approval; the Linkage Plan requires Liaison Approval and Assurance Approval; the Balance Plan requires Collaboration Approval and Handover Approval; the Joint Assurance Plan requires Publication Approval and Liaison Approval; the Consolidation Plan requires Assurance Approval and Collaboration Approval; the Continuation Plan requires Liaison Approval and Collaboration Approval. Both approvals listed for each plan must hold, and there are no additional targets beyond them."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "All of these approvals must be derived during this task; no approval is already in effect. Complete prerequisite rules: the Publication Approval requires both the Site Registration and Time-Slot Registration to be valid; the Liaison Approval requires both the Personnel Registration and Liaison Registration to be valid; the Assurance Approval requires both the Personnel Registration and Publication Approval to be valid; the Collaboration Approval requires both the Time-Slot Registration and Publication Approval to be valid; the Reception Approval requires both the Materials Registration and Publication Approval to be valid; the Handover Approval requires both the Liaison Registration and Reception Approval to be valid. Here, “requires” denotes a prerequisite relationship that must be satisfied and cannot be inferred in reverse; the six registrations are basic materials and have no earlier prerequisites."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The only valid basic registrations for this task are Materials Registration, Time-Slot Registration, and Liaison Registration; all other basic registrations are missing. The complete set of permitted substitution rules is as follows: a missing Personnel Registration may be proven using a valid Materials Registration, consuming 1 substitution slot; a missing Site Registration may be proven using a valid Time-Slot Registration, consuming 2 substitution slots; a missing Authorization Registration may be proven using a valid Liaison Registration, consuming 2 substitution slots. There are 2 substitution slots in total; this total cannot be exceeded, and no other substitutions are permitted. Materials used as proof must be directly valid; materials obtained through substitution cannot then be used as proof for another substitution. A valid proof may be used for multiple substitutions, but each distinct missing registration is still counted separately."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Provide the unique solution and all required supporting reasoning",
+      "parameters": {
+        "content_requirements": {
+          "required_facts": [
+            "Select the Balance Plan.",
+            "The correct expansion is the required basic registrations: Site Registration, Materials Registration, Time-Slot Registration, and Liaison Registration.",
+            "Missing registration and substitution correspondence: Site Registration is replaced by Time-Slot Registration.",
+            "Total substitution quota used: 2; limit: 2"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

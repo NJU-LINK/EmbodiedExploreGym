@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "095_hotel_corridor_npc_search",
+  "task_type": "npc_search",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/095_hotel_corridor_npc_search.json",
+    "task_sha256": "3acfb06911aa250989ab7be6c6d406a918b43a76a9f5cf07f9aad66c073c9279"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_q",
+        "expected_response": "I am responsible for the nighttime linen inventory, and tonight's inventory begins at 21:40.",
+        "candidate_locations": {
+          "person_m": [
+            201.138,
+            -1864.954,
+            101.603
+          ],
+          "person_q": [
+            238.24,
+            1475.376,
+            99.275
+          ],
+          "person_v": [
+            84.34,
+            2516.897,
+            99.794
+          ]
+        },
+        "interaction_radius_cm": 120,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for the nighttime linen inventory, and tonight's inventory begins at 21:40.",
+          "required_facts": [
+            "The speaker is responsible for the nighttime linen inventory.",
+            "Tonight's inventory check starts at 21:40."
+          ],
+          "rubric": "This actual response must confirm both the speaker's own responsibility and the requested information. Denying the responsibility or providing only the time is insufficient; equivalent expressions of the time are accepted."
+        },
+        "interaction_policy": {
+          "radius_cm": 120,
+          "height_tolerance_cm": 60
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Nighttime linen inventory: tonight's inventory begins at 21:40."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

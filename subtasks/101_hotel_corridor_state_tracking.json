@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "task_id": "101_hotel_corridor_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/101_hotel_corridor_state_tracking.json",
+    "task_sha256": "dff2727d195d04470bcbc36563e28a97f38dcb2d5f47258b340b4bcae07be82a"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_source_a",
+      "parameters": {
+        "target": "inspection_source_a",
+        "expected_response": "I am responsible for the two luggage carts with gold arched frames. The first is in front of the doors to guest rooms 305 and 306: separately record how many suitcases are on the cart and the color of each, as well as the quantity and colors of the suitcases placed separately on the floor beside the cart. The second is in the central rest area: record whether it has any suitcases and the color of its load platform. The colleague wearing a dark red turtleneck at the far end of the curtains is responsible for the final item."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from inspection_source_b",
+      "parameters": {
+        "target": "inspection_source_b",
+        "expected_response": "I am responsible for the suitcase placed separately on the floor outside Room 311, next to the food cart. Record its quantity, color, whether it is upright or lying flat, and whether its telescoping handle is extended; list this item separately from the records for the two luggage carts."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: There are two suitcases on the platform of the gold luggage cart in front of Rooms 305/306: one green/olive-green and one dark blue.",
+      "parameters": {
+        "required_facts": [
+          "There are two suitcases on the platform of the gold luggage cart in front of Rooms 305/306: one green/olive-green and one dark blue."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: A red suitcase stands upright independently on the floor beside the same luggage cart; the red suitcase is not on the cart.",
+      "parameters": {
+        "required_facts": [
+          "A red suitcase stands upright independently on the floor beside the same luggage cart; the red suitcase is not on the cart."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The gold luggage cart in the central rest area has no suitcases, and its load-bearing platform is red.",
+      "parameters": {
+        "required_facts": [
+          "The gold luggage cart in the central rest area has no suitcases, and its load-bearing platform is red."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: One green/olive-green suitcase is placed separately on the floor beside the food cart outside Room 311; the suitcase is upright, with its handle extended.",
+      "parameters": {
+        "required_facts": [
+          "One green/olive-green suitcase is placed separately on the floor beside the food cart outside Room 311; the suitcase is upright, with its handle extended."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: luggage cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "luggage cart",
+        "location": [
+          -106.676,
+          517.76,
+          99.838
+        ],
+        "point_aliases": [
+          "luggage cart",
+          "luggage cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Empty Luggage Cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Empty Luggage Cart",
+        "location": [
+          106.457,
+          1367.858,
+          99.838
+        ],
+        "point_aliases": [
+          "Empty Luggage Cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: suitcase",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "suitcase",
+        "location": [
+          -37.343,
+          2571.608,
+          99.623
+        ],
+        "point_aliases": [
+          "suitcase"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

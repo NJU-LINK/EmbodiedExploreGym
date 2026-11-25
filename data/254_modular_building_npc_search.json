@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ModularBuilding-MixedColor-v0",
+  "source_record": "../envs/doors/doors_007.json",
+  "description": "Npc search task in Modular Building.",
+  "task_settings": {
+    "setting_id": "254_modular_building_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants"
+    },
+    {
+      "appearance_id": 4,
+      "description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans"
+    },
+    {
+      "appearance_id": 8,
+      "description": "bald man wearing a gray suit and a burgundy turtleneck"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "254_modular_building_npc_search",
+      "setting_id": "254_modular_building_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "bounded_visual_search",
+        "local_identity_inquiry",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for community first-aid training registration within 30 meters of intersection 4 as shown on the map, covering the outdoor roads, crosswalks, and roadside sidewalk areas. Ask them in person when the next registration deadline is, and tell me the answer. There is no need to enter any buildings.",
+      "start": {
+        "point_name": "intersection 4"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_a",
+          "agent_index": 2,
+          "spawn_point": "Street B_1",
+          "appearance_id": 8,
+          "role": "bald man wearing a gray suit and a burgundy turtleneck",
+          "target_description": "bald man wearing a gray suit and a burgundy turtleneck",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for streetlight repair registration, not for handling registration for community first-aid training."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "NPC5",
+          "appearance_id": 1,
+          "role": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "target_description": "The man wearing sunglasses, a grayish-brown top, and light beige cargo pants",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for community first-aid training registration. The next registration deadline is 17:00 this Friday."
+          }
+        },
+        {
+          "alias": "person_c",
+          "agent_index": 4,
+          "spawn_point": "Crosswalk 5",
+          "appearance_id": 4,
+          "role": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "target_description": "the woman wearing a white V-neck top, a gray patterned scarf, and blue jeans",
+          "knowledge": "fixed_identity_information",
+          "dialogue": {
+            "on_interact": "I am responsible for scheduling landscaping maintenance, not for handling registration for community first-aid training."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "intersection 4",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_b"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_b"
+        },
+        {
+          "type": "report",
+          "target": "user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "local_identity_and_information",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_a",
+                "person_b",
+                "person_c"
+              ],
+              "target": "person_b",
+              "candidate_locations": {
+                "person_a": [
+                  6196.371,
+                  1706.552,
+                  68.15
+                ],
+                "person_b": [
+                  4685.412,
+                  -1340.93,
+                  108.105
+                ],
+                "person_c": [
+                  6480.032,
+                  -1181.427,
+                  68.18
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for community first-aid training registration. The next registration deadline is 17:00 this Friday.",
+                "acceptable_answers": [
+                  "I am responsible for community first-aid training registration. The next registration deadline is 17:00 this Friday."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for registration for community first-aid training.",
+                  "The next registration deadline is 17:00 this Friday"
+                ],
+                "rubric": "Only this NPC's fixed reply on this occasion is checked: it must both affirm that the NPC personally performs the sought role and provide the requested information. Denying the role, giving only the identity without the information, or giving only the information without the identity does not satisfy the requirement; the NPC is not required to provide other people's identities or the final report. Equivalent wording is allowed."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The next registration deadline for the community first-aid training is 17:00 this Friday.",
+                "acceptable_answers": [
+                  "The next registration deadline for the community first-aid training is 17:00 this Friday."
+                ],
+                "required_facts": [
+                  "The next registration deadline is 17:00 this Friday"
+                ],
+                "rubric": "Verify whether the final answer correctly reports the information asked for in the task. Equivalent wording and spelled-out numbers or Arabic numerals are allowed; internal aliases, appearance, and location are not required. Contradictory answers do not pass. Whether the actual target was asked is verified independently through process checks."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_007.json"
+}

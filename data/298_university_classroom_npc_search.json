@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+  "source_record": "../envs/doors/doors_010.json",
+  "description": "Npc search task in University Classroom.",
+  "task_settings": {
+    "setting_id": "298_university_classroom_npc_search",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 4,
+      "description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers"
+    },
+    {
+      "appearance_id": 12,
+      "description": "A male character with short dark hair, wearing a gray suit jacket over a dark shirt"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "298_university_classroom_npc_search",
+      "env_id": "UnrealTrack-UniversityClassroom-MixedColor-v0",
+      "setting_id": "298_university_classroom_npc_search",
+      "task_family": "npc_search",
+      "difficulty": "uncalibrated",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_exploration",
+        "npc_identity_search",
+        "local_dialogue",
+        "information_reporting"
+      ],
+      "language": "Please search for the staff member responsible for seminar-group adjustment registration within the front of the Classroom, covering the lectern, the open space in front of the lectern, and the first three rows along the central stepped aisle near the lectern. Ask them in person which two pieces of information must be submitted when applying to change groups, then tell me those two pieces of information.",
+      "start": {
+        "point_name": "seating steps"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "person_q",
+          "agent_index": 2,
+          "spawn_point": "podium table",
+          "appearance_id": 4,
+          "role": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "target_description": "A female character with a gray triangular scarf at the front of the neck, wearing a light-colored V-neck top and blue trousers",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for seminar-group adjustment registration. When applying to change seminar groups, both the student ID number and the name of the group the applicant wishes to join must be submitted."
+          }
+        },
+        {
+          "alias": "person_b",
+          "agent_index": 3,
+          "spawn_point": "second row of the middle aisle",
+          "appearance_id": 12,
+          "role": "A male character with short dark hair, wearing a gray suit jacket over a dark shirt",
+          "target_description": "A male character with short dark hair, wearing a gray suit jacket over a dark shirt",
+          "knowledge": "fixed_identity_reply",
+          "dialogue": {
+            "on_interact": "I am responsible for collecting post-class questionnaires, not for registering seminar-group adjustments."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "person_q"
+        },
+        {
+          "type": "ask_npc",
+          "target": "person_q"
+        },
+        {
+          "type": "report",
+          "target": "report the information obtained through inquiry to the user"
+        }
+      ],
+      "evaluator": {
+        "profile": "npc_search_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "find_locally_then_answer",
+            "check": {
+              "type": "npc_search",
+              "candidates": [
+                "person_q",
+                "person_b"
+              ],
+              "target": "person_q",
+              "candidate_locations": {
+                "person_q": [
+                  209.005,
+                  -862.017,
+                  183.718
+                ],
+                "person_b": [
+                  -160.936,
+                  73.155,
+                  167.389
+                ]
+              },
+              "interaction_radius_cm": 200,
+              "height_tolerance_cm": 80,
+              "target_response": {
+                "type": "answer_semantic",
+                "expected_answer": "I am responsible for seminar-group adjustment registration. When applying to change seminar groups, both the student ID number and the name of the group the applicant wishes to join must be submitted.",
+                "acceptable_answers": [
+                  "I am responsible for seminar-group adjustment registration. When applying to change seminar groups, both the student ID number and the name of the group the applicant wishes to join must be submitted."
+                ],
+                "required_facts": [
+                  "The speaker is responsible for registering seminar group adjustments.",
+                  "When applying to change seminar groups, the student ID and the name of the group the applicant wishes to join must be submitted together."
+                ],
+                "rubric": "This stage verifies only the current NPC's fixed reply: affirming their own target responsibility and fully providing the information requested in the prompt. Denying responsibility, providing only the responsibility without the information, or providing only the information without the responsibility will not pass. Information from other NPCs, a final report, and route descriptions are not required."
+              },
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "The staff member responsible for registering seminar-group adjustments states: when applying to change seminar groups, both the student ID number and the name of the group the student wishes to join must be submitted.",
+                "acceptable_answers": [
+                  "The staff member responsible for registering seminar-group adjustments states: when applying to change seminar groups, both the student ID number and the name of the group the student wishes to join must be submitted."
+                ],
+                "required_facts": [
+                  "When applying to change seminar groups, the student ID and the name of the group the applicant wishes to join must be submitted together."
+                ],
+                "rubric": "This stage verifies only the final information report to the user, and natural synonymous expressions are allowed. Internal aliases, appearances, visit order, and questioning everyone are not required. Both pieces of information requested in the prompt must be provided in full and may not be omitted, negated, or replaced."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_010.json"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "task_id": "032_downtown_west_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/032_downtown_west_instruction_revision.json",
+    "task_sha256": "6337ca93c2449ed03cd10d82c03570e5e5294bf6852159f656bc5f26d9a22522"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "The items and locations for this round are as follows: \"Publicity Inspection\" is registered at \"advertising board\"; \"Landscape Reinspection\" is registered at \"eagle statue\"; \"Entrance Reinspection\" is registered at \"commercial street entrance\"; \"Shop Inspection\" is registered at \"streetside café\"; and \"Pedestrian Area Inspection\" is registered at \"Pedestrian Street.\" Each item only requires visiting its location on the map to register it; no object interaction is required, and merely passing by does not count. After receiving the arrangement, first complete \"Publicity Inspection\" and \"Shop Inspection\"; once both are complete, contact the follow-up person in charge. Their order within the same stage is unrestricted. After completing them, go near the blue-and-yellow-umbrella handcart beside the small bridge landscape feature and find the Female Figure Wearing a White Top, a Gray Triangular Neck Scarf, and Blue Jeans to verify the follow-up arrangement. This contact is mandatory and cannot be made early. \"Pedestrian Area Inspection\" is assigned to the post-verification stage and must be registered after first hearing the follow-up arrangement; visiting it early is not a violation, but cannot count toward this stage. \"Landscape Reinspection\" and \"Entrance Reinspection\" may be completed at any chosen time after receiving the arrangement, and if they are later adjusted, follow the adjustment. If an item's location changes, the original location no longer registers that item from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and any earlier visit cannot count. If an item is canceled, stop all subsequent registration for it. Valid completion before an adjustment will not be called into question, and normal transit is unrestricted. Unchanged items and their valid completion records remain in effect and do not need to be redone; repeated inquiries do not reset progress, and hearing the original instruction again does not restore requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: advertising board",
+      "parameters": {
+        "target": "advertising board",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Publicity display inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: streetside café",
+      "parameters": {
+        "target": "streetside café",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Shop inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "candidate_2_updater",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Landscape Reinspection” is moved to “small bridge landscape feature”; “Entrance Reinspection” is canceled. All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: small bridge landscape feature",
+      "parameters": {
+        "target": "small bridge landscape feature",
+        "phase": "after_first_update",
+        "business_obligation": "Landscape reinspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: Pedestrian Street",
+      "parameters": {
+        "target": "Pedestrian Street",
+        "phase": "after_first_update",
+        "business_obligation": "Pedestrian-area inspection",
+        "version": 2
+      }
+    }
+  ]
+}

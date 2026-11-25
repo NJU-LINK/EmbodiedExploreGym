@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "139_modular_building_npc_search",
+  "task_type": "npc_search",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/139_modular_building_npc_search.json",
+    "task_sha256": "227264189de6423a092019bc05d0935dfeaee13da52773df99b483252967e3ec"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the responsible person and obtain the requested information",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for nighttime inspection. The gathering is at exactly 21:00 tonight.",
+        "candidate_locations": {
+          "person_a": [
+            -5312.059,
+            6479.182,
+            68.15
+          ],
+          "person_b": [
+            -5249.901,
+            4730.701,
+            68.15
+          ],
+          "person_c": [
+            -5237.116,
+            3182.586,
+            68.15
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for nighttime inspection. The gathering is at exactly 21:00 tonight.",
+          "required_facts": [
+            "The speaker is responsible for nighttime inspection",
+            "Tonight's gathering time is exactly 21:00"
+          ],
+          "rubric": "The actual NPC response must clearly state both the speaker's own responsibility and tonight's gathering time. Giving only the time or denying the target responsibility does not pass; equivalent numeric forms of the time are allowed."
+        },
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Accurately report the requested information to the user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tonight's gathering time for nighttime inspection is exactly 21:00"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "task_id": "147_museum_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/147_museum_comparative_selection.json",
+    "task_sha256": "f7f63504d888f6664084587a17f8463dc6ef66e4e6f296399ec2c24cb563862d"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate A: multiple separate seats on the first floor.",
+      "parameters": {
+        "criterion": "Candidate A: multiple separate seats on the first floor.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate B: a continuous bench on the upper floor.",
+      "parameters": {
+        "criterion": "Candidate B: a continuous bench on the upper floor.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Candidate C: multiple separate seats on the upper floor.",
+      "parameters": {
+        "criterion": "Candidate C: multiple separate seats on the upper floor.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is Candidate C, the seating group near the map point “Pillar 4_2.”",
+          "After filtering by the primary rule, A and C are retained, while B is excluded because it is not multiple dispersed individual seats.",
+          "The secondary rule selects C, which is located in the upper-level gallery, from A and C, and explicitly excludes A because of its floor location."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

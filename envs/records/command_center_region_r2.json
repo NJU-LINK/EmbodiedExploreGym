@@ -1,0 +1,218 @@
+{
+  "agent_category": "player",
+  "controlled_agent": 0,
+  "ego_agent_index": 1,
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "num_agents": 2,
+  "points": [
+    {
+      "id": 4,
+      "location": [
+        337.009,
+        -1029.664,
+        98.15
+      ],
+      "name": "Equipment Cabinets 1",
+      "pose": [
+        337.009,
+        -1029.664,
+        98.15,
+        0.0,
+        -76.635,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -76.635,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 6,
+      "location": [
+        14.832,
+        -78.218,
+        98.15
+      ],
+      "name": "Gray Control Hall Center",
+      "note": "Public coarse region anchor; it does not count as any inspection station.",
+      "pose": [
+        14.832,
+        -78.218,
+        98.15,
+        0.0,
+        91.135,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        91.135,
+        -0.0
+      ],
+      "type": "room_center"
+    },
+    {
+      "id": 10,
+      "location": [
+        -824.573,
+        210.099,
+        98.15
+      ],
+      "name": "Filing Cabinets 2",
+      "pose": [
+        -824.573,
+        210.099,
+        98.15,
+        0.0,
+        -147.755,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -147.755,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 18,
+      "location": [
+        -3400.161,
+        -1199.576,
+        98.15
+      ],
+      "name": "Large Red LED Numeric Display",
+      "pose": [
+        -3400.161,
+        -1199.576,
+        98.15,
+        0.0,
+        136.709,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        136.709,
+        -0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 21,
+      "location": [
+        -2974.517,
+        -540.357,
+        98.15
+      ],
+      "name": "Brown Control Hall Center",
+      "note": "Public coarse region anchor; it does not count as any inspection station.",
+      "pose": [
+        -2974.517,
+        -540.357,
+        98.15,
+        0.0,
+        33.97,
+        -0.0
+      ],
+      "rotation": [
+        0.0,
+        33.97,
+        -0.0
+      ],
+      "type": "room_center"
+    },
+    {
+      "id": 27,
+      "location": [
+        -2823.328,
+        1057.792,
+        98.15
+      ],
+      "name": "Row of Large Displays (Five Panels)",
+      "pose": [
+        -2823.328,
+        1057.792,
+        98.15,
+        0.0,
+        -96.749,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -96.749,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 29,
+      "location": [
+        -323.636,
+        935.662,
+        98.15
+      ],
+      "name": "Long Row of Displays (Four Panels)",
+      "pose": [
+        -323.636,
+        935.662,
+        98.15,
+        0.0,
+        -93.257,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -93.257,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 30,
+      "location": [
+        -803.609,
+        1450.652,
+        198.15
+      ],
+      "name": "Foreground Control Console",
+      "pose": [
+        -803.609,
+        1450.652,
+        198.15,
+        0.0,
+        -50.748,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -50.748,
+        0.0
+      ],
+      "type": "object"
+    },
+    {
+      "id": 31,
+      "location": [
+        -6742.648999999999,
+        -4257.773999999999,
+        98.15
+      ],
+      "name": "controlled_dummy_corner",
+      "pose": [
+        -6742.648999999999,
+        -4257.773999999999,
+        98.15,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "environment_setup"
+    }
+  ]
+}

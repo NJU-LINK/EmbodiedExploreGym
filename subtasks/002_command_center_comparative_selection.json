@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "002_command_center_comparative_selection",
+  "task_type": "comparative_selection",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/002_command_center_comparative_selection.json",
+    "task_sha256": "207be8f6bdcdddc848091e68c3d95e026b5f616453901bfb7ae9efadedf9f325"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "B",
+      "title": "Reported facts: Passageway work area: at least two computers; no continuous large boundary.",
+      "parameters": {
+        "criterion": "Passageway work area: at least two computers; no continuous large boundary.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Filing-cabinet work area: at least two computers; a continuous large boundary.",
+      "parameters": {
+        "criterion": "Filing-cabinet work area: at least two computers; a continuous large boundary.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Conference area: fewer than two computers; a continuous large boundary.",
+      "parameters": {
+        "criterion": "Conference area: fewer than two computers; a continuous large boundary.",
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Identify the unique choice using two-stage filtering and explain the exclusions",
+      "parameters": {
+        "required_facts": [
+          "The winner is the office area against the wall, with rows of filing cabinets behind the wall.",
+          "The first stage retains the two office areas and eliminates the meeting area; the second stage eliminates the office area beside the passageway and selects the Office area in front of the row of filing cabinets."
+        ],
+        "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
+      }
+    }
+  ]
+}

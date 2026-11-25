@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "056_hospital_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/056_hospital_conditional_instruction.json",
+    "task_sha256": "602c9dbd1f692dca9fc22037def661e2a9ed8d396ea8b520da81e1c14ad55652"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "hospital_c1_rule_issuer",
+        "expected_response": "First inspect the wheelchair on the map and confirm whether the wheelchair backrest is blue. Then inspect the Operating table and confirm whether its padded surface is blue-green. Only if both facts are true should you report to the woman at the deepest part of the corridor who wears a light gray top and a dark patterned triangular neckerchief. If either one is false, report to the man near the starting end of the corridor who wears dark glasses and light-khaki work trousers. Report exactly once and only to the person who matches the condition, and clearly state both actual observations, that this is an AND rule, and why this led you to select that person."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: the wheelchair backrest at the wheelchair checkpoint is actually blue.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: the wheelchair backrest at the wheelchair checkpoint is actually blue."
+        ],
+        "observation_target": "wheelchair",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_c1_receiver_and"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: the tabletop cushion at the Operating table checkpoint is actually blue-green.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: the tabletop cushion at the Operating table checkpoint is actually blue-green."
+        ],
+        "observation_target": "Operating table",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "hospital_c1_receiver_and"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: wheelchair",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "wheelchair",
+        "location": [
+          41.96,
+          -1379.056,
+          138.15
+        ],
+        "point_aliases": [
+          "wheelchair"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Operating table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Operating table",
+        "location": [
+          -295.2,
+          -830.414,
+          178.372
+        ],
+        "point_aliases": [
+          "Operating table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

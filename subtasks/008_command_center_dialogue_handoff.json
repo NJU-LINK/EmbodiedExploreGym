@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "008_command_center_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/008_command_center_dialogue_handoff.json",
+    "task_sha256": "b7e7e81b2feb4f9f291f5589db2650f0f8d2faaba639f29c21dea1969b3845d6"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you one on-duty archive document package containing one shift-handover summary and one item checklist. Please deliver this package to the woman wearing a light-gray collared short-sleeved top, blue trousers, and black boots, in the corner at the filing-cabinet-wall end of the same hall with brown curved workstations. During delivery, state in one go the package name, the name and quantity of each of the two documents, and explicitly say that you are giving it to her. Repeated questions only confirm this same document package and do not increase the quantity; after complete delivery, you do not need to return or wait for any additional acknowledgment line."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The same on-duty archival-document package.",
+            "Contains one shift-handover summary.",
+            "Contains one item checklist."
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

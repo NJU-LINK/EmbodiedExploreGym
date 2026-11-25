@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "216_university_classroom_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "university_classroom",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/216_university_classroom_conditional_instruction.json",
+    "task_sha256": "f792b201b7535376a962ed9da45b4cf4eabc7ba95678ff2f2fb41f7731088fb5"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "NPC_RULE_ASSISTANT",
+        "expected_response": "The inspection rules are as follows: first go to “podium_2” on the semantic map and determine whether the rows of desks form a pronounced arc when viewed from there toward the seating area; then go to the “Middle aisle of the classroom” and determine whether the seating area rises markedly toward the rear in tiers. Only when both conditions hold (AND), report to the recorder in the podium area who is wearing a dark-colored top; otherwise, report to the recorder in the front-row aisle who is wearing a blue top. You may report to only one branch, and the report must clearly state both facts, the AND conclusion, and the choice of recipient."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: Viewed from the podium checkpoint, the rows of tables form a clearly curved shape",
+      "parameters": {
+        "required_facts": [
+          "Fact A: Viewed from the podium checkpoint, the rows of tables form a clearly curved shape"
+        ],
+        "observation_target": "podium_2",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_PODIUM_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: Viewed from the checkpoint in the middle of the Classroom, the seating area rises toward the rear in tiers",
+      "parameters": {
+        "required_facts": [
+          "Fact B: Viewed from the checkpoint in the middle of the Classroom, the seating area rises toward the rear in tiers"
+        ],
+        "observation_target": "Middle aisle of the classroom",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "NPC_PODIUM_RECORDER"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: podium_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "podium_2",
+        "location": [
+          -711.225,
+          -874.307,
+          183.788
+        ],
+        "point_aliases": [
+          "podium_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Middle aisle of the classroom",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Middle aisle of the classroom",
+        "location": [
+          -251.461,
+          607.178,
+          276.607
+        ],
+        "point_aliases": [
+          "Middle aisle of the classroom"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

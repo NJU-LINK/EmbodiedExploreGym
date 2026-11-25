@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "267_supermarket_npc_search",
+  "task_type": "npc_search",
+  "scene": "supermarket",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/267_supermarket_npc_search.json",
+    "task_sha256": "aa71870ddfebf973df219adda0536352e8ae55a77c4f96dc07e67c97499bc690"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_a",
+      "parameters": {
+        "target": "person_a",
+        "expected_response": "I am responsible for appointments for used-battery recycling. Bring one empty plastic box with a lid when making the appointment.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 80
+        },
+        "candidate_locations": {
+          "person_a": [
+            -363.558,
+            411.187,
+            98.866
+          ],
+          "person_b": [
+            -1420.8,
+            -979.86,
+            98.866
+          ],
+          "person_c": [
+            -548.723,
+            1528.042,
+            98.866
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for appointments for used-battery recycling. Bring one empty plastic box with a lid when making the appointment.",
+          "required_facts": [
+            "The speaker is responsible for appointments for used-battery recycling",
+            "When making the appointment, you must bring one empty plastic box with a lid"
+          ],
+          "rubric": "Evaluate only the local reply from the current target NPC: it must affirm that the NPC personally holds the responsibility and provide the information asked about. Denying the responsibility, providing only the responsibility, or providing only the information does not pass. A final report and facts from other sources are not required. Equivalent expressions are allowed."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "When making the appointment, you must bring one empty plastic box with a lid"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

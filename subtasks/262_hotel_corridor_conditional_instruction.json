@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "262_hotel_corridor_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/262_hotel_corridor_conditional_instruction.json",
+    "task_sha256": "ad561a82719863f13a8cd28418d8ea6c31697cf74b0ca14088bbb44305b79750"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from rule_issuer",
+      "parameters": {
+        "target": "rule_issuer",
+        "expected_response": "After receiving this rule, go to the Room 302 inspection point on the map and inspect the head of the bed. Separately count the total number of pillows placed on the bed near the headboard and the total number of table lamps on the bedside cabinets on both sides of the bed; do not count pendant lights, ceiling lights, or wall lights. If the two quantities are equal and both are nonzero, go to the Elevator Entrance and find the man with fluffy short hair who is wearing sunglasses, a dark red short-sleeved top, and light-colored trousers; otherwise, go to the curtain end of the corridor containing food cart 2 and find the bald man wearing glasses and a black suit. Use report_to_npc to report to the corresponding person the two quantities, whether they satisfy being equal and nonzero, and why that recipient was selected; do not report to the recipient from the other branch."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Final object facts: The total number of pillows placed at the head of the bed in Room 302 is 2.",
+      "parameters": {
+        "required_facts": [
+          "The total number of pillows placed at the head of the bed in Room 302 is 2."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "receiver_equal"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Visit inspection reference: Room 302",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Room 302",
+        "location": [
+          -713.155,
+          -542.11,
+          100.275
+        ],
+        "point_aliases": [
+          "Room 302"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80,
+        "settled_required": false,
+        "after_actual_instruction_from": "rule_issuer"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Final object facts: There is 1 table lamp on each bedside cabinet on the two sides of the bed, for a total of 2; ceiling lights and wall lights are not counted.",
+      "parameters": {
+        "required_facts": [
+          "There is 1 table lamp on each bedside cabinet on the two sides of the bed, for a total of 2; ceiling lights and wall lights are not counted."
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "receiver_equal"
+        }
+      }
+    }
+  ]
+}

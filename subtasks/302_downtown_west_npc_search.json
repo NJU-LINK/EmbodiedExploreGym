@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "302_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/302_downtown_west_npc_search.json",
+    "task_sha256": "910760e69653b9ca77ff51d25391cbed15e06ecbdc22ca16cdb2f4dd525ef4b6"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_b",
+      "parameters": {
+        "target": "person_b",
+        "expected_response": "I am responsible for neighborhood event lost-and-found registration. Tomorrow, the orange register will be used for neighborhood event lost-and-found registration.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            -13260.613,
+            146.976,
+            100.798
+          ],
+          "person_b": [
+            -7619.769,
+            -1272.732,
+            100.798
+          ],
+          "person_c": [
+            -4265.985,
+            -417.47,
+            116.001
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for neighborhood event lost-and-found registration. Tomorrow, the orange register will be used for neighborhood event lost-and-found registration.",
+          "required_facts": [
+            "The speaker is responsible for neighborhood event lost-and-found registration.",
+            "Tomorrow's neighborhood event lost-and-found registration will use the orange register."
+          ],
+          "rubric": "This stage only confirms that the current NPC personally affirms being responsible for the target duty and provides the requested information; denying responsibility cannot count as affirmation. Facts about other people, the visit process, and the final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Tomorrow's neighborhood event lost-and-found registration will use the orange register."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

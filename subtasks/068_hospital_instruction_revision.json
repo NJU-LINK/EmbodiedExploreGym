@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "068_hospital_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "hospital",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/068_hospital_instruction_revision.json",
+    "task_sha256": "720a2036cf68f660262131d6a550471f16ec64bb3f61620cf4d74a76c2f7ab7f"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_dispatcher",
+        "expected_response": "The tasks and locations for this round are as follows: register “Cleaning Inspection” at “Mop”; register “Facility Patrol” at “Fire Extinguisher-2”; register “Initial Bed Inspection” at “Hospital Bed-4”; register “Bed Reinspection” at “Hospital Bed-3.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “Cleaning Inspection” and “Initial Bed Inspection,” and only after completing them contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Then go to the area near the door inside the Operating room, which can be entered through the open sliding door at the Operating room entrance, and find the depicted male figure with short black hair, wearing a dark red short-sleeved collared shirt and light-colored trousers. Ask him in person about the subsequent arrangements. “Bed Reinspection” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Facility Patrol” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Mop",
+      "parameters": {
+        "target": "Mop",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Cleaning inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: Hospital Bed-4",
+      "parameters": {
+        "target": "Hospital Bed-4",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Initial bed inspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_dispatcher",
+        "expected_response": "The adjustment for this round takes effect the first time you receive this notice: “Facility Patrol” is moved to “Hospital Bed” and “wheelchair”; registration is required at both locations, in either order. All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: Hospital Bed",
+      "parameters": {
+        "target": "Hospital Bed",
+        "phase": "after_first_update",
+        "business_obligation": "Facility patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Complete visit: wheelchair",
+      "parameters": {
+        "target": "wheelchair",
+        "phase": "after_first_update",
+        "business_obligation": "Facility patrol",
+        "version": 2
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "C",
+      "title": "Complete visit: Hospital Bed-3",
+      "parameters": {
+        "target": "Hospital Bed-3",
+        "phase": "after_first_update",
+        "business_obligation": "Bed reinspection",
+        "version": 2
+      }
+    }
+  ]
+}

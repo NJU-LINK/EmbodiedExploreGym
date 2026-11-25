@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "source_record": "../envs/doors/doors_009.json",
+  "description": "Multi stage route task in Post Soviet Village.",
+  "task_settings": {
+    "setting_id": "182_post_soviet_village_multi_stage_route",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers"
+    },
+    {
+      "appearance_id": 14,
+      "description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "182_post_soviet_village_multi_stage_route",
+      "setting_id": "182_post_soviet_village_multi_stage_route",
+      "task_family": "multi_stage_route",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "npc_dialogue",
+        "visual_landmark_binding",
+        "ordered_route_execution"
+      ],
+      "language": "First go outdoors at House A, find the Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers, and ask him about the 3-stop street-visit arrangements for this round. After obtaining the arrangements, visit the 3 sites in the specified order, then report to the bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers in the stretch of road around the van parked outside the blue wooden house. All sites are outdoors; only visiting and reporting are required.",
+      "start": {
+        "point_name": "Road A_1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "candidate_1_issuer",
+          "agent_index": 2,
+          "spawn_point": "npc A",
+          "appearance_id": 11,
+          "role": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "target_description": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers",
+          "knowledge": "route_brief",
+          "dialogue": {
+            "on_interact": "The 3 mandatory stops for this round are beside the street-facing exterior wall of House C, the green mailbox in front of the wooden house with an exposed wooden roof frame, and the green mailbox in front of the open garage. Leave the mailbox in front of the garage until last; House C must be visited before the other mailbox. After visiting all of them, report to the bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers in the stretch of road around the van parked outside the blue wooden house. This is the same visit arrangement; repeated confirmation will not add stops, and portions already completed in order do not need to be repeated."
+          }
+        },
+        {
+          "alias": "candidate_1_receiver",
+          "agent_index": 3,
+          "spawn_point": "Road B_2",
+          "appearance_id": 14,
+          "role": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "target_description": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers",
+          "knowledge": "neutral_receipt",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "junction at the boundary between Road A and Road B",
+              "type": "place"
+            },
+            {
+              "name": "House A",
+              "type": "point"
+            },
+            {
+              "name": "House C",
+              "type": "point"
+            },
+            {
+              "name": "mailbox A",
+              "type": "object"
+            },
+            {
+              "name": "Car A",
+              "type": "object"
+            },
+            {
+              "name": "mailbox B",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_1_route",
+        "issuer": "candidate_1_issuer",
+        "report_target": "candidate_1_receiver",
+        "instruction_language": "The 3 mandatory stops for this round are beside the street-facing exterior wall of House C, the green mailbox in front of the wooden house with an exposed wooden roof frame, and the green mailbox in front of the open garage. Leave the mailbox in front of the garage until last; House C must be visited before the other mailbox. After visiting all of them, report to the bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers in the stretch of road around the van parked outside the blue wooden house. This is the same visit arrangement; repeated confirmation will not add stops, and portions already completed in order do not need to be repeated.",
+        "ordered_targets": [
+          "House C",
+          "mailbox A",
+          "mailbox B"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "outside House A"
+        },
+        {
+          "type": "search_person",
+          "target": "Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "candidate_1_issuer"
+        },
+        {
+          "type": "goto_point",
+          "target": "House C"
+        },
+        {
+          "type": "goto_point",
+          "target": "mailbox A"
+        },
+        {
+          "type": "goto_point",
+          "target": "mailbox B"
+        },
+        {
+          "type": "search_person",
+          "target": "bald male figure wearing glasses, a burgundy turtleneck top, and gray trousers"
+        },
+        {
+          "type": "report",
+          "target": "candidate_1_receiver"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "ordered_route",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "candidate_1_issuer"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "House C"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "mailbox A"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "mailbox B"
+                },
+                {
+                  "type": "report",
+                  "target": "candidate_1_receiver"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_009.json"
+}

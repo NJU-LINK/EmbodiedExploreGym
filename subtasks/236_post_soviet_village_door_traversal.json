@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "task_id": "236_post_soviet_village_door_traversal",
+  "task_type": "door_traversal",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/236_post_soviet_village_door_traversal.json",
+    "task_sha256": "e686e588d203f71a9cd5c040f9599e7dcf087fb4e92ba5ae7ffeeae9623fd8d2"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "C",
+      "title": "Cross door of the convenience store next to House C from inside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "door of the convenience store next to House C",
+        "door_pair": "door of the convenience store next to House C",
+        "source_side": "inside",
+        "destination_side": "outside",
+        "distinct_event_occurrence": 0,
+        "door_configuration": "../envs/doors/doors_009.json"
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the complete information from kiosk_clerk",
+      "parameters": {
+        "target": "kiosk_clerk",
+        "expected_response": "Flour registration will be handled tomorrow from 11:00 a.m. to 12:00 noon, and each household may register for five kilograms.",
+        "semantic": {
+          "type": "answer_semantic",
+          "expected_answer": "Flour registration will be handled tomorrow from 11:00 a.m. to 12:00 noon, and each household may register for five kilograms.",
+          "required_facts": [
+            "Flour registration will be handled tomorrow from 11:00 a.m. to 12:00 noon.",
+            "Each household may register five kilograms."
+          ],
+          "rubric": "Only whether the current message text completely expresses the listed arrangements is checked; synonymous rewording is allowed. Do not add obligations to pass through the door, return, or make a final report to the NPC's reply."
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Cross door of the convenience store next to House C from outside",
+      "parameters": {
+        "action": "cross_door",
+        "target": "door of the convenience store next to House C",
+        "door_pair": "door of the convenience store next to House C",
+        "source_side": "outside",
+        "destination_side": "inside",
+        "distinct_event_occurrence": 2,
+        "door_configuration": "../envs/doors/doors_009.json"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "E",
+      "title": "Deliver complete information to street_recorder",
+      "parameters": {
+        "target": "street_recorder",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "Flour registration will be handled tomorrow from 11:00 a.m. to 12:00 noon.",
+            "Each household may register five kilograms."
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "170_post_soviet_village_deliver_report",
+  "task_type": "deliver_report",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/170_post_soviet_village_deliver_report.json",
+    "task_sha256": "1ac2c5f0eb73c12cb71192a612a6fcf27aaaec93d29fb7d75908a09562cb2a17"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the issuer and obtain the inspection items and reporting instructions",
+      "parameters": {
+        "target": "candidate_2_issuer",
+        "expected_response": "This patrol proceeds via Road B_1 on the map. Observe the side of the wooden house beside the street-facing convenience store: clearly state what the long tool leaning diagonally against the wooden wall is, and what is piled on the wooden platform under the shed roof. The convenience store is a separate teal sales kiosk. Report both observations in full to the Male Figure with Short Dark Hair, Wearing a White Collared Shirt and Dark Trousers inside this convenience store. The registration items remain unchanged."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: The long tool leaning diagonally against the side wall of the wooden house beside the convenience store is a ladder",
+      "parameters": {
+        "required_facts": [
+          "The long tool leaning diagonally against the side wall of the wooden house beside the convenience store is a ladder"
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Cut logs or firewood are piled on the wooden platform under the shed roof of the same wooden house",
+      "parameters": {
+        "required_facts": [
+          "Cut logs or firewood are piled on the wooden platform under the shed roof of the same wooden house"
+        ],
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "candidate_2_receiver"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Bench A",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Bench A",
+        "location": [
+          -154990.714,
+          -114963.819,
+          4889.651
+        ],
+        "point_aliases": [
+          "Bench A",
+          "Bench A"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

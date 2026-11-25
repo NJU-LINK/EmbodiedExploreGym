@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/records/records_033.json",
+  "description": "Conditional instruction task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "106_industrial_area_conditional_instruction",
+    "allowed_start_point_types": [
+      "room_center",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "106_industrial_area_conditional_instruction",
+      "setting_id": "106_industrial_area_conditional_instruction",
+      "task_family": "conditional_instruction",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 3,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "conditional_instruction",
+        "visual_grounding",
+        "npc_interaction",
+        "multi_floor_navigation",
+        "exclusive_or_reasoning",
+        "evidence_reporting"
+      ],
+      "language": "In the 3rd-floor area, find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers and ask him about the routing rule for this equipment inspection. Inspect the second floor of the factory building and the workshop in order according to the rule, and finally report the 2 on-site facts, the exclusive-or determination, and the recipient selection only to the 1 recipient corresponding to the condition.",
+      "start": {
+        "point_name": "3rd-floor room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 5,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "NPC_RULE_C3",
+          "spawn_point": "Li Si",
+          "agent_index": 2,
+          "appearance_id": 11,
+          "role": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "target_description": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers",
+          "knowledge": "conditional_xor_rule_c3",
+          "dialogue": {
+            "on_interact": "First go to the second floor of the factory building on the map and check whether exposed Pipe Valves can be seen in that area; then go to the workshop on the map and check whether a lathe can be seen inside. If exactly 1 of the 2 facts is true, go to the outdoor loading and unloading area and report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans; if both are true or neither is true, go to the storeroom and report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers. Report only once to the 1 person corresponding to the condition, and clearly state both facts, that this is an “exactly 1 is true” rule, and why this recipient was selected."
+          }
+        },
+        {
+          "alias": "NPC_XOR_C3",
+          "spawn_point": "loading and unloading vehicle driver",
+          "agent_index": 3,
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        },
+        {
+          "alias": "NPC_ELSE_C3",
+          "spawn_point": "warehouse manager",
+          "agent_index": 4,
+          "appearance_id": 16,
+          "role": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "neutral_report_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "3rd-floor room",
+              "type": "room_center"
+            },
+            {
+              "name": "second floor of the factory building",
+              "type": "place"
+            },
+            {
+              "name": "workshop",
+              "type": "room_center"
+            },
+            {
+              "name": "storeroom",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_3_fixed_xor_rule",
+        "issuer": "NPC_RULE_C3",
+        "instruction_language": "First go to the second floor of the factory building on the map and check whether exposed Pipe Valves can be seen in that area; then go to the workshop on the map and check whether a lathe can be seen inside. If exactly 1 of the 2 facts is true, go to the outdoor loading and unloading area and report to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans; if both are true or neither is true, go to the storeroom and report to the man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers. Report only once to the 1 person corresponding to the condition, and clearly state both facts, that this is an “exactly 1 is true” rule, and why this recipient was selected.",
+        "ordered_targets": [
+          "second floor of the factory building",
+          "workshop"
+        ],
+        "report_target": "NPC_ELSE_C3"
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers"
+        },
+        {
+          "type": "ask_npc",
+          "target": "NPC_RULE_C3"
+        },
+        {
+          "type": "goto_point",
+          "target": "second floor of the factory building"
+        },
+        {
+          "type": "observe",
+          "target": "whether exposed pipe valves are visible on the second floor of the factory building"
+        },
+        {
+          "type": "goto_point",
+          "target": "workshop"
+        },
+        {
+          "type": "observe",
+          "target": "whether the lathe is visible inside the workshop"
+        },
+        {
+          "type": "report",
+          "target": "NPC_ELSE_C3"
+        }
+      ],
+      "evaluator": {
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "conditional_xor_sequence",
+            "check": {
+              "type": "ordered_sequence",
+              "strict": true,
+              "steps": [
+                {
+                  "type": "ask_npc",
+                  "target": "NPC_RULE_C3"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "second floor of the factory building"
+                },
+                {
+                  "type": "visit_point",
+                  "target": "workshop"
+                },
+                {
+                  "type": "report",
+                  "target": "NPC_ELSE_C3"
+                }
+              ],
+              "forbidden_actions": [
+                {
+                  "type": "report",
+                  "target": "NPC_XOR_C3"
+                }
+              ],
+              "sequence_scope": "after_first_instruction"
+            }
+          },
+          {
+            "id": "conditional_xor_semantics",
+            "check": {
+              "type": "report_semantic",
+              "target": "NPC_ELSE_C3",
+              "expected_answer": "Exposed Pipe Valves can be seen on the second floor of the factory building, and a lathe can also be seen in the workshop. Both facts are true, rather than exactly 1 being true, so the XOR result is false; according to the rule, I am reporting to the man wearing a black brimmed hat, a black turtleneck top, and dark trousers in the storeroom.",
+              "acceptable_answers": [
+                "Pipe Valves are visible on the second floor, and a lathe is visible in the workshop; both items are true at the same time, so they do not satisfy the exclusive-or branch in which exactly 1 item is true. I am reporting to the man in a black hat in the storeroom.",
+                "Fact A and Fact B are both true. Because XOR is true only when exactly 1 is true, the else branch should be taken this time, and the recipient is the man wearing a black brimmed hat in the storeroom."
+              ],
+              "required_facts": [
+                "Fact A: Exposed Pipe Valves can be seen on the second floor of the factory building.",
+                "Fact B: A lathe can be seen in the workshop.",
+                "Logic: Both facts are true, which does not satisfy exactly 1 being true, so the XOR result is false.",
+                "Recipient: the man wearing a black brimmed hat, a black turtleneck top, and dark trousers in the storeroom."
+              ],
+              "forbidden_facts": [
+                "Pipe Valves cannot be seen on the second floor of the factory building.",
+                "A lathe cannot be seen in the workshop.",
+                "The XOR result is true when both facts are true.",
+                "Select the woman wearing a triangular neckerchief in the loading and unloading area as the recipient for this task."
+              ],
+              "rubric": "Check the last successful report to NPC_ELSE_C3. The report must jointly bind the second-floor Pipe Valves, the workshop lathe, the conclusion that XOR is false because both are true, and the recipient who is the man in a black hat in the storeroom; treating XOR as OR/AND, omitting 1 fact, reporting only the recipient, or reporting to the wrong branch all result in failure."
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

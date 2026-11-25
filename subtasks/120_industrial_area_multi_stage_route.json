@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "120_industrial_area_multi_stage_route",
+  "task_type": "multi_stage_route",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/120_industrial_area_multi_stage_route.json",
+    "task_sha256": "b45c98469216c3a28c98e8b498897f90519c720d19b67b7aa615b5ddebb070fb"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete visit instructions",
+      "parameters": {
+        "target": "candidate_2_dispatcher",
+        "expected_response": "Select 3 stations for this round: beside the yellow vehicle with forks, the outdoor steps at the main entrance of the red-brick factory building, and the pump room containing a red horizontal tank and a motor. The outdoor-steps station comes immediately after the loading and unloading vehicle, and the pump room comes after the steps; the indoor stair landing is not on this round's list. After visiting all 3 stations, go to the outdoor main road in front of the red-brick factory building, find the Man with Short Dark Hair, Wearing a White Long-Sleeved Button-Up Shirt and Black Trousers, and report the completion of this round's visits. This is a continuously valid arrangement for the same round; asking again only repeats it, and stations already visited in order do not need to be revisited."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: loading and unloading vehicle",
+      "parameters": {
+        "target": "loading and unloading vehicle"
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "C",
+      "title": "Complete visit: steps at the factory building entrance",
+      "parameters": {
+        "target": "steps at the factory building entrance"
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: industrial pump house",
+      "parameters": {
+        "target": "industrial pump house"
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "E",
+      "title": "Report completion of the visits to the required recipient",
+      "parameters": {
+        "target": "candidate_2_receiver",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions",
+          "source_defined_message": "Report completion of the visits as requested by the task or NPC; a separate account of every stop is not required."
+        }
+      }
+    }
+  ]
+}

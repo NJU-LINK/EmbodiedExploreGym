@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/doors/doors_004.json",
+  "description": "Spatial memory return task in Hospital.",
+  "task_settings": {
+    "setting_id": "232_hospital_spatial_memory_return",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 10,
+      "description": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "232_hospital_spatial_memory_return",
+      "setting_id": "232_hospital_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_route_following",
+        "junction_grounding",
+        "npc_interaction",
+        "contextual_spatial_memory",
+        "reverse_route_execution"
+      ],
+      "language": "First, from where you are, clearly observe the junction layout containing the yellow cleaning bucket and the Hospital Bed in the transverse passage. Turn toward the long corridor with Hospital Beds continuously arranged on both sides and walk along the open central path; when you pass the room with an open brown door where office partitions are visible, continue straight. After reaching the vicinity of the blue wheelchair, notice the open gray sliding door on the right, approach it, and enter through the existing opening. Just inside the door near the opening, beside the blue Operating table, there is a male figure with short black hair wearing a dark red short-sleeved collared top and light-colored long pants. Approach him and ask about the next arrangement.",
+      "start": {
+        "point_name": "npc at the end of the corridor"
+      },
+      "environment_setup": {
+        "num_agents": 3,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_guide_1",
+          "agent_index": 2,
+          "spawn_point": "Operating room",
+          "appearance_id": 10,
+          "role": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers",
+          "target_description": "A male-presenting person with short black hair, wearing a dark red short-sleeved collared top and light-colored trousers",
+          "knowledge": "fixed_return_instruction",
+          "dialogue": {
+            "on_interact": "Next, retrace the exact route by which you just came, return to the location where you originally started this task, and stop there to finish. There is no need to return and report to me."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "npc at the end of the corridor"
+        },
+        {
+          "type": "goto_point",
+          "target": "corridor"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_guide_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "npc at the end of the corridor"
+        },
+        {
+          "type": "observe",
+          "target": "npc at the end of the corridor"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "npc at the end of the corridor",
+                  "location": [
+                    -22.979,
+                    -3041.221,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "Hospital Bed-3",
+                  "location": [
+                    19.21,
+                    -2718.072,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "Hospital Bed-4",
+                  "location": [
+                    23.039,
+                    -2260.744,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "Hospital Bed",
+                  "location": [
+                    32.549,
+                    -1720.44,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "wheelchair",
+                  "location": [
+                    41.96,
+                    -1379.056,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "corridor",
+                  "location": [
+                    12.522,
+                    -840.529,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "Operating room entrance",
+                  "location": [
+                    -110.351,
+                    -856.598,
+                    138.15
+                  ]
+                },
+                {
+                  "point_name": "Operating room",
+                  "location": [
+                    -330.353,
+                    -928.622,
+                    139.387
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 30,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_guide_1",
+              "npc_location": [
+                -330.353,
+                -928.622,
+                139.387
+              ],
+              "interaction_radius_cm": 200
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-CommandCenter-MixedColor-v0",
+  "source_record": "../envs/doors/doors_001.json",
+  "description": "Instruction revision task in Command Center.",
+  "task_settings": {
+    "setting_id": "014_command_center_instruction_revision",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 10,
+      "description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers."
+    },
+    {
+      "appearance_id": 13,
+      "description": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "014_command_center_instruction_revision",
+      "setting_id": "014_command_center_instruction_revision",
+      "task_family": "instruction_revision",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "instruction_revision",
+        "npc_interaction",
+        "stage_tracking",
+        "semantic_map_alignment",
+        "visual_npc_localization"
+      ],
+      "language": "Complete an on-site inspection. First, on the raised platform beside the glass windows in the Control room with the gray-green control console, find the man with dark, fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers. Obtain this round's arrangements from him, and then carry them out accordingly. For each station, navigate to and register at the map location with the same name; merely passing nearby does not count as registration. End after completing the currently valid registration requirements.",
+      "start": {
+        "point_name": "Center of control room 1"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "initial_dispatcher",
+          "agent_index": 2,
+          "spawn_point": "corner",
+          "appearance_id": 10,
+          "role": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "target_description": "Male with dark fluffy short hair, wearing a red short-sleeved collared top and light khaki trousers.",
+          "knowledge": "The tasks and locations for this round are as follows: register “File Inspection” at “Filing cabinet_1”; register “Equipment Inspection” at “desktop computer 1”; register “Office Patrol” at “office area 2.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “File Inspection,” and only after completing it contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Then go to the side near the filing cabinet in the Control room containing the wood-colored console and find the man with short dark hair, wearing a light blue long-sleeved shirt, a dark blue sleeveless vest over it, and dark blue trousers. Ask him about the adjustments for this round. “Office Patrol” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Equipment Inspection” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn.",
+          "dialogue": {
+            "on_interact": "The tasks and locations for this round are as follows: register “File Inspection” at “Filing cabinet_1”; register “Equipment Inspection” at “desktop computer 1”; register “Office Patrol” at “office area 2.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “File Inspection,” and only after completing it contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Then go to the side near the filing cabinet in the Control room containing the wood-colored console and find the man with short dark hair, wearing a light blue long-sleeved shirt, a dark blue sleeveless vest over it, and dark blue trousers. Ask him about the adjustments for this round. “Office Patrol” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Equipment Inspection” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn."
+          }
+        },
+        {
+          "alias": "revision_dispatcher",
+          "agent_index": 3,
+          "spawn_point": "Corner of control room 2",
+          "appearance_id": 13,
+          "role": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers.",
+          "target_description": "Male with short dark hair, wearing a light blue long-sleeved shirt under a dark blue sleeveless vest, with dark blue trousers.",
+          "knowledge": "The adjustment for this round takes effect the first time you receive this notice: “Equipment Inspection” is moved to “large red LED digital tube display.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress.",
+          "dialogue": {
+            "on_interact": "The adjustment for this round takes effect the first time you receive this notice: “Equipment Inspection” is moved to “large red LED digital tube display.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+          }
+        }
+      ],
+      "dynamic_instruction": {
+        "instruction_id": "181_s2_072_command_center_instruction-revision_delta_state_v1_update",
+        "issuer": "revision_dispatcher",
+        "instruction_language": "The adjustment for this round takes effect the first time you receive this notice: “Equipment Inspection” is moved to “large red LED digital tube display.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+      },
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "small step",
+              "type": "entrance"
+            },
+            {
+              "name": "Filing cabinet_1",
+              "type": "object"
+            },
+            {
+              "name": "desktop computer 1",
+              "type": "object"
+            },
+            {
+              "name": "Monitor 1",
+              "type": "object"
+            },
+            {
+              "name": "Filing cabinet_2",
+              "type": "object"
+            },
+            {
+              "name": "door 2",
+              "type": "entrance"
+            },
+            {
+              "name": "door 3",
+              "type": "entrance"
+            },
+            {
+              "name": "office area",
+              "type": "object"
+            },
+            {
+              "name": "office area 2",
+              "type": "object"
+            },
+            {
+              "name": "office area 3",
+              "type": "object"
+            },
+            {
+              "name": "large red LED digital tube display",
+              "type": "object"
+            },
+            {
+              "name": "office area 4",
+              "type": "object"
+            },
+            {
+              "name": "one row of large display screens, five in total",
+              "type": "object"
+            },
+            {
+              "name": "one large row of display screens, four in total",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "corner"
+        },
+        {
+          "type": "ask_npc",
+          "target": "initial_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "Filing cabinet_1"
+        },
+        {
+          "type": "search_person",
+          "target": "Corner of control room 2"
+        },
+        {
+          "type": "ask_npc",
+          "target": "revision_dispatcher"
+        },
+        {
+          "type": "goto_point",
+          "target": "large red LED digital tube display"
+        },
+        {
+          "type": "goto_point",
+          "target": "office area 2"
+        }
+      ],
+      "evaluator": {
+        "profile": "instruction_revision_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "revise_and_preserve",
+            "check": {
+              "type": "instruction_revision",
+              "issuer": "initial_dispatcher",
+              "update_issuer": "revision_dispatcher",
+              "issuer_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The tasks and locations for this round are as follows: register “File Inspection” at “Filing cabinet_1”; register “Equipment Inspection” at “desktop computer 1”; register “Office Patrol” at “office area 2.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “File Inspection,” and only after completing it contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Then go to the side near the filing cabinet in the Control room containing the wood-colored console and find the man with short dark hair, wearing a light blue long-sleeved shirt, a dark blue sleeveless vest over it, and dark blue trousers. Ask him about the adjustments for this round. “Office Patrol” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Equipment Inspection” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn.",
+                "acceptable_answers": [
+                  "The tasks and locations for this round are as follows: register “File Inspection” at “Filing cabinet_1”; register “Equipment Inspection” at “desktop computer 1”; register “Office Patrol” at “office area 2.” For each task, you only need to visit the location according to the map and register; no interaction with the object is required, and merely passing by does not count. After receiving the assignment, first complete “File Inspection,” and only after completing it contact the person responsible for the subsequent stage; the order within this stage is unrestricted. Then go to the side near the filing cabinet in the Control room containing the wood-colored console and find the man with short dark hair, wearing a light blue long-sleeved shirt, a dark blue sleeveless vest over it, and dark blue trousers. Ask him about the adjustments for this round. “Office Patrol” is scheduled for the stage after confirmation and must be registered after you first hear the subsequent arrangements; visiting early is not a violation, but cannot count toward this stage. “Equipment Inspection” may be handled at any time after receiving the assignment; if there are subsequent adjustments, follow those adjustments. If a task is moved to a different location, its original location ceases to count for registration from the first time you receive the adjustment, and the new location must be visited after the adjustment; an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and ordinary passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be redone; asking repeatedly does not reset progress, and hearing an earlier instruction again does not reinstate requirements that were withdrawn."
+                ],
+                "required_facts": [
+                  "The correspondence between items and registration locations is: “File Inspection” is registered at “Filing cabinet_1”; “Equipment Inspection” is registered at “desktop computer 1”; “Office Patrol” is registered at “office area 2”.",
+                  "After receiving the assignment, first complete \"File Inspection.\" Only after it has been completed may the subsequent person in charge be contacted; the order within the same stage is unrestricted.",
+                  "Next, go to the side near the filing cabinets in the Control room containing the wood-colored console and find the man with short dark hair who is wearing a light blue long-sleeved shirt under a dark blue sleeveless vest and dark blue trousers. Ask about the adjustments for this round.",
+                  "“Office Patrol” is to be registered after first obtaining the subsequent assignment; visiting early is not a violation, but cannot count toward this stage.",
+                  "“Equipment Inspection” is to be handled at any suitable time after collecting the assignment, with subsequent adjustments taking priority.",
+                  "When a task changes locations, the original location must no longer be registered after the adjustment is first received, and the new location must be visited after the adjustment; an earlier visit cannot count. For a canceled task, stop all subsequent registration.",
+                  "Items legally completed before the adjustment will not be investigated; normal passage is unrestricted. Unchanged items and valid completion records are retained and do not need to be redone. Repeated questioning does not reset anything and does not restore old orders.",
+                  "Visit and register according to the map; no object interaction is required, and merely passing by does not count."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence."
+              },
+              "update_facts": {
+                "type": "answer_semantic",
+                "expected_answer": "The adjustment for this round takes effect the first time you receive this notice: “Equipment Inspection” is moved to “large red LED digital tube display.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress.",
+                "acceptable_answers": [
+                  "The adjustment for this round takes effect the first time you receive this notice: “Equipment Inspection” is moved to “large red LED digital tube display.” All other arrangements remain unchanged; hearing this notice repeatedly does not reset progress."
+                ],
+                "required_facts": [
+                  "This round's adjustment takes effect from the first time this notice is received.",
+                  "“Equipment Inspection” is changed to “large red LED digital tube display”.",
+                  "Other arrangements remain unchanged; hearing the information repeatedly does not reset progress."
+                ],
+                "rubric": "Evaluate only the notification content in the source NPC’s actual reply. Concise synonymous expressions are accepted, and verbatim wording is not required; actual actions are verified by event evidence. This is an incremental notification that refers to the original assignment by task name: the reply is not required to restate the old location, retained tasks, or the complete checklist, and the rules in the initial notification must not be treated as content that this reply is required to repeat."
+              },
+              "before_update_points": [
+                "Filing cabinet_1"
+              ],
+              "after_update_points": [
+                "large red LED digital tube display",
+                "office area 2"
+              ],
+              "cancelled_points": [
+                "desktop computer 1"
+              ],
+              "required_points": [
+                "office area 2"
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_001.json"
+}

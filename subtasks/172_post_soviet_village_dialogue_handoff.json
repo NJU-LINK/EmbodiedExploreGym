@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "172_post_soviet_village_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/172_post_soviet_village_dialogue_handoff.json",
+    "task_sha256": "65c1198af372164a24b8a02b420237940fe57a70653918e760564836dc63f207"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you 1 document bag containing 2 winter firewood delivery registration forms and 1 delivery-area sketch. Please deliver this same bag of documents to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck near the teal pillar-shaped facility beside the wooden house on the village's residential street whose roof has exposed wooden framing and whose windows are boarded up. When delivering it, state every type of document in the bag and its quantity all at once. If you ask me again, it is still this same bag and the quantities do not increase; you may finish after delivery."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item being handed over is the same 1 document bag",
+            "The bag contains 2 winter firewood delivery registration forms",
+            "The bag contains 1 delivery-area sketch"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

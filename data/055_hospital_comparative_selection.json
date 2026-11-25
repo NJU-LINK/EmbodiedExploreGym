@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "source_record": "../envs/records/records_031.json",
+  "description": "Comparative selection task in Hospital.",
+  "task_settings": {
+    "setting_id": "055_hospital_comparative_selection",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "055_hospital_comparative_selection",
+      "setting_id": "055_hospital_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "candidate_station_binding",
+        "cross_location_comparison",
+        "lexicographic_rule_application",
+        "comparative_evidence_reporting"
+      ],
+      "language": "Treat the map-marked Fire Extinguisher, Mop, and Fire Extinguisher-2 as three separate equipment observation stations, and count only complete large items near each marked point that can clearly be assigned to that station. At the first level, retain observation stations where at least one red cylindrical fire-extinguisher body can be clearly seen; if multiple stations remain, at the second level select, only from among those surviving stations, the station where at least one long-handled cleaning tool can also be clearly seen. Do not read small text, pressure gauges, or labels on the cylinders, and do not count items from other distant stations. Finally, report the selected observation station, give the result for each of the three stations under both levels of rules, and explain the key exclusion reason for each of the two unselected stations.",
+      "start": {
+        "point_name": "Operating room"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Operating room",
+              "type": "room_center"
+            },
+            {
+              "name": "Fire Extinguisher",
+              "type": "object"
+            },
+            {
+              "name": "Mop",
+              "type": "object"
+            },
+            {
+              "name": "Fire Extinguisher-2",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Fire Extinguisher"
+        },
+        {
+          "type": "observe",
+          "target": "Mop"
+        },
+        {
+          "type": "observe",
+          "target": "Fire Extinguisher-2"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the Fire Extinguisher observation station. In the first stage, both the Fire Extinguisher station and the Fire Extinguisher-2 station have a visible red cylindrical Fire Extinguisher body and are therefore retained; although a long-handled cleaning tool is visible at the Mop station, no Fire Extinguisher body is visible there, so it is excluded at the first stage. In the second stage, a long-handled cleaning tool is also visible at the Fire Extinguisher station, while none is visible at the Fire Extinguisher-2 station, so the Fire Extinguisher station wins.",
+          "acceptable_answers": [
+            "Select the Fire Extinguisher station. The Fire Extinguisher station and the Fire Extinguisher-2 station both have red cylindrical fire extinguishers and pass the first stage; the Mop station has only a long-handled cleaning tool and is excluded at the first stage. The Fire Extinguisher station additionally has a long-handled cleaning tool, while Fire Extinguisher-2 does not, so the Fire Extinguisher station is selected at the second stage.",
+            "The winner is the Fire Extinguisher observation station: the primary rule retains the two Fire Extinguisher stations, and the secondary rule then excludes Fire Extinguisher-2 based on the long-handled cleaning tool; the Mop station is excluded earlier because it has no red Fire Extinguisher body."
+          ],
+          "required_facts": [
+            "Fire Extinguisher station: a red cylindrical fire-extinguisher body and a long-handled cleaning tool are visible, continuously satisfying both stages of the rules.",
+            "Mop station: no red cylindrical fire-extinguisher body is visible; a long-handled cleaning tool is visible; excluded at the first level.",
+            "Fire Extinguisher-2 station: a red cylindrical fire-extinguisher body is visible, but no long-handled cleaning tool is visible; it passes the first stage but is eliminated in the second stage.",
+            "The primary rule first filters out Fire Extinguisher and Fire Extinguisher-2, and the secondary rule then uniquely selects the Fire Extinguisher station."
+          ],
+          "rubric": "The candidate set consists of exactly three observation stations: Fire Extinguisher, Mop, and Fire Extinguisher-2. First filter by whether the main body of a red cylindrical fire extinguisher is visible, and then, only among the survivors of the first level, decide the winner based on whether a long-handled cleaning tool is visible. The response must include the winning Fire Extinguisher station, the two-level comparison, the attribute bindings for all three stations, and the reasons the others were not selected. Merely reporting the winner, using small print as the basis, mixing in objects from distant stations, swapping attributes, or reversing the rule priority all result in failure. The long-handled cleaning tool may be described with clear synonyms such as a mop or cleaning pole. This profile evaluates only the final semantics."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_004.json"
+}

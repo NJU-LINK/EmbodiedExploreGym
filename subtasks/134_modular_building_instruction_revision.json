@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "134_modular_building_instruction_revision",
+  "task_type": "instruction_revision",
+  "scene": "modular_building",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/134_modular_building_instruction_revision.json",
+    "task_sha256": "4c7b575dbe62ab25fbdba5fe6b2d33c06b2f5235625aa36ff4bb2ff797274712"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the initial applicable instructions",
+      "parameters": {
+        "target": "initial_dispatcher",
+        "expected_response": "The tasks and locations for this round are as follows: register “Road Surface Review” at “Crosswalk 18”; register “Crossing Inspection” at “Crosswalk 2”; register “Rest-Point Inspection” at “bench 3.” For each task, you only need to visit and register at the map location; no object interaction is required, and passing by does not count. After receiving the arrangements, first complete “Road Surface Review,” and contact the subsequent person in charge only after completing it; order within the same stage is unrestricted. The coordinator is the bald man wearing glasses, a burgundy turtleneck top, and gray trousers, on the section of sidewalk where bench 3 is located. “Rest-Point Inspection” is scheduled for the stage after verification and must be registered after first hearing the subsequent arrangements; visiting early is not a violation, but it cannot count toward this stage. “Crossing Inspection” may be handled at any time after receiving the arrangements; if there is a subsequent adjustment, follow the adjustment. If a task changes location, stop registering it at the original location from the first receipt of the adjustment onward; the new location must be visited after the adjustment, and an earlier visit cannot count. If a task is canceled, stop any subsequent registration for it. Valid completion before an adjustment will not be penalized, and normal passage is unrestricted. Unchanged tasks and their valid completion records remain in effect and do not need to be repeated; repeated inquiries do not reset progress, and hearing an original order again does not restore requirements that have been withdrawn."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Complete visit: Crosswalk 18",
+      "parameters": {
+        "target": "Crosswalk 18",
+        "phase": "after_initial_before_first_update",
+        "business_obligation": "Road-surface reinspection",
+        "version": 1
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the revised instructions at the required stage",
+      "parameters": {
+        "target": "revision_dispatcher",
+        "expected_response": "This round's adjustment takes effect upon first receipt of this notice: “Crossing Inspection” is moved to “Crosswalk 7.” All other arrangements remain unchanged; hearing this repeatedly does not reset progress."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Complete visit: Crosswalk 7",
+      "parameters": {
+        "target": "Crosswalk 7",
+        "phase": "after_first_update",
+        "business_obligation": "Street-crossing inspection",
+        "version": 2
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "C",
+      "title": "Complete visit: bench 3",
+      "parameters": {
+        "target": "bench 3",
+        "phase": "after_first_update",
+        "business_obligation": "Rest-point inspection",
+        "version": 2
+      }
+    }
+  ]
+}

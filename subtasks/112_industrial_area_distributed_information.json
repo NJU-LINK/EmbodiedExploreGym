@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "112_industrial_area_distributed_information",
+  "task_type": "distributed_information",
+  "scene": "industrial_area",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/112_industrial_area_distributed_information.json",
+    "task_sha256": "7f8915e0510f401de254bfeab069d11f804630057a781845e6d983cdc07254b8"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the source record from requirements_source",
+      "parameters": {
+        "target": "requirements_source",
+        "expected_response": "I hold the complete work-order requirements table: the shift-opening review order requires materials verification and team liaison; the on-site assistance order requires work registration and team liaison; the handover verification order requires materials verification. All qualifications listed for the same work order in the table must be possessed, and there are no other implicit requirements."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the source record from registry_source",
+      "parameters": {
+        "target": "registry_source",
+        "expected_response": "The complete team registry is as follows: the Morning Breeze Team belongs to the Operations Support Group and uses 3 support slots; the Distant Mountain Team belongs to the On-Site Service Group and uses 3 support slots; the Green Grain Team belongs to the Comprehensive Support Group and uses 4 support slots; the Begonia Team belongs to the Operations Support Group and uses 1 support slot; the Pine Stone Team belongs to the Comprehensive Support Group and uses 3 support slots; the Egret Team belongs to the On-Site Service Group and uses 1 support slot. Each team belongs only to the group recorded here, and slot usage is calculated by team; teams cannot be split."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "A",
+      "title": "Obtain the source record from policy_source",
+      "parameters": {
+        "target": "policy_source",
+        "expected_response": "The complete qualification table is: the Comprehensive Support Group has only the qualifications for work registration, materials verification, and team liaison; the On-Site Service Group has only the qualification for materials verification; the Operations Support Group has only the qualifications for materials verification, team liaison, and operations coordination; the Archive Verification Group has only the qualifications for materials verification, team liaison, and operations coordination. Each team inherits all qualifications of its group, with no individual additions. The complete list of teams available for this shift is the Distant Mountain Team, Green Grain Team, Begonia Team, Pine Stone Team, and Egret Team; all other teams are unavailable. The total support-slot quota is 5."
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "D",
+      "title": "Assignment: The shift-opening review order corresponds to the Begonia Team",
+      "parameters": {
+        "required_facts": [
+          "The shift-opening review order corresponds to the Begonia Team"
+        ]
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "D",
+      "title": "Assignment: The on-site assistance order corresponds to the Pine Stone Team.",
+      "parameters": {
+        "required_facts": [
+          "The on-site assistance order corresponds to the Pine Stone Team."
+        ]
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "D",
+      "title": "Assignment: The handover verification order corresponds to the Egret Team.",
+      "parameters": {
+        "required_facts": [
+          "The handover verification order corresponds to the Egret Team."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "174_post_soviet_village_dialogue_handoff",
+  "task_type": "dialogue_handoff",
+  "scene": "post_soviet_village",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/174_post_soviet_village_dialogue_handoff.json",
+    "task_sha256": "aa9e3c01c333874fbbc0c6b8c79a7127a294d764ef91628f32a09b723ec48477"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Find the correct sender and obtain the specified materials and delivery instructions",
+      "parameters": {
+        "target": "NPC_SOURCE",
+        "expected_response": "I am now giving you 1 verification-materials bag containing 2 credit-account verification forms and 1 incoming-goods list. Please deliver this same bag of documents to the Female Figure Wearing a White Top and Blue Jeans, with a Gray Scarf Around the Front of Her Neck inside the convenience store by the residential street that has a teal frame, jars of snacks displayed in the window, and strings of bagged snacks hanging from it. When delivering it, state every type of document in the bag and its quantity all at once. If you ask me again, it is still this same bag and the quantities do not increase; you may finish after delivery."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver the same materials in full to the correct recipient",
+      "parameters": {
+        "target": "NPC_RECEIVER",
+        "channel": "report_to_npc",
+        "content_requirements": {
+          "required_facts": [
+            "The item being handed over is the same 1 verification-materials bag",
+            "The bag contains 2 credit-account verification forms",
+            "The bag contains 1 incoming-goods list"
+          ],
+          "forbidden_facts": [],
+          "scope": "only content explicitly requested by source instructions"
+        }
+      }
+    }
+  ]
+}

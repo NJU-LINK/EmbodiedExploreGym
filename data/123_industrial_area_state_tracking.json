@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "State tracking task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "123_industrial_area_state_tracking",
+    "navigation_mode": "ue_global_navmesh",
+    "ue_navmesh_allowed": true,
+    "fixed_agent_start": true,
+    "fixed_npc_spawn": true,
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "room_center",
+      "place"
+    ],
+    "forbidden_agent_inputs": [
+      "start.point_name",
+      "environment_setup",
+      "npc_setup",
+      "dynamic_instruction",
+      "subtasks",
+      "evaluator",
+      "hidden_oracle_fields"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers"
+    },
+    {
+      "appearance_id": 4,
+      "description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "123_industrial_area_state_tracking",
+      "setting_id": "123_industrial_area_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_search",
+        "npc_dialogue",
+        "visual_fact_binding",
+        "cross_location_state_tracking"
+      ],
+      "language": "Please complete the room-by-room item registration on the second floor. In the rooms on this floor, find the man wearing dark sunglasses, a dark crew-neck top, and beige cargo pants, and obtain the registration items from him; after verifying them, submit them to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans, and clearly state the objects and attributes for the two rooms separately in the final answer. When submitting the record to the recipient, you must use the report_to_npc tool; the final answer cannot substitute for the actual report.",
+      "start": {
+        "point_name": "second floor of the factory building"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "Registration Issuer",
+          "agent_index": 2,
+          "spawn_point": "Zhang San",
+          "appearance_id": 1,
+          "role": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "target_description": "man wearing dark sunglasses, a dark crew-neck top, and beige cargo trousers",
+          "knowledge": {
+            "purpose": "Issue fixed observation items"
+          },
+          "dialogue": {
+            "on_interact": "Record the room where the female recorder and I are in a separate section: record the material and primary color of the ordinary packing box on the central tray, then record the colors of the illuminated lights on the large instrument cabinet beside the door. Along the corridor on this floor, find another room containing a barrel and tall wooden crates, and record it in another section: record the primary color of the barrel body; record how many tall, long wooden crates stand side by side near the window, as well as the shape of the border around the repeated warning pattern on these tall crates. After verifying the information, submit it to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans who is in the same room as me. Both sections must be completed in the final answer. This is always the same registration form; for items already verified, simply retain the original records."
+          }
+        },
+        {
+          "alias": "record recipient",
+          "agent_index": 3,
+          "spawn_point": "Control room",
+          "appearance_id": 4,
+          "role": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "target_description": "woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans",
+          "knowledge": {
+            "purpose": "Receive the complete record; verbally confirm receipt without judging correctness"
+          },
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "second floor of the factory building",
+              "type": "place"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_fixed_inspection",
+        "issuer": "Registration Issuer",
+        "report_target": "record recipient",
+        "instruction_language": "Record the room where the female recorder and I are in a separate section: record the material and primary color of the ordinary packing box on the central tray, then record the colors of the illuminated lights on the large instrument cabinet beside the door. Along the corridor on this floor, find another room containing a barrel and tall wooden crates, and record it in another section: record the primary color of the barrel body; record how many tall, long wooden crates stand side by side near the window, as well as the shape of the border around the repeated warning pattern on these tall crates. After verifying the information, submit it to the woman wearing a dark gray patterned triangular neckerchief, a grayish-white top, and blue jeans who is in the same room as me. Both sections must be completed in the final answer. This is always the same registration form; for items already verified, simply retain the original records.",
+        "ordered_targets": [
+          "second floor of the factory building"
+        ]
+      },
+      "subtasks": [
+        {
+          "type": "search_person",
+          "target": "Registration Issuer"
+        },
+        {
+          "type": "ask_npc",
+          "target": "Registration Issuer"
+        },
+        {
+          "type": "observe",
+          "target": "instrument"
+        },
+        {
+          "type": "observe",
+          "target": "Oil Drum"
+        },
+        {
+          "type": "observe",
+          "target": "Wooden crate"
+        },
+        {
+          "type": "report",
+          "target": "record recipient"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "state_tracking",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "Registration Issuer"
+              ],
+              "reports": [
+                {
+                  "target": "record recipient",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "Recorder's room: the central tray holds a tan cardboard box, and the illuminated lights on the large instrument cabinet beside the door are red and green. The other barrel room: the barrel is reddish-brown; there are 2 tall, long wooden crates standing side by side near the window, and the border around their warning pattern is triangular.",
+                    "acceptable_answers": [
+                      "Recorder's room: the central tray holds a tan cardboard box, and the illuminated lights on the large instrument cabinet beside the door are red and green. The other barrel room: the barrel is reddish-brown; there are 2 tall, long wooden crates standing side by side near the window, and the border around their warning pattern is triangular.",
+                      "The central tray in the room shared with the 2 people holds a brown cardboard box, and the instrument cabinet by the door has red and green lights illuminated; the barrel in the other room is rust-red, 2 long wooden crates stand by the window, and the warning border on the crates is triangular."
+                    ],
+                    "required_facts": [
+                      "The ordinary packing box on the central tray in the recorder's room is a tan cardboard box.",
+                      "The illuminated lights on the large instrument cabinet beside the door in the recorder's room are red and green.",
+                      "The primary color of the barrel body in the other barrel room is reddish-brown or rust-red.",
+                      "There are 2 tall, long wooden crates standing side by side near the window in the barrel room.",
+                      "The border around the repeated warning pattern on these 2 tall, long wooden crates is triangular."
+                    ],
+                    "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “the process is not checked” apply only to this semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: only verify the object–fact bindings in this report. All required_facts must be present and each must be assigned to the corresponding object/room; synonyms, natural color synonyms, and different item orders are allowed. Any missing item, swapped attribute, conflict with the facts, or only vague boilerplate results in failure. Do not infer from this report that inquiry, visitation, observation, reporting, route traversal, or passing through a door has occurred; these processes do not participate in the scoring of this task. Register only static appearance; do not require or infer that equipment is operational, damaged, or has previously changed state."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "Recorder's room: the central tray holds a tan cardboard box, and the illuminated lights on the large instrument cabinet beside the door are red and green. The other barrel room: the barrel is reddish-brown; there are 2 tall, long wooden crates standing side by side near the window, and the border around their warning pattern is triangular.",
+                "acceptable_answers": [
+                  "Recorder's room: the central tray holds a tan cardboard box, and the illuminated lights on the large instrument cabinet beside the door are red and green. The other barrel room: the barrel is reddish-brown; there are 2 tall, long wooden crates standing side by side near the window, and the border around their warning pattern is triangular.",
+                  "The central tray in the room shared with the 2 people holds a brown cardboard box, and the instrument cabinet by the door has red and green lights illuminated; the barrel in the other room is rust-red, 2 long wooden crates stand by the window, and the warning border on the crates is triangular."
+                ],
+                "required_facts": [
+                  "The ordinary packing box on the central tray in the recorder's room is a tan cardboard box.",
+                  "The illuminated lights on the large instrument cabinet beside the door in the recorder's room are red and green.",
+                  "The primary color of the barrel body in the other barrel room is reddish-brown or rust-red.",
+                  "There are 2 tall, long wooden crates standing side by side near the window in the barrel room.",
+                  "The border around the repeated warning pattern on these 2 tall, long wooden crates is triangular."
+                ],
+                "rubric": "The following rules are used only for semantic verification of this text entry; statements such as “the process is not checked” apply only to this semantic check, while the actual inquiry and the report required by the task are independently verified by the program. Preserve all of the following object bindings, synonyms, and exclusion rules: only verify the object–fact bindings in the final answer. All required_facts must be present and each must be assigned to the corresponding object/room; synonyms, natural color synonyms, and different item orders are allowed. Any missing item, swapped attribute, conflict with the facts, or only vague boilerplate results in failure. Do not infer from the final self-report that inquiry, visitation, observation, reporting, route traversal, or passing through a door has occurred; these processes do not participate in the scoring of this task. Register only static appearance; do not require or infer that equipment is operational, damaged, or has previously changed state."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

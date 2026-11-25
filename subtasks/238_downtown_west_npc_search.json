@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "task_id": "238_downtown_west_npc_search",
+  "task_type": "npc_search",
+  "scene": "downtown_west",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/238_downtown_west_npc_search.json",
+    "task_sha256": "9206f1486f03f5f0a5a3c7cae9c84b6b32b23ea1ae4eae2d3901bac7aeb6ddaf"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the complete information from person_c",
+      "parameters": {
+        "target": "person_c",
+        "expected_response": "I am responsible for Event Rain-Gear Loan Registration. Tonight's rain-gear loan registration ends at 18:45.",
+        "interaction_policy": {
+          "radius_cm": 200,
+          "height_tolerance_cm": 60
+        },
+        "candidate_locations": {
+          "person_a": [
+            -137.602,
+            1199.975,
+            101.635
+          ],
+          "person_b": [
+            5202.658,
+            219.774,
+            100.798
+          ],
+          "person_c": [
+            9984.645,
+            -383.336,
+            100.798
+          ]
+        },
+        "interaction_radius_cm": 200,
+        "height_tolerance_cm": 60,
+        "target_response": {
+          "type": "answer_semantic",
+          "expected_answer": "I am responsible for Event Rain-Gear Loan Registration. Tonight's rain-gear loan registration ends at 18:45.",
+          "required_facts": [
+            "The speaker is responsible for Event Rain-Gear Loan Registration",
+            "Registration for borrowing rain gear ends tonight at 18:45"
+          ],
+          "rubric": "This stage verifies only the fixed reply from the NPC who was successfully questioned: the NPC personally affirms being responsible for the sought duty and provides the requested fact. A denial of responsibility cannot be treated as affirmation; facts from other NPCs, the search order, and a final report are not required."
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "E",
+      "title": "Deliver complete information to user",
+      "parameters": {
+        "target": "user",
+        "channel": "final_answer",
+        "content_requirements": {
+          "required_facts": [
+            "Registration for borrowing rain gear ends tonight at 18:45"
+          ],
+          "forbidden_facts": [],
+          "scope": "one complete source information packet, not one score per field"
+        }
+      }
+    }
+  ]
+}

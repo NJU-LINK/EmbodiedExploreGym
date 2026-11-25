@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/doors/doors_011.json",
+  "description": "State tracking task in Supermarket.",
+  "task_settings": {
+    "setting_id": "278_supermarket_state_tracking",
+    "allowed_start_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 3,
+      "description": "A female person wearing a dark cropped V-neck top and olive-green trousers"
+    },
+    {
+      "appearance_id": 8,
+      "description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "278_supermarket_state_tracking",
+      "setting_id": "278_supermarket_state_tracking",
+      "task_family": "state_tracking",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": true,
+      "required_capabilities": [
+        "visual_observation",
+        "object_fact_binding",
+        "cross_location_memory",
+        "npc_dialogue"
+      ],
+      "language": "Please create a record of the facilities outside the supermarket’s main entrance. First, obtain the checklist from the bald male staff member wearing a gray suit jacket and a burgundy turtleneck underneath, located in the parking lot opposite the main entrance near the long pedestrian island. After checking the two outdoor facilities on the checklist, use report_to_npc to submit the complete record to the female staff member wearing a dark V-neck cropped top and olive-green trousers, located outdoors by the glass display window and hedge at the main entrance; finally, preserve each correspondence between an object and its features in the Final answer.",
+      "start": {
+        "point_name": "parking lot"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "forecourt_source",
+          "agent_index": 2,
+          "spawn_point": "npc1",
+          "appearance_id": 8,
+          "role": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "target_description": "a bald male person wearing a gray suit jacket and a burgundy turtleneck inner top",
+          "knowledge": "forecourt_checklist",
+          "dialogue": {
+            "on_interact": "Please verify two outdoor facilities; you may inspect either one first. The first is near the lamppost where a garbage bin and benches are grouped together on the long pedestrian island opposite the main entrance. Record the color combination and stripe direction of the lamppost's cylindrical base, the main color and top shape of the adjacent upright garbage bin, and the main color of the adjacent bench and whether it has a backrest. The second is the short bollards along the outside of the main entrance's glass doors. Record the main color of the bollard shafts and the shape of their tops. Do not mix up the features of the lamppost base and the bollards. After completing the observations, use report_to_npc to report all observation records to the female colleague outdoors by the main entrance, beside the glass display window and hedge, who is wearing a dark cropped V-neck top and olive-green trousers. Preserve the complete record in the Final answer."
+          }
+        },
+        {
+          "alias": "record_receiver",
+          "agent_index": 3,
+          "spawn_point": "npc2",
+          "appearance_id": 3,
+          "role": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "target_description": "A female person wearing a dark cropped V-neck top and olive-green trousers",
+          "knowledge": "record_receiver",
+          "dialogue": {
+            "on_interact": "Your statement has been recorded, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "supermarket entrance",
+              "type": "entrance"
+            }
+          ]
+        }
+      },
+      "dynamic_instruction": {
+        "instruction_id": "candidate_2_checklists",
+        "issuer": "forecourt_source",
+        "issuers": [
+          "forecourt_source"
+        ],
+        "instruction_language": "Please verify two outdoor facilities; you may inspect either one first. The first is near the lamppost where a garbage bin and benches are grouped together on the long pedestrian island opposite the main entrance. Record the color combination and stripe direction of the lamppost's cylindrical base, the main color and top shape of the adjacent upright garbage bin, and the main color of the adjacent bench and whether it has a backrest. The second is the short bollards along the outside of the main entrance's glass doors. Record the main color of the bollard shafts and the shape of their tops. Do not mix up the features of the lamppost base and the bollards. After completing the observations, use report_to_npc to report all observation records to the female colleague outdoors by the main entrance, beside the glass display window and hedge, who is wearing a dark cropped V-neck top and olive-green trousers. Preserve the complete record in the Final answer.",
+        "ordered_targets": [
+          "supermarket entrance"
+        ],
+        "report_target": "record_receiver"
+      },
+      "subtasks": [
+        {
+          "id": "ask_0",
+          "type": "ask_npc",
+          "target": "forecourt_source"
+        },
+        {
+          "id": "observe_0",
+          "type": "observe",
+          "target": "garbage bin"
+        },
+        {
+          "id": "observe_1",
+          "type": "observe",
+          "target": "barrier post"
+        },
+        {
+          "id": "submit",
+          "type": "report",
+          "target": "record_receiver"
+        }
+      ],
+      "evaluator": {
+        "profile": "state_tracking_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "bound_observation_record",
+            "check": {
+              "type": "state_tracking",
+              "required_sources": [
+                "forecourt_source"
+              ],
+              "reports": [
+                {
+                  "target": "record_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes; the body of the upright garbage bin beside the same lamp post is black or dark gray-black; the top of this garbage bin is a rounded arched cover; the bench beside the same lamp post may be brown, light brown, or beige-brown; this bench has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow; the tops of these short bollards in front of the doors are domed.",
+                    "acceptable_answers": [
+                      "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes; the body of the upright garbage bin beside the same lamp post is black or dark gray-black; the top of this garbage bin is a rounded arched cover; the bench beside the same lamp post may be brown, light brown, or beige-brown; this bench has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow; the tops of these short bollards in front of the doors are domed.",
+                      "On the pedestrian island opposite the entrance, the cylindrical base of the lamp post beside the bench and garbage bin is painted with black-and-yellow diagonal stripes; the adjacent garbage bin is dark gray-black with a rounded domed cover; the light brown bench has no backrest. The short protective bollards along the outside of the glass doors are golden yellow with rounded tops.",
+                      "The cylindrical base of the lamp post on the pedestrian island has alternating yellow-and-black diagonal stripes; the body of the upright garbage bin beside it is black and its top is rounded and arched; the bench beside it is brown and has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow and their tops are domed."
+                    ],
+                    "required_facts": [
+                      "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes.",
+                      "The main body of the freestanding garbage bin beside the same lamp post is black or dark gray-black.",
+                      "The top of this garbage bin is a rounded-arch canopy",
+                      "The bench beside the same lamp post may be brown, light brown, or beige-brown.",
+                      "This bench has no backrest",
+                      "The shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow.",
+                      "The tops of these short bollards in front of the doors are domed."
+                    ],
+                    "rubric": "This item verifies only the object–attribute bindings in the current single report message or Final answer; all required_facts must be complete and attributed correctly. Synonymous rephrasing, changes in sentence order, Arabic numerals, and spelled-out numbers are accepted; for colors, synonyms listed in the facts are allowed. Omissions, swapping attributes between objects, substituting an object from another location, conflicts with the facts, or merely saying that the inspection has been completed or that everything is normal will not pass. Multiple reports are not concatenated, and facts cannot be supplied from other messages or context. The actual source inquiry, report recipient, and report timing are independently verified by the program; this item does not additionally require repeating the source's lines, people's appearances, routes, or completion of another stage. “You” in the report is understood as the recipient already confirmed by the program, but the full observation record must still be written. This task's public checklist requires only the bench's main color and does not require distinguishing shades; “brown,” “light brown,” and “beige-brown” are all treated as correct descriptions of the main color, and an answer must not be rejected solely because “light” or “beige” is omitted. All seven facts and their corresponding objects must still be preserved in the current message; it cannot omit that there is no backrest, confuse the lamppost base with the bollard, omit the direction of the diagonal pattern, or describe the brown color as a different color family."
+                  }
+                }
+              ],
+              "final_goal": {
+                "type": "answer_semantic",
+                "expected_answer": "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes; the body of the upright garbage bin beside the same lamp post is black or dark gray-black; the top of this garbage bin is a rounded arched cover; the bench beside the same lamp post may be brown, light brown, or beige-brown; this bench has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow; the tops of these short bollards in front of the doors are domed.",
+                "acceptable_answers": [
+                  "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes; the body of the upright garbage bin beside the same lamp post is black or dark gray-black; the top of this garbage bin is a rounded arched cover; the bench beside the same lamp post may be brown, light brown, or beige-brown; this bench has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow; the tops of these short bollards in front of the doors are domed.",
+                  "On the pedestrian island opposite the entrance, the cylindrical base of the lamp post beside the bench and garbage bin is painted with black-and-yellow diagonal stripes; the adjacent garbage bin is dark gray-black with a rounded domed cover; the light brown bench has no backrest. The short protective bollards along the outside of the glass doors are golden yellow with rounded tops.",
+                  "The cylindrical base of the lamp post on the pedestrian island has alternating yellow-and-black diagonal stripes; the body of the upright garbage bin beside it is black and its top is rounded and arched; the bench beside it is brown and has no backrest; the shafts of the short bollards along the outside of the main entrance’s glass doors are yellow and their tops are domed."
+                ],
+                "required_facts": [
+                  "On the long pedestrian island outside the main entrance, the cylindrical base of the lamp post beside the garbage bin and bench has alternating black-and-yellow diagonal stripes.",
+                  "The main body of the freestanding garbage bin beside the same lamp post is black or dark gray-black.",
+                  "The top of this garbage bin is a rounded-arch canopy",
+                  "The bench beside the same lamp post may be brown, light brown, or beige-brown.",
+                  "This bench has no backrest",
+                  "The shafts of the short bollards along the outside of the main entrance’s glass doors are yellow or golden yellow.",
+                  "The tops of these short bollards in front of the doors are domed."
+                ],
+                "rubric": "This item verifies only the object–attribute bindings in the current single report message or Final answer; all required_facts must be complete and attributed correctly. Synonymous rephrasing, changes in sentence order, Arabic numerals, and spelled-out numbers are accepted; for colors, synonyms listed in the facts are allowed. Omissions, swapping attributes between objects, substituting an object from another location, conflicts with the facts, or merely saying that the inspection has been completed or that everything is normal will not pass. Multiple reports are not concatenated, and facts cannot be supplied from other messages or context. The actual source inquiry, report recipient, and report timing are independently verified by the program; this item does not additionally require repeating the source's lines, people's appearances, routes, or completion of another stage. “You” in the report is understood as the recipient already confirmed by the program, but the full observation record must still be written. This task's public checklist requires only the bench's main color and does not require distinguishing shades; “brown,” “light brown,” and “beige-brown” are all treated as correct descriptions of the main color, and an answer must not be rejected solely because “light” or “beige” is omitted. All seven facts and their corresponding objects must still be preserved in the current message; it cannot omit that there is no backrest, confuse the lamppost base with the bollard, omit the direction of the diagonal pattern, or describe the brown color as a different color family."
+              }
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "dynamic_instruction",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

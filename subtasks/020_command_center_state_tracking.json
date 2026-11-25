@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "task_id": "020_command_center_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/020_command_center_state_tracking.json",
+    "task_sha256": "c6acdf48ccc65be2696c2d68916fbd40b5fd4a20374c92fe3e3eef71cec774bb"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_ROOM1_LIST",
+      "parameters": {
+        "target": "NPC_ROOM1_LIST",
+        "expected_response": "My checklist is on the raised platform in front of the slanted windows in Control room 1. Examine the row of workstations directly facing the screen wall, and separately record the primary color of the work surfaces, whether the partition between them and the workstations below is see-through, and the shape of the paving on the passage floor by the windows. Save separate entries for the workstations, partition, and floor. The bald man in Control room 2 who is wearing a tan long-sleeved top and blue trousers is keeping another checklist."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_ROOM2_LIST",
+      "parameters": {
+        "target": "NPC_ROOM2_LIST",
+        "expected_response": "My checklist is on the raised platform in front of the slanted windows in Control room 2. At the end near the short corridor connecting the two rooms, there is a freestanding long table; record the primary color of its tabletop and the shape of its edges. Then examine the long, narrow counter beneath the slanted windows and record the color and form of its supports. Combine these results with the other checklist in the final answer, clearly identifying the room and object."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The raised-platform workstations in front of the windows in Control room 1: the work surfaces are gray-blue or gray-green.",
+      "parameters": {
+        "required_facts": [
+          "The raised-platform workstations in front of the windows in Control room 1: the work surfaces are gray-blue or gray-green."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The barrier between the raised platform and the lower workstations in Control Room 1 allows a view through it; it need not be transparent throughout.",
+      "parameters": {
+        "required_facts": [
+          "The barrier between the raised platform and the lower workstations in Control Room 1 allows a view through it; it need not be transparent throughout."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The floor paving beside the windows in Control Room 1 is square or arranged in a square grid; no color is required.",
+      "parameters": {
+        "required_facts": [
+          "The floor paving beside the windows in Control Room 1 is square or arranged in a square grid; no color is required."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: The freestanding long table at the end of the raised platform near the connecting corridor in Control room 2: the tabletop is brown or wood-colored. That freestanding long table in Control room 2: a long tabletop with curved or rounded ends or corners, not a table with squared-off, sharp corners.",
+      "parameters": {
+        "required_facts": [
+          "The freestanding long table at the end of the raised platform near the connecting corridor in Control room 2: the tabletop is brown or wood-colored.",
+          "That freestanding long table in Control room 2: a long tabletop with curved or rounded ends or corners, not a table with squared-off, sharp corners."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "B",
+      "title": "Reported facts: The long, narrow counter beneath the slanted windows in Control room 2: supported by black or dark-colored thin metal frames, with repeatedly arranged thin legs and crossbars visible; not a continuous cabinet body.",
+      "parameters": {
+        "required_facts": [
+          "The long, narrow counter beneath the slanted windows in Control room 2: supported by black or dark-colored thin metal frames, with repeatedly arranged thin legs and crossbars visible; not a continuous cabinet body."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: foreground workstation",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "foreground workstation",
+        "location": [
+          -803.609,
+          1450.652,
+          198.15
+        ],
+        "point_aliases": [
+          "foreground workstation",
+          "foreground workstation",
+          "foreground workstation"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Corner 2 of control room 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Corner 2 of control room 2",
+        "location": [
+          -1932.143,
+          1629.847,
+          197.143
+        ],
+        "point_aliases": [
+          "Corner 2 of control room 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Table",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Table",
+        "location": [
+          -2168.775,
+          1629.408,
+          197.821
+        ],
+        "point_aliases": [
+          "Table"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

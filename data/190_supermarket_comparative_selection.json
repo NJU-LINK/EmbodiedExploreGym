@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-supermarket-MixedColor-v0",
+  "source_record": "../envs/records/records_037.json",
+  "description": "Comparative selection task in Supermarket.",
+  "task_settings": {
+    "setting_id": "190_supermarket_comparative_selection",
+    "navigation_mode": "full_map_navmesh",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "190_supermarket_comparative_selection",
+      "setting_id": "190_supermarket_comparative_selection",
+      "task_family": "comparative_selection",
+      "domain": "comparative_selection",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "navigation",
+        "cross_location_comparison",
+        "object_fact_binding",
+        "rule_priority_reasoning",
+        "semantic_reporting"
+      ],
+      "language": "At each of the Fruit Area, beverage area, and beer and beverage area marked on the map, observe the main merchandise display fixture nearest to that location. Compare only the front opening/closing structure of the fixture itself and its overall high/low form; do not read packaging text, prices, or inventory. In the first tier, retain candidates whose fronts are open and that have no transparent cabinet doors in front of the merchandise; in the second tier, select from these candidates the one that is a tall, upright, multi-tier rack rather than a low bin platform. The final answer must state the selected area, explain which candidates are retained in the first tier and how the second tier determines the winner, and report each of the 3 candidates’ open/door-equipped state and tall, upright, multi-tier rack/low bin platform form, as well as the key reason each unselected candidate is excluded.",
+      "start": {
+        "point_name": "supermarket hall"
+      },
+      "environment_setup": {
+        "num_agents": 2,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Fruit Area",
+              "type": "place",
+              "description": "Near the main fruit display fixture"
+            },
+            {
+              "name": "beverage area",
+              "type": "place",
+              "description": "Near the main beverage display fixture"
+            },
+            {
+              "name": "beer and beverage area",
+              "type": "place",
+              "description": "Near the main alcoholic-beverage display fixture"
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "Fruit Area"
+        },
+        {
+          "type": "observe",
+          "target": "Main Merchandise Display Fixture Nearest the Fruit Area"
+        },
+        {
+          "type": "goto_region",
+          "target": "beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "nearest main merchandise display fixture to the beverage area"
+        },
+        {
+          "type": "goto_region",
+          "target": "beer and beverage area"
+        },
+        {
+          "type": "observe",
+          "target": "nearest main merchandise display fixture to the beer and beverage area"
+        },
+        {
+          "type": "report",
+          "target": "winner, two-stage comparison result, and key facts about the three candidates"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the beer and beverage area. The main display in the Fruit Area is a front-open low bin platform; the main display in the beverage area is a tall, upright display cabinet with transparent doors on the front; the main display in the beer and beverage area is a front-open tall, upright, multi-tier rack. When filtering by an open front in the first tier, the Fruit Area and beer and beverage area are retained, while the beverage area is excluded because of its transparent cabinet doors; in the second tier, the tall, upright, multi-tier rack criterion determines the winner between the 2 retained options, so the beer and beverage area wins, while the Fruit Area is eliminated because it is a low bin platform.",
+          "acceptable_answers": [
+            "The beer and beverage area should be selected. The Fruit Area has an open low bin platform, the beverage area has a tall cabinet with transparent doors, and the beer and beverage area has an open tall multi-tier rack; first retain the Fruit Area and beer and beverage area, then select the beer and beverage area because of its tall, upright, multi-tier structure.",
+            "The beer and beverage area wins: the beverage area is eliminated in the first tier because of its transparent cabinet doors; although the Fruit Area is open, it is a low bin platform in the second tier, and only the beer and beverage area has both an open front and a tall, upright, multi-tier rack."
+          ],
+          "required_facts": [
+            "The winner is the beer and beverage area",
+            "The Fruit Area is a front-open low bin platform",
+            "The beverage area is a tall, upright display cabinet with transparent doors on the front",
+            "The beer and beverage area is a front-open tall, upright, multi-tier rack",
+            "The first tier retains the Fruit Area and beer and beverage area and excludes the beverage area; the second tier selects the beer and beverage area because of its tall, upright, multi-tier rack and excludes the Fruit Area"
+          ],
+          "forbidden_facts": [
+            "Swap the structural bindings among the 3 candidates",
+            "Select the Fruit Area or beverage area",
+            "Claim that first-tier openness alone already uniquely determines the winner"
+          ],
+          "rubric": "The answer must include the winner, the first-tier filtering result, the second-tier tiebreak result, and the structural bindings of all 3 candidates. Merely guessing the winner, omitting the key exclusion fact for any unselected candidate, swapping candidate attributes, reversing the rule priority, or describing the first tier as the sole deciding factor will all fail; semantically equivalent wording is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_011.json"
+}

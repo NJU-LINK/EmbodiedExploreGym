@@ -1,0 +1,611 @@
+{
+  "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "corridor",
+      "type": "place",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        12.522,
+        -840.529,
+        138.15,
+        0.0,
+        78.934,
+        -0.0
+      ],
+      "location": [
+        12.522,
+        -840.529,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        78.934,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "Operating room entrance",
+      "type": "entrance",
+      "note": "1f, Operating room",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -110.351,
+        -856.598,
+        138.15,
+        0.0,
+        -133.336,
+        0.0
+      ],
+      "location": [
+        -110.351,
+        -856.598,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -133.336,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "wheelchair",
+      "type": "object",
+      "note": "wheelchair",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        41.96,
+        -1379.056,
+        138.15,
+        0.0,
+        81.354,
+        -0.0
+      ],
+      "location": [
+        41.96,
+        -1379.056,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        81.354,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "Operating room",
+      "type": "room_center",
+      "note": "Operating room",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -330.353,
+        -928.622,
+        139.387,
+        0.0,
+        160.714,
+        -0.0
+      ],
+      "location": [
+        -330.353,
+        -928.622,
+        139.387
+      ],
+      "rotation": [
+        0.0,
+        160.714,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "Operating room corner_1",
+      "type": "room_corner",
+      "note": "Operating room corner",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -347.789,
+        -623.418,
+        138.15,
+        0.0,
+        -105.902,
+        0.0
+      ],
+      "location": [
+        -347.789,
+        -623.418,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -105.902,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "Operating table",
+      "type": "object",
+      "note": "Operating table",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -295.2,
+        -830.414,
+        178.372,
+        0.0,
+        -162.928,
+        0.0
+      ],
+      "location": [
+        -295.2,
+        -830.414,
+        178.372
+      ],
+      "rotation": [
+        0.0,
+        -162.928,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "Operating room corner_2",
+      "type": "room_corner",
+      "note": "Operating room corner",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -301.435,
+        -1139.508,
+        138.15,
+        0.0,
+        -88.226,
+        0.0
+      ],
+      "location": [
+        -301.435,
+        -1139.508,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -88.226,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "Operating room corner_3",
+      "type": "room_corner",
+      "note": "Operating room corner",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -751.896,
+        -1239.886,
+        138.15,
+        0.0,
+        -123.962,
+        0.0
+      ],
+      "location": [
+        -751.896,
+        -1239.886,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -123.962,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "Operating room corner_4",
+      "type": "room_corner",
+      "note": "Operating room corner",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -750.962,
+        -663.179,
+        138.15,
+        0.0,
+        124.203,
+        -0.0
+      ],
+      "location": [
+        -750.962,
+        -663.179,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        124.203,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "doctor",
+      "type": "npc_spawn",
+      "note": "doctor",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -675.181,
+        -816.432,
+        138.15,
+        0.0,
+        -63.688,
+        0.0
+      ],
+      "location": [
+        -675.181,
+        -816.432,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -63.688,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "point_011",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        150.863,
+        -448.621,
+        138.15,
+        0.0,
+        51.456,
+        -0.0
+      ],
+      "location": [
+        150.863,
+        -448.621,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        51.456,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "Hospital Bed",
+      "type": "object",
+      "note": "Hospital Bed",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        32.549,
+        -1720.44,
+        138.15,
+        0.0,
+        162.689,
+        -0.0
+      ],
+      "location": [
+        32.549,
+        -1720.44,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        162.689,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "office",
+      "type": "entrance",
+      "note": "at the office entrance",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -108.841,
+        -2280.989,
+        138.15,
+        0.0,
+        151.57,
+        -0.0
+      ],
+      "location": [
+        -108.841,
+        -2280.989,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        151.57,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "npc at the end of the corridor",
+      "type": "npc_spawn",
+      "note": "npc at the end of the corridor",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -22.979,
+        -3041.221,
+        138.15,
+        0.0,
+        -80.634,
+        0.0
+      ],
+      "location": [
+        -22.979,
+        -3041.221,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -80.634,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "Fire Extinguisher",
+      "type": "object",
+      "note": "Fire Extinguisher",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        17.741,
+        -3324.492,
+        138.15,
+        0.0,
+        -144.306,
+        0.0
+      ],
+      "location": [
+        17.741,
+        -3324.492,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        -144.306,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "Hospital Bed-2",
+      "type": "object",
+      "note": "Hospital Bed-2",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        17.741,
+        -3324.492,
+        138.15,
+        0.0,
+        27.692,
+        -0.0
+      ],
+      "location": [
+        17.741,
+        -3324.492,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        27.692,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "Mop",
+      "type": "object",
+      "note": "Mop",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        56.711,
+        -3153.998,
+        138.15,
+        0.0,
+        84.158,
+        -0.0
+      ],
+      "location": [
+        56.711,
+        -3153.998,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        84.158,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "Hospital Bed-3",
+      "type": "object",
+      "note": "Hospital Bed-3",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        19.21,
+        -2718.072,
+        138.15,
+        0.0,
+        139.711,
+        -0.0
+      ],
+      "location": [
+        19.21,
+        -2718.072,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        139.711,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "Hospital Bed-4",
+      "type": "object",
+      "note": "Hospital Bed-4",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        23.039,
+        -2260.744,
+        138.15,
+        0.0,
+        149.432,
+        -0.0
+      ],
+      "location": [
+        23.039,
+        -2260.744,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        149.432,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "Fire Extinguisher-2",
+      "type": "object",
+      "note": "Fire Extinguisher-2",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -42.172,
+        -672.498,
+        138.15,
+        0.0,
+        134.175,
+        -0.0
+      ],
+      "location": [
+        -42.172,
+        -672.498,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        134.175,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-Hospital-MixedColor-v0",
+      "location": [
+        -3751.8959999999997,
+        -6324.492,
+        138.15
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -3751.8959999999997,
+        -6324.492,
+        138.15,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

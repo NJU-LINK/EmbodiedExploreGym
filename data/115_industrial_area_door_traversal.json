@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Door traversal task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "115_industrial_area_door_traversal",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 13,
+      "description": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "115_industrial_area_door_traversal",
+      "setting_id": "115_industrial_area_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_navigation",
+        "door_traversal",
+        "npc_dialogue",
+        "ordered_region_stages"
+      ],
+      "language": "From the recessed area in front of the door where you are, walk toward the windows to the cross corridor. Facing this row of windows, walk right to near the end of the corridor and pass through the metal door with a glass pane on the side opposite the long window wall. Convey this notice to the man in the room who is wearing a dark blue sleeveless vest and a light grayish-blue long-sleeved shirt: this afternoon's routine equipment inspection has been moved to tomorrow morning, and the existing duty arrangement will remain in place this afternoon. After conveying it, exit through the same door into the corridor. When conveying the above notice to the man in the room, you must call the report_to_npc tool and fully state the notice in that call.",
+      "start": {
+        "point_name": "3rd-floor room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "notice_receiver",
+          "spawn_point": "Li Si",
+          "agent_index": 2,
+          "appearance_id": 13,
+          "role": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers",
+          "target_description": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers",
+          "knowledge": "notice_ack",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "From the recessed area in front of the door where you are, walk toward the windows to the cross corridor. Facing this row of windows, walk right to near the end of the corridor and pass through the metal door with a glass pane on the side opposite the long window wall. Convey this notice to the man in the room who is wearing a dark blue sleeveless vest and a light grayish-blue long-sleeved shirt: this afternoon's routine equipment inspection has been moved to tomorrow morning, and the existing duty arrangement will remain in place this afternoon. After conveying it, exit through the same door into the corridor. When conveying the above notice to the man in the room, you must call the report_to_npc tool and fully state the notice in that call.",
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door B door_in"
+        },
+        {
+          "type": "report",
+          "target": "notice_receiver"
+        },
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door B door_out"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "door_region_sequence",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "3rd-floor room Door B"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door B",
+                  "source_side": "outside"
+                },
+                {
+                  "type": "report",
+                  "target": "notice_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "This afternoon's routine equipment inspection has been moved to tomorrow morning, and the existing duty arrangement will remain in place this afternoon.",
+                    "acceptable_answers": [
+                      "This afternoon's routine equipment inspection has been moved to tomorrow morning, and the existing duty arrangement will remain in place this afternoon."
+                    ],
+                    "required_facts": [
+                      "This afternoon's routine equipment inspection has been moved to tomorrow morning",
+                      "The existing duty arrangement will remain in place this afternoon"
+                    ],
+                    "rubric": "All facts and the applicable time or ordering relationships must be fully expressed; synonymous wording is allowed. Omitting key facts, changing the time period, or reversing the order does not pass."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door B",
+                  "source_side": "inside"
+                }
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

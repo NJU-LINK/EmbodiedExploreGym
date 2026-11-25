@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Museum-MixedColor-v0",
+  "source_record": "../envs/doors/doors_008.json",
+  "description": "Spatial memory return task in Museum.",
+  "task_settings": {
+    "setting_id": "163_museum_spatial_memory_return",
+    "allowed_start_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "place",
+      "npc_spawn",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 11,
+      "description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "163_museum_spatial_memory_return",
+      "setting_id": "163_museum_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_route_following",
+        "junction_grounding",
+        "npc_interaction",
+        "contextual_spatial_memory",
+        "reverse_route_execution"
+      ],
+      "language": "First, from where you are, clearly observe the positions of yourself, the large sunflower painting on the end wall, and the nearby round pillar and seat. Turn toward the other end of the long gallery, where the main Stairs have yellow banners hanging on both sides, and walk along the right side of the benches in the middle of the gallery. When you reach the open area directly opposite the 2 black-and-white portraits hanging side by side on the painting wall to your left, stop and look around; then continue along the right side of the benches ahead and stop to inspect before reaching the group of round pillars ahead on your right. Stay on the side of the pillar bases closer to the center of the corridor, walk to the front of the lowest step of the main Stairs, and stop to observe. While facing the ascending steps, turn left, stop beside the closed door beneath the green exit sign, and ask the Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers about the next instructions.",
+      "start": {
+        "point_name": "1st-floor exhibition hall_1"
+      },
+      "environment_setup": {
+        "num_agents": 3,
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_instruction_staff",
+          "agent_index": 2,
+          "spawn_point": "emergency exit 2",
+          "appearance_id": 11,
+          "role": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "target_description": "Male Figure Wearing a White Long-Sleeved Shirt and Dark Trousers",
+          "knowledge": "fixed_return_instruction",
+          "dialogue": {
+            "on_interact": "Please return along the same route you just took to the location where you initially started this time, and stop there to finish; there is no need to come back and report to me."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "1st-floor exhibition hall_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "exhibition hall"
+        },
+        {
+          "type": "observe",
+          "target": "exhibition hall"
+        },
+        {
+          "type": "goto_point",
+          "target": "Pillar 3_1"
+        },
+        {
+          "type": "observe",
+          "target": "Pillar 3_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "Stairs"
+        },
+        {
+          "type": "observe",
+          "target": "Stairs"
+        },
+        {
+          "type": "goto_point",
+          "target": "emergency exit 2"
+        },
+        {
+          "type": "observe",
+          "target": "emergency exit 2"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_instruction_staff"
+        },
+        {
+          "type": "goto_point",
+          "target": "Stairs"
+        },
+        {
+          "type": "goto_point",
+          "target": "Pillar 3_1"
+        },
+        {
+          "type": "goto_point",
+          "target": "exhibition hall"
+        },
+        {
+          "type": "goto_point",
+          "target": "1st-floor exhibition hall_1"
+        },
+        {
+          "type": "observe",
+          "target": "1st-floor exhibition hall_1"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "1st-floor exhibition hall_1",
+                  "location": [
+                    -919.151,
+                    2.746,
+                    -611.725
+                  ]
+                },
+                {
+                  "point_name": "exhibition hall",
+                  "location": [
+                    138.652,
+                    -54.54,
+                    -611.725
+                  ]
+                },
+                {
+                  "point_name": "Pillar 3_1",
+                  "location": [
+                    937.528,
+                    78.016,
+                    -611.725
+                  ]
+                },
+                {
+                  "point_name": "Stairs",
+                  "location": [
+                    2298.829,
+                    -256.522,
+                    -610.79
+                  ]
+                },
+                {
+                  "point_name": "emergency exit 2",
+                  "location": [
+                    2253.02,
+                    -453.274,
+                    -610.611
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 30,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_instruction_staff",
+              "npc_location": [
+                2253.02,
+                -453.274,
+                -610.611
+              ],
+              "interaction_radius_cm": 160
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_008.json"
+}

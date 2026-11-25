@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-IndustrialArea-MixedColor-v0",
+  "source_record": "../envs/doors/doors_006.json",
+  "description": "Door traversal task in Industrial Area.",
+  "task_settings": {
+    "setting_id": "116_industrial_area_door_traversal",
+    "allowed_start_point_types": [
+      "room_center"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "room_center",
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 13,
+      "description": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers"
+    },
+    {
+      "appearance_id": 16,
+      "description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "116_industrial_area_door_traversal",
+      "setting_id": "116_industrial_area_door_traversal",
+      "task_family": "door_traversal",
+      "difficulty": "high",
+      "scene_count": 1,
+      "npc_count": 2,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "local_visual_navigation",
+        "door_traversal",
+        "npc_dialogue",
+        "ordered_region_stages"
+      ],
+      "language": "From the recessed area in front of the door where you are, walk toward the windows to the cross corridor. Facing this row of windows, first walk left to near the end of the corridor and pass through the metal door with a glass pane on the side opposite the long window wall. Ask the man in the room who is wearing a black brimmed cap and a black high-necked long-sleeved top about the order of the next inspection and the recording method. Then exit through the original door, walk along this window-side corridor to the other end, and pass through the metal door with a glass pane that is likewise opposite the long window wall and near the far end. Fully relay the inspection order and recording method you just learned to the man in the room who is wearing a dark blue sleeveless vest and a light grayish-blue long-sleeved shirt. After relaying the information, exit through the second door into the corridor. When relaying the inspection information to the man in the second room, you must call the report_to_npc tool and fully state the inspection order and recording method in that call.",
+      "start": {
+        "point_name": "3rd-floor room"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 4,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "inspection_source",
+          "spawn_point": "center of the 3rd-floor room",
+          "agent_index": 2,
+          "appearance_id": 16,
+          "role": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "target_description": "man wearing a black brimmed hat, a black turtleneck long-sleeved top, and dark trousers",
+          "knowledge": "inspection_briefing",
+          "dialogue": {
+            "on_interact": "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form."
+          }
+        },
+        {
+          "alias": "inspection_receiver",
+          "spawn_point": "Li Si",
+          "agent_index": 3,
+          "appearance_id": 13,
+          "role": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers",
+          "target_description": "A male wearing a dark blue sleeveless vest, a light gray-blue long-sleeved shirt, and dark trousers",
+          "knowledge": "inspection_ack",
+          "dialogue": {
+            "on_interact": "I heard your explanation, thank you."
+          }
+        }
+      ],
+      "agent_input": {
+        "language": "From the recessed area in front of the door where you are, walk toward the windows to the cross corridor. Facing this row of windows, first walk left to near the end of the corridor and pass through the metal door with a glass pane on the side opposite the long window wall. Ask the man in the room who is wearing a black brimmed cap and a black high-necked long-sleeved top about the order of the next inspection and the recording method. Then exit through the original door, walk along this window-side corridor to the other end, and pass through the metal door with a glass pane that is likewise opposite the long window wall and near the far end. Fully relay the inspection order and recording method you just learned to the man in the room who is wearing a dark blue sleeveless vest and a light grayish-blue long-sleeved shirt. After relaying the information, exit through the second door into the corridor. When relaying the inspection information to the man in the second room, you must call the report_to_npc tool and fully state the inspection order and recording method in that call.",
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door A door_in"
+        },
+        {
+          "type": "ask_npc",
+          "target": "inspection_source"
+        },
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door A door_out"
+        },
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door B door_in"
+        },
+        {
+          "type": "report",
+          "target": "inspection_receiver"
+        },
+        {
+          "type": "goto_region",
+          "target": "3rd-floor room Door B door_out"
+        }
+      ],
+      "evaluator": {
+        "profile": "door_traversal_v1",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "door_region_sequence",
+            "check": {
+              "type": "door_crossing",
+              "required_pair_ids": [
+                "3rd-floor room Door A",
+                "3rd-floor room Door B"
+              ],
+              "steps": [
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door A",
+                  "source_side": "outside"
+                },
+                {
+                  "type": "ask_npc",
+                  "target": "inspection_source",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form.",
+                    "acceptable_answers": [
+                      "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form."
+                    ],
+                    "required_facts": [
+                      "First check the position of the valve on the wall",
+                      "Then record the control cabinet indicator light",
+                      "Put both records on the same form"
+                    ],
+                    "rubric": "All facts and the applicable time or ordering relationships must be fully expressed; synonymous wording is allowed. Omitting key facts, changing the time period, or reversing the order does not pass."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door A",
+                  "source_side": "inside"
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door B",
+                  "source_side": "outside"
+                },
+                {
+                  "type": "report",
+                  "target": "inspection_receiver",
+                  "semantic": {
+                    "type": "answer_semantic",
+                    "expected_answer": "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form.",
+                    "acceptable_answers": [
+                      "For the next inspection, first check the position of the valve on the wall, then record the control cabinet indicator light; put both records on the same form."
+                    ],
+                    "required_facts": [
+                      "First check the position of the valve on the wall",
+                      "Then record the control cabinet indicator light",
+                      "Put both records on the same form"
+                    ],
+                    "rubric": "All facts and the applicable time or ordering relationships must be fully expressed; synonymous wording is allowed. Omitting key facts, changing the time period, or reversing the order does not pass."
+                  }
+                },
+                {
+                  "type": "cross_door",
+                  "pair_id": "3rd-floor room Door B",
+                  "source_side": "inside"
+                }
+              ]
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_006.json"
+}

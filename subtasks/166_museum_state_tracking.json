@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "task_id": "166_museum_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "museum",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/166_museum_state_tracking.json",
+    "task_sha256": "f53f9d5ce0ee0bbf20623d381b7e6771a769c6efb8ee63d9e39b3cd2620fa0ef"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_1",
+      "parameters": {
+        "target": "NPC_1",
+        "expected_response": "My project is the figure sculpture on the raised platform in front of the window on the stair turning landing. Record whether it depicts the person's full body or only the head, shoulders, and chest; then record the main color tone of the statue itself. Please label this set of facts \"raised platform in front of the window on the turning landing,\" and do not count the pedestal's color as the color of the statue itself."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_2",
+      "parameters": {
+        "target": "NPC_2",
+        "expected_response": "My project is the small figure sculptures on the railing end posts where the upper gallery meets the Stairs. Record whether they depict the person's full body or only the head, shoulders, and chest; then record the main color tone of the figures themselves. In the final response, list them separately from the one on the raised platform in front of the window, and do not treat the post bases as parts of the figures' bodies."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The sculpture on the raised platform in front of the window on the stair turning landing is a full-body standing figure. The body of the full-body statue on the same raised platform in front of the window is primarily deep black/black.",
+      "parameters": {
+        "required_facts": [
+          "The sculpture on the raised platform in front of the window on the stair turning landing is a full-body standing figure.",
+          "The body of the full-body statue on the same raised platform in front of the window is primarily deep black/black."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The small figure on the railing end post at the upper gallery entrance is a head-shoulders-and-chest bust/half-length figure, not a full-body figure. The body of the figure on the same upper-level railing end post is primarily light gray/grayish white.",
+      "parameters": {
+        "required_facts": [
+          "The small figure on the railing end post at the upper gallery entrance is a head-shoulders-and-chest bust/half-length figure, not a full-body figure.",
+          "The body of the figure on the same upper-level railing end post is primarily light gray/grayish white."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: sculpture",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "sculpture",
+        "location": [
+          3337.737,
+          -0.457,
+          -240.512
+        ],
+        "point_aliases": [
+          "sculpture"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Stairs 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Stairs 1",
+        "location": [
+          2337.823,
+          -492.869,
+          99.862
+        ],
+        "point_aliases": [
+          "Stairs 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-ForestGasStation-MixedColor-v0",
+  "source_record": "../envs/records/records_030.json",
+  "description": "Comparative selection task in Forest Gas Station.",
+  "task_settings": {
+    "setting_id": "044_forest_gas_station_comparative_selection",
+    "allowed_start_point_types": [
+      "entrance",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn"
+    ]
+  },
+  "npc_appearance_catalog": [],
+  "tasks": [
+    {
+      "task_id": "044_forest_gas_station_comparative_selection",
+      "setting_id": "044_forest_gas_station_comparative_selection",
+      "task_family": "comparative_selection",
+      "difficulty": "hard",
+      "scene_count": 1,
+      "npc_count": 0,
+      "requires_dialogue": false,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "visual_observation",
+        "cross_location_comparison",
+        "attribute_binding",
+        "rule_priority",
+        "semantic_reporting"
+      ],
+      "language": "Compare the three entrance/exit candidates: the Auto Repair Workshop storefront, the Cafe storefront, and the Entrance A vehicular entrance. In the first stage, first check whether each entrance/exit is currently blocked by an obvious physical door panel or rolling shutter; only blocked candidates proceed to the second stage. If multiple candidates remain, then compare whether the opening or approach passageway clearly reaches a width suitable for vehicle passage, with those that do taking priority. The final answer must identify the selected entrance/exit, list the candidates retained in the first stage and the decisive facts from the second stage, and explain the key reason each unselected candidate was eliminated. Judge only from large-scale structures; do not read text or rely on subtle colors.",
+      "start": {
+        "point_name": "Auto Repair Workshop"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 2,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [],
+      "agent_input": {
+        "instruction": "Inspect the three candidate public entrances and exits, bind the two attributes of obstruction status and vehicle scale to each candidate, and then choose according to priority.",
+        "semantic_map": {
+          "points": [
+            {
+              "name": "Auto Repair Workshop",
+              "type": "place",
+              "description": "Observation area at the Auto Repair Workshop storefront."
+            },
+            {
+              "name": "Cafe",
+              "type": "place",
+              "description": "Cafe storefront observation area."
+            },
+            {
+              "name": "Entrance A",
+              "type": "entrance",
+              "description": "Vehicular entrance candidate."
+            }
+          ]
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "Physical Obstruction and Opening Dimensions of the Auto Repair Workshop Storefront"
+        },
+        {
+          "type": "observe",
+          "target": "physical obstruction and opening dimensions of the Cafe storefront"
+        },
+        {
+          "type": "observe",
+          "target": "physical obstruction and approach passage dimensions at the Entrance A entrance"
+        },
+        {
+          "type": "report",
+          "target": "Report the unique entrance and exit and two exclusion reasons according to the two-tier rules"
+        }
+      ],
+      "evaluator": {
+        "profile": "comparative_selection_v1",
+        "aggregation": "final_goal_only",
+        "evaluation_units": [],
+        "final_goal": {
+          "type": "answer_semantic",
+          "expected_answer": "Select the Auto Repair Workshop storefront. In the first-stage comparison, both the Auto Repair Workshop storefront and the Cafe storefront have obvious physical door panels or roller shutters blocking them, while Entrance A does not, so the first two proceed to the second stage. In the second-stage comparison, the opening of the Auto Repair Workshop storefront is clearly wide enough for vehicles to pass, while the Cafe storefront is not, so the Auto Repair Workshop storefront wins. The Cafe storefront is not selected because it fails the secondary rule, and Entrance A is not selected because it fails the primary rule.",
+          "acceptable_answers": [
+            "Select the Auto Repair Workshop storefront; the primary filter for physical door panels or roller shutters retains the Auto Repair Workshop and Cafe while eliminating Entrance A, and the Auto Repair Workshop then wins based on its vehicle-passage width.",
+            "The final answer is the Auto Repair Workshop storefront. Both it and Cafe are blocked by physical door panels, while Entrance A is not blocked; among them, only the Auto Repair Workshop storefront is clearly vehicle-scale."
+          ],
+          "required_facts": [
+            "The winner is the Auto Repair Workshop storefront.",
+            "The primary rule is to first compare whether there is an obvious physical door panel or roller shutter blocking the way.",
+            "The Auto Repair Workshop storefront and the Cafe storefront pass the primary rule; Entrance A does not pass.",
+            "The secondary rule is to compare whether the opening or access passage is clearly wide enough for vehicles to pass.",
+            "The Auto Repair Workshop storefront satisfies the secondary rule, while the Cafe storefront does not.",
+            "Clearly provide the respective key exclusion reasons for the Cafe frontage and Entrance A"
+          ],
+          "forbidden_facts": [
+            "Describe Entrance A as blocked by a physical door panel or roller shutter",
+            "Describe the Cafe frontage as the winner under the vehicle-width rule",
+            "Use sign text or subtle colors instead of comparing large-scale structures."
+          ],
+          "rubric": "You must verify all of the following together: the entrance/exit identity, the first-level exclusion screening, the second-level vehicle-scale tiebreaker, and the two rejected options. Reporting only the Auto Repair Workshop, omitting a comparison level, swapping the scale bindings of the Cafe and the Auto Repair Workshop, or reversing the rule priority will all fail; synonymous wording is allowed."
+        }
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_003.json"
+}

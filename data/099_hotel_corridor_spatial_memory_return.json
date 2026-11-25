@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "env_id": "UnrealTrack-Hotel_Corridor-MixedColor-v0",
+  "source_record": "../envs/doors/doors_005.json",
+  "description": "Spatial memory return task in Hotel Corridor.",
+  "task_settings": {
+    "setting_id": "099_hotel_corridor_spatial_memory_return",
+    "allowed_start_point_types": [
+      "room_center",
+      "npc_spawn",
+      "place"
+    ],
+    "allowed_npc_spawn_point_types": [
+      "npc_spawn",
+      "place",
+      "room_center"
+    ]
+  },
+  "npc_appearance_catalog": [
+    {
+      "appearance_id": 1,
+      "description": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "099_hotel_corridor_spatial_memory_return",
+      "setting_id": "099_hotel_corridor_spatial_memory_return",
+      "task_family": "spatial_memory_return",
+      "difficulty": "medium",
+      "scene_count": 1,
+      "npc_count": 1,
+      "requires_dialogue": true,
+      "requires_dynamic_instruction": false,
+      "required_capabilities": [
+        "guided_local_navigation",
+        "route_memory",
+        "reverse_route_execution",
+        "npc_interaction"
+      ],
+      "language": "First stop at the starting position and look around. Face the red-carpeted corridor opposite the elevator that leads to the guest rooms between two potted plants, walk to the opening, and stop to observe near the tipped-over garbage bin there. Proceed along the corridor. When passing the food cart tipped over on the floor, stop and look on the empty carpet beside it, avoiding the scattered tableware. Continue to the black garbage bag beside door 303 and stop to observe, then go to the Tea Tray on the floor beside the room door ahead and stop to look; when passing the open door of room 302, remain in the main corridor. Follow the red carpet to the passage beside the food cart near door 308 and stop to observe. Then continue along the main passage, passing the gold luggage cart opposite that is loaded with luggage, and walk to the center of the rest area that has sofas on both sides and a hanging 3F sign, where you should stop and look. Turn left into the recessed rest area on the side with the empty gold luggage cart. In front of the closed double doors, find the man with short hair and sunglasses, wearing a dark top with rolled-up sleeves, light khaki trousers, and black gloves. After approaching him, stop to observe first, then ask about the next arrangements.",
+      "start": {
+        "point_name": "npc2_2"
+      },
+      "environment_setup": {
+        "controlled_agent": 0,
+        "ego_agent_index": 1,
+        "num_agents": 3,
+        "dummy_agent_point": "controlled_dummy_corner"
+      },
+      "npc_setup": [
+        {
+          "alias": "return_instruction_staff",
+          "agent_index": 2,
+          "spawn_point": "npc2_1",
+          "appearance_id": 1,
+          "role": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves.",
+          "target_description": "A male with short hair, wearing sunglasses, a dark top with rolled-up sleeves, light khaki trousers, and black gloves.",
+          "knowledge": {
+            "instruction": "Next, follow the same route you just took in reverse and return to the location where you initially started this task, then stop there. Once you arrive, you may end the task; you do not need to come back to find me."
+          },
+          "dialogue": {
+            "on_interact": "Next, follow the same route you just took in reverse and return to the location where you initially started this task, then stop there. Once you arrive, you may end the task; you do not need to come back to find me."
+          }
+        }
+      ],
+      "agent_input": {
+        "semantic_map": {
+          "points": []
+        }
+      },
+      "subtasks": [
+        {
+          "type": "observe",
+          "target": "npc2_2"
+        },
+        {
+          "type": "goto_region",
+          "target": "npc2_1"
+        },
+        {
+          "type": "ask_npc",
+          "target": "return_instruction_staff"
+        },
+        {
+          "type": "goto_point",
+          "target": "npc2_2"
+        }
+      ],
+      "evaluator": {
+        "profile": "spatial_memory_return_v2",
+        "aggregation": "all_units",
+        "evaluation_units": [
+          {
+            "id": "walk_ask_reverse_return",
+            "check": {
+              "type": "route_return",
+              "route_points": [
+                {
+                  "point_name": "npc2_2",
+                  "location": [
+                    201.138,
+                    -1864.954,
+                    101.603
+                  ]
+                },
+                {
+                  "point_name": "garbage enclosure",
+                  "location": [
+                    31.994,
+                    -1445.396,
+                    100.166
+                  ]
+                },
+                {
+                  "point_name": "food cart 3",
+                  "location": [
+                    38.559,
+                    -1023.002,
+                    99.838
+                  ]
+                },
+                {
+                  "point_name": "black garbage bag",
+                  "location": [
+                    81.245,
+                    -659.395,
+                    99.838
+                  ]
+                },
+                {
+                  "point_name": "Tea Tray",
+                  "location": [
+                    23.871,
+                    -393.98,
+                    100.228
+                  ]
+                },
+                {
+                  "point_name": "food cart 1",
+                  "location": [
+                    89.783,
+                    104.583,
+                    99.892
+                  ]
+                },
+                {
+                  "point_name": "rest area",
+                  "location": [
+                    30.329,
+                    1375.266,
+                    99.838
+                  ]
+                },
+                {
+                  "point_name": "npc2_1",
+                  "location": [
+                    238.24,
+                    1475.376,
+                    99.275
+                  ]
+                }
+              ],
+              "height_tolerance_cm": 40,
+              "arrival_radius_cm": 200,
+              "npc_target": "return_instruction_staff",
+              "npc_location": [
+                238.24,
+                1475.376,
+                99.275
+              ],
+              "interaction_radius_cm": 150
+            }
+          }
+        ],
+        "final_goal": {}
+      },
+      "hidden_oracle_fields": [
+        "start.point_name",
+        "environment_setup",
+        "npc_setup",
+        "subtasks",
+        "evaluator"
+      ]
+    }
+  ],
+  "door_teleport_config": "../envs/doors/doors_005.json"
+}

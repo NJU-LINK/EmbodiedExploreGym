@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "task_id": "019_command_center_state_tracking",
+  "task_type": "state_tracking",
+  "scene": "command_center",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/019_command_center_state_tracking.json",
+    "task_sha256": "a853cc99ec3e4ccaed2914eb53acc60423d38733be85c66dc21bc40390d96b63"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_ROOM1_LIST",
+      "parameters": {
+        "target": "NPC_ROOM1_LIST",
+        "expected_response": "My checklist is beside the set of freestanding computer screens facing the angled window in the middle of the single-level Control room 1. Record whether the screen shows a dark display or a discernible image, the main color of the adjacent tower computer and the color of its thin decorative strip, and then record the main color of the swivel-chair cushion in front of the embedded control console in the same area. Save the computer screen, tower computer, and swivel chair as separate entries. The bald man in Control room 2, wearing a yellow-brown long-sleeved top and blue trousers, has another checklist."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "A",
+      "title": "Obtain the fixed checklist from NPC_ROOM2_LIST",
+      "parameters": {
+        "target": "NPC_ROOM2_LIST",
+        "expected_response": "My checklist is in Control room 2. Examine the curved console near the entrance to the short corridor connecting the two rooms, and separately record the primary color of the console's exterior cladding, the primary color of the lower work surface on its inner side, and the color and structure of the backrests on the row of swivel chairs inside. Include these workstation features together with the other checklist in the final answer, indicating the room to which each belongs."
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: The freestanding computer screens in Control room 1 facing the slanted windows: the screens are black or very dark, with no discernible displayed image; do not infer equipment failure from this.",
+      "parameters": {
+        "required_facts": [
+          "The freestanding computer screens in Control room 1 facing the slanted windows: the screens are black or very dark, with no discernible displayed image; do not infer equipment failure from this."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "B",
+      "title": "Reported facts: The upright computer towers beside these computers in Control room 1: black or dark-colored cases with narrow red accent strips.",
+      "parameters": {
+        "required_facts": [
+          "The upright computer towers beside these computers in Control room 1: black or dark-colored cases with narrow red accent strips."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u05",
+      "unit_type": "B",
+      "title": "Reported facts: The swivel chairs in front of the built-in console in the same area of Control room 1: the cushions are blue, dark blue, or blue-violet.",
+      "parameters": {
+        "required_facts": [
+          "The swivel chairs in front of the built-in console in the same area of Control room 1: the cushions are blue, dark blue, or blue-violet."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "B",
+      "title": "Reported facts: The exterior cladding of the curved console near the entrance in Control room 2: brown or wood-colored. The lower work surface on the inner side of that curved console in Control room 2: light gray or gray-white.",
+      "parameters": {
+        "required_facts": [
+          "The exterior cladding of the curved console near the entrance in Control room 2: brown or wood-colored.",
+          "The lower work surface on the inner side of that curved console in Control room 2: light gray or gray-white."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "u07",
+      "unit_type": "B",
+      "title": "Reported facts: The row of swivel chairs inside that curved console in Control room 2: dark gray or black, with mesh or openwork mesh-hole backrests.",
+      "parameters": {
+        "required_facts": [
+          "The row of swivel chairs inside that curved console in Control room 2: dark gray or black, with mesh or openwork mesh-hole backrests."
+        ],
+        "final_evidence_source": {
+          "channel": "answer"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: desktop computer 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "desktop computer 1",
+        "location": [
+          -474.276,
+          165.243,
+          98.15
+        ],
+        "point_aliases": [
+          "desktop computer 1",
+          "desktop computer 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: desktop computers 2 and 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "desktop computers 2 and 3",
+        "location": [
+          -422.595,
+          138.232,
+          98.15
+        ],
+        "point_aliases": [
+          "desktop computers 2 and 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: office area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "office area",
+        "location": [
+          -2012.989,
+          -93.675,
+          98.15
+        ],
+        "point_aliases": [
+          "office area",
+          "office area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

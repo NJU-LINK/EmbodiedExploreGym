@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "task_id": "082_hotel_corridor_conditional_instruction",
+  "task_type": "conditional_instruction",
+  "scene": "hotel_corridor",
+  "visibility": "evaluator_only_do_not_feed_to_agent",
+  "source": {
+    "snapshot": "../data/082_hotel_corridor_conditional_instruction.json",
+    "task_sha256": "8449403ea601db22b9f3f6bf16eeb7c02383dfa42ad7bd9e09c29350e5afa1db"
+  },
+  "milestones": [
+    {
+      "id": "u01",
+      "unit_type": "A",
+      "title": "Obtain the inspection order, combination rules, and routing instructions",
+      "parameters": {
+        "target": "c2_rule_issuer",
+        "expected_response": "Check the following two things in order: A, whether food cart 3 beside Room 302 has completely tipped over onto the corridor floor; B, whether the garbage enclosure encountered after entering the corridor from the elevator area has also tipped over onto the floor. If exactly one of A and B is true, report to the man at the Elevator Entrance who has fluffy short hair, wears sunglasses, a dark red short-sleeved shirt, and light-colored trousers. If both are true or neither is true, report to the woman in the third-floor central rest area who has short hair, wears a dark patterned neck scarf, and a white half-sleeved top. Report exactly once and only to the person corresponding to the condition, and state the results of A and B and the XOR conclusion."
+      }
+    },
+    {
+      "id": "u02",
+      "unit_type": "B",
+      "title": "Reported facts: Fact A: food cart 3 beside Room 302 has tipped over completely onto the corridor floor.",
+      "parameters": {
+        "required_facts": [
+          "Fact A: food cart 3 beside Room 302 has tipped over completely onto the corridor floor."
+        ],
+        "observation_target": "food cart 3",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c2_receiver_xor_false"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "unit_type": "B",
+      "title": "Reported facts: Fact B: the garbage enclosure near the elevator lobby has also tipped over onto the floor.",
+      "parameters": {
+        "required_facts": [
+          "Fact B: the garbage enclosure near the elevator lobby has also tipped over onto the floor."
+        ],
+        "observation_target": "garbage enclosure",
+        "final_evidence_source": {
+          "channel": "report_to_npc",
+          "target": "c2_receiver_xor_false"
+        }
+      }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: food cart 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 3",
+        "location": [
+          38.559,
+          -1023.002,
+          99.838
+        ],
+        "point_aliases": [
+          "food cart 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: garbage enclosure",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "garbage enclosure",
+        "location": [
+          31.994,
+          -1445.396,
+          100.166
+        ],
+        "point_aliases": [
+          "garbage enclosure"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,2360 @@
+{
+  "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+  "agent_category": "player",
+  "num_agents": 2,
+  "controlled_agent": 0,
+  "ego_agent_index": 0,
+  "points": [
+    {
+      "id": 1,
+      "name": "Road A_1",
+      "type": "place",
+      "note": "Main Road A intersection",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -150543.089,
+        -112725.451,
+        4923.051,
+        0.0,
+        156.44,
+        -0.0
+      ],
+      "location": [
+        -150543.089,
+        -112725.451,
+        4923.051
+      ],
+      "rotation": [
+        0.0,
+        156.44,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 2,
+      "name": "Road A_2",
+      "type": "place",
+      "note": "Main Road A",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -151554.238,
+        -112378.288,
+        4915.369,
+        0.0,
+        152.44,
+        -0.0
+      ],
+      "location": [
+        -151554.238,
+        -112378.288,
+        4915.369
+      ],
+      "rotation": [
+        0.0,
+        152.44,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 3,
+      "name": "junction at the boundary between Road A and Road B",
+      "type": "place",
+      "note": "intersection where Main Road A and Main Road B meet",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154205.141,
+        -112112.839,
+        4895.332,
+        0.0,
+        -101.391,
+        0.0
+      ],
+      "location": [
+        -154205.141,
+        -112112.839,
+        4895.332
+      ],
+      "rotation": [
+        0.0,
+        -101.391,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 4,
+      "name": "House A",
+      "type": "point",
+      "note": "House A",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154950.428,
+        -110854.551,
+        4860.264,
+        0.0,
+        80.629,
+        -0.0
+      ],
+      "location": [
+        -154950.428,
+        -110854.551,
+        4860.264
+      ],
+      "rotation": [
+        0.0,
+        80.629,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 5,
+      "name": "npc A",
+      "type": "npc_spawn",
+      "note": "NPC A placement point.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155037.747,
+        -111383.684,
+        4888.283,
+        0.0,
+        80.629,
+        -0.0
+      ],
+      "location": [
+        -155037.747,
+        -111383.684,
+        4888.283
+      ],
+      "rotation": [
+        0.0,
+        80.629,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 6,
+      "name": "Road A_3",
+      "type": "place",
+      "note": "Main Road A",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -157156.939,
+        -112030.669,
+        4872.803,
+        0.0,
+        -167.128,
+        0.0
+      ],
+      "location": [
+        -157156.939,
+        -112030.669,
+        4872.803
+      ],
+      "rotation": [
+        0.0,
+        -167.128,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 7,
+      "name": "Road A_4",
+      "type": "place",
+      "note": "Main Road A",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -159992.052,
+        -112323.599,
+        4850.997,
+        0.0,
+        41.47,
+        -0.0
+      ],
+      "location": [
+        -159992.052,
+        -112323.599,
+        4850.997
+      ],
+      "rotation": [
+        0.0,
+        41.47,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 8,
+      "name": "Road B_1",
+      "type": "place",
+      "note": "Main Road B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154453.31,
+        -112886.602,
+        4857.274,
+        0.0,
+        -93.677,
+        0.0
+      ],
+      "location": [
+        -154453.31,
+        -112886.602,
+        4857.274
+      ],
+      "rotation": [
+        0.0,
+        -93.677,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 9,
+      "name": "House B yard gate",
+      "type": "entrance",
+      "note": "The gate into the House B yard",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153985.827,
+        -113472.402,
+        4896.007,
+        0.0,
+        5.05,
+        -0.0
+      ],
+      "location": [
+        -153985.827,
+        -113472.402,
+        4896.007
+      ],
+      "rotation": [
+        0.0,
+        5.05,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 10,
+      "name": "House B yard",
+      "type": "place",
+      "note": "center of House B yard",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152494.067,
+        -113607.794,
+        4919.58,
+        0.0,
+        -28.104,
+        0.0
+      ],
+      "location": [
+        -152494.067,
+        -113607.794,
+        4919.58
+      ],
+      "rotation": [
+        0.0,
+        -28.104,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 11,
+      "name": "NPC B",
+      "type": "npc_spawn",
+      "note": "NPC B placement point, described as under the tree in the House B yard.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152195.749,
+        -113317.947,
+        4926.634,
+        0.0,
+        143.561,
+        -0.0
+      ],
+      "location": [
+        -152195.749,
+        -113317.947,
+        4926.634
+      ],
+      "rotation": [
+        0.0,
+        143.561,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 12,
+      "name": "House B",
+      "type": "point",
+      "note": "Building B, cannot be entered",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153405.845,
+        -113568.904,
+        4904.287,
+        0.0,
+        -68.624,
+        0.0
+      ],
+      "location": [
+        -153405.845,
+        -113568.904,
+        4904.287
+      ],
+      "rotation": [
+        0.0,
+        -68.624,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 13,
+      "name": "House C",
+      "type": "point",
+      "note": "House C cannot be entered",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155137.716,
+        -114418.129,
+        4882.446,
+        0.0,
+        167.654,
+        -0.0
+      ],
+      "location": [
+        -155137.716,
+        -114418.129,
+        4882.446
+      ],
+      "rotation": [
+        0.0,
+        167.654,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 14,
+      "name": "Bench A",
+      "type": "object",
+      "note": "Bench A",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154990.714,
+        -114963.819,
+        4889.651,
+        0.0,
+        161.3,
+        -0.0
+      ],
+      "location": [
+        -154990.714,
+        -114963.819,
+        4889.651
+      ],
+      "rotation": [
+        0.0,
+        161.3,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 15,
+      "name": "Bench B",
+      "type": "object",
+      "note": "Bench B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155054.01,
+        -115159.058,
+        4890.05,
+        0.0,
+        175.433,
+        -0.0
+      ],
+      "location": [
+        -155054.01,
+        -115159.058,
+        4890.05
+      ],
+      "rotation": [
+        0.0,
+        175.433,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 16,
+      "name": "convenience store door",
+      "type": "entrance",
+      "note": "door of the convenience store next to House C",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155270.012,
+        -115453.044,
+        4888.996,
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "location": [
+        -155270.012,
+        -115453.044,
+        4888.996
+      ],
+      "rotation": [
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 17,
+      "name": "NPC C convenience store owner",
+      "type": "npc_spawn",
+      "note": "Suitable for placing an NPC as the convenience-store owner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155220.299,
+        -115636.381,
+        4895.303,
+        0.0,
+        -93.27,
+        0.0
+      ],
+      "location": [
+        -155220.299,
+        -115636.381,
+        4895.303
+      ],
+      "rotation": [
+        0.0,
+        -93.27,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 18,
+      "name": "Clothes drying rack",
+      "type": "object",
+      "note": "The Clothes drying rack in the House C yard, with 3 pieces of clothing on it",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -156821.949,
+        -114754.933,
+        4879.014,
+        0.0,
+        -82.078,
+        0.0
+      ],
+      "location": [
+        -156821.949,
+        -114754.933,
+        4879.014
+      ],
+      "rotation": [
+        0.0,
+        -82.078,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 19,
+      "name": "Firewood Pile A",
+      "type": "object",
+      "note": "The firewood pile beside House C",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155983.988,
+        -115347.56,
+        4879.553,
+        0.0,
+        85.848,
+        -0.0
+      ],
+      "location": [
+        -155983.988,
+        -115347.56,
+        4879.553
+      ],
+      "rotation": [
+        0.0,
+        85.848,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 20,
+      "name": "frozen lake",
+      "type": "place",
+      "note": "The frozen lake beside House C",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -156337.075,
+        -115913.744,
+        4806.298,
+        0.0,
+        -133.901,
+        0.0
+      ],
+      "location": [
+        -156337.075,
+        -115913.744,
+        4806.298
+      ],
+      "rotation": [
+        0.0,
+        -133.901,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 21,
+      "name": "House D",
+      "type": "point",
+      "note": "House D cannot be entered",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153463.666,
+        -116587.185,
+        4917.525,
+        0.0,
+        0.492,
+        -0.0
+      ],
+      "location": [
+        -153463.666,
+        -116587.185,
+        4917.525
+      ],
+      "rotation": [
+        0.0,
+        0.492,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 22,
+      "name": "House B yard corner 1",
+      "type": "room_corner",
+      "note": "House B yard corner 1",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152964.991,
+        -115521.068,
+        4920.681,
+        0.0,
+        22.728,
+        -0.0
+      ],
+      "location": [
+        -152964.991,
+        -115521.068,
+        4920.681
+      ],
+      "rotation": [
+        0.0,
+        22.728,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 23,
+      "name": "House B yard corner 2",
+      "type": "room_corner",
+      "note": "House B yard corner 2",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153079.13,
+        -115031.24,
+        4915.26,
+        0.0,
+        38.212,
+        -0.0
+      ],
+      "location": [
+        -153079.13,
+        -115031.24,
+        4915.26
+      ],
+      "rotation": [
+        0.0,
+        38.212,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 24,
+      "name": "House B yard corner 3",
+      "type": "room_corner",
+      "note": "House B yard corner 3",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -150877.66,
+        -114989.15,
+        4977.004,
+        0.0,
+        163.064,
+        -0.0
+      ],
+      "location": [
+        -150877.66,
+        -114989.15,
+        4977.004
+      ],
+      "rotation": [
+        0.0,
+        163.064,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 25,
+      "name": "House B yard corner 4",
+      "type": "room_corner",
+      "note": "House B yard corner 4",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -151009.063,
+        -113753.966,
+        4952.088,
+        0.0,
+        167.526,
+        -0.0
+      ],
+      "location": [
+        -151009.063,
+        -113753.966,
+        4952.088
+      ],
+      "rotation": [
+        0.0,
+        167.526,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 26,
+      "name": "House B yard corner 5",
+      "type": "room_corner",
+      "note": "House B yard corner 5",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153832.284,
+        -112718.058,
+        4899.369,
+        0.0,
+        179.856,
+        -0.0
+      ],
+      "location": [
+        -153832.284,
+        -112718.058,
+        4899.369
+      ],
+      "rotation": [
+        0.0,
+        179.856,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 27,
+      "name": "Bench C",
+      "type": "object",
+      "note": "Bench C in front of House B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153708.431,
+        -114797.886,
+        4891.573,
+        0.0,
+        -1.479,
+        0.0
+      ],
+      "location": [
+        -153708.431,
+        -114797.886,
+        4891.573
+      ],
+      "rotation": [
+        0.0,
+        -1.479,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 28,
+      "name": "Bench D",
+      "type": "object",
+      "note": "Bench D in front of House B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153581.699,
+        -114901.152,
+        4905.022,
+        0.0,
+        5.988,
+        -0.0
+      ],
+      "location": [
+        -153581.699,
+        -114901.152,
+        4905.022
+      ],
+      "rotation": [
+        0.0,
+        5.988,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 29,
+      "name": "House E",
+      "type": "point",
+      "note": "House E cannot be entered; it looks like a small storeroom",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153207.758,
+        -117794.786,
+        4921.898,
+        0.0,
+        4.991,
+        -0.0
+      ],
+      "location": [
+        -153207.758,
+        -117794.786,
+        4921.898
+      ],
+      "rotation": [
+        0.0,
+        4.991,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 30,
+      "name": "House G",
+      "type": "point",
+      "note": "House G is not enterable.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153181.447,
+        -118764.825,
+        4928.735,
+        0.0,
+        -23.551,
+        0.0
+      ],
+      "location": [
+        -153181.447,
+        -118764.825,
+        4928.735
+      ],
+      "rotation": [
+        0.0,
+        -23.551,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 31,
+      "name": "mailbox A",
+      "type": "object",
+      "note": "The envelope in front of House E",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153706.563,
+        -119058.698,
+        4927.738,
+        0.0,
+        -102.784,
+        0.0
+      ],
+      "location": [
+        -153706.563,
+        -119058.698,
+        4927.738
+      ],
+      "rotation": [
+        0.0,
+        -102.784,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 32,
+      "name": "NPC D mail carrier",
+      "type": "npc_spawn",
+      "note": "Suitable for placing a mail-carrier NPC",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153847.666,
+        -119200.826,
+        4937.892,
+        0.0,
+        -35.551,
+        0.0
+      ],
+      "location": [
+        -153847.666,
+        -119200.826,
+        4937.892
+      ],
+      "rotation": [
+        0.0,
+        -35.551,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 33,
+      "name": "House F yard entrance",
+      "type": "entrance",
+      "note": "House F yard entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153056.097,
+        -119694.479,
+        4960.706,
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "location": [
+        -153056.097,
+        -119694.479,
+        4960.706
+      ],
+      "rotation": [
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 34,
+      "name": "House F small storage room entrance",
+      "type": "entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152554.062,
+        -119879.84,
+        5010.211,
+        0.0,
+        -104.634,
+        0.0
+      ],
+      "location": [
+        -152554.062,
+        -119879.84,
+        5010.211
+      ],
+      "rotation": [
+        0.0,
+        -104.634,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 35,
+      "name": "House F Room A entrance",
+      "type": "entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152474.734,
+        -120344.104,
+        5034.154,
+        0.0,
+        -84.093,
+        0.0
+      ],
+      "location": [
+        -152474.734,
+        -120344.104,
+        5034.154
+      ],
+      "rotation": [
+        0.0,
+        -84.093,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 36,
+      "name": "House F Room A corner 1",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152928.245,
+        -120431.629,
+        5029.016,
+        0.0,
+        -62.932,
+        0.0
+      ],
+      "location": [
+        -152928.245,
+        -120431.629,
+        5029.016
+      ],
+      "rotation": [
+        0.0,
+        -62.932,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 37,
+      "name": "House F Room A corner 2",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152894.556,
+        -120948.54,
+        5029.082,
+        0.0,
+        51.242,
+        -0.0
+      ],
+      "location": [
+        -152894.556,
+        -120948.54,
+        5029.082
+      ],
+      "rotation": [
+        0.0,
+        51.242,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 38,
+      "name": "House F Room A corner 3",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152445.238,
+        -120948.401,
+        5032.513,
+        0.0,
+        129.942,
+        -0.0
+      ],
+      "location": [
+        -152445.238,
+        -120948.401,
+        5032.513
+      ],
+      "rotation": [
+        0.0,
+        129.942,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 39,
+      "name": "House F Room A corner 4",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152445.322,
+        -120437.264,
+        5032.848,
+        0.0,
+        -146.033,
+        0.0
+      ],
+      "location": [
+        -152445.322,
+        -120437.264,
+        5032.848
+      ],
+      "rotation": [
+        0.0,
+        -146.033,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 40,
+      "name": "center of House F Room A",
+      "type": "room_center",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152624.592,
+        -120600.913,
+        5031.286,
+        0.0,
+        -131.1,
+        0.0
+      ],
+      "location": [
+        -152624.592,
+        -120600.913,
+        5031.286
+      ],
+      "rotation": [
+        0.0,
+        -131.1,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 41,
+      "name": "House F Room B entrance",
+      "type": "entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152366.947,
+        -120540.044,
+        5035.826,
+        0.0,
+        -18.533,
+        0.0
+      ],
+      "location": [
+        -152366.947,
+        -120540.044,
+        5035.826
+      ],
+      "rotation": [
+        0.0,
+        -18.533,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 42,
+      "name": "House F Room B corner 1",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152320.118,
+        -120948.285,
+        5033.674,
+        0.0,
+        50.809,
+        -0.0
+      ],
+      "location": [
+        -152320.118,
+        -120948.285,
+        5033.674
+      ],
+      "rotation": [
+        0.0,
+        50.809,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 43,
+      "name": "House F Room B corner 2",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -151857.161,
+        -120948.228,
+        5036.979,
+        0.0,
+        142.583,
+        -0.0
+      ],
+      "location": [
+        -151857.161,
+        -120948.228,
+        5036.979
+      ],
+      "rotation": [
+        0.0,
+        142.583,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 44,
+      "name": "House F Room B corner 3",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -151857.056,
+        -120431.351,
+        5036.945,
+        0.0,
+        -97.633,
+        0.0
+      ],
+      "location": [
+        -151857.056,
+        -120431.351,
+        5036.945
+      ],
+      "rotation": [
+        0.0,
+        -97.633,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 45,
+      "name": "House F Room B corner 4",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152320.252,
+        -120431.439,
+        5033.746,
+        0.0,
+        -52.55,
+        0.0
+      ],
+      "location": [
+        -152320.252,
+        -120431.439,
+        5033.746
+      ],
+      "rotation": [
+        0.0,
+        -52.55,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 46,
+      "name": "NPC E",
+      "type": "npc_spawn",
+      "note": "House F Room B is relatively difficult to enter, making it suitable for placing an NPC to assess address-finding ability.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152249.854,
+        -120582.192,
+        5034.006,
+        0.0,
+        -52.55,
+        0.0
+      ],
+      "location": [
+        -152249.854,
+        -120582.192,
+        5034.006
+      ],
+      "rotation": [
+        0.0,
+        -52.55,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 47,
+      "name": "logging axe A",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152265.259,
+        -119906.027,
+        4932.133,
+        0.0,
+        -27.858,
+        0.0
+      ],
+      "location": [
+        -152265.259,
+        -119906.027,
+        4932.133
+      ],
+      "rotation": [
+        0.0,
+        -27.858,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 48,
+      "name": "NPC F lumberjack",
+      "type": "npc_spawn",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152265.259,
+        -119906.027,
+        4932.133,
+        0.0,
+        -7.316,
+        0.0
+      ],
+      "location": [
+        -152265.259,
+        -119906.027,
+        4932.133
+      ],
+      "rotation": [
+        0.0,
+        -7.316,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 49,
+      "name": "Ladder A",
+      "type": "object",
+      "note": "The ladder in the House F yard.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152082.581,
+        -119498.044,
+        4958.026,
+        0.0,
+        -6.132,
+        0.0
+      ],
+      "location": [
+        -152082.581,
+        -119498.044,
+        4958.026
+      ],
+      "rotation": [
+        0.0,
+        -6.132,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 50,
+      "name": "pavilion A",
+      "type": "point",
+      "note": "The pavilion in the House F yard.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -150879.718,
+        -120419.043,
+        4991.192,
+        0.0,
+        -12.024,
+        0.0
+      ],
+      "location": [
+        -150879.718,
+        -120419.043,
+        4991.192
+      ],
+      "rotation": [
+        0.0,
+        -12.024,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 51,
+      "name": "House F yard corner 1",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -150395.684,
+        -119274.404,
+        4995.85,
+        0.0,
+        -128.991,
+        0.0
+      ],
+      "location": [
+        -150395.684,
+        -119274.404,
+        4995.85
+      ],
+      "rotation": [
+        0.0,
+        -128.991,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 52,
+      "name": "House F yard corner 2",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -150708.672,
+        -121948.669,
+        5015.629,
+        0.0,
+        148.842,
+        -0.0
+      ],
+      "location": [
+        -150708.672,
+        -121948.669,
+        5015.629
+      ],
+      "rotation": [
+        0.0,
+        148.842,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 53,
+      "name": "toilet A",
+      "type": "point",
+      "note": "The toilet in the House F yard.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -151191.603,
+        -121375.83,
+        4994.461,
+        0.0,
+        -100.983,
+        0.0
+      ],
+      "location": [
+        -151191.603,
+        -121375.83,
+        4994.461
+      ],
+      "rotation": [
+        0.0,
+        -100.983,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 54,
+      "name": "Clothes drying rack B",
+      "type": "object",
+      "note": "The Clothes drying rack in the House F yard, with 3 pieces of clothing on it.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152101.692,
+        -121330.245,
+        4967.414,
+        0.0,
+        -131.133,
+        0.0
+      ],
+      "location": [
+        -152101.692,
+        -121330.245,
+        4967.414
+      ],
+      "rotation": [
+        0.0,
+        -131.133,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 55,
+      "name": "House F yard corner 3",
+      "type": "room_corner",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152849.426,
+        -121722.557,
+        4952.25,
+        0.0,
+        42.809,
+        -0.0
+      ],
+      "location": [
+        -152849.426,
+        -121722.557,
+        4952.25
+      ],
+      "rotation": [
+        0.0,
+        42.809,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 56,
+      "name": "Car A",
+      "type": "object",
+      "note": "The vehicle in front of House G.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153579.09,
+        -120523.88,
+        4955.895,
+        0.0,
+        -102.049,
+        0.0
+      ],
+      "location": [
+        -153579.09,
+        -120523.88,
+        4955.895
+      ],
+      "rotation": [
+        0.0,
+        -102.049,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 57,
+      "name": "House H",
+      "type": "point",
+      "note": "House H has a garage that is not enterable.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152591.893,
+        -122691.481,
+        4955.869,
+        0.0,
+        -8.003,
+        0.0
+      ],
+      "location": [
+        -152591.893,
+        -122691.481,
+        4955.869
+      ],
+      "rotation": [
+        0.0,
+        -8.003,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 58,
+      "name": "House I",
+      "type": "point",
+      "note": "House I contains a vehicle.",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152898.727,
+        -123197.447,
+        4956.773,
+        0.0,
+        16.005,
+        -0.0
+      ],
+      "location": [
+        -152898.727,
+        -123197.447,
+        4956.773
+      ],
+      "rotation": [
+        0.0,
+        16.005,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 59,
+      "name": "Car B",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152898.727,
+        -123197.447,
+        4956.773,
+        0.0,
+        16.005,
+        -0.0
+      ],
+      "location": [
+        -152898.727,
+        -123197.447,
+        4956.773
+      ],
+      "rotation": [
+        0.0,
+        16.005,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 60,
+      "name": "Gasoline Drum",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152938.259,
+        -123279.454,
+        4956.735,
+        0.0,
+        -2.928,
+        0.0
+      ],
+      "location": [
+        -152938.259,
+        -123279.454,
+        4956.735
+      ],
+      "rotation": [
+        0.0,
+        -2.928,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 61,
+      "name": "Stool * 2",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152978.175,
+        -123336.951,
+        4956.218,
+        0.0,
+        55.23,
+        -0.0
+      ],
+      "location": [
+        -152978.175,
+        -123336.951,
+        4956.218
+      ],
+      "rotation": [
+        0.0,
+        55.23,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 62,
+      "name": "House J",
+      "type": "point",
+      "note": "The entrance is rather cluttered and cannot be entered",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152775.46,
+        -123673.59,
+        4955.869,
+        0.0,
+        2.68,
+        -0.0
+      ],
+      "location": [
+        -152775.46,
+        -123673.59,
+        4955.869
+      ],
+      "rotation": [
+        0.0,
+        2.68,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 63,
+      "name": "Road B_2",
+      "type": "place",
+      "note": "Main Road B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154416.874,
+        -122031.402,
+        4854.382,
+        0.0,
+        -69.737,
+        0.0
+      ],
+      "location": [
+        -154416.874,
+        -122031.402,
+        4854.382
+      ],
+      "rotation": [
+        0.0,
+        -69.737,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 64,
+      "name": "Water Tower",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -156197.69,
+        -123653.883,
+        4974.874,
+        0.0,
+        -136.97,
+        0.0
+      ],
+      "location": [
+        -156197.69,
+        -123653.883,
+        4974.874
+      ],
+      "rotation": [
+        0.0,
+        -136.97,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 65,
+      "name": "Tree",
+      "type": "object",
+      "note": "tree in the center of the frozen lake",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -158349.106,
+        -119622.229,
+        4706.184,
+        0.0,
+        159.797,
+        -0.0
+      ],
+      "location": [
+        -158349.106,
+        -119622.229,
+        4706.184
+      ],
+      "rotation": [
+        0.0,
+        159.797,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 66,
+      "name": "NPC G",
+      "type": "npc_spawn",
+      "note": "ice-fishing NPC",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -158755.716,
+        -118591.296,
+        4638.333,
+        0.0,
+        129.647,
+        -0.0
+      ],
+      "location": [
+        -158755.716,
+        -118591.296,
+        4638.333
+      ],
+      "rotation": [
+        0.0,
+        129.647,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 67,
+      "name": "Bridge",
+      "type": "object",
+      "note": "The Bridge leading to the center of the frozen lake",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -156119.192,
+        -119340.973,
+        4733.373,
+        0.0,
+        -176.869,
+        0.0
+      ],
+      "location": [
+        -156119.192,
+        -119340.973,
+        4733.373
+      ],
+      "rotation": [
+        0.0,
+        -176.869,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 68,
+      "name": "mailbox B",
+      "type": "object",
+      "note": "The mailbox in front of the garage",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153777.964,
+        -123075.659,
+        4957.018,
+        0.0,
+        -12.404,
+        0.0
+      ],
+      "location": [
+        -153777.964,
+        -123075.659,
+        4957.018
+      ],
+      "rotation": [
+        0.0,
+        -12.404,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 69,
+      "name": "Road B_3",
+      "type": "place",
+      "note": "end of Main Road B",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154728.611,
+        -127371.126,
+        5331.335,
+        0.0,
+        -98.287,
+        0.0
+      ],
+      "location": [
+        -154728.611,
+        -127371.126,
+        5331.335
+      ],
+      "rotation": [
+        0.0,
+        -98.287,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 70,
+      "name": "tire",
+      "type": "object",
+      "note": "several tires",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152970.066,
+        -123701.699,
+        4955.869,
+        0.0,
+        32.364,
+        -0.0
+      ],
+      "location": [
+        -152970.066,
+        -123701.699,
+        4955.869
+      ],
+      "rotation": [
+        0.0,
+        32.364,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 71,
+      "name": "trash 1",
+      "type": "object",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152883.945,
+        -123455.223,
+        4956.988,
+        0.0,
+        -25.511,
+        0.0
+      ],
+      "location": [
+        -152883.945,
+        -123455.223,
+        4956.988
+      ],
+      "rotation": [
+        0.0,
+        -25.511,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 72,
+      "name": "Road A_5",
+      "type": "place",
+      "note": "Main Road A intersection 2",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -163650.206,
+        -115484.799,
+        4998.641,
+        0.0,
+        56.24,
+        -0.0
+      ],
+      "location": [
+        -163650.206,
+        -115484.799,
+        4998.641
+      ],
+      "rotation": [
+        0.0,
+        56.24,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 73,
+      "name": "controlled_dummy_corner",
+      "type": "environment_setup",
+      "note": "controlled dummy parking point",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "location": [
+        -166650.206,
+        -130371.126,
+        4944.99
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        -166650.206,
+        -130371.126,
+        4944.99,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 74,
+      "name": "House B courtyard gate door_in",
+      "type": "point",
+      "note": "House B courtyard gate",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -154028.01,
+        -113490.667,
+        4895.53,
+        0.0,
+        3.462,
+        -0.0
+      ],
+      "location": [
+        -154028.01,
+        -113490.667,
+        4895.53
+      ],
+      "rotation": [
+        0.0,
+        3.462,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 75,
+      "name": "House B courtyard gate door_out",
+      "type": "point",
+      "note": "House B courtyard gate",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153856.997,
+        -113484.796,
+        4897.163,
+        0.0,
+        3.462,
+        -0.0
+      ],
+      "location": [
+        -153856.997,
+        -113484.796,
+        4897.163
+      ],
+      "rotation": [
+        0.0,
+        3.462,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 76,
+      "name": "door of the convenience store next to House C door_in",
+      "type": "point",
+      "note": "door of the convenience store next to House C",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155265.81,
+        -115442.423,
+        4889.5,
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "location": [
+        -155265.81,
+        -115442.423,
+        4889.5
+      ],
+      "rotation": [
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 77,
+      "name": "door of the convenience store next to House C door_out",
+      "type": "point",
+      "note": "door of the convenience store next to House C",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -155334.978,
+        -115567.766,
+        4894.354,
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "location": [
+        -155334.978,
+        -115567.766,
+        4894.354
+      ],
+      "rotation": [
+        0.0,
+        -119.538,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 78,
+      "name": "House F yard entrance door_in",
+      "type": "point",
+      "note": "House F yard entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -153118.851,
+        -119697.608,
+        4960.174,
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "location": [
+        -153118.851,
+        -119697.608,
+        4960.174
+      ],
+      "rotation": [
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 79,
+      "name": "House F yard entrance door_out",
+      "type": "point",
+      "note": "House F yard entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152992.762,
+        -119691.316,
+        4960.951,
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "location": [
+        -152992.762,
+        -119691.316,
+        4960.951
+      ],
+      "rotation": [
+        0.0,
+        2.857,
+        -0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 83,
+      "name": "House F Room A entrance",
+      "type": "entrance",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152489.083,
+        -120254.191,
+        5011.06,
+        0.0,
+        -76.626,
+        0.0
+      ],
+      "location": [
+        -152489.083,
+        -120254.191,
+        5011.06
+      ],
+      "rotation": [
+        0.0,
+        -76.626,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 84,
+      "name": "House F Room A door door_in",
+      "type": "point",
+      "note": "House F Room A door",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152489.083,
+        -120254.191,
+        5011.06,
+        0.0,
+        -76.626,
+        0.0
+      ],
+      "location": [
+        -152489.083,
+        -120254.191,
+        5011.06
+      ],
+      "rotation": [
+        0.0,
+        -76.626,
+        0.0
+      ],
+      "collision": false
+    },
+    {
+      "id": 85,
+      "name": "House F Room A door door_out",
+      "type": "point",
+      "note": "House F Room A door",
+      "env_id": "UnrealTrack-PostSoviet_Village-MixedColor-v0",
+      "agent_category": "player",
+      "agent_index": 0,
+      "agent_name": "player_EP0_0",
+      "pose": [
+        -152473.147,
+        -120411.609,
+        5032.688,
+        0.0,
+        -89.701,
+        0.0
+      ],
+      "location": [
+        -152473.147,
+        -120411.609,
+        5032.688
+      ],
+      "rotation": [
+        0.0,
+        -89.701,
+        0.0
+      ],
+      "collision": false
+    }
+  ]
+}
