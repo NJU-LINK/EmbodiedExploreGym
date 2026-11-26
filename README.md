@@ -2,9 +2,9 @@
 
 > EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory
 
-NJU-LINK · Alibaba AMAP · USTB · CASIA
+NJU-LINK · Alibaba AMAP · CASIA
 
-[Project page](docs/index.html) · [Video](docs/assets/overview/embodied-exploregym.mp4) · [Benchmark](data) · [Evaluation](src/embodied_explore_bench/evaluation)
+[Project Page](https://nju-link.github.io/EmbodiedExploreGym/) · [Video](https://nju-link.github.io/EmbodiedExploreGym/#overview) · [Benchmark](https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench) · [Evaluation](#evaluate-your-model)
 
 **EmbodiedExploreBench** evaluates whether embodied agents can explore, acquire information, and complete tasks across multiple stages. It is built in **EmbodiedExploreGym**, an interactive 3D environment that connects first-person observations, navigation, and NPC interaction through a unified tool interface.
 
@@ -14,17 +14,13 @@ We release:
 - Task configurations, environment annotations, and subtask scoring definitions.
 - Gym runtime, model evaluation scripts, and judges for task success and subtask completion.
 
-[![Watch the narrated overview](docs/assets/overview/poster.jpg)](docs/assets/overview/embodied-exploregym.mp4)
-
-*75-second narrated overview · 1440p*
+[![EmbodiedExploreGym](docs/assets/readme/overview.gif)](https://nju-link.github.io/EmbodiedExploreGym/#overview)
 
 ## What We Study
 
 Task execution depends on information acquired along the way. Agents explore unfamiliar locations, obtain clues from observations and NPC dialogue, and retain these clues for later decisions. Conditional requirements and revised instructions connect different stages of a task. The Gym handles spatial computation and path execution, allowing evaluation to focus on planning and sustained task completion.
 
 ![EmbodiedExploreGym tool interface and an example task connecting exploration, inspection, and reporting](docs/assets/readme/gym-overview.png)
-
-*First-person observations and tool feedback guide execution. Recorded actions and reports support task and subtask evaluation.*
 
 ## Benchmark in Brief
 

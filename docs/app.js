@@ -112,6 +112,8 @@ const visiblePreviews = new Set();
 const overviewVideo = document.querySelector('#overview-video');
 
 document.querySelector('#watch-overview').addEventListener('click', () => {
+  overviewVideo.muted = false;
+  overviewVideo.currentTime = 0;
   overviewVideo.play().catch(() => {});
 });
 overviewVideo.addEventListener('play', syncPreviews);
