@@ -2,7 +2,7 @@
 
 > EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory
 
-NJU-LINK · Alibaba AMAP · CASIA
+NJU-LINK · Alibaba AMAP
 
 [Project Page](https://nju-link.github.io/EmbodiedExploreGym.github.io) · [Benchmark](https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench) · [Evaluation](#evaluate-your-model)
 
