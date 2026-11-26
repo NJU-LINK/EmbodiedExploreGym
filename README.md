@@ -4,7 +4,7 @@
 
 NJU-LINK · Alibaba AMAP · CASIA
 
-[Project Page](https://nju-link.github.io/EmbodiedExploreGym/) · [Video](https://nju-link.github.io/EmbodiedExploreGym/#overview) · [Benchmark](https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench) · [Evaluation](#evaluate-your-model)
+[Project Page](https://nju-link.github.io/EmbodiedExploreGym/) · [Benchmark](https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench) · [Evaluation](#evaluate-your-model)
 
 **EmbodiedExploreBench** evaluates whether embodied agents can explore, acquire information, and complete tasks across multiple stages. It is built in **EmbodiedExploreGym**, an interactive 3D environment that connects first-person observations, navigation, and NPC interaction through a unified tool interface.
 
