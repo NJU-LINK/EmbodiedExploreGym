@@ -30,6 +30,25 @@ Scene annotations and visual evidence guide task construction. Ground truth veri
 
 ![Task categories, validation stages, scene coverage, and subtask distribution in EmbodiedExploreBench](docs/assets/readme/benchmark-statistics.png)
 
+## Main Results
+
+Results on all 307 tasks with 480 × 360 RGB observations and a budget of 100 decision rounds. SR measures task success rate, and SCR measures the mean fraction of completed subtasks per task.
+
+| Model | SR (%) ↑ | SCR (%) ↑ |
+| :--- | ---: | ---: |
+| Gemini-4-Argon | **67.43** | **78.91** |
+| GPT-6.1-Sol | 63.52 | 74.10 |
+| Claude-Opus-5.5 | 62.21 | 76.76 |
+| GPT-6-Astra | 60.26 | 70.26 |
+| Claude-Sonnet-5.5 | 58.31 | 75.09 |
+| GPT-6-Sol | 52.77 | 69.55 |
+| Qwen3.8-Max | 52.77 | 67.01 |
+| Gemini-3.8-Flash | 51.47 | 67.18 |
+| GPT-5.6-Sol | 48.21 | 66.32 |
+| Kimi-K3 | 43.00 | 60.24 |
+| DeepSeek-V4.1-Flash | 42.35 | 61.19 |
+| GPT-6-Luna | 14.01 | 37.55 |
+
 ## Installation
 
 Live evaluation runs on **Linux with an NVIDIA GPU**, a working Vulkan driver, and Python 3.10. The experiments used Python 3.10.21; runtime dependencies are pinned to the server environment. Use the prebuilt **UnrealZoo UE5.7 Linux** scene package; an Unreal Editor installation is not required.
