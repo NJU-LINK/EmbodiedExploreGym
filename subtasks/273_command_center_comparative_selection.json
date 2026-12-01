@@ -23,6 +23,25 @@
       }
     },
     {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection location: one large row of display screens, four in total",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "one large row of display screens, four in total",
+        "location": [
+          -323.636,
+          935.662,
+          98.15
+        ],
+        "point_aliases": [
+          "one large row of display screens, four in total"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u03",
       "unit_type": "B",
       "title": "Final object facts: The complete horizontal row in Control room 2 has a total of 6 separate large screens: one nighttime illuminated map, one launch scene, one blue-background line diagram, one black-background orbital diagram, one cloud-covered Earth image, and one satellite image.",
@@ -33,6 +52,25 @@
         "final_evidence_source": {
           "channel": "answer"
         }
+      }
+    },
+    {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection location: one row of large display screens, five in total",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "one row of large display screens, five in total",
+        "location": [
+          -2823.328,
+          1057.792,
+          98.15
+        ],
+        "point_aliases": [
+          "one row of large display screens, five in total"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
       }
     },
     {

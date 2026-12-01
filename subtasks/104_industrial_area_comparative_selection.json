@@ -55,6 +55,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: loading and unloading vehicle",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "loading and unloading vehicle",
+        "location": [
+          -1696.199,
+          702.043,
+          117.978
+        ],
+        "point_aliases": [
+          "loading and unloading vehicle"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Oil Drum",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Oil Drum",
+        "location": [
+          1139.978,
+          -1843.974,
+          561.15
+        ],
+        "point_aliases": [
+          "Oil Drum"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: large vertical storage tank group",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "large vertical storage tank group",
+        "location": [
+          1899.698,
+          -2832.621,
+          114.149
+        ],
+        "point_aliases": [
+          "large vertical storage tank group"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

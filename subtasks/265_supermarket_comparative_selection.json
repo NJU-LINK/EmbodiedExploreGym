@@ -23,6 +23,25 @@
       }
     },
     {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection location: rest area 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "rest area 1",
+        "location": [
+          -548.723,
+          1528.042,
+          98.866
+        ],
+        "point_aliases": [
+          "rest area 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u03",
       "unit_type": "B",
       "title": "Final object facts: The separate standalone group beside the lobby signboard has 2 seats.",
@@ -36,6 +55,25 @@
       }
     },
     {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection location: supermarket hall",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "supermarket hall",
+        "location": [
+          282.271,
+          1754.668,
+          98.866
+        ],
+        "point_aliases": [
+          "supermarket hall"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u05",
       "unit_type": "B",
       "title": "Final object facts: The continuous row beneath the window on the customer side of the bakery has 4 seats",
@@ -46,6 +84,25 @@
         "final_evidence_source": {
           "channel": "answer"
         }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection location: bakery",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "bakery",
+        "location": [
+          -1500.556,
+          -1082.742,
+          98.866
+        ],
+        "point_aliases": [
+          "bakery"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
       }
     },
     {

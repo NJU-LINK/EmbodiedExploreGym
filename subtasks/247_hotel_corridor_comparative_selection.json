@@ -23,6 +23,25 @@
       }
     },
     {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection location: food cart 1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 1",
+        "location": [
+          89.783,
+          104.583,
+          99.892
+        ],
+        "point_aliases": [
+          "food cart 1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u03",
       "unit_type": "B",
       "title": "Final object facts: food cart 2 is upright and currently has 3 horizontal tiers of original storage trays",
@@ -36,6 +55,25 @@
       }
     },
     {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection location: food cart 2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 2",
+        "location": [
+          -79.224,
+          2043.358,
+          99.908
+        ],
+        "point_aliases": [
+          "food cart 2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u05",
       "unit_type": "B",
       "title": "Final object facts: food cart 3 is lying on its side and currently has 0 horizontal tiers of original storage trays",
@@ -46,6 +84,25 @@
         "final_evidence_source": {
           "channel": "answer"
         }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection location: food cart 3",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "food cart 3",
+        "location": [
+          38.559,
+          -1023.002,
+          99.838
+        ],
+        "point_aliases": [
+          "food cart 3"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
       }
     },
     {

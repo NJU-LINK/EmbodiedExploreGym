@@ -55,6 +55,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fire Extinguisher_1",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher_1",
+        "location": [
+          -55.031,
+          -1531.145,
+          561.15
+        ],
+        "point_aliases": [
+          "Fire Extinguisher_1"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fire Extinguisher_2",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fire Extinguisher_2",
+        "location": [
+          -506.751,
+          -2252.328,
+          561.289
+        ],
+        "point_aliases": [
+          "Fire Extinguisher_2"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: instrument",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "instrument",
+        "location": [
+          -400.69,
+          -1981.228,
+          561.15
+        ],
+        "point_aliases": [
+          "instrument"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

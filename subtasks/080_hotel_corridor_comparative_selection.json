@@ -57,6 +57,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: two suitcases",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "two suitcases",
+        "location": [
+          -802.399,
+          -513.167,
+          100.275
+        ],
+        "point_aliases": [
+          "two suitcases"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: luggage cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "luggage cart",
+        "location": [
+          -106.676,
+          517.76,
+          99.838
+        ],
+        "point_aliases": [
+          "luggage cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Empty Luggage Cart",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Empty Luggage Cart",
+        "location": [
+          106.457,
+          1367.858,
+          99.838
+        ],
+        "point_aliases": [
+          "Empty Luggage Cart"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

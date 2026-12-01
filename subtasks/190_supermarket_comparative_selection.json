@@ -53,6 +53,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fruit Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fruit Area",
+        "location": [
+          1467.863,
+          511.247,
+          98.866
+        ],
+        "point_aliases": [
+          "Fruit Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: beverage area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "beverage area",
+        "location": [
+          1610.564,
+          20.393,
+          98.866
+        ],
+        "point_aliases": [
+          "beverage area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: beer and beverage area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "beer and beverage area",
+        "location": [
+          -1762.914,
+          -586.609,
+          98.866
+        ],
+        "point_aliases": [
+          "beer and beverage area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

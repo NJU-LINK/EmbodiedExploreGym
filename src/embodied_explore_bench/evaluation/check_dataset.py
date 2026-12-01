@@ -65,7 +65,7 @@ def check():
                 assert resource.is_relative_to(benchmark_root()) and resource.is_file(), str(resource)
                 resources.add(resource)
         units += len(ids)
-    assert units == 1383
+    assert units == 1448
     assert profiles == set(task_scoring.EVALUATOR_PROFILES), 'Unused or unsupported scoring profile'
     assert family_defaults == set(task_scoring.FAMILY_CONTRACTS), 'Unused or unsupported family default'
     aliases = read(Path(__file__).with_name('task_aliases.json'))

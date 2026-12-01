@@ -54,6 +54,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: House B yard",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House B yard",
+        "location": [
+          -152494.067,
+          -113607.794,
+          4919.58
+        ],
+        "point_aliases": [
+          "House B yard"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Clothes drying rack",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Clothes drying rack",
+        "location": [
+          -156821.949,
+          -114754.933,
+          4879.014
+        ],
+        "point_aliases": [
+          "Clothes drying rack"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: House F yard entrance",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "House F yard entrance",
+        "location": [
+          -153056.097,
+          -119694.479,
+          4960.706
+        ],
+        "point_aliases": [
+          "House F yard entrance"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

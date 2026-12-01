@@ -55,6 +55,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: Mobile phone",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Mobile phone",
+        "location": [
+          1348.443,
+          239.192,
+          228.17
+        ],
+        "point_aliases": [
+          "Mobile phone"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Xiaoming's laptop",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Xiaoming's laptop",
+        "location": [
+          255.243,
+          588.103,
+          311.213
+        ],
+        "point_aliases": [
+          "Xiaoming's laptop"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: Dazhuang's schoolbag",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Dazhuang's schoolbag",
+        "location": [
+          -58.823,
+          803.446,
+          317.39
+        ],
+        "point_aliases": [
+          "Dazhuang's schoolbag"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

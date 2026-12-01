@@ -55,6 +55,63 @@
         ],
         "scope": "Assess the selection, retention and exclusion at both stages, and decisive reasons. Complete candidate attributes are scored under B; do not require the entire answer_semantic check again for D."
       }
+    },
+    {
+      "id": "site01",
+      "unit_type": "C",
+      "title": "Visit inspection location: large horizontal centrifugal pump unit",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "large horizontal centrifugal pump unit",
+        "location": [
+          1245.346,
+          -1821.161,
+          211.15
+        ],
+        "point_aliases": [
+          "large horizontal centrifugal pump unit"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site02",
+      "unit_type": "C",
+      "title": "Visit inspection location: lathe",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "lathe",
+        "location": [
+          -211.627,
+          -1975.264,
+          211.15
+        ],
+        "point_aliases": [
+          "lathe"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
+      "id": "site03",
+      "unit_type": "C",
+      "title": "Visit inspection location: large vertical storage tank group",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "large vertical storage tank group",
+        "location": [
+          1899.698,
+          -2832.621,
+          114.149
+        ],
+        "point_aliases": [
+          "large vertical storage tank group"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
     }
   ]
 }

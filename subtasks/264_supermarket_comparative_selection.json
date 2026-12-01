@@ -23,6 +23,25 @@
       }
     },
     {
+      "id": "u02",
+      "unit_type": "C",
+      "title": "Visit inspection location: Fruit Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Fruit Area",
+        "location": [
+          1467.863,
+          511.247,
+          98.866
+        ],
+        "point_aliases": [
+          "Fruit Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u03",
       "unit_type": "B",
       "title": "Final object facts: The specified long shelf in the Potato Chip Area has both flexible bags and rigid cans, for 2 points",
@@ -36,6 +55,25 @@
       }
     },
     {
+      "id": "u04",
+      "unit_type": "C",
+      "title": "Visit inspection location: Potato Chip Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Potato Chip Area",
+        "location": [
+          708.813,
+          -472.729,
+          98.866
+        ],
+        "point_aliases": [
+          "Potato Chip Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
+      }
+    },
+    {
       "id": "u05",
       "unit_type": "B",
       "title": "Final object facts: The specified long shelf in the Laundry Supplies Area has rigid bottles but no flexible pouches, for a score of 1.",
@@ -46,6 +84,25 @@
         "final_evidence_source": {
           "channel": "answer"
         }
+      }
+    },
+    {
+      "id": "u06",
+      "unit_type": "C",
+      "title": "Visit inspection location: Laundry Supplies Area",
+      "parameters": {
+        "action": "visit_inspection_site",
+        "target": "Laundry Supplies Area",
+        "location": [
+          -363.558,
+          411.187,
+          98.866
+        ],
+        "point_aliases": [
+          "Laundry Supplies Area"
+        ],
+        "horizontal_radius_cm": 200,
+        "height_tolerance_cm": 80
       }
     },
     {
